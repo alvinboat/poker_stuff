@@ -70,7 +70,9 @@ why: "Only a nine helps. That's four outs, about {{outs 4 47 1}}, against a pric
 verify: play 3 BTN f f r8 f f f c f f r12
 ```
 
-**Middle pair** is in this group as well. It beats bluffs and loses to top pair. Call once if the bet is up to about half the pot, then decide again on the turn. A smaller pair is only worth calling a small bet. Don't raise it: worse hands fold and better ones don't.
+**Middle pair** is in this group as well. That's a pair with the second-highest card on the board, or a pocket pair just below the top card. It beats bluffs and loses to top pair. Call once if the bet is up to about half the pot, then decide again on the turn. Don't raise it: worse hands fold and better ones don't.
+
+Anything lower is a **small pair**. Call at most a small bet with it, about a third of the pot.
 
 ```hand
 ask: They bet $9 into $19 on the flop.

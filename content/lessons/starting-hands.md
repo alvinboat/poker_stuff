@@ -80,7 +80,7 @@ How to read the grid: pairs run down the diagonal from the top left. Everything 
 
 In words: pairs of sixes and up, strong suited cards, and offsuit only AJ or better and KQ.
 
-Look at what isn't there. A10 offsuit, K10 offsuit, any small pair. They look fine and they lose money from here, because the hands that call you are better versions of the same thing.
+Look at what isn't there. An offsuit ace with a ten or lower, K10 offsuit, any small pair. They look fine and they lose money from here, because the hands that call you are better versions of the same thing.
 
 ```hand
 ask: Under the gun with K♦ J♣.

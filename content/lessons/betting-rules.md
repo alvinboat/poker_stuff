@@ -221,10 +221,10 @@ steps:
   choices: ["No", "Yes, on every street", "Only if you bet"]
   answer: "No"
   why: They have nothing left to bet with, so the rest of the board is dealt and the hands are shown.
-- ask: You bet $20. A player goes all in for $26 and everyone else folds. Can you raise?
-  choices: ["No, only call or fold", "Yes, to any amount", "Yes, but only to $40"]
-  answer: "No, only call or fold"
-  why: The all-in added just $6, which isn't a full raise, and there's nobody left to raise against anyway.
+- ask: You bet $20. A player goes all in for $26 and everyone else folds. How much does it cost you to call?
+  choices: ["$6", "$26", "$46"]
+  answer: "$6"
+  why: You already have $20 in front of you, so you pay only the difference.
 - ask: The rake is 10% with a $5 cap, and nothing if there's no flop. You raise before the flop and everyone folds. What's the rake?
   choices: ["Nothing", "$5", "10% of the blinds"]
   answer: "Nothing"

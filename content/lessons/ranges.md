@@ -46,7 +46,7 @@ why: Nearly everyone re-raises with kings. So when a scary board comes, you don'
 
 ## Step 2: remember that pairs are rare
 
-There are more ways to be dealt two different cards than a pair. You can hold AK in 16 ways, and QQ in only 6. So if someone would play both the same way, they usually have AK.
+There are more ways to be dealt two different cards than a pair. Any of the four aces can come with any of the four kings, which makes 16 ways to hold AK. Two queens out of four can only be picked in 6 ways. So if someone would play both the same way, they usually have AK.
 
 ```hand
 ask: You think they have either AK or a pair of queens. The board is 9♠ 6♦ 2♣. Which is more likely?
@@ -187,7 +187,7 @@ steps:
 - ask: Which are you more likely to be up against, if they'd play both the same way?
   choices: [AK, AA, They're equally likely]
   answer: AK
-  why: There are 16 ways to be dealt AK and 6 ways to be dealt AA.
+  why: Four aces times four kings makes 16 ways to be dealt AK. There are only 6 ways to be dealt two aces.
 - ask: They call your bet on a flop with two spades. The turn is a third spade and they suddenly bet big. What should you add weight to?
   choices: [Flushes, Hands that missed, Small pairs]
   answer: Flushes

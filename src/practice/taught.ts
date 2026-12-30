@@ -143,7 +143,7 @@ const flopCalled: Rule = (s) => {
   if (draw >= 8) return bet <= 0.7 && behind(s) >= facing(s) * 5 ? say("A good draw, a normal bet and plenty of money behind: call.", "call") : unsettled;
   if (g === "middle pair") return bet <= 0.6 ? say("Middle pair beats every missed hand: call once.", "call") : unsettled;
   if (draw >= 4) return bet >= 0.33 && overcards(s) === 0 ? say("An inside straight draw is only four outs: fold unless it’s very cheap.", "fold") : unsettled;
-  if (g === "small pair") return bet >= 0.6 ? say("A small pair against a big bet: fold.", "fold") : unsettled;
+  if (g === "small pair") return bet >= 0.6 ? say("A small pair against a big bet: fold.", "fold") : bet <= 0.4 ? say("A small pair is worth one small bet at most: call this one, or let it go.", "call", "fold") : unsettled;
   if (overcards(s) === 2) return rivals(s) === 1 && bet <= 0.4 && lastToAct(s) ? say("Two overcards, position and a small bet: call once.", "call") : unsettled;
   return overcards(s) === 0 ? say("No pair and no real draw: fold without regret.", "fold") : unsettled;
 };

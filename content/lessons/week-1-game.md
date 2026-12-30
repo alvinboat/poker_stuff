@@ -60,7 +60,7 @@ The same two cards every time. Only the seat and the action changed, and so did 
 You haven't studied the flop yet. Until you do, use this simple plan:
 
 - **You have a pair using the highest card on the board, or better:** bet about half the pot, and keep betting until someone raises.
-- **You have a smaller pair:** check, and call one small bet.
+- **You have a smaller pair:** check, and call one small bet, up to about a third of the pot.
 - **You have four cards to a flush, or four in a row:** call one bet of up to half the pot, hoping for the fifth.
 - **You have nothing:** check, and fold if someone bets.
 

@@ -204,9 +204,9 @@ steps:
   answer: Fold
   why: Their re-raising range is mostly bigger pairs.
 - ask: Where do you want a maniac to sit?
-  choices: [On your right, On your left]
-  answer: On your right
-  why: Then they act first, and you can decide after seeing their raise.
+  choices: ["On your right, so you act after them", "On your left, so they act after you"]
+  answer: "On your right, so you act after them"
+  why: You decide after seeing their raise, instead of being surprised by it.
 - ask: You have top pair against a maniac who bets the flop. Why not raise?
   choices: [Their bluffs would fold and you'd lose the bets they were going to make, It's against etiquette, Top pair is too weak to continue]
   answer: Their bluffs would fold and you'd lose the bets they were going to make
