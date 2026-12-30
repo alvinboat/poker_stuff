@@ -36,6 +36,7 @@ export const cardLabel = (c: Card) => {
   return (r === "T" ? "10" : r) + SUIT_SYMBOLS[suitOf(c)];
 };
 export const cardsLabel = (cards: readonly Card[]) => cards.map(cardLabel).join(" ");
+export const suitName = (suit: number) => ["club", "diamond", "heart", "spade"][suit];
 export const rankName = (rank: number) => RANK_NAMES[rank];
 export const rankPlural = (rank: number) => (rank === 4 ? "sixes" : RANK_NAMES[rank] + "s");
 

@@ -200,7 +200,8 @@ class LiveGame {
     this.set({ error: "", game: { ...settled, reads: before?.reads ?? settled.reads } });
     if (settled.finished && this.dealNext) {
       this.dealNext = false;
-      return this.post({ type: "deal" });
+      // A course game stops after its last hand, even when that hand was folded and skipped.
+      if (settled.courseHands !== settled.course?.hands) return this.post({ type: "deal" });
     }
     this.schedule();
   }

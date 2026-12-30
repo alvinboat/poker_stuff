@@ -6,10 +6,11 @@ import { seededRng } from "@/engine/rng";
 import { act, dealHand, replay, startHand } from "@/engine/table";
 import { framesBetween, viewOf } from "@/game/protocol";
 import { HERO, Session } from "@/game/session";
-import { gradeHand } from "@/grading/grade";
+import { gradeDecision, gradeHand } from "@/grading/grade";
 import { levelById, LEVELS } from "@/opponents/levels";
 import { createTable, isDecent } from "@/opponents/profile";
 import { decide } from "@/opponents/decide";
+import { TableRead } from "@/strategy/read";
 import { emptyProgress, parseProgress } from "@/storage/progress";
 
 const names = ["You", "A", "B", "C", "D", "E", "F", "G", "H"];
@@ -93,10 +94,29 @@ describe("a session", () => {
             if (d.why.includes("so folding saves money")) expect(equity, d.why).toBeLessThan(required);
           }
           if (d.street === 3) expect(d.why).not.toMatch(/draws pay|next card|improve/);
-          expect(d.why).not.toMatch(/undefined|NaN/);
+          expect(d.why).not.toMatch(/undefined|NaN|about 0%/);
+          if (d.action.type === "raise") expect(d.why).not.toMatch(new RegExp(`\\$${d.action.to} might earn`));
         }
       }
     }
+  });
+});
+
+describe("the amount already filled in", () => {
+  it("is never a mistake when raising is right", () => {
+    let raises = 0;
+    for (const { record } of playHands(1, 77, 150).hands) {
+      for (const d of gradeHand(record, HERO, levelById(1).typical, 50)) {
+        if (d.street > 0 || d.best.type !== "raise") continue;
+        const s = replay(record, d.step);
+        const { legal, usual } = viewOf(s, names, HERO);
+        const to = Math.max(legal!.minTo, Math.min(legal!.maxTo, usual!));
+        const read = new TableRead(names.map(() => levelById(1).typical));
+        expect(gradeDecision(s, { type: "raise", to }, read, d.step).verdict).toBe("good");
+        raises++;
+      }
+    }
+    expect(raises).toBeGreaterThan(8);
   });
 });
 

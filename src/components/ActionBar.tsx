@@ -4,12 +4,17 @@ import type { Action, LegalActions } from "@/engine/table";
 import type { TableView } from "@/game/protocol";
 
 /** Fold, check or call, and bet or raise, with an amount. `onAct` returns false if the click came too soon. */
-export function ActionBar({ legal, view, help, onAct }: { legal: LegalActions; view: TableView; help: { pot: boolean; bets: boolean }; onAct: (a: Action) => boolean }) {
+export function ActionBar({ legal, view, help, onAct, blank = false }: {
+  legal: LegalActions; view: TableView; help: { pot: boolean; bets: boolean }; onAct: (a: Action) => boolean;
+  /** Fill in no amount, because choosing one is the exercise. */
+  blank?: boolean;
+}) {
   const base = Math.max(...view.seats.map((s) => s.bet));
   const clamp = (x: number) => Math.max(legal.minTo, Math.min(legal.maxTo, Math.round(x)));
   const potAfterCall = view.pot + legal.callAmount;
-  // A starting amount based on the pot would give the pot away, so without that help the size is yours to choose.
-  const start = view.street === 0 ? (base <= view.bigBlind ? view.bigBlind * 3 : base * 3) : help.pot ? base + potAfterCall * 0.5 : null;
+  // Start from the size the course teaches. Without help, only the plain first raise is filled in: the rest is yours to work out.
+  const usual = view.usual ?? base + (potAfterCall * 2) / 3;
+  const start = !blank && (help.pot || usual === view.bigBlind * 3) ? usual : null;
   const [amount, setAmount] = useState(start === null ? "" : String(clamp(start)));
   const [sent, setSent] = useState(false);
   const value = Number(amount);
@@ -19,7 +24,7 @@ export function ActionBar({ legal, view, help, onAct }: { legal: LegalActions; v
   };
   const betting = base === 0;
   const presets: [string, number][] = help.pot && view.street > 0
-    ? [["⅓ pot", base + potAfterCall / 3], ["½ pot", base + potAfterCall / 2], ["¾ pot", base + potAfterCall * 0.75], ["Pot", base + potAfterCall]]
+    ? [["⅓ pot", base + potAfterCall / 3], ["½ pot", base + potAfterCall / 2], ["⅔ pot", base + (potAfterCall * 2) / 3], ["Pot", base + potAfterCall]]
     : [];
   const all = view.seats[0].stack;
   return (

@@ -41,7 +41,7 @@ export function DrillRun({ id }: { id: string }) {
           end={(right) => (
             <>
               <p className="score"><strong>{right} of {set.length}</strong></p>
-              <p>{right === set.length ? "All correct." : right / set.length >= 0.7 ? "Good. The ones you missed will come back in your daily mix." : "This one needs more practice. It will come up more often in your daily mix."}</p>
+              <p>{right === set.length ? "All correct." : daily ? "The ones you missed will come back in a later mix." : right / set.length >= 0.7 ? "Good. The ones you missed will come back in your daily mix." : "This one needs more practice. It will come up more often in your daily mix."}</p>
               {!daily && chapters.length > 0 && right / set.length < 0.7 && (
                 <p>Read again: {chapters.map((c, i) => <span key={c.slug}>{i > 0 && ", "}<Link href={`/guide/${c.slug}`}>{c.title}</Link></span>)}.</p>
               )}

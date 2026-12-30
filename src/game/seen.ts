@@ -72,4 +72,6 @@ export type ReadId = (typeof READS)[number]["id"];
 const FITS: Record<Style, ReadId[]> = {
   rookie: ["station"], station: ["station"], nit: ["nit"], maniac: ["maniac"], solid: ["solid"], loose: ["maniac", "solid"],
 };
+/** The type in the guide's words. A few players really are between two. */
+export const typeWords = (style: Style) => READS.filter((r) => FITS[style].includes(r.id)).map((r, i) => (i ? r.name.toLowerCase() : r.name)).join(" or ");
 export const readFits = (read: ReadId, style: Style) => FITS[style].includes(read);

@@ -1,3 +1,6 @@
+/* The four suits, from the same drawings as the cards, so they match in every font on every computer. */
+@font-face { font-family: "Suits"; src: url("./suits.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+2660, U+2663, U+2665, U+2666; }
+
 :root {
   --paper: #f8f8f4;
   --raised: #ffffff;
@@ -12,8 +15,8 @@
   --round: 6px;
   /* From the left edge of the text to the left edge of the menu. */
   --gutter: 180px;
-  --serif: "Literata Variable", Georgia, serif;
-  --sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Suits", "Literata Variable", Georgia, serif;
+  --sans: "Suits", "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -85,6 +88,7 @@ kbd { font-size: 0.78rem; opacity: 0.6; margin-left: 0.4rem; }
 .nav a { color: var(--soft); text-decoration: none; font-size: 0.95rem; padding-bottom: 0.2rem; border-bottom: 2px solid transparent; }
 .nav a:hover { color: var(--ink); }
 .nav a[aria-current] { color: var(--ink); border-color: var(--green); }
+@media (max-height: 800px) { .nav { padding-block: 0.8rem 0.6rem; } }
 .nav .brand { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--ink); }
 
 .page { max-width: 760px; margin: 0 auto; padding: 2.6rem 2rem 6rem; }
@@ -193,13 +197,12 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 
 /* Days of the guide */
 .prose h3 { margin: 1.8rem 0 0.4rem; font-size: 1.12rem; }
-.prose blockquote { margin: 1.4rem 0; padding: 0.9rem 1.2rem; background: var(--green-pale); border-radius: var(--round); }
-.prose blockquote p:last-child { margin-bottom: 0; }
+.prose aside { margin: 1.5rem 0; }
 .page .warmup { margin: 0; padding: 1rem 0; border-block: 1px solid var(--line); }
 .warmup > .row { justify-content: space-between; }
 @media (min-width: 1120px) { .warmup > .margin { margin-top: 0.55rem; } }
 .warmup .row p, .warmup .set-end p { margin: 0; }
-.remember { background: var(--green-pale); border-radius: var(--round); padding: 1.4rem 1.6rem; }
+.remember { border-top: 1px solid var(--line); padding-top: 2.2rem; }
 .remember ul { margin: 0; padding-left: 1.2rem; }
 .remember li { margin-bottom: 0.4rem; }
 .more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.8rem 0; }
@@ -234,21 +237,24 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .tips { padding-left: 1.2rem; margin: 0 0 1.4rem; }
 .tips li { margin-bottom: 0.35rem; }
 .practice .table { height: clamp(380px, calc(100dvh - 380px), 620px); }
-.practice.quiz .table { height: clamp(350px, calc(100dvh - 450px), 560px); }
+.practice.quiz .table { height: clamp(335px, calc(100dvh - 450px), 560px); }
 .practice-panel { max-width: 692px; margin: 0.8rem auto 0; min-height: 11rem; }
 .practice-panel > .actions { width: 46.6rem; margin-left: calc((692px - 46.6rem) / 2); }
-.practice-panel .question-text { margin-bottom: 0.7rem; }
+.practice-panel :is(.question-text, .question-scene) { margin-bottom: 0.7rem; }
 .practice-panel .question-lines { margin-bottom: 0.7rem; }
-.practice-panel .question-lines:has(> li + li) { columns: 2; }
-.practice-panel .question-lines li { break-inside: avoid; }
+.practice-panel .question-lines { display: flex; flex-wrap: wrap; gap: 0 1.6rem; list-style: none; padding: 0; }
 .practice-panel .facts { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; }
-.practice-panel > button.primary { margin-top: 1rem; }
-.practice-panel .primary, .worked .row, .notes-panel { scroll-margin-bottom: 1rem; }
+.practice-panel .choices { gap: 0.5rem; }
+.practice-panel .choices button { padding-inline: 0.85rem; }
+.practice-panel .choices .primary { margin-left: auto; }
+.practice-feedback, .feedback .note, .worked .row, .notes-panel { scroll-margin-bottom: 1rem; }
+.explain { scroll-margin-bottom: 0.3rem; }
 .practice-panel > .row { justify-content: center; }
 .practice-feedback .yes { color: var(--green-dark); }
 .practice-feedback .no { color: var(--red); }
-.practice-brief { max-width: 692px; margin: 0.6rem auto 0; color: var(--soft); font-size: 0.95rem; }
 .practice .play-bar a { margin-left: auto; }
+/* Quick clicking shouldn’t paint the table blue. */
+.table, .play .controls, .play .actions, .choices { user-select: none; }
 .dealing { text-align: center; padding: 8rem 0; color: var(--soft); }
 .guided { max-width: 760px; margin: 0.4rem auto 0; padding: 0.7rem 1.1rem; background: var(--green-pale); border-radius: var(--round); text-align: center; min-height: 4.6rem; display: grid; align-content: center; }
 .guided-game .table { height: clamp(350px, calc(100dvh - 372px), 640px); }

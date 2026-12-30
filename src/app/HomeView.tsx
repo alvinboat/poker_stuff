@@ -59,7 +59,7 @@ export function HomeView() {
           <ol className="steps">
             {dayOf(next.slug) > 1 && <li><Link href={`/guide/${next.slug}`}>Warm up</Link></li>}
             <li><Link href={`/guide/${next.slug}`}>Lesson</Link></li>
-            <li className={p.practice[next.slug]?.best != null ? "done" : ""}><Link href={`/practice/${next.slug}`}>{next.slug.endsWith("-game") || next.slug === "your-first-session" ? "Course game" : "Practice table"}</Link></li>
+            <li className={p.practice[next.slug]?.best != null ? "done" : ""}><Link href={`/practice/${next.slug}`}>{next.slug.endsWith("-game") || next.slug === "your-first-session" ? "Practice game" : "Practice table"}</Link></li>
             <li><Link href={`/guide/${next.slug}#check`}>Quick check</Link></li>
           </ol>
           <div className="row">

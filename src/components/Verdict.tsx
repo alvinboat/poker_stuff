@@ -10,7 +10,7 @@ import { chapterTitle, drillTitle } from "@/content/titles";
 /** "$0.60", "$14" */
 const dollars = (x: number) => (x < 1.95 ? `$${x.toFixed(2)}` : `$${Math.round(x)}`);
 
-export const VERDICT_WORDS: Record<Verdict, string> = { good: "Good", close: "Close", mistake: "Mistake", "big mistake": "Big mistake" };
+export const VERDICT_WORDS: Record<Verdict, string> = { good: "Good", close: "Close call", mistake: "Mistake", "big mistake": "Big mistake" };
 
 export function VerdictTag({ verdict }: { verdict: Verdict }) {
   return <span className={`verdict ${verdict.replace(" ", "-")}`}>{VERDICT_WORDS[verdict]}</span>;

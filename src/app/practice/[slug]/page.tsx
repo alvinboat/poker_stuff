@@ -22,7 +22,7 @@ export default async function Page({ params }: Props) {
       info={{
         slug, kind: r.kind, brief: r.brief, tips: r.tips, count: r.count, goal: r.goal,
         playOn: r.kind === "spots" && r.playOn, level: r.kind === "game" ? r.level : null, guided: r.kind === "game" && Boolean(r.guided),
-        bare: slug === "customs",
+        ownSize: r.kind === "spots" && Boolean(r.ownSize), bare: slug === "customs",
       }}
     />
   );

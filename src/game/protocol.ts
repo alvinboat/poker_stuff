@@ -3,6 +3,7 @@ import { boardOf, legalActions, potOf, positionOf, type Action, type HandRecord,
 import type { Decision } from "@/grading/grade";
 import type { LevelId } from "@/opponents/levels";
 import type { Style } from "@/opponents/profile";
+import { preflopSpot, standardRaise } from "@/strategy/preflop";
 import { historyLines } from "./history";
 
 export interface SeatView {
@@ -31,6 +32,8 @@ export interface TableView {
   pot: number;
   toAct: number;
   legal: LegalActions | null;
+  /** The usual size of a raise before the flop, when it's the learner's turn. */
+  usual?: number;
   done: boolean;
   showdown: boolean;
   rake: number;
@@ -73,6 +76,7 @@ export function viewOf(s: HandState, names: readonly string[], hero: number, rev
     pot: potOf(s),
     toAct: s.toAct,
     legal: hero >= 0 && s.toAct === hero ? legalActions(s) : null,
+    ...(hero >= 0 && s.toAct === hero && s.street === 0 && { usual: Math.round(standardRaise(preflopSpot(s, hero)) * s.setup.bigBlind) }),
     done: s.done,
     showdown: s.showdown,
     rake: s.rakeTaken,

@@ -4,13 +4,18 @@ import type { Question } from "@/drills/question";
 import { recordGameMistake, withSkill } from "@/drills/schedule";
 import type { Action } from "@/engine/table";
 import type { TableView } from "@/game/protocol";
+import { did } from "@/grading/explain";
 import type { Feedback } from "@/practice/run";
 import type { FromPractice, ToPractice } from "@/practice/worker";
 import { updateProgress } from "@/storage/useProgress";
 
 export interface Miss {
   view: TableView;
+  /** The question, when there was one. */
   what: string;
+  lines: string[];
+  /** What the learner did or answered. */
+  chose: string;
   note: string;
 }
 
@@ -84,7 +89,7 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
         return {
           ...next, feedback, answered: true,
           good: r.good + (feedback.counts && feedback.good ? 1 : 0),
-          misses: feedback.counts && !feedback.good ? [...r.misses, { view: r.view, what: "", note: feedback.note }] : r.misses,
+          misses: feedback.counts && !feedback.good ? [...r.misses, { view: r.view, what: "", lines: [], chose: `You ${did(feedback.decision.action, feedback.decision.street, feedback.decision.toCall > 0)}.`, note: feedback.note }] : r.misses,
         };
       });
       if (!last) timer.current = setTimeout(() => show(at + 1), PAUSE);
@@ -145,7 +150,7 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
       post({ type: "act", action });
       return true;
     },
-    answer: (right: boolean) => {
+    answer: (right: boolean, picked: string) => {
       changedAt.current = performance.now();
       if (!right && drill) {
         const now = Date.now();
@@ -153,7 +158,10 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
       }
       setRound((r) => r && {
         ...r, answered: true, good: r.good + (right ? 1 : 0),
-        misses: right || !r.question ? r.misses : [...r.misses, { view: r.view, what: r.question.text, note: r.question.explain }],
+        misses: right || !r.question ? r.misses : [...r.misses, {
+          view: r.view, what: r.question.text, lines: r.question.lines ?? [],
+          chose: `Your answer: ${picked}. Right answer: ${r.question.choices[r.question.answer]}.`, note: r.question.explain,
+        }],
       });
     },
   };

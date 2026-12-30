@@ -10,6 +10,7 @@ import { PokerTable } from "@/components/PokerTable";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Annotated } from "@/components/Terms";
 import { chapterTitle, CHAPTERS, dayOf } from "@/content/titles";
+import { POSITION_NAMES } from "@/engine/table";
 import { resultText } from "@/game/result";
 import { levelById, type LevelId } from "@/opponents/levels";
 import { useProgress } from "@/storage/useProgress";
@@ -26,6 +27,8 @@ export interface PracticeInfo {
   playOn: boolean;
   level: LevelId | null;
   guided: boolean;
+  /** Choosing an amount is part of the exercise, so none is filled in. */
+  ownSize: boolean;
   /** No numbers on the table: count the chips. */
   bare: boolean;
 }
@@ -49,7 +52,7 @@ export function PracticeView({ info }: { info: PracticeInfo }) {
 function Intro({ info, goal, children }: { info: PracticeInfo; goal: string; children: React.ReactNode }) {
   return (
     <div className="page practice-intro">
-      <p className="margin"><Link href={`/guide/${info.slug}`}>Day {dayOf(info.slug)}</Link><br />{info.kind === "game" ? "Course game" : "Practice table"}</p>
+      <p className="margin"><Link href={`/guide/${info.slug}`}>Day {dayOf(info.slug)}</Link><br />{info.kind === "game" ? "Practice game" : "Practice table"}</p>
       <h1>{chapterTitle(info.slug)}</h1>
       <p className="lead">{info.brief}</p>
       <ul className="tips">{info.tips.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -69,7 +72,7 @@ function GameIntro({ info }: { info: PracticeInfo }) {
   return (
     <Intro
       info={info}
-      goal={info.guided ? `Play ${info.count} hands. There’s no score today.`
+      goal={info.guided ? `There are ${info.count} hands.`
         : `${info.count} hands at level ${level.id}, ${level.name.toLowerCase()}. Aim for good or close on ${Math.round((info.goal / info.count) * 100)}% of your decisions. These hands count toward your rating.`}
     >
       {partial && <p className="muted">You’ve played {partial.hands} of {info.count} hands.</p>}
@@ -115,10 +118,10 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
     if (round && document.activeElement === document.body) panel.current?.focus({ preventScroll: true });
   }, [round]);
 
-  // Long explanations push the next button down, so bring it back into view.
+  // There's normally room for the answer. When there isn't, bring all of it into view.
   const answered = round?.answered ?? false;
   useEffect(() => {
-    if (answered) panel.current?.querySelector(".primary")?.scrollIntoView({ block: "nearest" });
+    if (answered) panel.current?.querySelector(".explain, .practice-feedback")?.scrollIntoView({ block: "nearest" });
   }, [answered, round?.number]);
   // Reloading would start the round again, so the browser asks first.
   const underway = (round?.number ?? 0) > 1 || answered;
@@ -153,12 +156,12 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
       />
       <div className="practice-panel" ref={panel} tabIndex={-1}>
         {round.question ? (
-          <>
-            <QuestionCard key={round.number} q={round.question} keys onAnswer={t.answer} />
-            {round.answered && <button type="button" className="primary" onClick={t.next}>{nextLabel} <kbd>N</kbd></button>}
-          </>
+          <QuestionCard
+            key={round.number} q={round.question} keys onAnswer={t.answer}
+            next={round.answered && <button type="button" className="primary" onClick={t.next}>{nextLabel} <kbd>N</kbd></button>}
+          />
         ) : acting ? (
-          <ActionBar key={`${round.number}-${view.street}-${view.pot}`} legal={view.legal!} view={view} help={{ pot: true, bets: true }} onAct={t.act} />
+          <ActionBar key={`${round.number}-${view.street}-${view.pot}`} legal={view.legal!} view={view} help={{ pot: true, bets: true }} blank={info.ownSize} onAct={t.act} />
         ) : feedback ? (
           <div className="practice-feedback" role="status">
             <p>
@@ -182,10 +185,12 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
           </div>
         )}
       </div>
-      {round.number === 1 && !round.answered && <p className="practice-brief">{info.brief}</p>}
     </div>
   );
 }
+
+/** "Under the gun", "Button" */
+const SEAT = Object.fromEntries(Object.entries(POSITION_NAMES).map(([k, v]) => [k, v[0].toUpperCase() + v.slice(1)]));
 
 function Summary({ info, t }: { info: PracticeInfo; t: Practice }) {
   const { good, misses } = t.round!;
@@ -211,10 +216,13 @@ function Summary({ info, t }: { info: PracticeInfo; t: Practice }) {
                   <div className="note-cards">
                     <CardRow cards={highFirst(m.view.seats[0].cards)} size="sm" />
                     {m.view.board.length > 0 && <><span className="muted">on</span><CardRow cards={m.view.board} size="sm" /></>}
-                    <span className="muted">Pot ${m.view.pot}{m.view.legal && m.view.legal.callAmount > 0 ? `, $${m.view.legal.callAmount} to call` : ""}</span>
+                    <span className="muted">
+                      {m.view.legal && m.view.street === 0 && `${SEAT[m.view.seats[0].position]}. `}Pot ${m.view.pot}{m.view.legal && m.view.legal.callAmount > 0 ? `, $${m.view.legal.callAmount} to call` : ""}
+                    </span>
                   </div>
                 )}
-                <p>{m.what && <strong>{m.what} </strong>}<Annotated text={m.note} /></p>
+                {m.what && <p><strong>{m.what}</strong>{m.lines.length > 0 && ` ${m.lines.join(". ")}.`}</p>}
+                <p>{m.chose} <Annotated text={m.note} /></p>
               </li>
             ))}
           </ol>

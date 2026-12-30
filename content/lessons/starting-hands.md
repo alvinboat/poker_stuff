@@ -35,7 +35,7 @@ Four things, roughly in this order:
 3. **Being suited.** Flushes.
 4. **Being close together.** Straights. Cards like 9 and 8 are called **connectors**.
 
-A hand with several of these is strong. AK suited has three. A hand with none, like Q♠ 4♦, is a fold from everywhere but the button's far edge, and usually there too.
+A hand with several of these is strong. AK suited has three. A hand with none, like Q♠ 4♦, is a fold from every seat.
 
 ```hand
 ask: Which of these has the most going for it?
@@ -137,7 +137,7 @@ seat: BTN
 
 On the button that means any pair, any ace, any suited king, and most hands with two cards close together. Only two players are left, both will act before you for the rest of the hand, and often both just fold.
 
-Taking the blinds this way is called **stealing**. It isn't a trick. It's a normal, honest part of the game. At a loose $1/$2 table somebody has usually limped before it's your turn, so you won't get this chance often. Take it when you do.
+Taking the blinds this way is called **stealing**, and everybody does it. At a loose $1/$2 table somebody has usually limped before it's your turn, so you won't get this chance often. Take it when you do.
 
 ```hand
 ask: On the button with 9♣ 8♦. Everyone has folded.

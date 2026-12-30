@@ -77,7 +77,7 @@ A hand has up to four rounds. Between them, new cards arrive.
 3. **[[Turn]].** The fourth board card.
 4. **River.** The fifth and last board card.
 
-On the flop, turn and river, the first player still in to the left of the button starts. The button, if still in, goes last. Play always moves clockwise.
+Play always moves clockwise. On the flop, turn and river, start at the button's left and find the first player who hasn't folded: they act first. The button, if still in, acts last.
 
 If at any point only one player is left, the hand ends there and they take the pot.
 
@@ -204,8 +204,8 @@ At a real table, about two minutes. You'll see 25 to 30 hands an hour, and fold 
   answer: Check or raise
   why: Your $2 already matches the bet, so checking is free. You can also raise.
 - ask: Who acts first on the flop?
-  choices: [The first player still in to the left of the button, The button, Whoever raised before the flop]
-  answer: The first player still in to the left of the button
+  choices: [The first player left of the button who hasn't folded, The button, Whoever raised before the flop]
+  answer: The first player left of the button who hasn't folded
   why: It doesn't matter who raised earlier. The order after the flop always starts left of the button.
 - ask: Everyone folds to your bet on the turn. Do you have to show your cards?
   choices: ["No", "Yes", Only if someone asks]

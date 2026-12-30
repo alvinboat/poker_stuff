@@ -79,7 +79,7 @@ function RangeGrid({ seat }: { seat: Position }) {
       <div className="range-grid" role="img" aria-label={`Hands to raise from the ${POSITION_NAMES[seat]}: ${[...open].join(", ")}`}>
         {ALL_CLASSES.map((h) => <span key={h} className={open.has(h) ? "in" : ""}>{h}</span>)}
       </div>
-      <figcaption><span className="key in" /> Raise &nbsp; <span className="key" /> Fold. In the grid, s means suited, o means offsuit and T means ten.</figcaption>
+      <figcaption>From the {POSITION_NAMES[seat]}: <span className="key in" /> raise, <span className="key" /> fold. In the grid, s means suited, o means offsuit and T means ten.</figcaption>
     </figure>
   );
 }

@@ -8,12 +8,11 @@ import { Coach, useCoach } from "@/components/Coach";
 import { PlayerNotes } from "@/components/PlayerNotes";
 import { PokerTable } from "@/components/PokerTable";
 import { DecisionNote } from "@/components/Verdict";
-import { describeHolding } from "@/engine/evaluate";
 import { resultText } from "@/game/result";
-import { guideText } from "@/practice/guided";
+import { guideText, holdingText } from "@/practice/guided";
 import { ratingOf } from "@/grading/rating";
 import { LEVELS, levelById, type LevelId } from "@/opponents/levels";
-import { chapterTitle, dayOf, PARTS } from "@/content/titles";
+import { chapterTitle, CHAPTERS, dayOf, PARTS } from "@/content/titles";
 import { useProgress } from "@/storage/useProgress";
 import { useGame } from "./useGame";
 
@@ -71,7 +70,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
               <ul>
                 {week.chapters.map((c) => {
                   const best = p?.practice[c.slug]?.best;
-                  return <li key={c.slug}><span className="list-number">{dayOf(c.slug)}</span><Link href={`/practice/${c.slug}`}>{c.title}</Link>{best != null && <span className="muted"> {Math.round(best * 100)}%</span>}</li>;
+                  return <li key={c.slug}><span className="list-number">{dayOf(c.slug)}</span><Link href={`/practice/${c.slug}`}>{c.title}</Link>{best != null && <span className="muted"> {c.slug === CHAPTERS[0].slug ? "Done" : `${Math.round(best * 100)}%`}</span>}</li>;
                 })}
               </ul>
             </div>
@@ -126,6 +125,16 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   const guided = course?.guided ?? false;
   const p = useProgress();
   const courseDone = course !== null && view.done && game.courseHands >= course.hands;
+  const lastOne = course !== null && !view.done && game.courseHands === course.hands - 1;
+  // One panel at a time, so whatever was asked for is in view.
+  const lookAt = (name: string) => {
+    setLooking(looking === name ? "" : name);
+    setRevealed(-1);
+  };
+  const toggleFeedback = () => {
+    setRevealed(showFeedback ? -1 : game.handsPlayed);
+    setLooking("");
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -153,7 +162,8 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   useEffect(() => {
     if (!showFeedback) return;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    feedback.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+    // The first note is enough: any further and the table leaves the screen.
+    (feedback.current?.firstElementChild ?? null)?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   }, [showFeedback]);
   useEffect(() => {
     if (looking) notes.current?.scrollIntoView({ block: "nearest" });
@@ -182,12 +192,12 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       <PokerTable
         view={shown} handKey={`${game.handsPlayed - (view.done ? 1 : 0)}`}
         help={{ pot: level.help.pot || view.done, bets: level.help.bets, stacks: level.id <= 2 }}
-        onSeat={guided ? undefined : (name) => setLooking(looking === name ? "" : name)}
+        onSeat={guided ? undefined : lookAt}
         center={view.done ? <span className="result">{resultText(view)}</span> : null}
       />
       <p className="sr-only" role="status">{view.done ? resultText(view) : yourTurn ? `${latest}. Your turn. ${view.legal!.canCheck ? "You can check." : `$${view.legal!.callAmount} to call.`}` : latest}</p>
       {guided && <p className="guided" role="status">{guideText(view)}</p>}
-      {!guided && <p className="hand-help">{courseDone && game.courseHands === course.hands ? courseResult(p?.practice[course.slug]?.last, course.hands, course.aim) : level.help.hand && !view.done && !hero.folded && hero.cards ? `You have ${describeHolding(hero.cards, view.board)}.` : "\u00a0"}</p>}
+      {!guided && <p className="hand-help">{courseDone && game.courseHands === course.hands ? courseResult(p?.practice[course.slug]?.last, course.hands, course.aim) : level.help.hand && !view.done && !hero.folded && hero.cards ? holdingText(hero.cards, view.board) : "\u00a0"}</p>}
       <div className="controls" ref={controls} tabIndex={-1}>
         {view.legal ? (
           <ActionBar key={decisionKey} legal={view.legal} view={view} help={level.help} onAct={g.act} />
@@ -197,12 +207,12 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
               ? <button type="button" className="primary" onClick={onLeave}>{guided ? "On to the quick check" : "Finish and review"}</button>
               : <button type="button" className="primary" onClick={g.deal}>Next hand <kbd>N</kbd></button>}
             {courseDone && <button type="button" onClick={g.deal}>Keep playing</button>}
-            {!guided && <button type="button" aria-expanded={showFeedback} onClick={() => setRevealed(showFeedback ? -1 : game.handsPlayed)}>{showFeedback ? "Hide feedback" : "How did I play it?"}</button>}
+            {!guided && <button type="button" aria-expanded={showFeedback} onClick={toggleFeedback}>{showFeedback ? "Hide feedback" : "How did I play it?"}</button>}
           </div>
         ) : hero.folded ? (
           <div className="row">
-            <button type="button" onClick={() => g.skip(true)}>Skip to next hand <kbd>N</kbd></button>
-            <button type="button" className="link" onClick={() => g.skip(false)}>See how it ends</button>
+            <button type="button" onClick={() => g.skip(true)}>{lastOne ? "Skip to the end" : "Skip to next hand"} <kbd>N</kbd></button>
+            {!lastOne && <button type="button" className="link" onClick={() => g.skip(false)}>See how it ends</button>}
             <span className="muted">Watch the others, or click a name to see how they&rsquo;ve played so far.</span>
           </div>
         ) : <span className="muted">{view.toAct >= 0 ? `${view.seats[view.toAct].name} is thinking.` : "\u00a0"}</span>}

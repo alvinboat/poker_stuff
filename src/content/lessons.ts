@@ -74,6 +74,11 @@ function toQuestion(raw: RawQuestion, where: string): Question {
   };
 }
 
+/** Text as a page shows it. A quote that opens with a bold label becomes an aside, with the label in the margin. */
+const toHtml = (text: string): string =>
+  marked.parse(curly(fillFigures(text)), { async: false })
+    .replace(/<blockquote>\s*<p><strong>([^<]+)\.<\/strong>\s*([\s\S]*?)<\/blockquote>/g, '<aside><p class="margin">$1</p><p>$2</aside>');
+
 export function readLesson(slug: string): LessonText {
   const source = readFileSync(path.join(DIR, "lessons", `${slug}.md`), "utf8");
   const [, front, body] = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(source) ?? [];
@@ -85,7 +90,7 @@ export function readLesson(slug: string): LessonText {
   // Odd pieces are the fenced blocks.
   const pieces = body.split(/^```(hand|diagram|worked|more|remember|check)\n([\s\S]*?)^```$/m);
   for (let i = 0; i < pieces.length; i += 3) {
-    if (pieces[i].trim()) blocks.push({ type: "text", html: marked.parse(curly(fillFigures(pieces[i])), { async: false }) });
+    if (pieces[i].trim()) blocks.push({ type: "text", html: toHtml(pieces[i]) });
     const kind = pieces[i + 1];
     if (!kind) continue;
     const data = load(pieces[i + 2]);
@@ -94,7 +99,7 @@ export function readLesson(slug: string): LessonText {
     else if (kind === "worked") blocks.push({ type: "worked", worked: buildWorked(data as RawWorked, slug) });
     else if (kind === "more") {
       const { title, text } = data as { title: string; text: string };
-      blocks.push({ type: "more", title: curly(title), html: marked.parse(curly(fillFigures(text)), { async: false }) });
+      blocks.push({ type: "more", title: curly(title), html: toHtml(text) });
     } else if (kind === "remember") remember = (data as string[]).map((t) => marked.parseInline(curly(fillFigures(t)), { async: false }));
     else check = (data as RawQuestion[]).map((q) => ({ ...toQuestion(q, slug), id: `${slug}:${q.ask}` }));
   }

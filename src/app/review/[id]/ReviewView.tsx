@@ -11,13 +11,12 @@ import { cardsLabel } from "@/engine/cards";
 import { replay, STREET_NAMES } from "@/engine/table";
 import { historyLines } from "@/game/history";
 import { framesBetween, viewOf, type SavedHand, type TableView } from "@/game/protocol";
-import { READS, readFits, seenOf } from "@/game/seen";
+import { READS, readFits, seenOf, typeWords } from "@/game/seen";
 import { actionWords } from "@/grading/explain";
 import { gradeHand, VERDICTS, type Decision, type Verdict } from "@/grading/grade";
 import { withRules } from "@/practice/taught";
 import { LOSS_CAP, MIN_HANDS, ratingOf } from "@/grading/rating";
 import { levelById } from "@/opponents/levels";
-import { STYLE_NAMES } from "@/opponents/profile";
 import type { SavedGame } from "@/storage/progress";
 import { useProgress } from "@/storage/useProgress";
 
@@ -158,7 +157,7 @@ function Players({ game }: { game: SavedGame }) {
             <tr key={name}>
               <td>{name}</td><td>{seen.played} of {seen.hands}</td><td>{seen.raised}</td>
               {guessed.length > 0 && <td>{read ? read.name : "\u2013"}</td>}
-              <td>{STYLE_NAMES[style]}{style === "rookie" && " (loose, calls)"}{read && (readFits(read.id, style) ? <span className="yes"> Right</span> : <span className="no"> Not quite</span>)}</td>
+              <td>{typeWords(style)}{read && (readFits(read.id, style) ? <span className="yes"> Right</span> : <span className="no"> Not quite</span>)}</td>
             </tr>
           ))}
         </tbody>

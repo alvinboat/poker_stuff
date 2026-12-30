@@ -33,6 +33,8 @@ export interface SpotRecipe extends Base {
   finds: ((rng: Rng) => SpotFilter)[];
   /** Whether the hand can be played on after the key decision. */
   playOn: boolean;
+  /** Choosing the amount is part of the exercise, so none is filled in. */
+  ownSize?: boolean;
   judge?: Judge;
 }
 /** You answer a question about a hand on the table. */
@@ -145,7 +147,7 @@ export const RECIPES: Record<string, Recipe> = {
     ],
   },
   "limps-and-blinds": {
-    kind: "spots", playOn: false, count: 20, goal: 16,
+    kind: "spots", playOn: false, ownSize: true, count: 20, goal: 16,
     brief: "Players have limped in, or you’re in the blinds. Decide what your hand is worth.",
     tips: ["Good hand and limpers in front: raise to about 4 big blinds plus one for each.", "Small pairs and suited connectors like a cheap flop.", "In the big blind, never fold when checking is free.", "The small blind plays the whole hand out of position."],
     finds: [
@@ -221,7 +223,7 @@ export const RECIPES: Record<string, Recipe> = {
 
   // ---- week 3
   "bet-sizing": {
-    kind: "spots", playOn: true, count: 15, goal: 12, judge: sizeJudge,
+    kind: "spots", playOn: true, ownSize: true, count: 15, goal: 12, judge: sizeJudge,
     brief: "You have a hand worth betting. Pick a size that suits the board.",
     tips: ["Dry board: a third to a half.", "Wet board: two thirds or more.", "River, with a good hand: half the pot or more.", "Work out the pot first."],
     finds: [1, 1, 2, 3].map((street) => () => ({

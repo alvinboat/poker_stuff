@@ -1,11 +1,18 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Question } from "@/drills/question";
 import { CardRow, highFirst } from "./Card";
 import { Annotated } from "./Terms";
 
 /** Asks one question, then explains the answer. */
-export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAnswer?: (right: boolean) => void; /** One question at a time: answer with number keys, and take focus. */ keys?: boolean }) {
+export function QuestionCard({ q, onAnswer, keys = false, next }: {
+  q: Question;
+  onAnswer?: (right: boolean, picked: string) => void;
+  /** One question at a time: answer with number keys, and take focus. */
+  keys?: boolean;
+  /** A button to go on, beside the choices. */
+  next?: ReactNode;
+}) {
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const done = useRef(false);
@@ -20,7 +27,7 @@ export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAns
     if (done.current || i >= q.choices.length || performance.now() - shownAt.current < 250) return;
     done.current = true;
     setPicked(i);
-    onAnswer?.(i === q.answer);
+    onAnswer?.(i === q.answer, q.choices[i]);
   };
 
   const heading = useRef<HTMLParagraphElement>(null);
@@ -65,6 +72,7 @@ export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAns
             {keys && <kbd>{i + 1}</kbd>}{answered && i === q.answer && <span aria-hidden="true">✓ </span>}{answered && i === picked && i !== q.answer && <span aria-hidden="true">✗ </span>}{c}
           </button>
         ))}
+        {next}
       </div>
       <div aria-live="polite">
         {answered && (

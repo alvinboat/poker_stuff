@@ -407,17 +407,21 @@ export function rangeQuiz(rng: Rng): Quiz {
     return {
       view: still(viewOf(s, spot.names, HERO)),
       question: {
-        text: `Think back over ${name}’s actions in this hand. Which of these is ${name} most likely to hold?`,
-        lines: storyOf(s, seat, name), choices: options.map(label), answer: options.indexOf(right),
+        text: `Here’s what ${name} did. Which hand fits best?`,
+        lines: storyOf(s, seat), choices: options.map(label), answer: options.indexOf(right),
         explain: `${label(right)} fits everything ${name} did. With it, ${name} has ${describeHolding(ALL_COMBOS[right], boardOf(s))}. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
       },
     };
   }
 }
 
-function storyOf(s: HandState, seat: number, name: string): string[] {
-  return s.events.flatMap((e) => (e.type === "action" && e.seat === seat
-    ? [`${STREET_NAMES[e.street]}: ${name} ${e.action}s${e.action === "check" ? "" : e.action === "call" ? ` $${e.amount}` : e.action === "bet" ? ` $${e.to}` : ` to $${e.to}`}`] : []));
+/** One line for each street: "Flop: checks, then calls $11" */
+function storyOf(s: HandState, seat: number): string[] {
+  const streets = STREET_NAMES.map((): string[] => []);
+  for (const e of s.events) {
+    if (e.type === "action" && e.seat === seat) streets[e.street].push(`${e.action}s${e.action === "check" ? "" : e.action === "call" ? ` $${e.amount}` : e.action === "bet" ? ` $${e.to}` : ` to $${e.to}`}`);
+  }
+  return streets.flatMap((did, i) => (did.length ? [`${STREET_NAMES[i]}: ${did.join(", then ")}`] : []));
 }
 
 /** Whether a holding fits the lesson's simple picture: big hands raise, limps are weaker, and nobody puts money in later with nothing. */
@@ -516,7 +520,7 @@ export function typeQuiz(rng: Rng): Quiz {
           chances++;
           if (a.type === "raise") bets++;
           const amount = a.type === "raise" ? a.to - s.players[0].bet : a.type === "call" ? owed : 0;
-          if (amount > (biggest?.amount ?? 0)) biggest = { word: a.type === "call" ? "called" : owed ? "raised" : "bet", amount, street: s.street };
+          if (amount > (biggest?.amount ?? 0)) biggest = { word: a.type === "call" ? "Called" : owed ? "Raised" : "Bet", amount, street: s.street };
         }
       }
       read.observe(s, a);
@@ -527,7 +531,7 @@ export function typeQuiz(rng: Rng): Quiz {
     if (opened) raises++;
     if (s.done && s.showdown && !s.players[0].folded && biggest) {
       last = s;
-      moments.push(`${["", "Flop", "Turn", "River"][biggest.street]}: ${biggest.word} $${biggest.amount}, then showed ${describeHand([...s.setup.holes[0], ...s.setup.runout])}`);
+      moments.push(`${biggest.word} $${biggest.amount} on the ${["", "flop", "turn", "river"][biggest.street]}, and showed ${describeHand([...s.setup.holes[0], ...s.setup.runout])}`);
     }
   }
   if (!looksLike(style, played / hands, raises / hands, chances ? bets / chances : 0)) return typeQuiz(rng);
@@ -538,7 +542,7 @@ export function typeQuiz(rng: Rng): Quiz {
     view: { ...v, seats: v.seats.map((x) => ({ ...x, last: null })) },
     question: {
       text: `You’ve watched ${target.name} for ${hands} hands. What kind of player is this?`,
-      facts: [["Hands played", `${played} of ${hands}`], ["Raised before the flop", `${raises} of ${hands}`], ["After the flop", chances ? `bet or raised ${pct(bets / chances)} of the time` : "not seen"]],
+      facts: [["Hands played", `${played} of ${hands}`], ["Raised preflop", `${raises} of ${hands}`], ["Bet or raised after the flop", chances ? pct(bets / chances) : "not seen"]],
       lines: shuffle(rng, moments).slice(0, 2), choices: labels, answer: TYPES.indexOf(style),
       explain: `${pct(played / hands)} of hands played is ${played / hands > 0.35 ? "a lot" : played / hands < 0.17 ? "very few" : "a sensible number"}, and ${raises > played * 0.5 ? "most of them were raises" : raises ? "few of them were raises" : "none were raises"}. ${target.name} is a ${STYLE_NAMES[style].toLowerCase()}. ${TYPE_ADVICE[style]}`,
     },

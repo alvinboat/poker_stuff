@@ -34,9 +34,10 @@ function numberChoices(rng: Rng, right: number, wrong: number[], show: (n: numbe
 /** Says which card settles a contest between two hands of the same kind. */
 export function tieBreak(scores: number[]): string {
   const [best, next] = [...scores].sort((a, b) => b - a);
+  const who = scores.length > 2 ? "The best two" : "They";
   for (let shift = 16; shift >= 0; shift -= 4) {
     const [a, b] = [(best >> shift) & 15, (next >> shift) & 15];
-    if (a !== b) return ` They have the same kind of hand, and the first card that differs decides it: ${rankName(a)} over ${rankName(b)}.`;
+    if (a !== b) return ` ${who} have the same kind of hand, and the first card that differs decides it: ${rankName(a)} over ${rankName(b)}.`;
   }
   return "";
 }
@@ -171,18 +172,20 @@ function potOdds(rng: Rng): Question {
     return {
       text: "It’s the turn and your opponent is all in. You think you only win if you complete your draw. Call or fold?",
       hole, board, facts: [["Pot before the bet", usd(pot)], ["Bet to you", usd(bet)]], choices: ["Call", "Fold"], answer: call ? 0 : 1,
-      explain: `You have ${outs} outs, about ${pct(chance)}. The price needs ${pct(need)} (${bet} ÷ ${pot + 2 * bet}), so ${call ? "calling makes money" : "calling loses money"} over time.`,
+      explain: `You have ${outs} outs, about ${pct(chance)}. You need ${pct(need)} at this price (${bet} ÷ ${pot + 2 * bet}), so ${call ? "calling makes money" : "calling loses money"} over time.`,
     };
   });
 }
 
 function trackPot(rng: Rng): Question {
   const lines: string[] = [];
+  const sums: string[] = [];
   let pot = 0;
   const raise = pick(rng, [6, 8, 10, 12]);
   const callers = 1 + randomInt(rng, 3);
   const blindsFold = rng() < 0.6;
   pot += raise * (callers + 1) + (blindsFold ? 3 : 0);
+  sums.push(`Before the flop: $${raise} × ${callers + 1}${blindsFold ? " plus $3 in blinds" : ""} = $${pot}.`);
   const people = (n: number) => (n === 1 ? "One player calls" : n === 2 ? "Two players call" : "Three players call");
   lines.push(blindsFold ? `A player raises to $${raise}. ${people(callers)}. Both blinds ($1 and $2) fold.`
     : callers === 1 ? `The small blind ($1 already in) raises to $${raise} in total and the big blind calls.`
@@ -198,12 +201,13 @@ function trackPot(rng: Rng): Question {
     }
     lines.push(`${street}: one player bets $${bet}. ${people(stay)}${live - 1 - stay > 0 ? " and the rest fold" : ""}.`);
     pot += bet * (stay + 1);
+    sums.push(`${street}: $${bet} × ${stay + 1} = $${bet * (stay + 1)}, so $${pot}.`);
     live = stay + 1;
   }
   const near = [pot - raise, pot + raise, Math.round(pot * 0.8), Math.round(pot * 1.25), pot + 15, pot - 12].filter((x) => Math.abs(x - pot) >= 4);
   return {
     text: "How much is in the pot now?", lines, ...numberChoices(rng, pot, near, usd),
-    explain: `The total is $${pot}. Count each round as the bet times the number of players who put it in, then add it to the running total${blindsFold ? ". Don’t forget the $3 in folded blinds" : ""}.`,
+    explain: sums.join(" "),
   };
 }
 
