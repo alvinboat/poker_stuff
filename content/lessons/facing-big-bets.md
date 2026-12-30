@@ -20,7 +20,7 @@ At $1/$2, most players are **passive**. They call a lot and seldom raise. So whe
 | Raise on the river | A very strong hand, nearly every time |
 | Call, call, then suddenly bet big | The draw arrived, or they were hiding something strong |
 
-These aren't guesses. They're the most reliable reads in the game. People at this level love to call with weak hands. They very rarely **raise** with them.
+These are the most reliable reads in the game. People at this level love to call with weak hands. They very rarely **raise** with them.
 
 ```hand
 ask: A quiet player has called your bets on the flop and turn. On the river you bet, and they raise. What do they have?

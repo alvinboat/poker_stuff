@@ -26,7 +26,7 @@ why: No worse hand calls and no better hand folds, so a bet only loses more when
 
 You want to be called. You're hoping they have a decent hand, and you're asking them to pay for it.
 
-At $1/$2, this is where the money is. People there make one big mistake: they call too much. The answer isn't to outsmart them. It's to have a better hand and keep betting it.
+At $1/$2, this is where the money is. People there make one big mistake: they call too much. You don't need to outsmart them. Have a better hand, and keep betting it.
 
 A value bet doesn't have to be a sure thing. On the river it makes money if you win more than half the time **when you're called**. Notice the last three words. It's not enough to be ahead of all their hands. You have to be ahead of the ones that call.
 
