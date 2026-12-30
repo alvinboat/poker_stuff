@@ -42,6 +42,8 @@ The guide is a 30-day course at 30 to 60 minutes a day. One day covers one idea 
 | Practice table | 15–20 min | Play hands chosen for that day's idea |
 | Quick check | 5 min | Answer ten questions, drawn from a larger set so a retake isn't the same |
 
+A lesson teaches one or two rules you can use at the table. Extra detail goes in a folded "Go deeper" section, and nothing in the practice or the quick check depends on it.
+
 Each lesson ends with a few lines to remember. All of them are collected on one page for quick review.
 
 ### The month
@@ -125,7 +127,7 @@ Reflection judges your decisions, not your results, so a good call that loses is
 1. Before the flop, your play is compared with a starting-hand chart for your seat and the action so far.
 2. After the flop, the app estimates which hands your opponents could hold from how they've bet, then simulates how often you win.
 3. It compares the expected value of folding, calling and betting, and labels your choice **good**, **close**, **mistake** or **big mistake**.
-4. It explains the verdict in one or two plain sentences and links to the relevant chapter or drill.
+4. It explains the verdict in one or two plain sentences and links to the relevant chapter or drill. When a rule from the course fits, that comes first, with the numbers in smaller text below. When you followed a rule and the hand was an exception, it says so.
 
 These are well-founded approximations, not perfect solutions. When options are nearly equal, the app says the decision was close and doesn't invent a right answer.
 

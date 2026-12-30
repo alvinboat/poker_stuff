@@ -39,20 +39,27 @@ why: The final pot is $90 + $30 + $30 = $150. 30 ÷ 150 is one fifth.
 
 ## The prices worth knowing
 
-You rarely have to divide at the table. Most bets are close to one of these:
+You rarely have to divide at the table. Most bets are close to one of these three:
 
 | Their bet | You need to win | In words |
 | --- | --- | --- |
-| A quarter of the pot | {{need 125 25}} | 1 time in 6 |
-| A third | {{need 133 33}} | 1 in 5 |
+| A third of the pot | {{need 133 33}} | 1 in 5 |
 | Half | {{need 150 50}} | 1 in 4 |
-| Two thirds | {{need 167 67}} | 2 in 7 |
 | The full pot | {{need 200 100}} | 1 in 3 |
-| Twice the pot | {{need 300 200}} | 2 in 5 |
 
-Learn the three in the middle: a third needs 20%, half needs 25%, a full pot needs 33%. Everything else falls between.
+Learn these three. Everything else falls between, or close to them.
 
 Notice how slowly it moves. Even a pot-sized bet only asks you to win one time in three.
+
+```more
+title: a few more prices
+text: |
+  | Their bet | You need to win | In words |
+  | --- | --- | --- |
+  | A quarter of the pot | {{need 125 25}} | 1 in 6 |
+  | Two thirds | {{need 167 67}} | 2 in 7 |
+  | Twice the pot | {{need 300 200}} | 2 in 5 |
+```
 
 ## Putting it together
 
