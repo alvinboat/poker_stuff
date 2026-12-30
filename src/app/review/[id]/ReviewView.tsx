@@ -154,7 +154,7 @@ function Players({ game }: { game: SavedGame }) {
             <tr key={name}>
               <td>{name}</td><td>{seen.played} of {seen.hands}</td><td>{seen.raised}</td>
               {guessed.length > 0 && <td>{read ? read.name : "\u2013"}</td>}
-              <td>{STYLE_NAMES[style]}{read && (readFits(read.id, style) ? <span className="yes"> Right</span> : <span className="no"> Not quite</span>)}</td>
+              <td>{STYLE_NAMES[style]}{style === "rookie" && " (loose, calls)"}{read && (readFits(read.id, style) ? <span className="yes"> Right</span> : <span className="no"> Not quite</span>)}</td>
             </tr>
           ))}
         </tbody>

@@ -25,12 +25,15 @@ function seatSpots(n: number): { seat: Spot; bet: Spot; dealer: Spot }[] {
     // Flatten the sides slightly so nine seats sit evenly around an oval.
     const x = Math.sign(Math.cos(angle)) * Math.abs(Math.cos(angle)) ** 0.86;
     const y = Math.sin(angle);
-    const bet = { left: 50 + 27.5 * x, top: 47.5 + 19.5 * y };
+    const inside = { left: 50 + 27.5 * x, top: 47.5 + 19.5 * y };
+    // There's little room between the far seats and the board, so their bets go in the gap beside them.
+    // The learner's cards are large, so their bet sits to the left of them.
+    const bet = i === 0 ? { left: 39, top: 80 } : y < -0.5 ? { left: 50 + (Math.abs(x) < 0.05 ? 11 : Math.sign(x) * 6), top: 17 } : inside;
     return {
       seat: { left: 50 + 43.5 * x, top: 50 + 39 * y },
       bet,
       // On the felt beside the bet, on the side away from the middle of the table.
-      dealer: { left: bet.left + (Math.abs(x) < 0.05 ? 9 : Math.sign(x) * (Math.abs(x) > 0.9 ? 0 : 6.5)), top: bet.top + (Math.abs(x) > 0.9 ? 9 : y > 0 ? 6 : -3.5) },
+      dealer: { left: inside.left + (Math.abs(x) < 0.05 ? 9 : Math.sign(x) * (Math.abs(x) > 0.9 ? 0 : 6.5)), top: inside.top + (Math.abs(x) > 0.9 ? 9 : y > 0 ? 6 : -3.5) },
     };
   });
 }

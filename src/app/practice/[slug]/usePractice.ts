@@ -38,6 +38,8 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
   const worker = useRef<Worker | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const changedAt = useRef(0);
+  /** The next hand has been asked for, so a second press doesn't skip one. */
+  const asked = useRef(false);
   const [showing, setShowing] = useState(false);
 
   const post = (m: ToPractice) => worker.current?.postMessage(m);
@@ -49,9 +51,13 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
   useEffect(() => close, [close]);
 
   const receive = (data: FromPractice) => {
-    if (data.type === "error") return setError(data.message);
+    if (data.type === "error") {
+      asked.current = false;
+      return setError(data.message);
+    }
     if (data.type === "revealed") return setRound((r) => r && { ...r, view: data.view });
     if (data.type === "dealt") {
+      asked.current = false;
       changedAt.current = performance.now();
       setShowing(false);
       return setRound((r) => ({
@@ -92,6 +98,7 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
     setError("");
     setRound(null);
     setState("playing");
+    asked.current = false;
     const w = new Worker(new URL("../../../practice/worker.ts", import.meta.url), { type: "module" });
     worker.current = w;
     w.onerror = (e) => setError(e.message || "The practice table stopped unexpectedly.");
@@ -110,7 +117,7 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
   }, [playingOn, reading, showing, view, state]);
 
   const next = () => {
-    if (!round || !round.answered || performance.now() - changedAt.current < SETTLE) return;
+    if (!round || !round.answered || asked.current) return;
     clearTimeout(timer.current);
     setPlayingOn(false);
     if (round.number >= count) {
@@ -122,6 +129,7 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
       close();
       return setState("done");
     }
+    asked.current = true;
     post({ type: "next" });
   };
 

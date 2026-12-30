@@ -7,7 +7,7 @@ export type Style = "rookie" | "station" | "nit" | "maniac" | "solid" | "loose";
 export const STYLE_NAMES: Record<Style, string> = {
   rookie: "Beginner",
   station: "Calling station",
-  nit: "Tight, cautious player",
+  nit: "Nit",
   maniac: "Maniac",
   solid: "Solid regular",
   loose: "Loose, aggressive regular",

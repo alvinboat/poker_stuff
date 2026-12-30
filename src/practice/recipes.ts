@@ -78,8 +78,8 @@ const sizeJudge: Judge = (s, action, d) => {
   if (action.type !== "raise") return { good: d.verdict === "good" || d.verdict === "close", note: d.why };
   if (action.to >= legalActions(s).maxTo && share(s, action.to) <= 1.3) return { good: true, note: "You had little enough left that all in is the natural size." };
   const f = share(s, action.to);
-  const [low, high] = { dry: [0.22, 0.55], medium: [0.3, 0.85], wet: [0.5, 1.1], river: [0.5, 1.1] }[word]!;
-  const said = `You bet about ${Math.round(f * 100)}% of the pot. `;
+  const [low, high] = { dry: [0.22, 0.55], medium: [0.3, 0.85], wet: [0.58, 1.1], river: [0.48, 1.1] }[word]!;
+  const said = `You bet about ${Math.round(f * 100)}% of the pot${f < low ? ", which is too small here" : f > high ? ", which is more than you need" : ""}. `;
   const reason: Record<string, string> = {
     dry: "This board has few draws, so a third to a half of the pot is enough. It keeps weaker hands in.",
     medium: "This board has some draws. Anything from about a third to three quarters of the pot works.",

@@ -336,7 +336,7 @@ function bluffOrGiveUp(rng: Rng): Question {
   };
 }
 
-const TYPES = ["Calling station", "Tight, cautious player", "Maniac", "Solid regular"] as const;
+const TYPES = ["Calling station", "Nit", "Maniac", "Solid regular"] as const;
 const TYPE_FACTS: { plays: [number, number]; raises: [number, number]; signs: string[]; plan: string }[] = [
   {
     plays: [45, 62], raises: [2, 7], plan: "Bet your good hands bigger, and don't bluff.",

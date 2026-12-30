@@ -46,7 +46,8 @@ export function explainPreflop(x: {
     : spot.kind === "raised" ? `against ${big ? "such a big raise" : "a raise"} from the ${POSITION_NAMES[spot.raiser!]}`.replace("the under", "under")
     : spot.kind === "fourBet" ? "after this many raises"
     : "against a re-raise";
-  const lesson: Lesson = { chapter: "starting-hands", drill: "starting-hands" };
+  const chapter = spot.kind === "open" ? "starting-hands" : spot.kind === "limped" ? "limps-and-blinds" : "facing-raises";
+  const lesson: Lesson = { chapter, drill: "starting-hands" };
   const played = action.type === "check" ? "call" : action.type;
   const free = spot.canCheck;
   const shallow = isSpeculative(hand) && spot.kind !== "open" && spot.behind < 20 * spot.toCall;
@@ -88,6 +89,27 @@ export function explainAllIn({ equity, required, near }: { equity: number; requi
   return { lesson, why: near ? `${facts}. That's too close to call either choice wrong.` : equity > required ? `${facts}, so calling makes money.` : `${facts}, so folding saves money.` };
 }
 
+/** The day of the course that teaches this kind of decision. */
+function lessonFor(s: HandState, x: { facing: boolean; strong: boolean; drawing: boolean; opponents: number; required: number }): Lesson {
+  if (x.facing) {
+    const chapter = x.drawing ? (x.required > 0.22 ? "expected-value" : "pot-odds")
+      : s.street === 1 ? "flop-facing-a-bet"
+      : x.required > 0.26 ? "facing-big-bets" : "pot-odds";
+    return { chapter, drill: "pot-odds" };
+  }
+  const chapter = s.street === 1 ? (raisedFirst(s) ? "flop-with-the-lead" : "why-you-bet") : s.street === 2 ? "turn-play" : "turn-and-river";
+  if (x.strong) return { chapter, drill: "bet-sizing" };
+  return { chapter: x.opponents > 2 ? "multiway" : s.street === 1 ? chapter : "bluffing", drill: "bluff-or-give-up" };
+}
+
+/** Whether the player to act made the last raise before the flop. */
+function raisedFirst(s: HandState): boolean {
+  const flop = s.events.findIndex((e) => e.type === "street");
+  const raises = s.events.slice(0, flop).filter((e) => e.type === "action" && e.action === "raise");
+  const last = raises[raises.length - 1];
+  return last?.type === "action" && last.seat === s.toAct;
+}
+
 export function explainPostflop(x: {
   s: HandState; action: Action; best: Action; verdict: Verdict; debatable: boolean; analysis: Analysis;
 }): { why: string; lesson: Lesson } {
@@ -109,10 +131,7 @@ export function explainPostflop(x: {
   const wet = textureWord(textureOf(boardOf(s))) !== "dry";
   const sameType = action.type === best.type;
 
-  let lesson: Lesson;
-  if (facing) lesson = { chapter: !river && a.draw > 0.15 ? "expected-value" : "pot-odds", drill: "pot-odds" };
-  else if (strong) lesson = river ? { chapter: "turn-and-river", drill: "bet-sizing" } : { chapter: "why-you-bet", drill: "bet-sizing" };
-  else lesson = { chapter: "bluffing", drill: "bluff-or-give-up" };
+  let lesson = lessonFor(s, { facing, strong, drawing: !river && a.draw > 0.15, opponents: a.opponents, required: a.required });
 
   /** The case for what they did. */
   const reason = (): string => {

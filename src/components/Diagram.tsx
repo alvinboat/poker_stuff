@@ -86,7 +86,7 @@ function RangeGrid({ seat }: { seat: Position }) {
 
 function Types() {
   const cells = [
-    ["Tight, cautious player", "Few hands, little betting"], ["Solid regular", "Few hands, lots of betting"],
+    ["Nit", "Few hands, little betting"], ["Solid regular", "Few hands, lots of betting"],
     ["Calling station", "Many hands, little betting"], ["Maniac", "Many hands, lots of betting"],
   ];
   return (
