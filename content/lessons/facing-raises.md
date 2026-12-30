@@ -115,7 +115,7 @@ At $1/$2, a 3-bet usually means exactly what it says: a big pair or AK. So:
 
 - **Raise again** with aces and kings.
 - **Raise again or call** with queens and AK. Both are fine.
-- **Call** with jacks and tens if there's 15 times the call behind, and with AQ suited if you raised from a middle or late seat. Against a very tight player, fold these too.
+- **Call** with jacks and tens, and with AQ suited if you raised from a middle or late seat. Against a very tight player, fold these too.
 - **Fold** the rest. That includes hands you were happy to raise with, like KQ, AJ and A10 suited.
 
 Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.
@@ -204,7 +204,7 @@ steps:
 ```remember
 - "Someone raised? Ask who and from where before you look at your cards again."
 - "Fold hands that will be **dominated**: AJ, KJ and A10 against an early raise."
-- "Call with pairs if there's 15 times the call behind, and with suited connectors at 20 times."
+- "Call a raise with pairs if there's 15 times the call behind, and with suited connectors at 20 times."
 - "Re-raise queens or better and AK. Three times their raise in position, four times out of it."
 - "If you're re-raised at low stakes, believe it."
 ```

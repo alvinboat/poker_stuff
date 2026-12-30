@@ -190,13 +190,17 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   else verdict = "big mistake";
   let counted = verdict === "good" ? 0 : loss;
 
-  // Three differences it can't judge firmly, so it never calls them mistakes:
+  // Four differences it can't judge firmly, so it never calls them mistakes:
   // calling instead of raising, or checking instead of betting, with a modest
-  // made hand; and one normal bet size against another.
+  // made hand; one normal bet size against another; and folding a draw at a bad
+  // price when only a bluff raise does better.
   // On a paired board everyone has that pair, so "two pair" there is really one.
   const mine = categoryOf(evaluate([...hole, ...board]));
-  const boardPaired = new Set(board.map((c) => c >> 2)).size < board.length;
-  const onePair = mine <= Category.Pair || (mine === Category.TwoPair && boardPaired);
+  const boardRanks = board.map((c) => c >> 2);
+  const boardPaired = new Set(boardRanks).size < board.length;
+  // Likewise three of a kind, when all three are on the board.
+  const boardTrips = boardRanks.some((r) => boardRanks.filter((x) => x === r).length >= 3);
+  const onePair = mine <= Category.Pair || (mine === Category.TwoPair && boardPaired) || (mine === Category.Trips && boardTrips);
   const middling = onePair && a.made < (boardPaired ? 0.8 : 0.89);
   const normalSize = (to: number) => {
     const f = (to - s.currentBet) / (a.pot + a.toCall);
@@ -205,7 +209,9 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   const debatable =
     (action.type === "call" && best.action.type === "raise" && onePair) ||
     (action.type === "check" && best.action.type === "raise" && middling) ||
-    (action.type === "raise" && best.action.type === "raise" && normalSize(action.to));
+    (action.type === "raise" && best.action.type === "raise" && normalSize(action.to)) ||
+    (action.type === "fold" && best.action.type === "raise" && onePair && a.equity < a.required &&
+      !a.options.some((o) => o.action.type === "call" && o.ev > 0.1 * scale));
   if (debatable && verdict !== "good") {
     verdict = "close";
     counted = Math.min(counted, 0.4);

@@ -122,7 +122,9 @@ Don't take today too far. Folding too much is a leak as well. Keep calling when:
 - you have a **strong** hand for the board, such as two pair on a dry one
 - it's the **flop**, where people bet with all sorts of things
 
-And with a set, a straight or a flush, don't look for reasons to fold. If someone has you beaten once in a while, pay them. You'll win far more from the times they don't.
+With two pair or better, raise if worse hands would still pay you, and call if a raise would scare them away. If you can't tell, either is fine.
+
+With a set, a straight or a flush, don't look for reasons to fold. If someone has you beaten once in a while, pay them. You'll win far more from the times they don't.
 
 The exception is a board that has turned against you: four to a flush, four to a straight, or a pair when you have a small flush. If a quiet player raises there, even these hands can be folds.
 

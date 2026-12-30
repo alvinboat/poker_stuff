@@ -52,7 +52,7 @@ const madeLead = (s: HandState): boolean => {
   return last?.type === "action" && last.seat === HERO;
 };
 
-/** Day 8: "Top pair or better, bet half the pot. Smaller pair, call one small bet. Nothing, give up." */
+/** Day 8: "Top pair or better, bet half the pot. Smaller pair, call one small bet. Four to a flush or straight, call half the pot once. Nothing, give up." */
 function week1(s: HandState): Action {
   const l = legalActions(s);
   const kind = kindOf(s);
@@ -60,7 +60,8 @@ function week1(s: HandState): Action {
   if (l.canCheck) return good ? bet(s, 0.5) : { type: "check" };
   if (good) return kind === "very strong" ? raiseTo(s, s.currentBet * 3) : call(s);
   const small = l.callAmount <= potOf(s) / 4 && s.street === 1;
-  return kind !== "nothing" && small ? call(s) : pass(s);
+  const draw = s.street === 1 && drawOuts(s.setup.holes[HERO], boardOf(s)) >= 8 && l.callAmount <= potOf(s) / 3;
+  return draw || (kind !== "nothing" && small) ? call(s) : pass(s);
 }
 
 /** Days 9 to 16: price of a call, texture, when to bet the flop. */

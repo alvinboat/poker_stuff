@@ -363,7 +363,7 @@ export function reasonQuiz(rng: Rng): Quiz {
       choices: ["Bet for value", "Bet as a bluff", "Check"], answer: want === "value" ? 0 : bet ? 1 : 2,
       explain: want === "value" ? `A strong hand. Worse hands will call, so bet for value.`
         : want === "medium" ? "A medium hand. A bet folds out worse hands and gets called by better ones, so check and try to win at the showdown."
-        : bet ? `You can’t win by checking, and ${villain} can fold. That’s what a bluff needs.`
+        : bet ? `Checking will rarely win this pot, and ${villain} can fold. That’s what a bluff needs.`
         : `You have nothing, and ${villain} doesn’t fold. A bluff can’t work, so check and give up.`,
     },
   };

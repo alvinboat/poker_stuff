@@ -93,7 +93,7 @@ You'll be more nervous in the first half hour than at any time after. So make it
 3. When you play one, say the amount out loud.
 4. After the first pot you win, breathe. Tip a dollar.
 
-If you're lost in a hand, use the simple plan from Week 1: top pair or better, bet half the pot. Smaller pair, call one small bet. Nothing, give up. It'll do until you've collected yourself.
+If you're lost in a hand, use the simple plan from Week 1: top pair or better, bet half the pot. Smaller pair or a good draw, call one small bet. Nothing, give up. It'll do until you've collected yourself.
 
 ## After the session
 
@@ -165,7 +165,7 @@ steps:
 ```remember
 - "First half hour: watch, and play only your best hands."
 - "Do the ordinary things all night: position, price, a reason for each bet."
-- "Lost in a hand? Top pair or better, bet half the pot. Smaller, call once. Nothing, give up."
+- "Lost in a hand? Top pair or better, bet half the pot. Smaller pair or a good draw, call once. Nothing, give up."
 - "Leave at your limit, or when you notice you aren't thinking."
 - "Review two decisions the next day. Then ten minutes of practice a day."
 ```

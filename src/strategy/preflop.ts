@@ -178,6 +178,11 @@ export const isBorderline = (hand: HandClass, spot: PreflopSpot, played: Play) =
     const [low, high] = index < SHOWN[1] ? [SHOWN[0], SHOWN[1]] : [SHOWN[1], SHOWN[2]];
     if (played !== "call" && ladder[low].raise.has(hand) !== ladder[high].raise.has(hand)) return true;
   }
+  // After a re-raise, queens and AK can call or raise again. The looser calls are for players who know their opponent.
+  if (spot.kind === "threeBet") {
+    if (/^(QQ|AK)/.test(hand)) return played !== "fold";
+    if (played === "fold" && !/^(KK|AA|JJ|TT|AQs)/.test(hand)) return true;
+  }
   return [-1, 1].some((d) => ladder[index + d] && soundPlay(hand, spot, d) === played);
 };
 

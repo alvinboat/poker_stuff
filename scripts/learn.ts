@@ -162,7 +162,8 @@ function openTable(p: Pending, t: number): { g: Session; done: number; ended: { 
     done++;
     const names = g.seats.map((x) => x.opponent?.name ?? "You");
     const ds = withRules(g.record, gradeHand(g.record, HERO, g.level.typical));
-    const bad = ds.filter((d) => d.verdict === "mistake" || d.verdict === "big mistake");
+    // The first day’s game isn’t graded.
+    const bad = p.slug === "how-a-hand-works" ? [] : ds.filter((d) => d.verdict === "mistake" || d.verdict === "big mistake");
     const shown = g.hand.showdown ? g.hand.players.flatMap((x, i) => (x.folded || i === HERO ? [] : [`${names[i]} showed ${cardsLabel(g.hand.setup.holes[i])}`])) : [];
     ended.push({
       loss: ds.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0), good: ds.length - bad.length, total: ds.length,

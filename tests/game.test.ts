@@ -3,7 +3,7 @@ import { makeQuestion } from "@/drills/generate";
 import { dailyMix } from "@/drills/mix";
 import { recordAnswer, recordQuestion } from "@/drills/schedule";
 import { seededRng } from "@/engine/rng";
-import { act, replay } from "@/engine/table";
+import { act, dealHand, replay, startHand } from "@/engine/table";
 import { framesBetween, viewOf } from "@/game/protocol";
 import { HERO, Session } from "@/game/session";
 import { gradeHand } from "@/grading/grade";
@@ -33,7 +33,6 @@ function playHands(level: 1 | 3 | 5, seed: number, count: number, onStep?: (befo
 
 describe("a session", () => {
   it("shows the closing action of every street, then each new card, without giving anything away", () => {
-    let runouts = 0;
     playHands(1, 4, 40, (before, g) => {
       const frames = framesBetween(before, g.hand, names, HERO);
       const moved = g.hand.done || g.hand.street > before.street;
@@ -48,9 +47,18 @@ describe("a session", () => {
         expect(f.legal).toBeNull();
         f.seats.forEach((s, i) => i !== HERO && expect(s.cards).toBeNull());
       }
-      if (frames.length > 2) runouts++;
     });
-    expect(runouts).toBeGreaterThan(0);
+  });
+
+  it("deals the rest of the board a street at a time when everyone is all in before the flop", () => {
+    const s = startHand(dealHand(seededRng(3), { stacks: names.map(() => 200), button: 0, smallBlind: 1, bigBlind: 2, rake: null }));
+    act(s, { type: "raise", to: 200 });
+    while (s.players.some((p, i) => i !== s.toAct && !p.folded && !p.allIn)) act(s, { type: "fold" });
+    const before = structuredClone(s);
+    act(s, { type: "call" });
+    const frames = framesBetween(before, s, names, HERO);
+    expect(frames.map((f) => f.board.length)).toEqual([0, 3, 4, 5]);
+    expect(frames.every((f) => !f.done && f.seats.every((x, i) => i === HERO || !x.cards))).toBe(true);
   });
 
   it("keeps the learner’s money straight and explains top-ups", () => {

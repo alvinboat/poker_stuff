@@ -224,7 +224,7 @@ const crowd: Rule = (s) => {
   }
   if (g === "top pair") return unsettled;
   if (g === "middle pair" && facingShare(s) < 0.33) return unsettled;
-  return outs(s) >= 4 && facingShare(s) < 0.33 ? unsettled : say("Move every hand down one step in a crowd: this is a fold.", "fold");
+  return outs(s) >= 4 && facingShare(s) < 0.33 ? unsettled : say("With this many players in, somebody usually has you beaten: fold.", "fold");
 };
 
 /** Three of a kind or two pair on the board blurs what everyone has, so the simple rules don't apply. */

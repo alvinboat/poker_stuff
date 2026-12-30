@@ -24,14 +24,14 @@ verify: play 3 BTN f f f f f f r9 c c k k
 ```
 
 ```hand
-ask: You called a raise and they bet $14 into $20. Run through them again.
+ask: You called a raise and they bet $10 into $20. Run through them again.
 hole: Ac 10c
 board: Kh 10s 6d
-facts: {Pot before the bet: $20, Bet to you: $14, Opponents: One}
-choices: [Fold, Call $14, Raise to $45]
-answer: Call $14
-why: "Second pair: medium. They have the lead, so they bet often. The price needs {{need 34 14}}, and you beat their misses more than that. Don't raise."
-verify: play 3 BTN f f f f f r9 c f f r14
+facts: {Pot before the bet: $20, Bet to you: $10, Opponents: One}
+choices: [Fold, Call $10, Raise to $35]
+answer: Call $10
+why: "Second pair: medium. They have the lead, so they bet often. Half the pot needs {{need 30 10}}, and you beat their misses more often than that. Don't raise."
+verify: play 3 BTN f f f f f r9 c f f r10
 ```
 
 ## A price list to keep in your head

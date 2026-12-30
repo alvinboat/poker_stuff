@@ -42,10 +42,11 @@ export function judge(recipe: SpotRecipe, spot: Spot, action: Action, key: boole
   if (key && spot.lesson) {
     // Hands here were chosen because the lesson's rule and the best play agree.
     const { plays, because } = spot.lesson;
-    // Where the lesson allows two plays, the slightly worse one still passes. A poor size doesn't.
-    const good = plays.includes(action.type) && (fine || (decision.verdict === "mistake" && action.type !== decision.best.type && plays.includes(decision.best.type)));
+    // Where the lesson allows two plays, either one passes. A poor size doesn't.
+    const good = plays.includes(action.type) && (fine || (action.type !== decision.best.type && plays.includes(decision.best.type)));
     if ((good && fine) || !plays.includes(decision.best.type)) return { decision, good, note: because };
     const { best } = decision;
+    if (good) return { decision, good, note: `${because} ${doing(best, s.street, legalActions(s).callAmount > 0).replace(/^./, (c) => c.toUpperCase())} would earn a little more.` };
     const add = best.type === "raise" ? ` About $${best.to} is right.` : new RegExp(best.type, "i").test(because) ? "" : ` Here, that means ${doing(best, s.street, legalActions(s).callAmount > 0)}.`;
     return { decision, good, note: because + add };
   }

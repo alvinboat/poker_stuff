@@ -61,6 +61,7 @@ You haven't studied the flop yet. Until you do, use this simple plan:
 
 - **You have a pair using the highest card on the board, or better:** bet about half the pot, and keep betting until someone raises.
 - **You have a smaller pair:** check, and call one small bet.
+- **You have four cards to a flush, or four in a row:** call one bet of up to half the pot, hoping for the fifth.
 - **You have nothing:** check, and fold if someone bets.
 
 It isn't perfect. It's enough to win at a table of beginners, and next week you'll learn why it works and when it doesn't.
@@ -141,7 +142,7 @@ steps:
 ```remember
 - "Seat, then action, then cards. In that order, every hand."
 - "Expect to play about one hand in five."
-- "Until you've studied the flop: top pair or better, bet half the pot. Smaller pair, call one small bet. Nothing, give up."
+- "Until you've studied the flop: top pair or better, bet half the pot. Smaller pair, call one small bet. Four to a flush or straight, call half the pot once. Nothing, give up."
 ```
 
 ```check

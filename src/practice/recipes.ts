@@ -8,6 +8,8 @@ import type { Decision } from "@/grading/grade";
 import type { LevelId } from "@/opponents/levels";
 import { drawOuts, textureOf, textureWord } from "@/strategy/board";
 import { HAND_PERCENTILE } from "@/strategy/hands";
+import { preflopSpot } from "@/strategy/preflop";
+import { HERO } from "@/game/session";
 import { facing, facingShare, hasLead, heroActed, raisesSoFar, rivals, type SpotFilter } from "./finder";
 import { TAUGHT } from "./taught";
 import { boardQuiz, moneyQuiz, outsQuiz, rangeQuiz, reasonQuiz, seatQuiz, typeQuiz, whoWonQuiz, type Quiz } from "./quizzes";
@@ -61,6 +63,11 @@ const topPairPlus = (hole: readonly Card[], board: readonly Card[]) => {
   if (m >= Category.TwoPair) return true;
   const top = Math.max(...board.map(rankOf));
   return hole.some((c) => rankOf(c) === top) || (rankOf(hole[0]) === rankOf(hole[1]) && rankOf(hole[0]) > top);
+};
+/** Calling ends the betting before the flop, so the price settles it. */
+const lastBet = (s: HandState) => {
+  const spot = preflopSpot(s, HERO);
+  return raisesSoFar(s, 0) >= 1 && spot.behind < spot.toCall * 0.3;
 };
 const canCheck = (s: HandState) => legalActions(s).canCheck;
 const even = (n: number, dollars: number) => Array<number>(n).fill(dollars);
@@ -262,7 +269,7 @@ export const RECIPES: Record<string, Recipe> = {
     tips: ["Compare the smaller stack with the pot.", "Stack no bigger than the pot: top pair is usually good enough to go all in.", "Against an all-in, only the price matters."],
     finds: [
       (rng) => ({ level: 3, street: 1, want: ["raise", "check", "call", "fold"], clear: 0.05, rule: TAUGHT.shortStacks, stacks: (_, n) => even(n, 40 + Math.floor(rng() * 5) * 10), at: (s) => s.players[0].stack <= potOf(s) * 2.5 }),
-      (rng) => ({ level: 3, street: 0, want: ["call", "fold"], clear: 0.08, stacks: (_, n) => Array.from({ length: n }, (__, i) => (i ? 20 + Math.floor(rng() * 6) * 5 : 200)), cards: (h) => percentile(h) < 0.3, at: (s) => raisesSoFar(s, 0) >= 1 && s.players.some((p, i) => i > 0 && p.allIn) }),
+      (rng) => ({ level: 3, street: 0, want: ["call", "fold"], clear: 0.08, stacks: (_, n) => Array.from({ length: n }, (__, i) => (i ? 20 + Math.floor(rng() * 6) * 5 : 200)), cards: (h) => percentile(h) < 0.3, at: lastBet }),
     ],
   },
   "week-3-game": {

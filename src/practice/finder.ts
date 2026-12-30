@@ -14,6 +14,7 @@ import { BIG_BLIND, BUY_IN, SMALL_BLIND } from "@/game/stakes";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
 import { createStyled, createTable, styleTraits, type Opponent, type Style } from "@/opponents/profile";
+import { gradeDecision } from "@/grading/grade";
 import { analyse } from "@/strategy/ev";
 import { isBorderline, preflopSpot, soundPlay, type Traits } from "@/strategy/preflop";
 import { TableRead } from "@/strategy/read";
@@ -76,6 +77,12 @@ export function bestKind(s: HandState, read: TableRead, rng: Rng): { kind: Kind;
   const legal = legalActions(s);
   if (s.street === 0) {
     const spot = preflopSpot(s, s.toAct);
+    const priced = gradeDecision(s, { type: "fold" }, read, 0, 500).numbers;
+    if (priced) {
+      // Calling ends the betting, so the price decides and not the chart.
+      const { ev } = priced.options[1];
+      return { kind: ev > 0 ? "call" : "fold", gap: Math.abs(ev) / (potOf(s) + legal.callAmount) };
+    }
     const hand = handClass(...s.setup.holes[s.toAct]);
     const play = soundPlay(hand, spot);
     const kind: Kind = play === "call" && legal.canCheck ? "check" : play;
