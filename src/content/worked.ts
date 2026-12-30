@@ -12,6 +12,7 @@ import { viewOf, type TableView } from "@/game/protocol";
 import { HERO } from "@/game/session";
 import type { LevelId } from "@/opponents/levels";
 import { arrange } from "./choices";
+import { curly } from "./curly";
 import { fillFigures } from "./figures";
 
 export interface RawWorked {
@@ -96,7 +97,7 @@ export function buildWorked(raw: RawWorked, where: string): Worked {
     try {
       act(s, action);
     } catch (e) {
-      throw fail(`"${code}" can't be played: ${(e as Error).message}`);
+      throw fail(`"${code}" can’t be played: ${(e as Error).message}`);
     }
     done.push(action);
   };
@@ -106,16 +107,16 @@ export function buildWorked(raw: RawWorked, where: string): Worked {
         if (s.toAct === HERO) throw fail(`"${step.play}" plays your turn for you`);
         move(code);
       }
-      steps.push({ view: show(), street: street(), text: fillFigures(step.say), ask: null });
+      steps.push({ view: show(), street: street(), text: curly(fillFigures(step.say)), ask: null });
       continue;
     }
-    if (s.toAct !== HERO) throw fail(`it isn't your turn at "${step.ask}"`);
+    if (s.toAct !== HERO) throw fail(`it isn’t your turn at "${step.ask}"`);
     const choices = arrange(step.choices.map((c) => fillFigures(String(c))), step.ask);
     const answer = choices.indexOf(fillFigures(String(step.answer)));
-    if (answer < 0) throw fail(`the answer "${step.answer}" isn't one of the choices`);
+    if (answer < 0) throw fail(`the answer "${step.answer}" isn’t one of the choices`);
     decisions.push({ setup, before: [...done], action: parseAction(step.you), mistake: step.mistake ?? false });
-    steps.push({ view: show(), street: street(), text: "", ask: { question: fillFigures(step.ask), choices, answer, why: fillFigures(step.why) } });
+    steps.push({ view: show(), street: street(), text: "", ask: { question: curly(fillFigures(step.ask)), choices: choices.map(curly), answer, why: curly(fillFigures(step.why)) } });
     move(step.you);
   }
-  return { title: raw.title, steps, decisions, level: raw.level ?? 3 };
+  return { title: curly(raw.title), steps, decisions, level: raw.level ?? 3 };
 }

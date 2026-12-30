@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Question } from "@/drills/question";
-import { CardRow } from "./Card";
+import { CardRow, highFirst } from "./Card";
 import { Annotated } from "./Terms";
 
 /** Asks one question, then explains the answer. */
@@ -45,7 +45,7 @@ export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAns
       <p className="question-text" ref={heading} tabIndex={keys ? -1 : undefined}>{q.text}</p>
       {(q.hole || q.board || q.hands || q.facts) && (
         <div className="question-scene">
-          {q.hole && <figure><CardRow cards={q.hole} /><figcaption>Your cards</figcaption></figure>}
+          {q.hole && <figure><CardRow cards={highFirst(q.hole)} /><figcaption>Your cards</figcaption></figure>}
           {q.hands?.map((h) => <figure key={h.label}><CardRow cards={h.cards} /><figcaption>{h.label}</figcaption></figure>)}
           {q.board && <figure><CardRow cards={q.board} /><figcaption>Board</figcaption></figure>}
           {q.facts && (

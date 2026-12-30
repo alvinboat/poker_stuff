@@ -49,7 +49,7 @@ function playAlong(rng: Rng, level: LevelId, visit: (s: HandState, names: string
       act(s, a);
     }
   }
-  throw new Error("Couldn't find a suitable hand");
+  throw new Error("Couldn’t find a suitable hand");
 }
 
 /** The table without the buttons, since there's a question to answer instead. */
@@ -122,7 +122,7 @@ export function moneyQuiz(rng: Rng): Quiz {
       return {
         view: still(viewOf(s, names, HERO)),
         question: {
-          text: `It's ${your ? "your" : `${mover}'s`} turn. How much more does ${your ? "it cost you" : `${mover} have to pay`} to call?`,
+          text: `It’s ${your ? "your" : `${mover}’s`} turn. How much more does ${your ? "it cost you" : `${mover} have to pay`} to call?`,
           ...choicesFrom(rng, legal.callAmount, [s.currentBet, s.currentBet + p.bet, legal.callAmount + 2, p.bet, legal.callAmount * 2], usd),
           explain: `The bet is ${usd(s.currentBet)}, and ${your ? "you already have" : `${mover} already has`} ${usd(p.bet)} in on this round. The difference is ${usd(legal.callAmount)}.`,
         },
@@ -133,7 +133,7 @@ export function moneyQuiz(rng: Rng): Quiz {
       return {
         view: still(viewOf(s, names, HERO)),
         question: {
-          text: `It's ${your ? "your" : `${mover}'s`} turn. What's the smallest total ${your ? "you" : mover} can raise to?`,
+          text: `It’s ${your ? "your" : `${mover}’s`} turn. What’s the smallest total ${your ? "you" : mover} can raise to?`,
           ...choicesFrom(rng, legal.minTo, [s.currentBet + 2, s.currentBet + 1, s.currentBet * 2 + 2, legal.minTo + s.currentBet, s.currentBet * 3], usd),
           explain: `The bet stands at ${usd(s.currentBet)}, and the last bet or raise was for ${usd(s.lastRaise)}. A raise has to be at least that much again: ${usd(s.currentBet)} + ${usd(s.lastRaise)} = ${usd(legal.minTo)}.`,
         },
@@ -152,7 +152,7 @@ export function moneyQuiz(rng: Rng): Quiz {
     return {
       view: still(viewOf(s, names, HERO)),
       question: {
-        text: `${who === "You" ? "You are" : `${who} is`} all in and put in ${usd(c)} during the whole hand. The pot is ${usd(pot)}. What's the most ${who === "You" ? "you" : who} can win?`,
+        text: `${who === "You" ? "You are" : `${who} is`} all in and put in ${usd(c)} during the whole hand. The pot is ${usd(pot)}. What’s the most ${who === "You" ? "you" : who} can win?`,
         lines: [`Paid in during the whole hand: ${s.players.flatMap((p, i) => (p.committed ? [`${names[i]} ${usd(p.committed)}${p.folded ? " (folded)" : ""}`] : [])).join(", ")}.`],
         ...choicesFrom(rng, main, [pot, c * 2, Math.round(main * 0.7), Math.round((pot + main) / 2), c * live.length], usd),
         explain: `An all-in player can win only what they matched from each opponent. Count up to ${usd(c)} from everyone, including players who folded. That makes a main pot of ${usd(main)}. The other ${usd(pot - main)} is a side pot for the rest.`,
@@ -185,7 +185,7 @@ export function seatQuiz(rng: Rng): Quiz {
         view: bare,
         question: {
           text: "Find the dealer button. Which seat are you in?", choices: options.map((x) => POSITION_NAMES[POSITIONS[x]]), answer: options.indexOf(right),
-          explain: `Counting clockwise from the button: small blind, big blind, under the gun, and so on. You're in the ${POSITION_NAMES[pos(HERO)]}.`.replace("in the under the gun", "under the gun"),
+          explain: `Counting clockwise from the button: small blind, big blind, under the gun, and so on. You’re in the ${POSITION_NAMES[pos(HERO)]}.`.replace("in the under the gun", "under the gun"),
         },
       };
     }
@@ -195,8 +195,8 @@ export function seatQuiz(rng: Rng): Quiz {
       return {
         view: bare,
         question: {
-          text: "Nobody has raised and it's your turn. How many players act after you before the flop?", ...choicesFrom(rng, behind, [behind + 1, behind - 1, behind + 2, behind + 3, 8, 2], String),
-          explain: `Everyone clockwise from you up to and including the big blind still has to act. That's ${behind}.`,
+          text: "Nobody has raised and it’s your turn. How many players act after you before the flop?", ...choicesFrom(rng, behind, [behind + 1, behind - 1, behind + 2, behind + 3, 8, 2], String),
+          explain: `Everyone clockwise from you up to and including the big blind still has to act. That’s ${behind}.`,
         },
       };
     }
@@ -321,7 +321,7 @@ export function boardQuiz(rng: Rng): Quiz {
   return {
     view,
     question: {
-      text: "What's the best hand anyone could have here?", choices: options, answer: options.indexOf(name(nuts)),
+      text: "What’s the best hand anyone could have here?", choices: options, answer: options.indexOf(name(nuts)),
       explain: `${name(nuts)}, held with ${cardsLabel(nuts.cards)}. ${nutsReason(board, categoryOf(nuts.score))}`,
     },
   };
@@ -329,9 +329,9 @@ export function boardQuiz(rng: Rng): Quiz {
 
 function nutsReason(board: readonly Card[], category: number): string {
   if (category === Category.Quads) return "The board has a pair, so four of a kind is possible.";
-  if (category === Category.Flush) return "Three cards of one suit make a flush possible, and the board isn't paired.";
-  if (category === Category.Straight) return "No flush is possible and the board isn't paired, but three of the ranks fit into five in a row.";
-  return "There's no pair on the board and no straight or flush is possible, so three of the highest card is best.";
+  if (category === Category.Flush) return "Three cards of one suit make a flush possible, and the board isn’t paired.";
+  if (category === Category.Straight) return "No flush is possible and the board isn’t paired, but three of the ranks fit into five in a row.";
+  return "There’s no pair on the board and no straight or flush is possible, so three of the highest card is best.";
 }
 
 // ---------------------------------------------------------------- day 13: why are you betting?
@@ -359,12 +359,12 @@ export function reasonQuiz(rng: Rng): Quiz {
   return {
     view: still(viewOf(s, spot.names, HERO)),
     question: {
-      text: `${villain} is the only one left, and ${habit}. What's your plan with ${hand}?`,
+      text: `${villain} is the only one left, and ${habit}. What’s your plan with ${hand}?`,
       choices: ["Bet for value", "Bet as a bluff", "Check"], answer: want === "value" ? 0 : bet ? 1 : 2,
       explain: want === "value" ? `A strong hand. Worse hands will call, so bet for value.`
         : want === "medium" ? "A medium hand. A bet folds out worse hands and gets called by better ones, so check and try to win at the showdown."
-        : bet ? `You can't win by checking, and ${villain} can fold. That's what a bluff needs.`
-        : `You have nothing, and ${villain} doesn't fold. A bluff can't work, so check and give up.`,
+        : bet ? `You can’t win by checking, and ${villain} can fold. That’s what a bluff needs.`
+        : `You have nothing, and ${villain} doesn’t fold. A bluff can’t work, so check and give up.`,
     },
   };
 }
@@ -407,7 +407,7 @@ export function rangeQuiz(rng: Rng): Quiz {
     return {
       view: still(viewOf(s, spot.names, HERO)),
       question: {
-        text: `Think back over ${name}'s actions in this hand. Which of these is ${name} most likely to hold?`,
+        text: `Think back over ${name}’s actions in this hand. Which of these is ${name} most likely to hold?`,
         lines: storyOf(s, seat, name), choices: options.map(label), answer: options.indexOf(right),
         explain: `${label(right)} fits everything ${name} did. With it, ${name} has ${describeHolding(ALL_COMBOS[right], boardOf(s))}. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
       },
@@ -476,7 +476,7 @@ const strongHand = (combo: number) => {
 
 const TYPES: Style[] = ["station", "nit", "maniac", "solid"];
 const TYPE_ADVICE: Record<string, string> = {
-  station: "Bet your good hands bigger, and don't bluff.", nit: "Take their blinds, and fold when they show strength.",
+  station: "Bet your good hands bigger, and don’t bluff.", nit: "Take their blinds, and fold when they show strength.",
   maniac: "Wait for a decent hand and let them do the betting.", solid: "Stay out of big pots without a strong hand.",
 };
 
@@ -537,7 +537,7 @@ export function typeQuiz(rng: Rng): Quiz {
   return {
     view: { ...v, seats: v.seats.map((x) => ({ ...x, last: null })) },
     question: {
-      text: `You've watched ${target.name} for ${hands} hands. What kind of player is this?`,
+      text: `You’ve watched ${target.name} for ${hands} hands. What kind of player is this?`,
       facts: [["Hands played", `${played} of ${hands}`], ["Raised before the flop", `${raises} of ${hands}`], ["After the flop", chances ? `bet or raised ${pct(bets / chances)} of the time` : "not seen"]],
       lines: shuffle(rng, moments).slice(0, 2), choices: labels, answer: TYPES.indexOf(style),
       explain: `${pct(played / hands)} of hands played is ${played / hands > 0.35 ? "a lot" : played / hands < 0.17 ? "very few" : "a sensible number"}, and ${raises > played * 0.5 ? "most of them were raises" : raises ? "few of them were raises" : "none were raises"}. ${target.name} is a ${STYLE_NAMES[style].toLowerCase()}. ${TYPE_ADVICE[style]}`,

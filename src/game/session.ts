@@ -102,7 +102,7 @@ export class Session {
   /** Plays one opponent action and returns it. */
   stepOpponent(): Action {
     const o = this.seats[this.hand.toAct].opponent;
-    if (!o) throw new Error("It's the learner's turn");
+    if (!o) throw new Error("It’s the learner’s turn");
     const action = decide(this.hand, currentTraits(o), this.read, this.rng);
     this.apply(action);
     return action;

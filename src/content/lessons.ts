@@ -5,6 +5,7 @@ import { marked } from "marked";
 import { parseCards } from "@/engine/cards";
 import type { Question } from "@/drills/question";
 import { arrange } from "./choices";
+import { curly } from "./curly";
 import { fillFigures } from "./figures";
 import { buildWorked, type RawWorked, type Worked } from "./worked";
 
@@ -53,7 +54,7 @@ const cards = (text: string) => parseCards(text.replaceAll("10", "T"));
 function toQuestion(raw: RawQuestion, where: string): Question {
   const choices = arrange(raw.choices.map((c) => fillFigures(String(c))), raw.ask);
   const answer = choices.indexOf(fillFigures(String(raw.answer)));
-  if (answer < 0) throw new Error(`${where}: the answer "${raw.answer}" isn't one of the choices`);
+  if (answer < 0) throw new Error(`${where}: the answer "${raw.answer}" isn’t one of the choices`);
   // An unquoted comma in the file splits a choice or fact in two.
   if (choices.some((c) => /^[a-z]/.test(c)) || Object.values(raw.facts ?? {}).some((v) => v === null)) {
     throw new Error(`${where}: "${raw.ask}" has a choice or fact that needs quotes`);
@@ -63,12 +64,12 @@ function toQuestion(raw: RawQuestion, where: string): Question {
   }
   if (!raw.why) throw new Error(`${where}: "${raw.ask}" has no explanation`);
   return {
-    text: fillFigures(raw.ask),
+    text: curly(fillFigures(raw.ask)),
     ...(raw.hole && { hole: cards(raw.hole) }),
     ...(raw.board && { board: cards(raw.board) }),
-    ...(raw.hands && { hands: Object.entries(raw.hands).map(([label, h]) => ({ label, cards: cards(h) })) }),
-    ...(raw.facts && { facts: Object.entries(raw.facts).map(([k, v]): [string, string] => [k, String(v)]) }),
-    choices, answer, explain: fillFigures(raw.why),
+    ...(raw.hands && { hands: Object.entries(raw.hands).map(([label, h]) => ({ label: curly(label), cards: cards(h) })) }),
+    ...(raw.facts && { facts: Object.entries(raw.facts).map(([k, v]): [string, string] => [curly(k), curly(String(v))]) }),
+    choices: choices.map(curly), answer, explain: curly(fillFigures(raw.why)),
     ...(raw.verify && { verify: raw.verify }),
   };
 }
@@ -84,7 +85,7 @@ export function readLesson(slug: string): LessonText {
   // Odd pieces are the fenced blocks.
   const pieces = body.split(/^```(hand|diagram|worked|more|remember|check)\n([\s\S]*?)^```$/m);
   for (let i = 0; i < pieces.length; i += 3) {
-    if (pieces[i].trim()) blocks.push({ type: "text", html: marked.parse(fillFigures(pieces[i]), { async: false }) });
+    if (pieces[i].trim()) blocks.push({ type: "text", html: marked.parse(curly(fillFigures(pieces[i])), { async: false }) });
     const kind = pieces[i + 1];
     if (!kind) continue;
     const data = load(pieces[i + 2]);
@@ -93,11 +94,11 @@ export function readLesson(slug: string): LessonText {
     else if (kind === "worked") blocks.push({ type: "worked", worked: buildWorked(data as RawWorked, slug) });
     else if (kind === "more") {
       const { title, text } = data as { title: string; text: string };
-      blocks.push({ type: "more", title, html: marked.parse(fillFigures(text), { async: false }) });
-    } else if (kind === "remember") remember = (data as string[]).map((t) => marked.parseInline(fillFigures(t), { async: false }));
+      blocks.push({ type: "more", title: curly(title), html: marked.parse(curly(fillFigures(text)), { async: false }) });
+    } else if (kind === "remember") remember = (data as string[]).map((t) => marked.parseInline(curly(fillFigures(t)), { async: false }));
     else check = (data as RawQuestion[]).map((q) => ({ ...toQuestion(q, slug), id: `${slug}:${q.ask}` }));
   }
-  return { slug, intro, blocks, remember, check };
+  return { slug, intro: curly(intro), blocks, remember, check };
 }
 
 export interface Term {
@@ -117,6 +118,6 @@ export const termId = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g
 export function readGlossary(): Term[] {
   const raw = load(readFileSync(path.join(DIR, "glossary.yaml"), "utf8")) as Record<string, { term: string; also?: string[]; quiet?: boolean; def: string; say: string; in: string }[]>;
   return Object.entries(raw)
-    .flatMap(([topic, terms]) => terms.map((t) => ({ id: termId(t.term), term: t.term, also: t.also ?? [], quiet: t.quiet ?? false, topic, def: t.def, say: t.say, chapter: t.in })))
+    .flatMap(([topic, terms]) => terms.map((t) => ({ id: termId(t.term), term: curly(t.term), also: (t.also ?? []).map(curly), quiet: t.quiet ?? false, topic, def: curly(t.def), say: curly(t.say), chapter: t.in })))
     .sort((a, b) => a.term.localeCompare(b.term));
 }

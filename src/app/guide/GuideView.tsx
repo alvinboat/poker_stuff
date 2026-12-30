@@ -9,13 +9,14 @@ export function GuideView() {
   return (
     <div className="page guide">
       <h1>Guide</h1>
-      <p className="lead">A 30-day course. Each day has a lesson, a practice table and a quick check, and takes 40 to 60 minutes. Go in order if you're new. Nothing is locked.</p>
-      <p><Link href="/guide/notes">Everything worth remembering, on one page</Link></p>
+      <p className="lead">Thirty days, each with a lesson, a practice table and a quick check. Go in order if you’re new. Nothing is locked.</p>
+      <p><Link href="/guide/notes">The key points of every day, on one page</Link></p>
       {PARTS.map((week, i) => (
         <section key={week.title}>
-          <h2><span className="part-number">Week {i + 1}</span> {week.title}</h2>
-          <p className="muted">By the end you can: {week.goal[0].toLowerCase() + week.goal.slice(1)}</p>
-          <ol className="chapters">
+          <p className="margin">Week {i + 1}</p>
+          <h2>{week.title}</h2>
+          <p className="goal">{week.goal}</p>
+          <ol className="list chapters">
             {week.chapters.map((c) => {
               const lesson = p?.lessons[c.slug];
               const practice = p?.practice[c.slug];
@@ -26,9 +27,9 @@ export function GuideView() {
               return (
                 <li key={c.slug} className={next?.slug === c.slug ? "next" : ""}>
                   <Link href={`/guide/${c.slug}`}>
-                    <span className="chapter-number">{dayOf(c.slug)}</span>
-                    <span className="chapter-title">{c.title}<small>{c.about}</small></span>
-                    <span className="chapter-state">{state || `${c.minutes} min`}</span>
+                    <span className="list-number">{dayOf(c.slug)}</span>
+                    <span className="list-title"><strong>{c.title}</strong><small>{c.about}</small></span>
+                    <span className="list-end">{state || `${c.minutes} min`}</span>
                   </Link>
                 </li>
               );

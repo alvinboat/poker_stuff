@@ -13,7 +13,7 @@ import { resultText } from "@/game/result";
 import { guideText } from "@/practice/guided";
 import { ratingOf } from "@/grading/rating";
 import { LEVELS, levelById, type LevelId } from "@/opponents/levels";
-import { chapterTitle, PARTS } from "@/content/titles";
+import { chapterTitle, dayOf, PARTS } from "@/content/titles";
 import { useProgress } from "@/storage/useProgress";
 import { useGame } from "./useGame";
 
@@ -45,22 +45,22 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
       <h1>Mock game</h1>
       <p className="lead">A $1/$2 table with eight computer players. Play as long as you like and leave when you want.</p>
       {error && <p className="error" role="alert">{error}</p>}
-      <ul className="levels">
+      <ul className="list chapters levels">
         {LEVELS.map((l) => (
           <li key={l.id}>
             <button type="button" onClick={() => onPick(l.id)}>
-              <span className="level-id">{l.id}</span>
-              <span className="level-name"><strong>{l.name}</strong>{l.blurb}</span>
-              <span className="level-facts">
-                <span>Rated {l.rating[0].toLocaleString("en-US")} to {l.rating[1].toLocaleString("en-US")}</span>
-                <span>On-screen help: {l.helpText.toLowerCase()}</span>
+              <span className="list-number">{l.id}</span>
+              <span className="list-title"><strong>{l.name}</strong><small>{l.blurb}</small></span>
+              <span className="list-end">
+                Rated {l.rating[0].toLocaleString("en-US")} to {l.rating[1].toLocaleString("en-US")}
+                {(suggested === l.id || l.id === 3) && <strong>{suggested === l.id ? (rating ? "Closest to your rating" : "Start here") : "Your target"}</strong>}
               </span>
-              <span className="level-tag">{suggested === l.id ? (rating ? "Closest to your rating" : "Start here") : l.id === 3 ? "Your target" : ""}</span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="chip-note">From level 3 you count the pot yourself, and at levels 4 and 5 the bets too. <ChipKey /></p>
+      <p className="after-list">Help on screen fades as you go up. Level 1 names your hand and shows the pot. From level 3 you count the pot yourself, and at levels 4 and 5 the bets too.</p>
+      <ChipKey />
       <section>
         <h2>Practice one idea</h2>
         <p>Every day of the guide has its own table. It deals hands about that day&rsquo;s idea and tells you how you did.</p>
@@ -71,7 +71,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
               <ul>
                 {week.chapters.map((c) => {
                   const best = p?.practice[c.slug]?.best;
-                  return <li key={c.slug}><Link href={`/practice/${c.slug}`}>{c.title}</Link>{best != null && <span className="muted"> {Math.round(best * 100)}%</span>}</li>;
+                  return <li key={c.slug}><span className="list-number">{dayOf(c.slug)}</span><Link href={`/practice/${c.slug}`}>{c.title}</Link>{best != null && <span className="muted"> {Math.round(best * 100)}%</span>}</li>;
                 })}
               </ul>
             </div>
@@ -81,7 +81,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
       {games.length > 0 && (
         <section>
           <h2>Recent games</h2>
-          <ul className="recent">
+          <ul className="list recent">
             {(all ? games : games.slice(0, 5)).map((x) => (
               <li key={x.id}><Link href={`/review/${x.id}`}>
                 <span>{new Date(x.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
@@ -101,7 +101,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
 function courseResult(share: number | undefined, hands: number, aim: number): string {
   if (share === undefined) return "\u00a0";
   const [got, want] = [share, aim].map((x) => Math.round(x * 100));
-  return `That's all ${hands} hands. ${got}% of your decisions were good or close${got >= want ? `. The aim was ${want}%.` : `. The aim is ${want}%, so look at the review before you go on.`}`;
+  return `That’s all ${hands} hands. ${got}% of your decisions were good or close${got >= want ? `. The aim was ${want}%.` : `. The aim is ${want}%, so look at the review before you go on.`}`;
 }
 
 type GameApi = ReturnType<typeof useGame>;
@@ -133,7 +133,8 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       const typing = el.tagName === "TEXTAREA" || (el instanceof HTMLInputElement && el.type !== "range");
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || typing) return;
       const k = e.key.toLowerCase();
-      if (view.done && k === "n") g.deal();
+      // Enter on a button presses that button instead.
+      if (view.done && (k === "n" || (k === "enter" && !el.closest("a, button, summary")))) g.deal();
       else if (!view.done && hero.folded && (k === "s" || k === "n")) g.skip(k === "n");
       else if (view.legal) {
         if (k === "f" && !view.legal.canCheck) g.act({ type: "fold" });
@@ -219,7 +220,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       {showFeedback && (
         <section className="feedback" aria-label="Feedback on this hand" ref={feedback}>
           {finished.decisions.length === 0
-            ? <p>You didn't have a decision to make this hand.</p>
+            ? <p>You didn’t have a decision to make this hand.</p>
             : finished.decisions.map((d) => <DecisionNote key={d.step} d={d} />)}
         </section>
       )}

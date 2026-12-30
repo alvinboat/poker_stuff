@@ -31,7 +31,7 @@ function deal() {
     try {
       ready ??= run!.prepare();
     } catch (e) {
-      console.error("Couldn't prepare the next hand", e);
+      console.error("Couldn’t prepare the next hand", e);
     }
   }, 60);
 }

@@ -28,7 +28,8 @@ export function WorkedHand({ title, steps }: { title: string; steps: WorkedStep[
   }, [picked, at]);
   return (
     <section className="worked" aria-label={`Worked hand: ${title}`}>
-      <h3>Worked hand: {title}</h3>
+      <p className="margin" aria-hidden="true">Worked hand</p>
+      <h3>{title}</h3>
       <PokerTable view={step.view} help={FULL_HELP} handKey={title} />
       <div className="worked-text" ref={text} tabIndex={-1}>
         <p className="worked-street">{step.street}<span className="muted">Step {at + 1} of {steps.length}</span></p>

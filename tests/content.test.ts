@@ -25,7 +25,7 @@ describe("lessons", () => {
     });
   }
 
-  it("doesn't give the answer away by its place in the list", () => {
+  it("doesn’t give the answer away by its place in the list", () => {
     const all = CHAPTERS.flatMap(({ slug }) => {
       const l = readLesson(slug);
       return [...l.check, ...l.blocks.flatMap((b) => (b.type === "hand" ? [b.question] : []))];

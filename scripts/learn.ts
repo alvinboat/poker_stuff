@@ -104,7 +104,7 @@ function handText(s: HandState, names: readonly string[], label: string, notes: 
   const live = s.players.flatMap((p, i) => (p.folded || i === HERO ? [] : [`${names[i]} (${positionOf(i, s.setup.button, n)}) $${p.stack}`]));
   const can = [l.canCheck ? "check" : `fold, call $${l.callAmount}`, l.canRaise ? `${s.currentBet ? "raise" : "bet"} from $${l.minTo} to $${l.maxTo}` : ""].filter(Boolean).join(", ");
   return [
-    `${label} You're ${positionOf(HERO, s.setup.button, n)} with ${s.setup.holes[HERO].map(cardLabel).join(" ")}, $${s.players[HERO].stack} behind. ${s.street ? `Board ${cardsLabel(boardOf(s))}. ` : ""}Pot $${potOf(s)}. You can: ${can}.`,
+    `${label} You’re ${positionOf(HERO, s.setup.button, n)} with ${s.setup.holes[HERO].map(cardLabel).join(" ")}, $${s.players[HERO].stack} behind. ${s.street ? `Board ${cardsLabel(boardOf(s))}. ` : ""}Pot $${potOf(s)}. You can: ${can}.`,
     `    ${story(s, names)} Still in: ${live.join(", ")}.${notes.length ? ` Known: ${notes.join(", ")}.` : ""}`,
   ].join("\n");
 }
@@ -124,7 +124,7 @@ function parseAction(text: string, s: HandState): Action {
   if (m) return l.canRaise ? { type: "raise", to: Math.max(l.minTo, Math.min(l.maxTo, Number(m[1]))) } : { type: l.canCheck ? "check" : "call" };
   if (t.startsWith("f")) return { type: l.canCheck ? "check" : "fold" };
   if (t === "k" || t === "c" || t === "check" || t === "call") return { type: l.canCheck ? "check" : "call" };
-  throw new Error(`I don't understand "${text}". Use f to fold, c to call or check, r24 to bet or raise to $24, or a choice number.`);
+  throw new Error(`I don’t understand "${text}". Use f to fold, c to call or check, r24 to bet or raise to $24, or a choice number.`);
 }
 
 // ---------------------------------------------------------------- rebuilding what is waiting
@@ -234,7 +234,7 @@ function answer(given: string[]): void {
     const hands = all.flatMap((x) => x.ended);
     const loss = hands.reduce((a, h) => a + h.loss, 0) / hands.length;
     me.loss.push(...hands.map((h) => ({ level: p.level!, loss: h.loss })));
-    say(`\nThat's ${hands.length} hands at level ${p.level}, ${levelById(p.level!).name.toLowerCase()}. Rating for these hands: about ${Math.round(ratingForLoss(p.level!, loss))}.`);
+    say(`\nThat’s ${hands.length} hands at level ${p.level}, ${levelById(p.level!).name.toLowerCase()}. Rating for these hands: about ${Math.round(ratingForLoss(p.level!, loss))}.`);
     return finish(`game, level ${p.level}, rating ${Math.round(ratingForLoss(p.level!, loss))}`, hands.reduce((a, h) => a + h.good, 0), hands.reduce((a, h) => a + h.total, 0));
   }
   if (p.kind === "practice" || p.kind === "exam") {
@@ -247,7 +247,7 @@ function answer(given: string[]): void {
       if (question) {
         const right = Number(given[i]) - 1 === question.answer;
         good += right ? 1 : 0;
-        lines.push(`[${i + 1}] ${right ? "Right." : `No, it's ${question.choices[question.answer]}. ${question.explain}`}`);
+        lines.push(`[${i + 1}] ${right ? "Right." : `No, it’s ${question.choices[question.answer]}. ${question.explain}`}`);
       } else {
         const { feedback } = run.act(parseAction(given[i], run.hand!));
         good += feedback!.good ? 1 : 0;
@@ -264,7 +264,7 @@ function answer(given: string[]): void {
     const right = Number(given[i]) - 1 === q.answer;
     good += right ? 1 : 0;
     if (q.id) me.missed = right ? me.missed.filter((m) => m !== q.id) : [...new Set([...me.missed, q.id])];
-    say(`[${i + 1}] ${right ? "Right." : `No, it's "${q.choices[q.answer]}".`} ${right && p.kind !== "day" ? "" : q.explain}`);
+    say(`[${i + 1}] ${right ? "Right." : `No, it’s "${q.choices[q.answer]}".`} ${right && p.kind !== "day" ? "" : q.explain}`);
   });
   finish(`${p.kind === "day" ? "lesson hands" : p.kind} ${p.slug}`, good, questions.length);
 }
@@ -301,7 +301,7 @@ switch (command) {
     const slug = slugOf(args[0]);
     const r = RECIPES[slug];
     if (r.kind === "game") {
-      say(`Today's practice is a game: play ${r.level} 5 ${Math.ceil(Math.min(r.count, 30) / 5)}`);
+      say(`Today’s practice is a game: play ${r.level} 5 ${Math.ceil(Math.min(r.count, 30) / 5)}`);
       break;
     }
     say(r.brief, ...r.tips.map((t) => `- ${t}`), "");
@@ -319,7 +319,7 @@ switch (command) {
   case "word": {
     const want = args.join(" ").toLowerCase();
     const found = readGlossary().filter((t) => t.term.toLowerCase() === want || t.also.some((a) => a.toLowerCase() === want));
-    say(...(found.length ? found.map((t) => `${t.term}: ${t.def} "${t.say}"`) : [`"${want}" isn't in the glossary.`]));
+    say(...(found.length ? found.map((t) => `${t.term}: ${t.def} "${t.say}"`) : [`"${want}" isn’t in the glossary.`]));
     me.log.push({ what: `looked up "${want}"`, score: found.length ? "found" : "missing", share: found.length ? 1 : 0 });
     break;
   }

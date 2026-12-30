@@ -97,7 +97,7 @@ export function findSpot(f: SpotFilter, rng: Rng, budgetMs = 1500): Spot {
   for (let tries = 0; ; tries++) {
     const spent = performance.now() - started;
     if (spent > budgetMs && fallback) return fallback;
-    if (spent > budgetMs * 12) throw new Error("Couldn't find a suitable hand");
+    if (spent > budgetMs * 12) throw new Error("Couldn’t find a suitable hand");
 
     const position = f.positions ? pick(rng, f.positions) : null;
     const button = position ? buttonFor(position) : randomInt(rng, PLAYERS);

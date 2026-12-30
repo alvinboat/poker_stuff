@@ -39,11 +39,11 @@ export function GlossaryView({ terms, topics }: { terms: Term[]; topics: string[
   return (
     <div className="page glossary">
       <h1>Glossary</h1>
-      <p className="lead">{terms.length} words and phrases you'll read here or hear at the table.</p>
+      <p className="lead">{terms.length} words and phrases you’ll read here or hear at the table.</p>
       <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search" aria-label="Search the glossary" />
       <div className="topics" role="group" aria-label="Topic">
         {[null, ...topics].map((t) => (
-          <button key={t ?? "all"} className="plain" aria-pressed={topic === t} onClick={() => setTopic(t)}>{t ?? "All"}</button>
+          <button key={t ?? "all"} aria-pressed={topic === t} onClick={() => setTopic(t)}>{t ?? "All"}</button>
         ))}
       </div>
       {found.length === 0 && <p>No term matches “{query}”{topic ? ` in ${topic}` : ""}.{guess && <> Did you mean <button type="button" className="link" onClick={() => { setTopic(null); setQuery(guess); }}>{guess}</button>?</>}</p>}

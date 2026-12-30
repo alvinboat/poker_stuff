@@ -8,17 +8,18 @@ export const metadata: Metadata = { title: "What to remember" };
 export default function Page() {
   return (
     <div className="page notes">
-      <p className="muted"><Link href="/guide">Guide</Link></p>
+      <p className="margin"><Link href="/guide">Guide</Link></p>
       <h1>What to remember</h1>
       <p className="lead">The key points of every day, for a quick review or to print.</p>
       {PARTS.map((week, i) => (
         <section key={week.title}>
-          <h2>Week {i + 1}: {week.title}</h2>
+          <h2><span className="muted">Week {i + 1}.</span> {week.title}</h2>
           {week.chapters.map((c) => {
             const { remember } = readLesson(c.slug);
             return remember.length > 0 && (
               <div key={c.slug} className="note-day">
-                <h3><Link href={`/guide/${c.slug}`}>Day {dayOf(c.slug)}: {c.title}</Link></h3>
+                <p className="margin">Day {dayOf(c.slug)}</p>
+                <h3><Link href={`/guide/${c.slug}`}>{c.title}</Link></h3>
                 <ul>{remember.map((x) => <li key={x} dangerouslySetInnerHTML={{ __html: x }} />)}</ul>
               </div>
             );

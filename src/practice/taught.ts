@@ -104,7 +104,7 @@ const impliedOdds: Rule = (s) => {
   if (s.street === 0) {
     const raiser = Math.max(...s.players.map((p, i) => (i !== HERO && p.bet === s.currentBet ? p.stack : 0)));
     const times = Math.min(s.players[HERO].stack, raiser) / call;
-    const sum = `There's about ${Math.round(times)} times the call behind, and a small pair needs 15.`;
+    const sum = `There’s about ${Math.round(times)} times the call behind, and a small pair needs 15.`;
     return times >= 15 ? say(`${sum} Call and hope for a set.`, "call") : times <= 12 ? say(`${sum} Fold.`, "fold") : unsettled;
   }
   const c = chances(s);
@@ -113,9 +113,9 @@ const impliedOdds: Rule = (s) => {
   /** What has to be won later, on average, for the call to break even. */
   const missing = (p: number) => Math.round((call * (1 - p)) / p - pot);
   if (missing(c.low) <= 0) return say(`The price is right on its own: ${c.sure} outs is about ${percent(c.low)}${c.both ? " with two cards to come" : ""}, and you need ${percent(call / (pot + call))}.`, "call", "raise");
-  const sum = `The price alone is short. You'd need to win about $${missing(c.low)} more when you hit, and there's $${money} left to win.`;
-  if (missing(c.low) <= money * 0.25) return say(`${sum} That's realistic.`, "call", "raise");
-  return missing(c.high) >= money * 0.6 ? say(`${sum} That's too much to hope for.`, "fold") : unsettled;
+  const sum = `The price alone is short. You’d need to win about $${missing(c.low)} more when you hit, and there’s $${money} left to win.`;
+  if (missing(c.low) <= money * 0.25) return say(`${sum} That’s realistic.`, "call", "raise");
+  return missing(c.high) >= money * 0.6 ? say(`${sum} That’s too much to hope for.`, "fold") : unsettled;
 };
 
 const flopLead: Rule = (s) => {
@@ -139,10 +139,10 @@ const flopCalled: Rule = (s) => {
   const draw = outs(s);
   if (g === "very strong") return say("Two pair or better: raise, while they still like their hand.", "raise");
   if (g === "strong" || g === "top pair") return say("Top pair or an overpair: call and keep their weaker hands in.", "call");
-  if (draw >= 12) return say("Two draws at once: you're nearly even with top pair. Call or raise.", "call", "raise");
+  if (draw >= 12) return say("Two draws at once: you’re nearly even with top pair. Call or raise.", "call", "raise");
   if (draw >= 8) return bet <= 0.7 && behind(s) >= facing(s) * 5 ? say("A good draw, a normal bet and plenty of money behind: call.", "call") : unsettled;
   if (g === "middle pair") return bet <= 0.6 ? say("Middle pair beats every missed hand: call once.", "call") : unsettled;
-  if (draw >= 4) return bet >= 0.33 && overcards(s) === 0 ? say("An inside straight draw is only four outs: fold unless it's very cheap.", "fold") : unsettled;
+  if (draw >= 4) return bet >= 0.33 && overcards(s) === 0 ? say("An inside straight draw is only four outs: fold unless it’s very cheap.", "fold") : unsettled;
   if (g === "small pair") return bet >= 0.6 ? say("A small pair against a big bet: fold.", "fold") : unsettled;
   if (overcards(s) === 2) return rivals(s) === 1 && bet <= 0.4 && lastToAct(s) ? say("Two overcards, position and a small bet: call once.", "call") : unsettled;
   return overcards(s) === 0 ? say("No pair and no real draw: fold without regret.", "fold") : unsettled;
@@ -155,12 +155,12 @@ const sizing: Rule = (s) => {
 
 const turn: Rule = (s) => {
   const g = group(s);
-  if (scary(s) && g !== "very strong") return outs(s) >= 8 || g !== "nothing" ? unsettled : say("They've already called once and you have nothing: give up.", "check");
+  if (scary(s) && g !== "very strong") return outs(s) >= 8 || g !== "nothing" ? unsettled : say("They’ve already called once and you have nothing: give up.", "check");
   if (g === "very strong") return say("Two pair or better: keep betting.", "raise");
-  if (g === "strong") return say("You're still ahead of the hands that called: bet again.", "raise");
+  if (g === "strong") return say("You’re still ahead of the hands that called: bet again.", "raise");
   if (g !== "nothing") return say("A medium hand is worth one or two bets, not three. Check to keep the pot small.", "check");
-  if (outs(s) >= 8) return rivals(s) === 1 ? say("You've picked up a good draw, so a bet has two ways to win.", "raise") : unsettled;
-  return outs(s) === 0 ? say("They've already called once, and you have no hand and no draw: give up.", "check") : unsettled;
+  if (outs(s) >= 8) return rivals(s) === 1 ? say("You’ve picked up a good draw, so a bet has two ways to win.", "raise") : unsettled;
+  return outs(s) === 0 ? say("They’ve already called once, and you have no hand and no draw: give up.", "check") : unsettled;
 };
 
 const river: Rule = (s) => {
@@ -174,16 +174,16 @@ const bigBets: Rule = (s) => {
   const g = group(s);
   const raised = s.players[HERO].bet > 0;
   if (g !== "very strong" && outs(s) >= 8) return unsettled;
-  if (g === "very strong") return scary(s) ? unsettled : say("Two pair or better on a board like this: don't look for reasons to fold.", "call", "raise");
+  if (g === "very strong") return scary(s) ? unsettled : say("Two pair or better on a board like this: don’t look for reasons to fold.", "call", "raise");
   if (raised) return say("A raise this late is nearly always better than one pair: fold.", "fold");
   if (g === "strong") return s.street === 2 && facingShare(s) <= 0.75 && !scary(s) ? say("A good pair is worth three normal bets, and this is a normal one: call.", "call") : scary(s) ? say("The card that got there changed things, and now they bet big: fold one pair.", "fold") : unsettled;
-  return say("A big bet from a player who mostly calls means a real hand: fold a weaker pair.", "fold");
+  return say(`A big bet from a player who mostly calls means a real hand: ${g === "nothing" ? "fold" : "fold a weaker pair"}.`, "fold");
 };
 
 const bluffs: Rule = (s) => {
   if (outs(s) >= 8) return rivals(s) === 1 ? say("One opponent and a good draw: a semi-bluff can win two ways.", "raise") : unsettled;
   if (rivals(s) >= 2) return say("Everyone has to fold, not just one of them: leave it alone.", "check");
-  if (s.street === 1 && hasLead(s) && !dangerous(s) && (overcards(s) === 2 || !wet(s))) return say("You raised before the flop, so a bet fits your story, and they've probably missed.", "raise");
+  if (s.street === 1 && hasLead(s) && !dangerous(s) && (overcards(s) === 2 || !wet(s))) return say("You raised before the flop, so a bet fits your story, and they’ve probably missed.", "raise");
   return hasLead(s) || outs(s) > 0 ? unsettled : say("No draw, and no story that fits a bet: give up.", "check");
 };
 
@@ -192,7 +192,7 @@ const shortStacks: Rule = (s) => {
   const pair = g === "top pair" || g === "strong" || g === "very strong";
   const ratio = Math.min(s.players[HERO].stack, Math.max(...s.players.filter((p, i) => i !== HERO && !p.folded).map((p) => p.stack + p.bet))) / potOf(s);
   if (pair && ratio <= 3) return say("The stacks are under three pots, so top pair or better is enough to go all in.", "raise", ...(facing(s) ? ["call" as const] : []));
-  if (g === "nothing" && outs(s) === 0 && overcards(s) === 0) return say("Nothing and no draw: a short stack doesn't change that.", facing(s) ? "fold" : "check");
+  if (g === "nothing" && outs(s) === 0 && overcards(s) === 0) return say("Nothing and no draw: a short stack doesn’t change that.", facing(s) ? "fold" : "check");
   return unsettled;
 };
 
@@ -200,12 +200,12 @@ const byType = (style: "station" | "nit" | "maniac"): Rule => (s) => {
   const g = group(s);
   const pair = g === "top pair" || g === "strong" || g === "very strong";
   const nothing = g === "nothing" && outs(s) < 8;
-  if (style === "station") return pair ? say("They call with too much: bet every hand you think is best.", "raise") : nothing ? say("They don't fold, so don't bluff.", "check") : unsettled;
+  if (style === "station") return pair ? say("They call with too much: bet every hand you think is best.", "raise") : nothing ? say("They don’t fold, so don’t bluff.", "check") : unsettled;
   if (style === "maniac") {
     if (nothing) return say("They bet too much, but you need something to call with.", "fold");
     return g === "very strong" ? say("They bet too much: keep them betting.", "call", "raise") : pair || g === "middle pair" ? say("They bet too much: call with a decent pair and let them keep going.", "call") : unsettled;
   }
-  if (!facing(s)) return pair || (nothing && rivals(s) === 1) ? say("They fold unless they've hit: bet the flop once.", "raise") : unsettled;
+  if (!facing(s)) return pair || (nothing && rivals(s) === 1) ? say("They fold unless they’ve hit: bet the flop once.", "raise") : unsettled;
   return g === "very strong" ? say("They have a real hand, and yours is better than most of them.", "call", "raise") : g === "strong" && facingShare(s) < 0.5 ? unsettled : outs(s) >= 8 ? unsettled : say("A tight player who bets the turn has it: fold.", "fold");
 };
 
@@ -270,6 +270,6 @@ export function withRules(record: HandRecord, decisions: Decision[]): Decision[]
     if (!lesson) return d;
     if (lesson.plays.includes(d.best.type)) return { ...d, rule: lesson.because };
     const followed = lesson.plays.includes(d.action.type) && (d.verdict === "mistake" || d.verdict === "big mistake");
-    return followed ? { ...d, verdict: "close", loss: Math.min(d.loss, 0.4), rule: `You followed the rule from the lessons, so this isn't a mistake. This time the numbers lean towards ${doing(d.best, d.street, d.toCall > 0)}.` } : d;
+    return followed ? { ...d, verdict: "close", loss: Math.min(d.loss, 0.4), rule: `You followed the rule from the lessons, so this isn’t a mistake. This time the numbers lean towards ${doing(d.best, d.street, d.toCall > 0)}.` } : d;
   });
 }

@@ -53,7 +53,7 @@ describe("a session", () => {
     expect(runouts).toBeGreaterThan(0);
   });
 
-  it("keeps the learner's money straight and explains top-ups", () => {
+  it("keeps the learner’s money straight and explains top-ups", () => {
     const { g } = playHands(1, 9, 60);
     // Win or lose, everything on the table was either bought or won.
     expect(g.boughtIn % 1).toBe(0);
@@ -125,7 +125,7 @@ describe("progress", () => {
     const s = recordAnswer({ seen: 1, right: 1, stage: 99, due: 0, misses: 0 }, true, 1000);
     expect(Number.isFinite(s.due)).toBe(true);
   });
-  it("brings missed quick-check questions back until they're right", () => {
+  it("brings missed quick-check questions back until they’re right", () => {
     const q = { ...makeQuestion("pot-odds", seededRng(1)), drill: undefined, id: "pot-odds:x" };
     let p = recordQuestion(emptyProgress(), q, false, 0);
     expect(dailyMix(p, 0, seededRng(1), [q]).map((x) => x.id)).toEqual(["pot-odds:x"]);

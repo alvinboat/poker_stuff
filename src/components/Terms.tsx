@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { annotateHtml, makeMatcher, type Matcher } from "@/content/annotate";
+import { curly } from "@/content/curly";
 import type { Term } from "@/content/lessons";
 
 type TipTerm = Pick<Term, "id" | "term" | "also" | "quiet" | "def">;
@@ -51,6 +52,9 @@ const escape = (t: string) => t.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
 /** Plain text with glossary terms marked. */
 export function Annotated({ text }: { text: string }) {
   const m = useContext(MatcherContext);
-  const html = useMemo(() => (m ? annotateHtml(escape(text), m) : escape(text)), [m, text]);
+  const html = useMemo(() => {
+    const plain = escape(curly(text));
+    return m ? annotateHtml(plain, m) : plain;
+  }, [m, text]);
   return <span dangerouslySetInnerHTML={{ __html: html }} />;
 }

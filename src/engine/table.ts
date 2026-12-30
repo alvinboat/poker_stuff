@@ -175,7 +175,7 @@ export function act(s: HandState, action: Action): void {
       name = "fold";
       break;
     case "check":
-      if (!legal.canCheck) throw new Error("Can't check: there is a bet to call");
+      if (!legal.canCheck) throw new Error("Can’t check: there is a bet to call");
       name = "check";
       break;
     case "call":
@@ -186,7 +186,7 @@ export function act(s: HandState, action: Action): void {
       break;
     case "raise": {
       const { to } = action;
-      if (!legal.canRaise) throw new Error("Raising isn't allowed here");
+      if (!legal.canRaise) throw new Error("Raising isn’t allowed here");
       if (!Number.isInteger(to) || to < legal.minTo || to > legal.maxTo) {
         throw new Error(`A raise must be to between ${legal.minTo} and ${legal.maxTo}, not ${to}`);
       }

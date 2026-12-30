@@ -20,7 +20,7 @@ const play = (s: HandSetup, ...actions: Action[]) => replay({ setup: s, actions 
 const THREE = ["AhAd", "KhKd", "QhQd"];
 const DRY = "2c7s9cJs3d";
 
-describe("a hand of hold'em", () => {
+describe("a hand of hold’em", () => {
   it("plays from deal to showdown", () => {
     const s = play(setup([200, 200, 200], THREE, DRY),
       to(6), call, call, // button raises, both blinds call

@@ -159,8 +159,10 @@ The app should feel like a well-made book: calm, light and simple, with a few ba
 - **Color:** off-white background, dark text, one muted green accent.
 - **Graphics:** flat, cleanly drawn cards, chips and an oval table, plus small diagrams in lessons where a picture explains faster than words.
 - **Motion:** short and functional, such as cards being dealt and chips moving to the pot.
-- **Layout:** one main thing per screen, with generous spacing. Designed for computer screens only.
-- **Avoid:** felt textures, gold, neon, slot-machine effects, confetti, badges, streaks and pop-ups.
+- **Layout:** one main thing per screen, set like a page. A single column of text, with small labels in the left margin saying where you are ("Week 4, day 27") or what a passage is ("Your turn", "Mistake"). Lists are separated by thin lines, not boxes. Designed for computer screens only.
+- **Type:** a serif for reading, and a plain sans for buttons, labels and figures. Printed quotes and apostrophes throughout.
+- **Feedback:** a colored word and a sentence, never a badge.
+- **Avoid:** felt textures, gold, neon, slot-machine effects, confetti, badges, streaks, pop-ups, and rows of boxed cards.
 
 ## Technical approach
 

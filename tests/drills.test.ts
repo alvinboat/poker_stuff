@@ -80,7 +80,7 @@ describe("saved progress", () => {
     p.rated.push({ level: 3, loss: 0.4, at: 1 });
     expect(parseProgress(JSON.stringify(p))).toEqual(p);
     for (const bad of ["", "[]", "{}", '{"version":1}', '{"version":1,"lessons":{"a":1},"skills":{},"rated":[],"games":[]}']) {
-      expect(() => parseProgress(bad)).toThrow(/isn't Fifth Street/);
+      expect(() => parseProgress(bad)).toThrow(/isn’t Fifth Street/);
     }
   });
 });

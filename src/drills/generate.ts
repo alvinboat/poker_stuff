@@ -21,7 +21,7 @@ function until<T>(make: () => T | null): T {
     const x = make();
     if (x !== null) return x;
   }
-  throw new Error("Couldn't deal a suitable hand");
+  throw new Error("Couldn’t deal a suitable hand");
 }
 
 /** Builds ordered number choices around the right one. */
@@ -101,9 +101,9 @@ function startingHands(rng: Rng): Question {
     const reason =
       answer === "raise" && isSpeculative(hand) && HAND_PERCENTILE[hand] > 0.07
         ? kind === "raised" ? "Re-raising now and then with a hand like this wins the pot at once, and it can still make something big when called."
-          : "It isn't strong yet, but few players are left, so you'll often win the blinds. When you're called, it can make straights, flushes or three of a kind."
-      : answer === "raise" ? "It's near the top of what you should play here, so make the pot bigger while you're likely ahead."
-      : answer === "call" ? (spot.canCheck ? "Checking is free, and the hand isn't strong enough to raise." : "It's good enough to see a flop but would mostly be called by better hands if you raised.")
+          : "It isn’t strong yet, but few players are left, so you’ll often win the blinds. When you’re called, it can make straights, flushes or three of a kind."
+      : answer === "raise" ? "It’s near the top of what you should play here, so make the pot bigger while you’re likely ahead."
+      : answer === "call" ? (spot.canCheck ? "Checking is free, and the hand isn’t strong enough to raise." : "It’s good enough to see a flop but would mostly be called by better hands if you raised.")
       : kind === "open" ? (seat === "BTN" || seat === "SB" || seat === "CO" ? "Few players are left, but this hand rarely makes anything better than a weak pair." : `With ${8 - OPENING_SEATS.indexOf(seat)} players still to act, somebody often holds something better.`)
       : kind === "limped" ? "Even cheaply, it makes too many second-best hands to be worth it." : "Hands that already put money in usually beat this one.";
     return {
@@ -169,7 +169,7 @@ function potOdds(rng: Rng): Question {
     if (Math.abs(chance - need) < 0.035) return null;
     const call = chance > need;
     return {
-      text: "It's the turn and your opponent is all in. You think you only win if you complete your draw. Call or fold?",
+      text: "It’s the turn and your opponent is all in. You think you only win if you complete your draw. Call or fold?",
       hole, board, facts: [["Pot before the bet", usd(pot)], ["Bet to you", usd(bet)]], choices: ["Call", "Fold"], answer: call ? 0 : 1,
       explain: `You have ${outs} outs, about ${pct(chance)}. The price needs ${pct(need)} (${bet} ÷ ${pot + 2 * bet}), so ${call ? "calling makes money" : "calling loses money"} over time.`,
     };
@@ -203,7 +203,7 @@ function trackPot(rng: Rng): Question {
   const near = [pot - raise, pot + raise, Math.round(pot * 0.8), Math.round(pot * 1.25), pot + 15, pot - 12].filter((x) => Math.abs(x - pot) >= 4);
   return {
     text: "How much is in the pot now?", lines, ...numberChoices(rng, pot, near, usd),
-    explain: `The total is $${pot}. Count each round as the bet times the number of players who put it in, then add it to the running total${blindsFold ? ". Don't forget the $3 in folded blinds" : ""}.`,
+    explain: `The total is $${pot}. Count each round as the bet times the number of players who put it in, then add it to the running total${blindsFold ? ". Don’t forget the $3 in folded blinds" : ""}.`,
   };
 }
 
@@ -253,13 +253,13 @@ function betSizing(rng: Rng): Question {
   const facts: [string, string][] = [["Pot", usd(pot)], ["Opponents", "One, who calls too much"]];
   if (river) {
     return {
-      text: "It's the river. Your opponent called your bets on the flop and turn and now checks. What's best?", hole, board, facts, choices, answer: 2,
-      explain: "You're likely ahead and this is the last chance to get paid. A player who calls too much will pay a large bet with weaker pairs, but few hands can call one far bigger than the pot.",
+      text: "It’s the river. Your opponent called your bets on the flop and turn and now checks. What’s best?", hole, board, facts, choices, answer: 2,
+      explain: "You’re likely ahead and this is the last chance to get paid. A player who calls too much will pay a large bet with weaker pairs, but few hands can call one far bigger than the pot.",
     };
   }
   facts[1] = ["Opponents", "One, a solid player"];
   return {
-    text: "You raised before the flop and got one call. They check. What's the best size to bet?", hole, board, facts, choices, answer: wet ? 2 : 1,
+    text: "You raised before the flop and got one call. They check. What’s the best size to bet?", hole, board, facts, choices, answer: wet ? 2 : 1,
     explain: wet
       ? "This board has straight and flush draws. A larger bet makes them pay to draw, and there are plenty of hands that will call it."
       : "This board has almost no draws, so few hands can catch up. A small bet keeps weaker hands in, and a big one would only be called by strong ones.",
@@ -272,7 +272,7 @@ function bluffOrGiveUp(rng: Rng): Question {
     const bet = Math.round((pot * pick(rng, [1 / 3, 1 / 2, 2 / 3, 1])) / 5) * 5;
     const need = bet / (bet + pot);
     return {
-      text: "You bluff with a hand that can't win if called. How often must they fold for it to break even?",
+      text: "You bluff with a hand that can’t win if called. How often must they fold for it to break even?",
       facts: [["Pot", usd(pot)], ["Your bet", usd(bet)]],
       ...numberChoices(rng, need, [0.15, 0.25, 0.33, 0.4, 0.5, 0.6, 0.75].filter((x) => Math.abs(x - need) > 0.05), pct),
       explain: `You risk $${bet} to win $${pot}. ${bet} ÷ (${bet} + ${pot}) = ${pct(need)}.`,
@@ -322,12 +322,12 @@ function bluffOrGiveUp(rng: Rng): Question {
   if (kind === "scare") return {
     ...base, answer: 0,
     text: "You bet the flop and turn, and one careful player called both. The river is an overcard and they check. Your draw missed. Bluff or give up?",
-    explain: "You're against one player who can fold, your earlier bets make a big hand believable, and the river card is one you could easily have. You also can't win by checking. That's a good bluff.",
+    explain: "You’re against one player who can fold, your earlier bets make a big hand believable, and the river card is one you could easily have. You also can’t win by checking. That’s a good bluff.",
   };
   if (kind === "station") return {
     ...base, answer: 1,
-    text: "Your draw missed. Your one opponent has called every bet in every hand you've seen, and has just called you twice. Bluff or give up?",
-    explain: "A bluff only works if they fold, and this player doesn't. Save the money and bet big against them when you have a real hand.",
+    text: "Your draw missed. Your one opponent has called every bet in every hand you’ve seen, and has just called you twice. Bluff or give up?",
+    explain: "A bluff only works if they fold, and this player doesn’t. Save the money and bet big against them when you have a real hand.",
   };
   return {
     ...base, answer: 1,
@@ -339,7 +339,7 @@ function bluffOrGiveUp(rng: Rng): Question {
 const TYPES = ["Calling station", "Nit", "Maniac", "Solid regular"] as const;
 const TYPE_FACTS: { plays: [number, number]; raises: [number, number]; signs: string[]; plan: string }[] = [
   {
-    plays: [45, 62], raises: [2, 7], plan: "Bet your good hands bigger, and don't bluff.",
+    plays: [45, 62], raises: [2, 7], plan: "Bet your good hands bigger, and don’t bluff.",
     signs: ["Called three bets and showed down bottom pair.", "Called a raise from early position with 9♣ 4♣.", "Never raised the river, even with two pair.", "Said \"I just had to see it\" after a losing call.", "Called a pot-sized bet with ace high."],
   },
   {

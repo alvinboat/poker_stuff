@@ -35,7 +35,7 @@ export function annotateHtml(html: string, m: Matcher, seen = new Set<string>())
     return part.replace(m.pattern, (match: string, marked?: string) => {
       const word = marked || match;
       const id = m.ids.get(word.toLowerCase());
-      if (!id) throw new Error(`"${word}" isn't in the glossary`);
+      if (!id) throw new Error(`"${word}" isn’t in the glossary`);
       if (seen.has(id)) return word;
       seen.add(id);
       return `<span class="term" tabindex="0" data-term="${id}">${word}</span>`;

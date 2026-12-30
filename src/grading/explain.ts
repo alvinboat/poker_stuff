@@ -26,6 +26,12 @@ export function actionWords(a: Action, street: number, facingBet: boolean): stri
   return a.type;
 }
 
+/** "folded", "raised to $24" */
+export function did(a: Action, street: number, facingBet: boolean): string {
+  if (a.type === "raise") return facingBet || street === 0 ? `raised to ${usd(a.to)}` : `bet ${usd(a.to)}`;
+  return `${a.type}ed`;
+}
+
 /** "folding", "raising to $24" */
 export function doing(a: Action, street: number, facingBet: boolean): string {
   if (a.type === "raise") return facingBet || street === 0 ? `raising to ${usd(a.to)}` : `betting ${usd(a.to)}`;
@@ -55,9 +61,9 @@ export function explainPreflop(x: {
   let why: string;
   if (played === answer) {
     if (verdict === "good") {
-      why = answer === "fold" ? shallow ? `${h} needs to win a big pot when it hits, and there isn't enough money left behind for the price.` : `${h} isn't strong enough to play ${where} ${facing}.`
+      why = answer === "fold" ? shallow ? `${h} needs to win a big pot when it hits, and there isn’t enough money left behind for the price.` : `${h} isn’t strong enough to play ${where} ${facing}.`
         : answer === "raise" ? `${h} is a raise ${where} ${facing}.`
-        : free ? "Checking is free, so there's no reason to fold, and this hand isn't strong enough to raise."
+        : free ? "Checking is free, so there’s no reason to fold, and this hand isn’t strong enough to raise."
         : `${h} is good enough to call ${where} ${facing}, but not to raise.`;
     } else {
       why = action.type === "raise" && action.to < x.suggested
@@ -65,13 +71,13 @@ export function explainPreflop(x: {
         : `Raising is right, but this is much bigger than you need. Weaker hands fold and only strong ones call. About ${usd(x.suggested)} is standard here.`;
     }
   } else if (x.borderline) {
-    why = `This one is borderline. The chart says ${answer === "call" && free ? "check" : answer} with ${handWords(hand)} ${where}, but it's close.`;
+    why = `This one is borderline. The chart says ${answer === "call" && free ? "check" : answer} with ${handWords(hand)} ${where}, but it’s close.`;
   } else if (free && played === "fold") {
     why = "Checking is free here, so folding gives up a chance to win for nothing.";
   } else if (answer === "fold") {
     why = shallow && spot.kind === "raised"
-      ? `${h} rarely wins without improving. It needs to win a big pot when it does, and there isn't enough money left behind for this price.`
-      : `${h} is too weak to play ${where} ${facing}. ${spot.kind === "open" && played === "call" ? "Just calling is no safer: it can't win the blinds, and it invites everyone in."
+      ? `${h} rarely wins without improving. It needs to win a big pot when it does, and there isn’t enough money left behind for this price.`
+      : `${h} is too weak to play ${where} ${facing}. ${spot.kind === "open" && played === "call" ? "Just calling is no safer: it can’t win the blinds, and it invites everyone in."
         : spot.kind === "open" || spot.kind === "limped" ? "It will often be beaten by a better version of the same hand." : "Whoever raised usually has something better."}`;
   } else if (answer === "raise") {
     why = played === "fold" ? `${h} is too strong to fold ${where} ${facing}. Raise it.`
@@ -85,8 +91,8 @@ export function explainPreflop(x: {
 
 export function explainAllIn({ equity, required, near }: { equity: number; required: number; near: boolean }): { why: string; lesson: Lesson } {
   const lesson: Lesson = { chapter: "pot-odds", drill: "pot-odds" };
-  const facts = `No more betting is possible after a call, so only the price matters. You win about ${pct(equity)} of the time against the hands they're likely to hold, and the price needs ${pct(required)}`;
-  return { lesson, why: near ? `${facts}. That's too close to call either choice wrong.` : equity > required ? `${facts}, so calling makes money.` : `${facts}, so folding saves money.` };
+  const facts = `No more betting is possible after a call, so only the price matters. You win about ${pct(equity)} of the time against the hands they’re likely to hold, and the price needs ${pct(required)}`;
+  return { lesson, why: near ? `${facts}. That’s too close to call either choice wrong.` : equity > required ? `${facts}, so calling makes money.` : `${facts}, so folding saves money.` };
 }
 
 /** The day of the course that teaches this kind of decision. */
@@ -119,7 +125,7 @@ export function explainPostflop(x: {
   const at = (act: Action) => a.options.findIndex((o) => o.action.type === act.type && (act.type !== "raise" || (o.action as { to: number }).to === act.to));
   const foldFor = (act: Action) => a.foldChance[at(act)] ?? 0;
   const calledFor = (act: Action) => a.calledEquity[at(act)] ?? 0;
-  const win = `You win about ${pct(a.equity)} of the time against the hands they're likely to hold`;
+  const win = `You win about ${pct(a.equity)} of the time against the hands they’re likely to hold`;
   const needs = `the price needs ${pct(a.required)}`;
   const enough = a.equity >= a.required;
   const better = cap(doing(best, s.street, facing));
@@ -147,16 +153,16 @@ export function explainPostflop(x: {
     switch (action.type) {
       case "fold":
         if (!enough) return `${win}, and ${needs}, so folding saves money.`;
-        return a.final ? `${win}, and ${needs}. That's almost exactly break-even.`
-          : `${win}, and ${needs}. That looks like enough, but more bets are coming and you won't always reach the showdown.`;
+        return a.final ? `${win}, and ${needs}. That’s almost exactly break-even.`
+          : `${win}, and ${needs}. That looks like enough, but more bets are coming and you won’t always reach the showdown.`;
       case "call":
         if (enough) return `${win}, and ${needs}, so calling makes money.`;
-        return a.final ? `${win}, and ${needs}. That's almost exactly break-even.`
+        return a.final ? `${win}, and ${needs}. That’s almost exactly break-even.`
           : `${win}, a little less than the ${pct(a.required)} the price needs. What you can win later, when you improve, about makes up the difference.`;
       case "check":
-        return strong ? `${win}. Checking keeps weaker hands in, and a bet wouldn't gain much more.`
+        return strong ? `${win}. Checking keeps weaker hands in, and a bet wouldn’t gain much more.`
           : a.made > 0.6 ? `${win}. Your hand has some value, so a cheap showdown is a good result.`
-          : `${win}. A bet wouldn't make enough better hands fold, so checking is right.`;
+          : `${win}. A bet wouldn’t make enough better hands fold, so checking is right.`;
       case "raise": {
         const called = calledFor(action);
         if (called > (alone ? 0.5 : 0.4)) return `Even when called, you win about ${pct(called)} of the time, so ${facing ? "raising" : "betting"} gets paid by weaker hands.`;
@@ -171,7 +177,7 @@ export function explainPostflop(x: {
       const bigger = (best as { to: number }).to > (action as { to: number }).to;
       return { lesson: { chapter: "bet-sizing", drill: "bet-sizing" }, why: `The size is fine. ${better} might earn a little more, because ${bigger ? "weaker hands here will often pay it" : "it risks less and keeps more weaker hands in"}.` };
     }
-    if (!sameType && debatable) return { lesson, why: `${cap(doing(action, s.street, facing))} is a sound choice. ${better} may earn a little more, but it's too close to be sure.` };
+    if (!sameType && debatable) return { lesson, why: `${cap(doing(action, s.street, facing))} is a sound choice. ${better} may earn a little more, but it’s too close to be sure.` };
     if (!sameType) return { lesson, why: `Close decision, with ${doing(best, s.street, facing)} perhaps slightly better. ${win}${facing ? `, and ${needs}` : ""}.` };
     return { lesson, why: `Close decision: more than one play is worth nearly the same here. ${reason()}` };
   }
@@ -179,9 +185,9 @@ export function explainPostflop(x: {
   let why: string;
   if (action.type === "fold") {
     why = enough ? `${win}, but ${needs.replace("needs", "only needs")}. Folding gives up money. ${better} is better.`
-      : `${win}, and ${needs}. That's a little short, but you can win more later when you improve. ${better} is better.`;
+      : `${win}, and ${needs}. That’s a little short, but you can win more later when you improve. ${better} is better.`;
   } else if (action.type === "call" && best.type === "fold") {
-    why = enough ? `${win}, and ${needs}. That looks like enough, but you'd often have to give up when they bet again. Over time this call loses money.`
+    why = enough ? `${win}, and ${needs}. That looks like enough, but you’d often have to give up when they bet again. Over time this call loses money.`
       : `${win}, but ${needs}. Over time this call loses money.`;
   } else if (action.type === "call") {
     why = strong ? `${win}, which is strong enough to raise. Calling misses the chance to win more. ${better} is better.`
@@ -199,7 +205,7 @@ export function explainPostflop(x: {
   } else {
     why = strong
       ? `${win}, but only about ${pct(calledFor(action))} when they call this ${facing ? "raise" : "bet"}, because mostly better hands stay in. ${better} does better.`
-      : `${wontFold(foldFor(action))}, and you're usually behind when called. ${better} does better.`;
+      : `${wontFold(foldFor(action))}, and you’re usually behind when called. ${better} does better.`;
     if (!strong) lesson = { chapter: "bluffing", drill: "bluff-or-give-up" };
   }
   return { why, lesson };

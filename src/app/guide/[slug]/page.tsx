@@ -34,7 +34,7 @@ export default async function Page({ params }: Props) {
   const practice = recipeFor(slug);
   return (
     <article className="page lesson">
-      <p className="muted"><Link href="/guide">Guide</Link>, week {week + 1}, day {index + 1}. About {chapter.minutes} minutes.</p>
+      <p className="margin"><Link href="/guide">Week {week + 1}, day {index + 1}</Link><br />About {chapter.minutes} minutes</p>
       <h1>{chapter.title}</h1>
       <p className="lead">{lesson.intro}</p>
       {index > 0 && <WarmUp slug={slug} />}
@@ -49,7 +49,7 @@ export default async function Page({ params }: Props) {
               <div className="prose" dangerouslySetInnerHTML={{ __html: annotateHtml(b.html, matcher, new Set(seen)) }} />
             </details>
           );
-          case "hand": return <section key={i} className="try" aria-label="Your turn"><QuestionCard q={b.question} /></section>;
+          case "hand": return <section key={i} className="try" aria-label="Your turn"><p className="margin" aria-hidden="true">Your turn</p><QuestionCard q={b.question} /></section>;
         }
       })}
       {lesson.remember.length > 0 && (

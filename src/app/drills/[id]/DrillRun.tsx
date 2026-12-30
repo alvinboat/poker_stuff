@@ -31,7 +31,8 @@ export function DrillRun({ id }: { id: string }) {
 
   return (
     <div className="page drill">
-      <h1><Link href="/drills" className="crumb">Drills</Link> {daily ? "Daily mix" : drillTitle(id)}</h1>
+      <p className="margin"><Link href="/drills">Drills</Link></p>
+      <h1>{daily ? "Daily mix" : drillTitle(id)}</h1>
       {set?.length === 0 && <p>Your mix is empty until you finish a day of the guide. <Link href="/guide">Open the guide</Link> or <Link href="/drills">pick a drill</Link>.</p>}
       {set && set.length > 0 && (
         <QuestionSet

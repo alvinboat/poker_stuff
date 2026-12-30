@@ -1,5 +1,5 @@
 "use client";
-import { CardRow } from "./Card";
+import { CardRow, highFirst } from "./Card";
 import type { SavedHand } from "@/game/protocol";
 import { READS, seenOf, type ReadId } from "@/game/seen";
 
@@ -12,7 +12,7 @@ export function PlayerNotes({ name, hands, read, onRead, onClose }: {
   const s = seenOf(hands, name);
   const after = [...count(s.bets, "bet or raise", "bets or raises"), ...count(s.calls, "call"), ...count(s.checks, "check"), ...count(s.folds, "fold")];
   return (
-    <section className="feedback seen" aria-label={`What you've seen of ${name}`}>
+    <section className="feedback seen" aria-label={`What you’ve seen of ${name}`}>
       <h2>{name}</h2>
       {s.hands === 0 ? <p>You haven&rsquo;t finished a hand with {name} yet.</p> : (
         <>
@@ -25,7 +25,7 @@ export function PlayerNotes({ name, hands, read, onRead, onClose }: {
           {s.shown.length > 0 && (
             <ul className="shown">
               {s.shown.slice(0, 4).map((x) => (
-                <li key={x.hand}><CardRow cards={x.cards} size="xs" /><span>{x.story}.</span></li>
+                <li key={x.hand}><CardRow cards={highFirst(x.cards)} size="xs" /><span>{x.story}.</span></li>
               ))}
             </ul>
           )}

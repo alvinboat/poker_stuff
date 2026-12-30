@@ -48,7 +48,7 @@ function run(spots: Spot[], levels: number[]) {
     })));
 }
 
-describe("the grader against a coach's answers", () => {
+describe("the grader against a coach’s answers", () => {
   it("agrees on at least 9 in 10 plays after the flop", () => {
     const all = run(POSTFLOP, [1, 3, 5]);
     const wrong = all.filter((x) => !x.agrees);

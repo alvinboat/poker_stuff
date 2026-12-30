@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { CardRow } from "@/components/Card";
 import { RatingChart } from "@/components/RatingChart";
-import { CHAPTERS, dayOf } from "@/content/titles";
-import { dueDrills, openDrills } from "@/drills/mix";
+import { CHAPTERS, dayOf, PARTS } from "@/content/titles";
+import { dueDrills, MIX_SIZE, openDrills } from "@/drills/mix";
+import { parseCards } from "@/engine/cards";
 import { MIN_HANDS, READY_HANDS, ratingOf, readiness } from "@/grading/rating";
 import { emptyProgress, parseProgress } from "@/storage/progress";
 import { updateProgress, useProgress } from "@/storage/useProgress";
@@ -17,23 +19,24 @@ export function HomeView() {
 
   const started = p.welcomed || p.games.length > 0 || Object.keys(p.skills).length > 0 || Object.keys(p.lessons).length > 0;
   if (!started) {
+    const welcome = () => updateProgress((x) => ({ ...x, welcomed: true }));
     return (
       <div className="page welcome">
-        <h1>Learn poker well enough to beat a casino table.</h1>
+        <h1>Texas Hold’em, from the first deal to a casino table</h1>
         <p className="lead">
-          Fifth Street teaches one game, No-Limit Texas Hold'em, from the very first deal. It's a 30-day course at 40 to 60 minutes a day,
-          followed by as many practice games as you like.
+          A 30-day course for complete beginners. Each day is one lesson, a practice table that deals you hands about it, and a short check.
+          Plan on 40 to 60 minutes a day.
         </p>
-        <ol className="how">
-          <li><h2>Learn one idea a day</h2><p>A lesson you take part in, with full hands explained street by street.</p></li>
-          <li><h2>Practice it at the table</h2><p>Every day has its own practice table, which deals you hands about that day's idea and tells you how you did.</p></li>
-          <li><h2>Play full games</h2><p>Sit with eight computer players, from beginners to tough regulars. Afterwards, see which of your decisions were good.</p></li>
-        </ol>
-        <p>Everything is open from the start. If you're new, go in order.</p>
+        <Streets />
         <div className="row">
-          <Link className="button primary" href="/guide/how-a-hand-works" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Start day 1</Link>
-          <button type="button" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Look around first</button>
+          <Link className="button primary" href="/guide/how-a-hand-works" onClick={welcome}>Start day 1</Link>
+          <button type="button" className="link" onClick={welcome}>Look around first</button>
         </div>
+        <ol className="list contents">
+          {PARTS.map((week, i) => (
+            <li key={week.title}><p className="margin">Week {i + 1}</p><strong>{week.title}</strong><span>{week.goal}</span></li>
+          ))}
+        </ol>
         <ProgressFile message={message} setMessage={setMessage} />
       </div>
     );
@@ -41,43 +44,51 @@ export function HomeView() {
 
   const next = CHAPTERS.find((c) => !p.lessons[c.slug]?.done);
   const finished = CHAPTERS.filter((c) => p.lessons[c.slug]?.done).length;
+  const mix = openDrills(p).length > 0;
   const due = dueDrills(p, now).length;
   const rating = ratingOf(p.rated);
   const ready = readiness(p.rated);
 
   return (
     <div className="page home">
-      <section className="next-lesson">
-        <p className="muted">{next ? `Day ${dayOf(next.slug)} of ${CHAPTERS.length}, about ${next.minutes} minutes` : "Course finished"}</p>
-        <h1>{next ? next.title : "You've finished all thirty days."}</h1>
-        {next && <p className="next-about">{next.about}.</p>}
-        {next && (
+      {next ? (
+        <>
+          <p className="margin">Day {dayOf(next.slug)} of {CHAPTERS.length}<br />About {next.minutes} minutes</p>
+          <h1>{next.title}</h1>
+          <p className="lead">{next.about}.</p>
           <ol className="steps">
             {dayOf(next.slug) > 1 && <li><Link href={`/guide/${next.slug}`}>Warm up</Link></li>}
             <li><Link href={`/guide/${next.slug}`}>Lesson</Link></li>
             <li className={p.practice[next.slug]?.best != null ? "done" : ""}><Link href={`/practice/${next.slug}`}>{next.slug.endsWith("-game") || next.slug === "your-first-session" ? "Course game" : "Practice table"}</Link></li>
             <li><Link href={`/guide/${next.slug}#check`}>Quick check</Link></li>
           </ol>
-        )}
-        <div className="row">
-          {next ? <Link className="button primary" href={`/guide/${next.slug}`}>Open day {dayOf(next.slug)}</Link> : <Link className="button primary" href="/play">Play a mock game</Link>}
-          <span className="muted">{finished} of {CHAPTERS.length} days done</span>
-        </div>
-      </section>
-      <div className="two">
-        <section>
-          <h2>Extra practice</h2>
-          {openDrills(p).length === 0
-            ? <p>After day 2, a short daily mix of questions starts here. You can open any drill now.</p>
-            : <p>{due > 0 ? `Your daily mix has ${due === 1 ? "one skill" : `${due} skills`} you haven't practiced for a while.` : "You're up to date. A short set still helps."}</p>}
-          <Link className="button" href={openDrills(p).length ? "/drills/daily" : "/drills"}>{openDrills(p).length ? "Start the daily mix" : "See the drills"}</Link>
-        </section>
-        <section>
-          <h2>Mock game</h2>
-          <p>{p.games.length ? `You've played ${p.games.length === 1 ? "one game" : `${p.games.length} games`} lately. Reviews are on the same page.` : "Eight opponents, five levels of difficulty."}</p>
-          <Link className="button" href="/play">Choose a table</Link>
-        </section>
-      </div>
+          <div className="row">
+            <Link className="button primary" href={`/guide/${next.slug}`}>Open day {dayOf(next.slug)}</Link>
+            {finished > 0 && <span className="muted">{finished} of {CHAPTERS.length} days done</span>}
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="margin">Course finished</p>
+          <h1>All thirty days done</h1>
+          <p className="lead">Keep your game sharp with full tables and the daily mix.</p>
+          <Link className="button primary" href="/play">Play a mock game</Link>
+        </>
+      )}
+      <ul className="list rows">
+        <li>
+          <Link href={mix ? "/drills/daily" : "/drills"}>
+            <strong>{mix ? "Daily mix" : "Drills"}</strong>
+            <span>{!mix ? "Ten quick questions on one skill. After day 2, a daily mix starts here." : due > 0 ? `${MIX_SIZE} questions. ${due === 1 ? "One skill is" : `${due} skills are`} due for practice.` : `${MIX_SIZE} questions. Nothing is due, but a short set still helps.`}</span>
+          </Link>
+        </li>
+        <li>
+          <Link href="/play">
+            <strong>Mock game</strong>
+            <span>Eight opponents and five levels of difficulty.</span>
+          </Link>
+        </li>
+      </ul>
       <section>
         <h2>Your skill rating</h2>
         {rating === null
@@ -91,6 +102,19 @@ export function HomeView() {
       </section>
       <ProgressFile message={message} setMessage={setMessage} />
     </div>
+  );
+}
+
+/** One hand laid out, which also explains the name on the cover. */
+function Streets() {
+  return (
+    <figure className="streets">
+      <div><CardRow cards={parseCards("8c7c")} size="lg" /><small>Your cards</small></div>
+      <div><CardRow cards={parseCards("9h6cKs")} size="lg" /><small>Flop</small></div>
+      <div><CardRow cards={parseCards("2d")} size="lg" /><small>Turn</small></div>
+      <div><CardRow cards={parseCards("Td")} size="lg" /><small>River</small></div>
+      <figcaption>The last card, the river, is also called fifth street. This one gives you a straight: 6, 7, 8, 9, 10.</figcaption>
+    </figure>
   );
 }
 
@@ -115,7 +139,7 @@ function ProgressFile({ message, setMessage }: { message: string; setMessage: (m
       updateProgress(() => ({ ...emptyProgress(), ...next, welcomed: true }));
       setMessage("Progress restored.");
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "That file couldn't be read.");
+      setMessage(e instanceof Error ? e.message : "That file couldn’t be read.");
     }
   };
   return (

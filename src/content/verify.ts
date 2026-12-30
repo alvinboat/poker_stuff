@@ -85,16 +85,16 @@ export function verifyQuestion(q: Question): string | null {
     case "play": {
       const [level, seat, ...line] = args;
       const move = moveFrom(said);
-      if (!move) return wrong("that isn't a move that can be graded");
+      if (!move) return wrong("that isn’t a move that can be graded");
       const setup = stageHand({ you: seat as Position, hole: q.hole!.map(code).join(""), board: (q.board ?? []).map(code).join("") });
       try {
         const d = gradeAt(setup, parseLine(line.join(" ")), move, Number(level) as LevelId);
         return d.verdict === "good" || d.verdict === "close" ? null : wrong(`the grader calls it a ${d.verdict}: ${d.why}`);
       } catch (e) {
-        return wrong(`it can't be played: ${(e as Error).message}`);
+        return wrong(`it can’t be played: ${(e as Error).message}`);
       }
     }
-    default: return wrong(`"${kind}" isn't a known check`);
+    default: return wrong(`"${kind}" isn’t a known check`);
   }
 }
 const code = (c: Card) => "23456789TJQKA"[c >> 2] + "cdhs"[c & 3];
@@ -118,7 +118,7 @@ export function verifyLesson(l: LessonText): string[] {
     worked.steps.forEach((s, i) => {
       // "The pot is $57" has to match the table on screen.
       for (const m of s.text.matchAll(/[Tt]he pot is \$(\d+)/g)) {
-        if (Number(m[1]) !== s.view.pot) problems.push(`"${worked.title}" step ${i + 1} says the pot is $${m[1]}, but it's $${s.view.pot}`);
+        if (Number(m[1]) !== s.view.pot) problems.push(`"${worked.title}" step ${i + 1} says the pot is $${m[1]}, but it’s $${s.view.pot}`);
       }
     });
     const won = worked.steps[worked.steps.length - 1];

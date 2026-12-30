@@ -90,7 +90,7 @@ function plays(h: Record<string, unknown>): boolean {
 
 /** Checks that data really is saved progress before trusting it. */
 export function parseProgress(text: string): Progress {
-  const fail = () => new Error("This file isn't Fifth Street progress.");
+  const fail = () => new Error("This file isn’t Fifth Street progress.");
   let raw: unknown;
   try {
     raw = JSON.parse(text);
@@ -125,7 +125,7 @@ export const browserStore: ProgressStore = {
       text = localStorage.getItem(KEY);
       return { progress: text ? parseProgress(text) : emptyProgress(), unreadable: false };
     } catch (e) {
-      console.error("Couldn't read saved progress", e);
+      console.error("Couldn’t read saved progress", e);
       try {
         // Keep unreadable data aside rather than overwriting it.
         if (text) localStorage.setItem(`${KEY}-unreadable`, text);

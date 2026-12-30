@@ -27,7 +27,7 @@ export function GET() {
 }
 
 export async function POST(request: Request) {
-  if (!hasKey()) return new Response("The coach isn't set up.", { status: 404 });
+  if (!hasKey()) return new Response("The coach isn’t set up.", { status: 404 });
   // Only this app's own pages may spend the key.
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return new Response("Not allowed.", { status: 403 });
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     raw = null;
   }
   const body = parseCoachRequest(raw);
-  if (!body) return new Response("The coach couldn't read that request.", { status: 400 });
+  if (!body) return new Response("The coach couldn’t read that request.", { status: 400 });
 
   const client = new Anthropic();
   try {
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
               return;
             }
             if (event.type === "message_delta" && event.delta.stop_reason === "refusal") {
-              controller.enqueue(encoder.encode("I can't help with that one. Try asking about the hand another way."));
+              controller.enqueue(encoder.encode("I can’t help with that one. Try asking about the hand another way."));
               return;
             }
           }
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
   } catch (e) {
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) return new Response("The API key was rejected. Check ANTHROPIC_API_KEY in .env.local.", { status: 502 });
     if (e instanceof Anthropic.RateLimitError) return new Response("The coach is busy. Try again in a minute.", { status: 503 });
-    if (e instanceof Anthropic.APIConnectionError) return new Response("The coach can't be reached. Check your internet connection.", { status: 502 });
+    if (e instanceof Anthropic.APIConnectionError) return new Response("The coach can’t be reached. Check your internet connection.", { status: 502 });
     console.error("Coach request failed", e);
     return new Response("The coach had a problem answering. Try again.", { status: 502 });
   }

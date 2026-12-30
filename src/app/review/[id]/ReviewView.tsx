@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReviewFacts } from "@/coach/prompt";
-import { CardRow } from "@/components/Card";
+import { CardRow, highFirst } from "@/components/Card";
 import { Coach, useCoach } from "@/components/Coach";
 import { FULL_HELP, PokerTable } from "@/components/PokerTable";
 import { DecisionNote, VerdictTag } from "@/components/Verdict";
@@ -63,7 +63,7 @@ export function ReviewView({ id }: { id: string }) {
           out.push(withRules(h.record, gradeHand(h.record, HERO, typical)));
         } catch (e) {
           // One hand that can't be graded shouldn't hide the rest.
-          console.error("Couldn't grade a hand", e);
+          console.error("Couldn’t grade a hand", e);
           out.push([]);
         }
         await new Promise((r) => setTimeout(r));
@@ -90,14 +90,17 @@ export function ReviewView({ id }: { id: string }) {
   const rating = ratingOf(counted);
   return (
     <div className="page review">
-      <p className="muted"><Link href="/play">Play</Link></p>
+      <p className="margin"><Link href="/play">Mock game</Link></p>
       <h1>Game review</h1>
       <p className="lead">{game.hands.length} {game.hands.length === 1 ? "hand" : "hands"} at level {game.level}, {levelById(game.level).name.toLowerCase()}. You finished {game.net === 0 ? "even" : `${game.net > 0 ? "up" : "down"} $${Math.abs(game.net)}`}.</p>
       {!ready ? <p role="status">Going over your hands: {graded.length} of {game.hands.length}.</p> : (
         <>
-          <dl className="tally">
-            {VERDICTS.map((v) => <div key={v}><dt><VerdictTag verdict={v} /></dt><dd>{all.filter(({ d }) => d.verdict === v).length}</dd></div>)}
-          </dl>
+          <p className="tally">
+            {all.length} {all.length === 1 ? "decision" : "decisions"}:{" "}
+            {VERDICTS.map((v) => ({ v, n: all.filter(({ d }) => d.verdict === v).length })).filter(({ n }) => n > 0).map(({ v, n }, i) => (
+              <span key={v}>{i > 0 && ", "}<span className={`verdict ${v.replace(" ", "-")}`}>{n} {v}{n > 1 && v.endsWith("mistake") ? "s" : ""}</span></span>
+            ))}.
+          </p>
           <p>{rating !== null
             ? <>You played this game at a rating of about <strong>{rating.toLocaleString("en-US")}</strong>.</>
             : `A single game needs ${MIN_HANDS} rated hands for its own rating. These still count toward your overall one.`}</p>
@@ -118,13 +121,13 @@ export function ReviewView({ id }: { id: string }) {
           {game.players && <Players game={game} />}
           <section>
             <h2>All hands</h2>
-            <ol className="hand-list">
+            <ol className="list hand-list">
               {game.hands.map((h, i) => {
                 const w = worst(graded[i]);
                 return (
                   <li key={i}><button type="button" onClick={() => show({ hand: i, step: 0 })}>
                     <span className="muted">{i + 1}</span>
-                    <CardRow cards={h.record.setup.holes[HERO]} size="xs" />
+                    <CardRow cards={highFirst(h.record.setup.holes[HERO])} size="xs" />
                     <span>{money(h.net)}</span>
                     <span>{w ? <VerdictTag verdict={w} /> : <span className="muted">No decision</span>}</span>
                     <span className="muted">{h.hinted ? "Hint used, not rated" : ""}</span>
@@ -147,9 +150,9 @@ function Players({ game }: { game: SavedGame }) {
   return (
     <section>
       <h2>Who you played against</h2>
-      <p>{guessed.length ? `You read ${right} of ${guessed.length} right.` : "During a game, click a player's name to see what they've shown you and to note what kind of player you think they are."}</p>
+      <p>{guessed.length ? `You read ${right} of ${guessed.length} right.` : "During a game, click a player’s name to see what they’ve shown you and to note what kind of player you think they are."}</p>
       <table className="players">
-        <thead><tr><th>Player</th><th>Played</th><th>Raised</th>{guessed.length > 0 && <th>Your read</th>}<th>Really</th></tr></thead>
+        <thead><tr><th>Player</th><th>Played</th><th>Raised</th>{guessed.length > 0 && <th>Your read</th>}<th>Type</th></tr></thead>
         <tbody>
           {rows.map(({ name, style, seen, read }) => (
             <tr key={name}>
@@ -217,16 +220,16 @@ function Replay({ hand, number, total, decisions, startAt, onClose, onGo }: {
       <div className="play-bar">
         <button type="button" className="link" onClick={onClose}>Back to the review</button>
         <span>Hand {number} of {total}</span>
-        <label><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show everyone's cards</label>
+        <label><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show everyone’s cards</label>
         <button type="button" className="link" disabled={number === 1} onClick={() => onGo(number - 1)}>Previous hand</button>
         <button type="button" className="link" disabled={number === total} onClick={() => onGo(number + 1)}>Next hand</button>
       </div>
       <PokerTable view={view} help={FULL_HELP} handKey={number} />
+      <p className="news centered" role="status">{view.log.at(-1)}</p>
       <div className="controls row">
         <button type="button" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>Back</button>
         <button type="button" className="primary" onClick={() => setStep(Math.min(last, step + 1))} disabled={step === last}>Next</button>
         {decisions.length > 0 && <button type="button" onClick={() => setStep(momentOf((decisions.find((x) => momentOf(x.step) > step) ?? decisions[0]).step))}>Go to your next decision</button>}
-        <span className="muted" role="status">{view.log.at(-1)}</span>
       </div>
       {d && <section className="feedback"><DecisionNote d={d} />{d.numbers && <Numbers d={d} />}</section>}
       {coach && <section className="feedback"><h2>Ask the coach</h2><Coach mode="review" getFacts={facts} placeholder="Why was this wrong? What if I had position?" /></section>}

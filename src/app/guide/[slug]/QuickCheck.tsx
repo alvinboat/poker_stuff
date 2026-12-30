@@ -54,7 +54,7 @@ export function QuickCheck({ chapter, questions, next }: { chapter: Chapter; que
               <p className="score"><strong>{right} of {set.length}</strong></p>
               {right / set.length < PASS
                 ? <p>A little more work would help here. {chapter.drills.length ? <>Try the <Link href={`/drills/${chapter.drills[0]}`}>{drillTitle(chapter.drills[0])}</Link> drill, or take the check again.</> : "Read the lesson once more, then take the check again."} What you missed will come back in your warm-ups.</p>
-                : <p>That's a solid result.{right < set.length && " What you missed will come back in your warm-ups."}</p>}
+                : <p>That’s a solid result.{right < set.length && " What you missed will come back in your warm-ups."}</p>}
               <div className="row">
                 {right / set.length < PASS && <button type="button" className="primary" onClick={() => window.scrollTo({ top: 0 })}>Read the lesson again</button>}
                 <button type="button" onClick={start}>Take the check again</button>

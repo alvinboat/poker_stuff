@@ -45,14 +45,15 @@ export function judge(recipe: SpotRecipe, spot: Spot, action: Action, key: boole
     // Where the lesson allows two plays, the slightly worse one still passes. A poor size doesn't.
     const good = plays.includes(action.type) && (fine || (decision.verdict === "mistake" && action.type !== decision.best.type && plays.includes(decision.best.type)));
     if ((good && fine) || !plays.includes(decision.best.type)) return { decision, good, note: because };
-    const better = doing(decision.best, s.street, legalActions(s).callAmount > 0);
-    return { decision, good, note: `${because} Better: ${better}.` };
+    const { best } = decision;
+    const add = best.type === "raise" ? ` About $${best.to} is right.` : new RegExp(best.type, "i").test(because) ? "" : ` Here, that means ${doing(best, s.street, legalActions(s).callAmount > 0)}.`;
+    return { decision, good, note: because + add };
   }
   if (fine && key && action.type !== spot.best.kind && spot.best.gap >= 0.05 && decision.best.type === spot.best.kind) {
     // A normal game would let this go. Here the point is to find the better play.
     const best = gradeDecision(s, decision.best, spot.read, step);
     const named = doing(decision.best, s.street, legalActions(s).callAmount > 0);
-    return { decision, good: false, note: `This isn't a big mistake, but ${named} is better here. ${best.why.replace(/^Close decision[^.]*\. /, "")}` };
+    return { decision, good: false, note: `This isn’t a big mistake, but ${named} is better here. ${best.why.replace(/^Close decision[^.]*\. /, "")}` };
   }
   return { decision, good: fine, note: decision.why };
 }
@@ -113,7 +114,7 @@ export class PracticeRun {
 
   act(action: Action): Step {
     const spot = this.spot;
-    if (!spot || spot.hand.toAct !== HERO) throw new Error("It isn't your turn");
+    if (!spot || spot.hand.toAct !== HERO) throw new Error("It isn’t your turn");
     const counts = this.decided++ === 0;
     const feedback = { ...judge(this.recipe as SpotRecipe, spot, action, counts), counts };
     return { ...this.move(action), feedback };

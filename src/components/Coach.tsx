@@ -73,7 +73,7 @@ export function Coach({ mode, getFacts, onAnswer, opener, placeholder }: {
       if (control.signal.aborted) return;
       setTurns(turns);
       setDraft(text);
-      setError(e instanceof TypeError ? "The coach can't be reached. Check that the app is still running." : e instanceof Error ? e.message : TROUBLE);
+      setError(e instanceof TypeError ? "The coach can’t be reached. Check that the app is still running." : e instanceof Error ? e.message : TROUBLE);
     } finally {
       if (!control.signal.aborted) setBusy(false);
     }

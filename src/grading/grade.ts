@@ -167,7 +167,7 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   const a = analyse(s, read, samples, rng, { raises });
   const same = (x: Action, y: Action) => x.type === y.type && (x.type !== "raise" || x.to === (y as { to: number }).to);
   const chosen = a.options.find((o) => same(o.action, action));
-  if (!chosen) throw new Error(`"${action.type}" isn't possible here`);
+  if (!chosen) throw new Error(`"${action.type}" isn’t possible here`);
   const top = a.options.reduce((x, y) => (y.ev > x.ev ? y : x));
   const scale = a.pot + a.toCall;
   // Sizes this close can't be told apart, so name the one nearest the two thirds of the pot that the course teaches.

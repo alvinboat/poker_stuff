@@ -9,6 +9,9 @@ const SUIT_PATHS = [
 ];
 const SUIT_WORDS = ["clubs", "diamonds", "hearts", "spades"];
 
+/** The way people hold their cards: the higher one on the left. */
+export const highFirst = <T extends Card | null>(cards: readonly T[]): T[] => [...cards].sort((a, b) => (a === null || b === null ? 0 : rankOf(b) - rankOf(a)));
+
 export type CardSize = "xs" | "sm" | "md" | "lg";
 const WIDTH: Record<CardSize, number> = { xs: 30, sm: 40, md: 54, lg: 68 };
 

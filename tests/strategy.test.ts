@@ -139,7 +139,7 @@ describe("grading against textbook answers", () => {
     expect(bad).toContain(river(check).verdict);
   });
 
-  it("doesn't bluff calling stations", () => {
+  it("doesn’t bluff calling stations", () => {
     const g = heads("7h6h", "KcQd8s4c2d", 1, [check, to(10), call, check, to(20), call, check]);
     expect(g(check).verdict).not.toMatch(/mistake/);
     expect(bad).toContain(g(to(50)).verdict);

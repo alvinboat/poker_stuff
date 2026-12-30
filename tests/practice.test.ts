@@ -57,7 +57,7 @@ describe("practice tables", () => {
 describe("practice hands follow the lesson", () => {
   for (const [slug, r] of Object.entries(RECIPES)) {
     if (r.kind !== "spots" || !r.finds.some((f) => f(seededRng(1)).rule)) continue;
-    it(`${slug}: the lesson's rule and the best play agree`, () => {
+    it(`${slug}: the lesson’s rule and the best play agree`, () => {
       const run = new PracticeRun(slug, 3);
       for (let i = 0; i < 3; i++) {
         const spot = run.prepare() as Spot;
@@ -68,7 +68,7 @@ describe("practice hands follow the lesson", () => {
     }, 30_000);
   }
 
-  it("shows player types with records that match the lesson's numbers", () => {
+  it("shows player types with records that match the lesson’s numbers", () => {
     const rng = seededRng(12);
     for (let i = 0; i < 4; i++) {
       const q = typeQuiz(rng).question;
@@ -83,7 +83,7 @@ describe("practice hands follow the lesson", () => {
 });
 
 describe("rules in game feedback", () => {
-  it("adds the lesson's reason, and only softens a grade when the rule was followed", () => {
+  it("adds the lesson’s reason, and only softens a grade when the rule was followed", () => {
     const g = new Session(2, 41);
     let explained = 0;
     for (let i = 0; i < 25; i++) {
@@ -106,7 +106,7 @@ describe("rules in game feedback", () => {
   }, 30_000);
 });
 
-describe("what you've seen of a player", () => {
+describe("what you’ve seen of a player", () => {
   const hands = playHands(30);
   it("counts only what happened at the table", () => {
     const name = hands[0].names[3];
@@ -133,7 +133,7 @@ describe("saved progress", () => {
     expect(practice).toEqual({});
     expect(parseProgress(JSON.stringify(old)).practice).toEqual({});
   });
-  it("drops labels it doesn't know", () => {
+  it("drops labels it doesn’t know", () => {
     const p = { ...emptyProgress(), games: [{ id: "a", at: 1, level: 1, net: 0, hands: playHands(1), players: { Ada: "station", Ben: "wizard" }, reads: { Ada: "nope" } }] };
     const [g] = parseProgress(JSON.stringify(p)).games;
     expect(g.players).toEqual({ Ada: "station" });
@@ -144,7 +144,7 @@ describe("saved progress", () => {
 describe("warm-up", () => {
   const checks = CHAPTERS.flatMap((c) => readLesson(c.slug).check);
   const at = (slug: string, missed: string[] = []) => warmUp({ ...emptyProgress(), missed }, slug, 0, seededRng(5), checks);
-  it("is empty on day 1, when there's nothing to repeat", () => {
+  it("is empty on day 1, when there’s nothing to repeat", () => {
     expect(at("how-a-hand-works")).toEqual([]);
   });
   it("asks about earlier days only", () => {

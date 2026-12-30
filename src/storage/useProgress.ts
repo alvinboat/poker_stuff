@@ -40,7 +40,7 @@ export function updateProgress(change: (p: Progress) => Progress): void {
     if (saved.games.length < Math.min(next.games.length, browserStore.maxGames)) problem = "trimmed";
     current = saved;
   } catch (e) {
-    console.error("Couldn't save progress", e);
+    console.error("Couldn’t save progress", e);
     problem = "unsaved";
     current = next;
   }
