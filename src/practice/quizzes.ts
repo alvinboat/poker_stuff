@@ -512,7 +512,7 @@ export function typeQuiz(rng: Rng): Quiz {
     if (opened) raises++;
     if (s.done && s.showdown && !s.players[0].folded && biggest) {
       last = s;
-      moments.push(`${["", "Flop", "Turn", "River"][biggest.street]}: ${biggest.word} $${biggest.amount}, then showed ${cardsLabel(s.setup.holes[0])} on ${cardsLabel(s.setup.runout)}`);
+      moments.push(`${["", "Flop", "Turn", "River"][biggest.street]}: ${biggest.word} $${biggest.amount}, then showed ${describeHand([...s.setup.holes[0], ...s.setup.runout])}`);
     }
   }
   if (!looksLike(style, played / hands, raises / hands, chances ? bets / chances : 0)) return typeQuiz(rng);
@@ -524,7 +524,7 @@ export function typeQuiz(rng: Rng): Quiz {
     question: {
       text: `You've watched ${target.name} for ${hands} hands. What kind of player is this?`,
       facts: [["Hands played", `${played} of ${hands}`], ["Raised before the flop", `${raises} of ${hands}`], ["After the flop", chances ? `bet or raised ${pct(bets / chances)} of the time` : "not seen"]],
-      lines: shuffle(rng, moments).slice(0, 3), choices: labels, answer: TYPES.indexOf(style),
+      lines: shuffle(rng, moments).slice(0, 2), choices: labels, answer: TYPES.indexOf(style),
       explain: `${pct(played / hands)} of hands played is ${played / hands > 0.35 ? "a lot" : played / hands < 0.17 ? "very few" : "a sensible number"}, and ${raises > played * 0.5 ? "most of them were raised" : raises ? "few of them were raised" : "none were raised"}. ${target.name} is a ${STYLE_NAMES[style].toLowerCase()}. ${TYPE_ADVICE[style]}`,
     },
   };
