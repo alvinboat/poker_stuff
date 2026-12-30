@@ -1,0 +1,98 @@
+import { gaussian, pick, shuffle, type Rng } from "@/engine/rng";
+import type { Traits } from "@/strategy/preflop";
+import type { Level } from "./levels";
+
+export type Style = "rookie" | "station" | "nit" | "maniac" | "solid" | "loose";
+
+export const STYLE_NAMES: Record<Style, string> = {
+  rookie: "Beginner",
+  station: "Calling station",
+  nit: "Tight, cautious player",
+  maniac: "Maniac",
+  solid: "Solid regular",
+  loose: "Loose, aggressive regular",
+};
+
+const STYLE_TRAITS: Record<Style, Omit<Traits, "skill">> = {
+  rookie: { looseness: 0.68, aggression: 0.16, bluff: 0.12, stickiness: 0.78 },
+  station: { looseness: 0.52, aggression: 0.2, bluff: 0.08, stickiness: 0.88 },
+  nit: { looseness: 0.15, aggression: 0.35, bluff: 0.05, stickiness: 0.25 },
+  maniac: { looseness: 0.58, aggression: 0.88, bluff: 0.65, stickiness: 0.6 },
+  solid: { looseness: 0.22, aggression: 0.6, bluff: 0.28, stickiness: 0.42 },
+  loose: { looseness: 0.29, aggression: 0.72, bluff: 0.42, stickiness: 0.46 },
+};
+
+export interface Opponent {
+  name: string;
+  rating: number;
+  style: Style;
+  traits: Traits;
+  /** How easily losing a big pot upsets this player, 0 to 1. */
+  temper: number;
+  /** Current upset, 0 to 1. Fades as hands go by. */
+  tilt: number;
+}
+
+const NAMES = [
+  "Ada", "Ben", "Carla", "Dev", "Elena", "Frank", "Grace", "Hugo", "Iris", "Jonah", "Kofi", "Lena", "Marco",
+  "Nadia", "Omar", "Priya", "Quinn", "Rosa", "Sam", "Tess", "Umar", "Vera", "Walt", "Ximena", "Yusuf", "Zoe",
+];
+
+export const skillFromRating = (rating: number) => Math.max(0, Math.min(1, (rating - 400) / 1400));
+const unit = (x: number) => Math.max(0.02, Math.min(0.98, x));
+
+export function createOpponent(rng: Rng, level: Level, taken: readonly string[] = []): Opponent {
+  const [low, high] = level.rating;
+  const rating = Math.round(low + rng() * (high - low));
+  const entries = Object.entries(level.styles) as [Style, number][];
+  let roll = rng() * entries.reduce((a, [, w]) => a + w, 0);
+  let style = entries[0][0];
+  for (const [s, w] of entries) {
+    style = s;
+    roll -= w;
+    if (roll <= 0) break;
+  }
+  const base = STYLE_TRAITS[style];
+  const vary = (x: number, spread: number) => unit(x + gaussian(rng) * spread);
+  return {
+    name: pick(rng, NAMES.filter((n) => !taken.includes(n))),
+    rating,
+    style,
+    traits: {
+      skill: skillFromRating(rating),
+      looseness: vary(base.looseness, 0.05),
+      aggression: vary(base.aggression, 0.07),
+      bluff: vary(base.bluff, 0.06),
+      stickiness: vary(base.stickiness, 0.07),
+    },
+    temper: unit(0.35 + gaussian(rng) * 0.25 - skillFromRating(rating) * 0.25),
+    tilt: 0,
+  };
+}
+
+export function createTable(rng: Rng, level: Level, count: number): Opponent[] {
+  const table: Opponent[] = [];
+  while (table.length < count) table.push(createOpponent(rng, level, table.map((o) => o.name)));
+  return shuffle(rng, table);
+}
+
+/** Habits right now: an upset player gets looser, wilder and more careless. */
+export function currentTraits(o: Opponent): Traits {
+  const t = o.traits;
+  const x = o.tilt;
+  if (!x) return t;
+  return {
+    skill: t.skill * (1 - 0.6 * x),
+    looseness: unit(t.looseness + 0.3 * x),
+    aggression: unit(t.aggression + 0.3 * x),
+    bluff: unit(t.bluff + 0.3 * x),
+    stickiness: unit(t.stickiness + 0.25 * x),
+  };
+}
+
+/** Updates a player's mood after a hand. `net` is in big blinds. */
+export function updateMood(o: Opponent, net: number): void {
+  o.tilt *= 0.82;
+  if (net < -35) o.tilt = Math.min(1, o.tilt + o.temper * Math.min(1, -net / 90));
+  if (o.tilt < 0.03) o.tilt = 0;
+}
