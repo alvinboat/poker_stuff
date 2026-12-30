@@ -10,6 +10,24 @@ const another = (term: string) => {
   return (word: string) => !word.toLowerCase().replace(/^the /, "").startsWith(root);
 };
 
+/** How many letters have to change to turn one word into the other. */
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** The term someone probably meant when nothing matches. */
+function closest(terms: Term[], q: string): string | null {
+  const words = terms.flatMap((t) => [t.term, ...t.also]);
+  const best = words.map((w) => ({ w, d: distance(q, w.toLowerCase()) })).reduce((x, y) => (y.d < x.d ? y : x));
+  return best.d <= Math.max(1, Math.floor(q.length / 3)) ? best.w : null;
+}
+
 export function GlossaryView({ terms, topics }: { terms: Term[]; topics: string[] }) {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<string | null>(null);
@@ -17,6 +35,7 @@ export function GlossaryView({ terms, topics }: { terms: Term[]; topics: string[
   const pool = topic ? terms.filter((t) => t.topic === topic) : terms;
   const named = (t: Term) => [t.term, ...t.also].some((w) => w.toLowerCase().includes(q));
   const found = !q ? pool : [...pool.filter(named), ...pool.filter((t) => !named(t) && t.def.toLowerCase().includes(q))];
+  const guess = found.length === 0 && q ? closest(terms, q) : null;
   return (
     <div className="page glossary">
       <h1>Glossary</h1>
@@ -27,7 +46,7 @@ export function GlossaryView({ terms, topics }: { terms: Term[]; topics: string[
           <button key={t ?? "all"} className="plain" aria-pressed={topic === t} onClick={() => setTopic(t)}>{t ?? "All"}</button>
         ))}
       </div>
-      {found.length === 0 && <p>No term matches “{query}”{topic ? ` in ${topic}` : ""}.</p>}
+      {found.length === 0 && <p>No term matches “{query}”{topic ? ` in ${topic}` : ""}.{guess && <> Did you mean <button type="button" className="link" onClick={() => { setTopic(null); setQuery(guess); }}>{guess}</button>?</>}</p>}
       <dl>
         {found.map((t) => (
           <div key={t.id} id={t.id}>

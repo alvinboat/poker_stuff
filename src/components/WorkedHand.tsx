@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { WorkedStep } from "@/content/worked";
 import { FULL_HELP, PokerTable } from "./PokerTable";
 import { Annotated } from "./Terms";
@@ -12,10 +12,20 @@ export function WorkedHand({ title, steps }: { title: string; steps: WorkedStep[
   const step = steps[at];
   const answered = !step.ask || picked[at] !== undefined;
   const last = at === steps.length - 1;
+  const buttons = useRef<HTMLDivElement>(null);
+  const movedAt = useRef(0);
+  // The second half of a double-click would land on the next step's first button.
+  const tooSoon = () => performance.now() - movedAt.current < 300;
   const go = (n: number) => {
+    if (tooSoon()) return;
+    movedAt.current = performance.now();
     setAt(n);
     text.current?.focus({ preventScroll: true });
   };
+  // The explanation pushes the buttons down, so bring them back into view.
+  useEffect(() => {
+    if (picked[at] !== undefined) buttons.current?.scrollIntoView({ block: "nearest" });
+  }, [picked, at]);
   return (
     <section className="worked" aria-label={`Worked hand: ${title}`}>
       <h3>Worked hand: {title}</h3>
@@ -33,7 +43,7 @@ export function WorkedHand({ title, steps }: { title: string; steps: WorkedStep[
                 const right = i === step.ask!.answer;
                 return (
                   <button
-                    key={c} type="button" disabled={done} onClick={() => setPicked((p) => ({ ...p, [at]: i }))}
+                    key={c} type="button" disabled={done} onClick={() => { if (!tooSoon()) setPicked((p) => ({ ...p, [at]: i })); }}
                     className={done ? (right ? "right" : i === mine ? "wrong" : "other") : ""}
                   >
                     {done && right && <span aria-hidden="true">✓ </span>}{done && !right && i === mine && <span aria-hidden="true">✗ </span>}{c}
@@ -44,7 +54,7 @@ export function WorkedHand({ title, steps }: { title: string; steps: WorkedStep[
             <div aria-live="polite">{answered && <p className="explain"><Annotated text={step.ask.why} /></p>}</div>
           </>
         )}
-        <div className="row">
+        <div className="row" ref={buttons}>
           {at > 0 && <button type="button" onClick={() => go(at - 1)}>Back</button>}
           {last
             ? <button type="button" onClick={() => { setPicked({}); go(0); }}>Start this hand again</button>

@@ -11,6 +11,7 @@ import { act, positionOf, startHand, STREET_NAMES, type Action, type HandSetup, 
 import { viewOf, type TableView } from "@/game/protocol";
 import { HERO } from "@/game/session";
 import type { LevelId } from "@/opponents/levels";
+import { arrange } from "./choices";
 import { fillFigures } from "./figures";
 
 export interface RawWorked {
@@ -109,7 +110,7 @@ export function buildWorked(raw: RawWorked, where: string): Worked {
       continue;
     }
     if (s.toAct !== HERO) throw fail(`it isn't your turn at "${step.ask}"`);
-    const choices = step.choices.map((c) => fillFigures(String(c)));
+    const choices = arrange(step.choices.map((c) => fillFigures(String(c))), step.ask);
     const answer = choices.indexOf(fillFigures(String(step.answer)));
     if (answer < 0) throw fail(`the answer "${step.answer}" isn't one of the choices`);
     decisions.push({ setup, before: [...done], action: parseAction(step.you), mistake: step.mistake ?? false });

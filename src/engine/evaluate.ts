@@ -130,3 +130,11 @@ export function describeScore(s: number): string {
   }
 }
 export const describeHand = (cards: readonly Card[]) => describeScore(evaluate(cards));
+
+/** What someone's own cards make, to follow "You have". Says so when it's all on the board. */
+export function describeHolding(hole: readonly Card[], board: readonly Card[]): string {
+  const s = evaluate([...hole, ...board]);
+  const top = kicker(s, 0);
+  if (hole.some((c) => c >> 2 === top) || categoryOf(s) > Category.Pair) return describeScore(s);
+  return categoryOf(s) === Category.Pair ? `only the pair of ${rankPlural(top)} on the board` : `nothing${board.length < 5 ? " yet" : ""}. The ${rankName(top)} is on the board`;
+}

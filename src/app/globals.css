@@ -199,12 +199,16 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .tips { padding-left: 1.2rem; margin: 0 0 1.4rem; }
 .tips li { margin-bottom: 0.35rem; }
 .practice .table { height: clamp(380px, calc(100dvh - 380px), 620px); }
+.practice.quiz .table { height: clamp(350px, calc(100dvh - 450px), 560px); }
 .practice-panel { max-width: 860px; margin: 0.8rem auto 0; min-height: 11rem; }
 .practice-panel > .actions { justify-content: center; }
 .practice-panel .question-text { margin-bottom: 0.7rem; }
-.practice-panel .question-lines { columns: 2; }
+.practice-panel .question-lines { margin-bottom: 0.7rem; }
+.practice-panel .question-lines:has(> li + li) { columns: 2; }
+.practice-panel .question-lines li { break-inside: avoid; }
 .practice-panel .facts { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; }
 .practice-panel > button.primary { margin-top: 1rem; }
+.practice-panel .primary, .worked .row, .notes-panel { scroll-margin-bottom: 1rem; }
 .practice-panel > .row { justify-content: center; }
 .practice-feedback { max-width: 760px; margin: 0 auto; }
 .practice-feedback .yes { color: var(--green-dark); }
@@ -212,7 +216,9 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .practice-brief { max-width: 760px; margin: 0.6rem auto 0; color: var(--soft); font-size: 0.95rem; }
 .practice .play-bar a { margin-left: auto; }
 .dealing { text-align: center; padding: 8rem 0; color: var(--soft); }
-.guided { max-width: 760px; margin: 0.4rem auto 0; padding: 0.7rem 1.1rem; background: var(--green-pale); border-radius: 10px; text-align: center; }
+.guided { max-width: 760px; margin: 0.4rem auto 0; padding: 0.7rem 1.1rem; background: var(--green-pale); border-radius: 10px; text-align: center; min-height: 4.6rem; display: grid; align-content: center; }
+.guided-game .table { height: clamp(350px, calc(100dvh - 372px), 640px); }
+.guided-game .controls { margin-top: 0.7rem; }
 .misses { list-style: none; padding: 0; margin: 0; }
 .misses li { border-top: 1px solid var(--line); padding: 1rem 0; }
 .misses p { margin: 0.6rem 0 0; }
@@ -230,7 +236,7 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .drill-list .muted { font-size: 0.85rem; }
 .glossary input { width: 100%; margin-bottom: 0.9rem; }
 .topics { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; margin-bottom: 1.4rem; font: 0.92rem var(--sans); }
-.topics button { color: var(--soft); padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.topics button { color: var(--soft); font-size: inherit; padding: 0.15rem 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; }
 .topics button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--green); }
 .glossary dt small { display: block; font: 0.82rem var(--sans); color: var(--soft); }
 .glossary dl { margin: 0; }
@@ -333,7 +339,7 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .raise input[aria-invalid="true"] { border-color: var(--red); }
 .presets { grid-column: 1 / -1; display: flex; gap: 1.1rem; min-height: 1.7rem; align-items: center; }
 .presets button { font-size: 0.88rem; }
-.presets .error { font: 0.88rem var(--sans); }
+.presets span { font: 0.88rem var(--sans); }
 .hint-offer { text-align: center; font-size: 0.9rem; }
 
 /* Feedback */

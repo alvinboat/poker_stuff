@@ -27,12 +27,11 @@ export function DrillRun({ id }: { id: string }) {
     else void loadChecks().catch(() => []).then((checks) => live && setSet(dailyMix(browserStore.load().progress, Date.now(), rng, checks)));
     return () => { live = false; };
   }, [daily, id, round]);
-  const chapter = CHAPTERS.find((c) => c.drills.includes(id));
+  const chapters = CHAPTERS.filter((c) => c.drills.includes(id) || c.slug === id).slice(0, id === "starting-hands" ? 3 : 1);
 
   return (
     <div className="page drill">
       <h1><Link href="/drills" className="crumb">Drills</Link> {daily ? "Daily mix" : drillTitle(id)}</h1>
-      
       {set?.length === 0 && <p>Your mix is empty until you finish a day of the guide. <Link href="/guide">Open the guide</Link> or <Link href="/drills">pick a drill</Link>.</p>}
       {set && set.length > 0 && (
         <QuestionSet
@@ -42,7 +41,9 @@ export function DrillRun({ id }: { id: string }) {
             <>
               <p className="score"><strong>{right} of {set.length}</strong></p>
               <p>{right === set.length ? "All correct." : right / set.length >= 0.7 ? "Good. The ones you missed will come back in your daily mix." : "This one needs more practice. It will come up more often in your daily mix."}</p>
-              {!daily && chapter && right / set.length < 0.7 && <p>The lesson <Link href={`/guide/${chapter.slug}`}>{chapter.title}</Link> explains it.</p>}
+              {!daily && chapters.length > 0 && right / set.length < 0.7 && (
+                <p>Read again: {chapters.map((c, i) => <span key={c.slug}>{i > 0 && ", "}<Link href={`/guide/${c.slug}`}>{c.title}</Link></span>)}.</p>
+              )}
               <div className="row">
                 <button type="button" className="primary" onClick={() => { setSet(null); setRound(round + 1); }}>Go again</button>
                 <Link className="button" href="/drills">Back to drills</Link>

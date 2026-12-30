@@ -104,7 +104,7 @@ function startingHands(rng: Rng): Question {
           : "It isn't strong yet, but few players are left, so you'll often win the blinds. When you're called, it can make straights, flushes or three of a kind."
       : answer === "raise" ? "It's near the top of what you should play here, so make the pot bigger while you're likely ahead."
       : answer === "call" ? (spot.canCheck ? "Checking is free, and the hand isn't strong enough to raise." : "It's good enough to see a flop but would mostly be called by better hands if you raised.")
-      : kind === "open" ? "Too many players are left to act, or the hand makes too many second-best pairs."
+      : kind === "open" ? (seat === "BTN" || seat === "SB" || seat === "CO" ? "Few players are left, but this hand rarely makes anything better than a weak pair." : `With ${8 - OPENING_SEATS.indexOf(seat)} players still to act, somebody often holds something better.`)
       : kind === "limped" ? "Even cheaply, it makes too many second-best hands to be worth it." : "Hands that already put money in usually beat this one.";
     return {
       text: `$1/$2. ${story} What do you do?`, hole: dealClass(hand, randomInt(rng, 12)),

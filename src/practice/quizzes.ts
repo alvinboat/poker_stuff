@@ -1,7 +1,7 @@
 /** Questions about a hand on the table, for days whose skill isn't a bet or a fold. */
 import { cardLabel, cardsLabel, type Card } from "@/engine/cards";
 import { hitChance } from "@/engine/equity";
-import { categoryOf, Category, describeHand, describeScore, evaluate } from "@/engine/evaluate";
+import { categoryOf, Category, describeHand, describeHolding, describeScore, evaluate } from "@/engine/evaluate";
 import { ALL_COMBOS, comboIndex, handClass } from "@/engine/ranges";
 import { pick, randomInt, seededRng, shuffle, type Rng } from "@/engine/rng";
 import {
@@ -299,7 +299,7 @@ export function boardQuiz(rng: Rng): Quiz {
       question: {
         text: "How strong is your hand on this board, compared with every other hand someone could hold?",
         choices: ["Strong: it beats nine in ten or more", "Medium: it beats about three in four", "Weak: it beats about half, or fewer"], answer: group,
-        explain: `You have ${describeHand([...hole, ...board])}, which is ahead of ${pct(beats)} of the possible hands. Against someone who keeps betting or calling, it wins less often than that.`,
+        explain: `You have ${describeHolding(hole, board)}. That is ahead of ${pct(beats)} of the possible hands. Against someone who keeps betting or calling, it wins less often than that.`,
       },
     };
   }
@@ -409,7 +409,7 @@ export function rangeQuiz(rng: Rng): Quiz {
       question: {
         text: `Think back over ${name}'s actions in this hand. Which of these is ${name} most likely to hold?`,
         lines: storyOf(s, seat, name), choices: options.map(label), answer: options.indexOf(right),
-        explain: `${label(right)} makes ${describeHand([...ALL_COMBOS[right], ...boardOf(s)])} and fits everything ${name} did. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
+        explain: `${label(right)} fits everything ${name} did. With it, ${name} has ${describeHolding(ALL_COMBOS[right], boardOf(s))}. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
       },
     };
   }

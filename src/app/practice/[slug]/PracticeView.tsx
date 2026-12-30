@@ -116,6 +116,20 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
     if (round && document.activeElement === document.body) panel.current?.focus({ preventScroll: true });
   }, [round]);
 
+  // Long explanations push the next button down, so bring it back into view.
+  const answered = round?.answered ?? false;
+  useEffect(() => {
+    if (answered) panel.current?.querySelector(".primary")?.scrollIntoView({ block: "nearest" });
+  }, [answered, round?.number]);
+  // Reloading would start the round again, so the browser asks first.
+  const underway = (round?.number ?? 0) > 1 || answered;
+  useEffect(() => {
+    if (!underway) return;
+    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
+  }, [underway]);
+
   if (!round || !view) {
     return <div className="play practice"><p className="dealing" role="status">{t.error || "Finding a good hand for you."}</p></div>;
   }
@@ -124,11 +138,11 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
   const { feedback } = round;
   const acting = view.legal && !round.question && !feedback;
   return (
-    <div className="play practice">
+    <div className={round.question ? "play practice quiz" : "play practice"}>
       <div className="play-bar">
         <span>{chapterTitle(info.slug)}</span>
         <span className="muted">{round.number} of {info.count}</span>
-        <span className="muted">{round.good} good</span>
+        <span className="muted">{round.good} right</span>
         {info.bare && <ChipKey />}
         <Link href={`/guide/${info.slug}`}>Back to the lesson</Link>
       </div>
@@ -155,7 +169,7 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
             </p>
             <div className="row">
               <button type="button" className="primary" onClick={t.next}>{nextLabel} <kbd>N</kbd></button>
-              {canPlayOn && <button type="button" onClick={t.playOn}>Play this hand on <kbd>P</kbd></button>}
+              {canPlayOn && <button type="button" onClick={t.playOn}>Finish this hand <kbd>P</kbd></button>}
             </div>
           </div>
         ) : view.done ? (

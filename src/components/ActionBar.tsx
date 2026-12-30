@@ -8,9 +8,9 @@ export function ActionBar({ legal, view, help, onAct }: { legal: LegalActions; v
   const base = Math.max(...view.seats.map((s) => s.bet));
   const clamp = (x: number) => Math.max(legal.minTo, Math.min(legal.maxTo, Math.round(x)));
   const potAfterCall = view.pot + legal.callAmount;
-  // A starting amount based on the pot would give the pot away, so it goes when that help does.
-  const start = view.street === 0 ? (base <= view.bigBlind ? view.bigBlind * 3 : base * 3) : help.pot ? base + potAfterCall * 0.5 : legal.minTo;
-  const [amount, setAmount] = useState(String(clamp(start)));
+  // A starting amount based on the pot would give the pot away, so without that help the size is yours to choose.
+  const start = view.street === 0 ? (base <= view.bigBlind ? view.bigBlind * 3 : base * 3) : help.pot ? base + potAfterCall * 0.5 : null;
+  const [amount, setAmount] = useState(start === null ? "" : String(clamp(start)));
   const [sent, setSent] = useState(false);
   const value = Number(amount);
   const valid = amount.trim() !== "" && Number.isInteger(value) && value >= legal.minTo && value <= legal.maxTo;
@@ -36,11 +36,12 @@ export function ActionBar({ legal, view, help, onAct }: { legal: LegalActions; v
             <button type="submit" className="primary" disabled={sent || !valid}>
               {valid && value === legal.maxTo ? "All in" : betting ? "Bet" : "Raise to"}{valid ? ` $${value}` : ""}
             </button>
-            <label>$<input type="number" inputMode="numeric" step={1} min={legal.minTo} max={legal.maxTo} value={amount} onChange={(e) => setAmount(e.target.value)} onWheel={(e) => e.currentTarget.blur()} aria-invalid={!valid} aria-label={betting ? "Bet amount" : "Raise to amount"} /></label>
+            <label>$<input type="number" inputMode="numeric" step={1} min={legal.minTo} max={legal.maxTo} value={amount} onChange={(e) => setAmount(e.target.value)} onWheel={(e) => e.currentTarget.blur()} aria-invalid={!valid && amount !== ""} aria-label={betting ? "Bet amount" : "Raise to amount"} /></label>
             <input type="range" min={legal.minTo} max={legal.maxTo} value={valid ? value : legal.minTo} onChange={(e) => setAmount(e.target.value)} aria-label="Amount slider" />
             <span className="presets">
-              {valid ? (
+              {valid || amount === "" ? (
                 <>
+                  {amount === "" && <span className="muted">Type an amount or use the slider.</span>}
                   {presets.map(([name, x]) => <button key={name} type="button" className="link" onClick={() => setAmount(String(clamp(x)))}>{name}</button>)}
                   <button type="button" className="link" onClick={() => setAmount(String(legal.maxTo))}>All in</button>
                 </>

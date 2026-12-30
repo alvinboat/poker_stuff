@@ -12,7 +12,7 @@ export function PracticeLink({ slug, kind, brief, count, goal, guided }: { slug:
       <h2>{kind === "game" ? "Course game" : "Practice table"}</h2>
       <p>{brief}</p>
       <div className="row">
-        <Link className="button primary" href={`/practice/${slug}`}>{p?.partial ? "Carry on" : best !== null ? "Play again" : "Take a seat"}</Link>
+        <Link className="button primary" href={`/practice/${slug}`}>{p?.partial ? "Carry on" : best !== null ? "Play again" : kind === "game" ? "Go to the game" : "Go to the practice table"}</Link>
         <span className="muted">
           {p?.partial ? `${p.partial.hands} of ${count} hands played`
             : best === null ? guided ? `${count} hands, no score` : kind === "game" ? `${count} hands` : `Goal: ${goal} of ${count}`

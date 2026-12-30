@@ -32,7 +32,7 @@ export function HomeView() {
         <p>Everything is open from the start. If you're new, go in order.</p>
         <div className="row">
           <Link className="button primary" href="/guide/how-a-hand-works" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Start day 1</Link>
-          <button type="button" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Go to the home page</button>
+          <button type="button" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Look around first</button>
         </div>
         <ProgressFile message={message} setMessage={setMessage} />
       </div>
@@ -68,8 +68,8 @@ export function HomeView() {
         <section>
           <h2>Extra practice</h2>
           {openDrills(p).length === 0
-            ? <p>Your daily mix starts once you finish a day. You can open any drill now.</p>
-            : <p>{due > 0 ? `${due} ${due === 1 ? "skill is" : "skills are"} due for practice.` : "Nothing is due. A short set still helps."}</p>}
+            ? <p>After day 2, a short daily mix of questions starts here. You can open any drill now.</p>
+            : <p>{due > 0 ? `Your daily mix has ${due === 1 ? "one skill" : `${due} skills`} you haven't practiced for a while.` : "You're up to date. A short set still helps."}</p>}
           <Link className="button" href={openDrills(p).length ? "/drills/daily" : "/drills"}>{openDrills(p).length ? "Start the daily mix" : "See the drills"}</Link>
         </section>
         <section>
@@ -83,11 +83,11 @@ export function HomeView() {
         {rating === null
           ? <p>Play {MIN_HANDS - p.rated.length} more rated {MIN_HANDS - p.rated.length === 1 ? "hand" : "hands"} to get a rating. It measures your decisions, not your winnings.</p>
           : <RatingChart hands={p.rated} rating={rating} />}
-        <p className="ready">
+        {rating !== null && <p className="ready">
           {ready.ready
             ? <><strong>Ready for the casino.</strong> Your rating is {ready.rating?.toLocaleString("en-US")} over your last {READY_HANDS} rated hands at level 3 or higher.</>
             : <>Ready for the casino means a rating above 1,200 across {READY_HANDS} rated hands at level 3 or higher. You have {ready.hands} so far{ready.rating !== null ? `, rated ${ready.rating.toLocaleString("en-US")}` : ""}.</>}
-        </p>
+        </p>}
       </section>
       <ProgressFile message={message} setMessage={setMessage} />
     </div>

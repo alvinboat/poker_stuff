@@ -8,7 +8,7 @@ import { Coach, useCoach } from "@/components/Coach";
 import { PlayerNotes } from "@/components/PlayerNotes";
 import { PokerTable } from "@/components/PokerTable";
 import { DecisionNote } from "@/components/Verdict";
-import { describeHand } from "@/engine/evaluate";
+import { describeHolding } from "@/engine/evaluate";
 import { resultText } from "@/game/result";
 import { guideText } from "@/practice/guided";
 import { ratingOf } from "@/grading/rating";
@@ -116,6 +116,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   const [looking, setLooking] = useState("");
   const controls = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLElement>(null);
+  const notes = useRef<HTMLDivElement>(null);
   const showFeedback = finished !== null && revealed === game.handsPlayed;
   const decisionKey = `${game.handsPlayed}-${view.street}-${view.pot}`;
   const shown = showFeedback ? finished.all : view;
@@ -153,6 +154,9 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     feedback.current?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
   }, [showFeedback]);
+  useEffect(() => {
+    if (looking) notes.current?.scrollIntoView({ block: "nearest" });
+  }, [looking]);
 
   // Reloading or closing the tab mid-hand would lose the table, so the browser asks first.
   const playing = !view.done && !hero.folded;
@@ -165,11 +169,11 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
 
   const latest = view.log.at(-1) ?? "";
   return (
-    <div className="play">
+    <div className={guided ? "play guided-game" : "play"}>
       <div className="play-bar">
         <span>{course ? chapterTitle(course.slug) : `Level ${level.id}: ${level.name}`}</span>
         <span className="muted">Hand {(course ? game.courseHands : game.handsPlayed) + (view.done ? 0 : 1)}{course && ` of ${course.hands}`}</span>
-        <span className="muted">{game.net === 0 ? "Even" : `${game.net > 0 ? "Up" : "Down"} $${Math.abs(game.net)}`}</span>
+        <span className="muted">{game.net === 0 ? (game.handsPlayed ? "Even so far" : "") : `${game.net > 0 ? "Up" : "Down"} $${Math.abs(game.net)}`}</span>
         {!level.help.bets && <ChipKey />}
         <button type="button" className="link" onClick={onLeave}>{game.handsPlayed && !guided ? "Leave and review" : "Leave"}</button>
       </div>
@@ -182,7 +186,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       />
       <p className="sr-only" role="status">{view.done ? resultText(view) : yourTurn ? `${latest}. Your turn. ${view.legal!.canCheck ? "You can check." : `$${view.legal!.callAmount} to call.`}` : latest}</p>
       {guided && <p className="guided" role="status">{guideText(view)}</p>}
-      <p className="hand-help">{courseDone && !guided && game.courseHands === course.hands ? courseResult(p?.practice[course.slug]?.last, course.hands, course.aim) : level.help.hand && !view.done && !hero.folded && hero.cards ? `You have ${describeHand([...hero.cards, ...view.board])}.` : "\u00a0"}</p>
+      {!guided && <p className="hand-help">{courseDone && game.courseHands === course.hands ? courseResult(p?.practice[course.slug]?.last, course.hands, course.aim) : level.help.hand && !view.done && !hero.folded && hero.cards ? `You have ${describeHolding(hero.cards, view.board)}.` : "\u00a0"}</p>}
       <div className="controls" ref={controls} tabIndex={-1}>
         {view.legal ? (
           <ActionBar key={decisionKey} legal={view.legal} view={view} help={level.help} onAct={g.act} />
@@ -208,7 +212,9 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
           : <p className="hint-offer"><button type="button" className="link" onClick={() => setHint(decisionKey)}>Ask for a hint</button> <span className="muted">Using a hint keeps this hand out of your rating.</span></p>
       )}
       {looking && view.seats.some((s) => s.name === looking) && (
-        <PlayerNotes key={looking} name={looking} hands={game.past} read={game.reads[looking]} onRead={(r) => g.noteRead(looking, r)} onClose={() => setLooking("")} />
+        <div ref={notes} className="notes-panel">
+          <PlayerNotes key={looking} name={looking} hands={game.past} read={game.reads[looking]} onRead={(r) => g.noteRead(looking, r)} onClose={() => setLooking("")} />
+        </div>
       )}
       {showFeedback && (
         <section className="feedback" aria-label="Feedback on this hand" ref={feedback}>

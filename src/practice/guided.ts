@@ -1,4 +1,4 @@
-import { describeHand } from "@/engine/evaluate";
+import { describeHand, describeHolding } from "@/engine/evaluate";
 import { POSITION_NAMES } from "@/engine/table";
 import type { TableView } from "@/game/protocol";
 
@@ -14,14 +14,16 @@ export function guideText(v: TableView): string {
   const actor = v.toAct > 0 ? v.seats[v.toAct].name : "";
 
   if (v.done) {
-    const winner = v.seats.find((s) => s.won > 0)!;
+    const winners = v.seats.filter((s) => s.won > 0);
+    const winner = winners[0];
     const name = winner === you ? "You" : winner.name;
     if (!v.showdown) return `${name} won because everyone else folded. No cards have to be shown when that happens.`;
+    if (winners.length > 1) return `This went to a showdown, so the players left turned over their cards. ${winners.map((s) => (s === you ? "You" : s.name)).join(" and ")} had equally good hands, so they share the pot: ${describeHand([...(winner.cards ?? []), ...v.board])}.`;
     return `This went to a showdown, so the players left turned over their cards. ${name} had the best five: ${describeHand([...(winner.cards ?? []), ...v.board])}.`;
   }
   if (you.folded) return "You're out of this hand and can't lose any more. Watching what others show at the end is the best free lesson in poker.";
   if (v.legal) {
-    const hand = v.street > 0 && you.cards ? ` You have ${describeHand([...you.cards, ...v.board])}.` : "";
+    const hand = v.street > 0 && you.cards ? ` You have ${describeHolding(you.cards, v.board)}.` : "";
     if (v.legal.canCheck) {
       return v.street === 0
         ? "You're the big blind and nobody raised, so your $2 already counts as a call. Check to see the flop for free, or raise."
@@ -29,6 +31,7 @@ export function guideText(v: TableView): string {
     }
     const cost = v.legal.callAmount;
     if (v.street === 0 && bet <= v.bigBlind) return `Nobody has raised yet. Fold and it costs you nothing more, call $${cost} to see the flop, or raise to make others pay more.`;
+    if (!v.legal.canRaise) return `The bet is $${bet}. Fold to give up your cards, or call by putting in $${cost}${cost === you.stack ? ", which is everything you have" : ""}. You can't raise here.${hand}`;
     return `The bet is $${bet}. Fold to give up your cards, call by putting in $${cost}, or raise to at least $${v.legal.minTo}.${hand}`;
   }
   if (v.street === 0) {

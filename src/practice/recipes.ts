@@ -317,7 +317,7 @@ export const RECIPES: Record<string, Recipe> = {
   "your-first-session": {
     kind: "game", level: 3, count: 100, goal: 75,
     brief: "One hundred hands at the casino table, about what you'd play in three hours at a real one. Take breaks. You can leave and come back.",
-    tips: ["Play your chart.", "Count the pot.", "Leave the table for five minutes if you get annoyed."],
+    tips: ["Before the flop, play the hands you've learned and fold the rest.", "Count the pot.", "Leave the table for five minutes if you get annoyed."],
   },
 };
 

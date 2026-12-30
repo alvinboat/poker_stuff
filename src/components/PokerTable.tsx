@@ -28,7 +28,7 @@ function seatSpots(n: number): { seat: Spot; bet: Spot; dealer: Spot }[] {
     const inside = { left: 50 + 27.5 * x, top: 47.5 + 19.5 * y };
     // There's little room between the far seats and the board, so their bets go in the gap beside them.
     // The learner's cards are large, so their bet sits to the left of them.
-    const bet = i === 0 ? { left: 39, top: 80 } : y < -0.5 ? { left: 50 + (Math.abs(x) < 0.05 ? 11 : Math.sign(x) * 6), top: 17 } : inside;
+    const bet = i === 0 ? { left: 39, top: 80 } : y < -0.6 ? { left: 50 + (Math.abs(x) < 0.05 ? 11 : Math.sign(x) * 6), top: 17 } : inside;
     return {
       seat: { left: 50 + 43.5 * x, top: 50 + 39 * y },
       bet,

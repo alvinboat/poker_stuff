@@ -99,7 +99,7 @@ If you're lost in a hand, use the simple plan from Week 1: top pair or better, b
 
 Don't review on the way home. Sleep first. The next day, look at your notes:
 
-- Two decisions you weren't sure about. Work them out properly: outs, price, reasons. Or ask the coach about them.
+- Two decisions you weren't sure about. Work them out properly: outs, price, reasons.
 - One thing about the other players that you can use next time.
 - How long you played well before your attention went. That's your time limit from now on.
 

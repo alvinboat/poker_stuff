@@ -69,7 +69,7 @@ export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAns
       <div aria-live="polite">
         {answered && (
           <p className="explain">
-            <strong>{picked === q.answer ? "Right." : `The answer is ${q.choices[q.answer]}.`}</strong> <Annotated text={q.explain} />
+            <strong>{picked === q.answer ? "Right." : `Correct answer: ${q.choices[q.answer].replace(/([^.?!])$/, "$1.")}`}</strong> <Annotated text={q.explain} />
           </p>
         )}
       </div>
