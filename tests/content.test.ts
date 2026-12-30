@@ -43,13 +43,17 @@ describe("lessons", () => {
 
 describe("glossary", () => {
   const terms = readGlossary();
-  it("has about 100 complete entries linked to real chapters", () => {
-    expect(terms.length).toBeGreaterThanOrEqual(95);
+  it("has at least 250 complete entries linked to real days", () => {
+    expect(terms.length).toBeGreaterThanOrEqual(250);
     expect(new Set(terms.map((t) => t.id)).size).toBe(terms.length);
     for (const t of terms) {
       expect(t.def && t.say, t.term).toBeTruthy();
       expect(CHAPTERS.map((c) => c.slug), t.term).toContain(t.chapter);
     }
+  });
+  it("gives every name and spelling to one term only", () => {
+    const names = terms.flatMap((t) => [...new Set([t.term, ...t.also].map((w) => w.toLowerCase()))]);
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
   });
   it("marks the first use of a term, outside tags and headings", () => {
     const html = annotateHtml("<h2>Pot odds</h2><p>Your pot odds and pot odds again.</p>", makeMatcher(terms));

@@ -12,10 +12,11 @@ export interface Matcher {
   ids: Map<string, string>;
 }
 
-export function makeMatcher(terms: readonly Pick<Term, "id" | "term" | "also">[], use: "lesson" | "feedback" = "lesson"): Matcher {
+export function makeMatcher(terms: readonly Pick<Term, "id" | "term" | "also" | "quiet">[], use: "lesson" | "feedback" = "lesson"): Matcher {
   const ids = new Map<string, string>();
   for (const t of terms) for (const w of [t.term, ...t.also]) ids.set(w.toLowerCase(), t.id);
   const quiet = new Set(use === "lesson" ? EVERYDAY : [...EVERYDAY, ...BASICS]);
+  for (const t of terms) if (t.quiet) for (const w of [t.term, ...t.also]) quiet.add(w.toLowerCase());
   const words = [...ids.keys()].filter((w) => !quiet.has(w)).sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   return { pattern: new RegExp(`${use === "lesson" ? "\\[\\[([^\\]]+)\\]\\]|" : "()"}(?<![\\w-])(?:${words.join("|")})(?![\\w-])`, "gi"), ids };
 }

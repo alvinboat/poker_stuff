@@ -2,6 +2,7 @@ import type { Card } from "@/engine/cards";
 import { boardOf, legalActions, potOf, positionOf, type Action, type HandRecord, type HandState, type LegalActions, type Position, type Street } from "@/engine/table";
 import type { Decision } from "@/grading/grade";
 import type { LevelId } from "@/opponents/levels";
+import type { Style } from "@/opponents/profile";
 import { historyLines } from "./history";
 
 export interface SeatView {
@@ -168,6 +169,6 @@ export type ToWorker =
 export type FromWorker =
   /** `frames` are shown briefly, in order, before `view`. `notice` is news from between hands. */
   | { type: "view"; view: TableView; frames: TableView[]; notice: string }
-  | { type: "finished"; view: TableView; frames: TableView[]; all: TableView; hand: SavedHand; decisions: Decision[]; stack: number; boughtIn: number }
+  | { type: "finished"; view: TableView; frames: TableView[]; all: TableView; hand: SavedHand; decisions: Decision[]; stack: number; boughtIn: number; styles: Record<string, Style> }
   | { type: "facts"; facts: LiveFacts }
   | { type: "error"; message: string };

@@ -31,6 +31,7 @@ function publish(frames: TableView[] = []) {
     decisions: gradeHand(g.record, HERO, g.level.typical),
     stack: g.hand.players[HERO].stack,
     boughtIn: g.boughtIn,
+    styles: Object.fromEntries(g.seats.flatMap((s) => (s.opponent ? [[s.opponent.name, s.opponent.style]] : []))),
   });
 }
 

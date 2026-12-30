@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ActionBar } from "@/components/ActionBar";
 import { ChipKey } from "@/components/Chips";
 import { Coach, useCoach } from "@/components/Coach";
+import { PlayerNotes } from "@/components/PlayerNotes";
 import { PokerTable } from "@/components/PokerTable";
 import { DecisionNote } from "@/components/Verdict";
 import { describeHand } from "@/engine/evaluate";
@@ -89,6 +90,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   // Panels belong to one hand and close when the next is dealt.
   const [revealed, setRevealed] = useState(-1);
   const [hint, setHint] = useState("");
+  const [looking, setLooking] = useState("");
   const controls = useRef<HTMLDivElement>(null);
   const feedback = useRef<HTMLElement>(null);
   const showFeedback = finished !== null && revealed === game.handsPlayed;
@@ -151,6 +153,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       <PokerTable
         view={shown} handKey={`${game.handsPlayed - (view.done ? 1 : 0)}`}
         help={{ pot: level.help.pot || view.done, bets: level.help.bets, stacks: level.id <= 2 }}
+        onSeat={guided ? undefined : (name) => setLooking(looking === name ? "" : name)}
         center={view.done ? <span className="result">{resultText(view)}</span> : null}
       />
       <p className="sr-only" role="status">{view.done ? resultText(view) : yourTurn ? `${latest}. Your turn. ${view.legal!.canCheck ? "You can check." : `$${view.legal!.callAmount} to call.`}` : latest}</p>
@@ -171,7 +174,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
           <div className="row">
             <button type="button" onClick={() => g.skip(true)}>Skip to next hand <kbd>N</kbd></button>
             <button type="button" className="link" onClick={() => g.skip(false)}>See how it ends</button>
-            <span className="muted">You folded. Watch how the others play, or skip ahead.</span>
+            <span className="muted">Watch the others, or click a name to see how they&rsquo;ve played so far.</span>
           </div>
         ) : <span className="muted">{view.toAct >= 0 ? `${view.seats[view.toAct].name} is thinking.` : "\u00a0"}</span>}
       </div>
@@ -179,6 +182,9 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
         hint === decisionKey
           ? <Coach key={decisionKey} mode="hint" getFacts={g.facts} onAnswer={g.markHinted} opener="Can I have a hint?" placeholder="Ask again for the answer" />
           : <p className="hint-offer"><button type="button" className="link" onClick={() => setHint(decisionKey)}>Ask for a hint</button> <span className="muted">Using a hint keeps this hand out of your rating.</span></p>
+      )}
+      {looking && view.seats.some((s) => s.name === looking) && (
+        <PlayerNotes key={looking} name={looking} hands={game.past} read={game.reads[looking]} onRead={(r) => g.noteRead(looking, r)} onClose={() => setLooking("")} />
       )}
       {showFeedback && (
         <section className="feedback" aria-label="Feedback on this hand" ref={feedback}>

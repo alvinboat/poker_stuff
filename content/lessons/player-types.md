@@ -135,7 +135,7 @@ answer: "Maybe loose, maybe good cards. Keep watching"
 why: Three hands is a tiny sample. Lean a little towards loose, and look at what they show down.
 ```
 
-> **In this app.** After each hand you can open a player's notes to see what they've shown you. The app never tells you their type at the table. In the practice below and in the review, you can check whether you read them right.
+> **In this app.** During a mock game, click a player's name to see what they've done so far and what they've shown. You can note what kind of player you think they are. The app won't tell you at the table, because a casino won't either. When you leave the game, the review shows who they really were.
 
 ```worked
 title: Using what you've seen

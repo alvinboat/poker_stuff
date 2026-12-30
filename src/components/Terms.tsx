@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { annotateHtml, makeMatcher, type Matcher } from "@/content/annotate";
 import type { Term } from "@/content/lessons";
 
-type TipTerm = Pick<Term, "id" | "term" | "also" | "def">;
+type TipTerm = Pick<Term, "id" | "term" | "also" | "quiet" | "def">;
 const MatcherContext = createContext<Matcher | null>(null);
 
 /** Shows a definition when a marked term is hovered or focused, anywhere in the app. */

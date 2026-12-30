@@ -3,9 +3,11 @@ import { useEffect, useSyncExternalStore } from "react";
 import { recordGameMistake, withSkill } from "@/drills/schedule";
 import type { Action } from "@/engine/table";
 import type { FromWorker, LiveFacts, SavedHand, TableView, ToWorker } from "@/game/protocol";
+import type { ReadId } from "@/game/seen";
 import type { Decision } from "@/grading/grade";
 import { LOSS_CAP } from "@/grading/rating";
 import type { LevelId } from "@/opponents/levels";
+import type { Style } from "@/opponents/profile";
 import { browserStore, type Progress } from "@/storage/progress";
 import { updateProgress } from "@/storage/useProgress";
 
@@ -38,6 +40,9 @@ export interface Game {
   course: CourseGame | null;
   /** Hands of a course game played so far, counting earlier sittings. */
   courseHands: number;
+  /** Finished hands of this sitting, for looking back at how someone has played. */
+  past: SavedHand[];
+  reads: Record<string, ReadId>;
 }
 
 /** How long an opponent "thinks", in milliseconds. */
@@ -63,13 +68,13 @@ function countForCourse(p: Progress, course: CourseGame, decisions: readonly Dec
   return { ...p, practice: { ...p.practice, [course.slug]: next } };
 }
 
-function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, course: CourseGame | null) {
+function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, course: CourseGame | null, styles: Record<string, Style>, reads: Record<string, ReadId>) {
   const now = Date.now();
   updateProgress((saved) => {
     const p = course ? countForCourse(saved, course, f.decisions) : saved;
     if (course?.guided) return { ...p, welcomed: true };
     const old = p.games.find((g) => g.id === id);
-    const game = { id, level, at: old?.at ?? now, net, hands: [...(old?.hands ?? []), f.hand] };
+    const game = { id, level, at: old?.at ?? now, net, hands: [...(old?.hands ?? []), f.hand], players: { ...old?.players, ...styles }, reads };
     let next = { ...p, welcomed: true, games: [...p.games.filter((g) => g.id !== id), game] };
     if (f.decisions.length && !f.hand.hinted) {
       const loss = f.decisions.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0);
@@ -163,13 +168,15 @@ class LiveGame {
       net = data.stack - data.boughtIn;
       finished = { hand: { ...data.hand, hinted: this.hinted }, decisions: data.decisions, all: data.all };
       this.hinted = false;
-      saveHand(id, level, finished, net, course);
+      saveHand(id, level, finished, net, course, data.styles, before?.reads ?? {});
     }
     const settled: Game = {
       id, level, view: data.view, finished, net,
       handsPlayed: (before?.handsPlayed ?? 0) + (finished ? 1 : 0),
       course, courseHands: (before?.courseHands ?? already) + (finished ? 1 : 0),
       notice: data.type === "view" ? data.notice : "",
+      past: finished ? [...(before?.past ?? []), finished.hand] : before?.past ?? [],
+      reads: before?.reads ?? {},
     };
     this.show(before && !this.dealNext ? data.frames : [], settled);
   }
@@ -187,7 +194,7 @@ class LiveGame {
     this.pending = null;
     const choices = (v?: TableView) => (v ? `${v.done}${v.legal ? `${v.street}${v.pot}` : ""}` : "");
     if (choices(before?.view) !== choices(settled.view)) this.changedAt = performance.now();
-    this.set({ error: "", game: settled });
+    this.set({ error: "", game: { ...settled, reads: before?.reads ?? settled.reads } });
     if (settled.finished && this.dealNext) {
       this.dealNext = false;
       return this.post({ type: "deal" });
@@ -231,6 +238,15 @@ class LiveGame {
       this.post({ type: "facts" });
     });
 
+  /** Notes what kind of player the learner thinks someone is. */
+  readonly noteRead = (name: string, read: ReadId) => {
+    const game = this.state.game;
+    if (!game) return;
+    const reads = { ...game.reads, [name]: read };
+    this.set({ game: { ...game, reads } });
+    updateProgress((p) => ({ ...p, games: p.games.map((g) => (g.id === game.id ? { ...g, reads } : g)) }));
+  };
+
   /** Called once the coach has answered: the hand no longer counts toward the rating. */
   readonly markHinted = () => {
     this.hinted = true;
@@ -245,6 +261,6 @@ export function useGame() {
   useEffect(() => live.watch(), []);
   return {
     game, error,
-    start: live.start, stop: live.stop, act: live.act, deal: live.deal, skip: live.skip, facts: live.facts, markHinted: live.markHinted,
+    start: live.start, stop: live.stop, act: live.act, deal: live.deal, skip: live.skip, facts: live.facts, markHinted: live.markHinted, noteRead: live.noteRead,
   };
 }

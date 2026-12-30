@@ -11,10 +11,13 @@ import { cardsLabel } from "@/engine/cards";
 import { replay, STREET_NAMES } from "@/engine/table";
 import { historyLines } from "@/game/history";
 import { framesBetween, viewOf, type SavedHand, type TableView } from "@/game/protocol";
+import { READS, readFits, seenOf } from "@/game/seen";
 import { actionWords } from "@/grading/explain";
 import { gradeHand, VERDICTS, type Decision, type Verdict } from "@/grading/grade";
 import { LOSS_CAP, MIN_HANDS, ratingOf } from "@/grading/rating";
 import { levelById } from "@/opponents/levels";
+import { STYLE_NAMES } from "@/opponents/profile";
+import type { SavedGame } from "@/storage/progress";
 import { useProgress } from "@/storage/useProgress";
 
 const HERO = 0;
@@ -111,6 +114,7 @@ export function ReviewView({ id }: { id: string }) {
             )}
           </section>
           <div className="row"><Link className="button primary" href="/play">Play again</Link><Link className="button" href="/drills/daily">Practice what you missed</Link></div>
+          {game.players && <Players game={game} />}
           <section>
             <h2>All hands</h2>
             <ol className="hand-list">
@@ -131,6 +135,31 @@ export function ReviewView({ id }: { id: string }) {
         </>
       )}
     </div>
+  );
+}
+
+/** Who was at the table, next to what the learner thought of them. */
+function Players({ game }: { game: SavedGame }) {
+  const rows = Object.entries(game.players ?? {}).map(([name, style]) => ({ name, style, seen: seenOf(game.hands, name), read: READS.find((r) => r.id === game.reads?.[name]) }));
+  const guessed = rows.filter((r) => r.read);
+  const right = guessed.filter((r) => readFits(r.read!.id, r.style)).length;
+  return (
+    <section>
+      <h2>Who you played against</h2>
+      <p>{guessed.length ? `You read ${right} of ${guessed.length} right.` : "During a game, click a player's name to see what they've shown you and to note what kind of player you think they are."}</p>
+      <table className="players">
+        <thead><tr><th>Player</th><th>Played</th><th>Raised</th>{guessed.length > 0 && <th>Your read</th>}<th>Really</th></tr></thead>
+        <tbody>
+          {rows.map(({ name, style, seen, read }) => (
+            <tr key={name}>
+              <td>{name}</td><td>{seen.played} of {seen.hands}</td><td>{seen.raised}</td>
+              {guessed.length > 0 && <td>{read ? read.name : "\u2013"}</td>}
+              <td>{STYLE_NAMES[style]}{read && (readFits(read.id, style) ? <span className="yes"> Right</span> : <span className="no"> Not quite</span>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
   );
 }
 

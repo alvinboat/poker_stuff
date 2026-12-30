@@ -1,7 +1,9 @@
 import type { RatedHand } from "@/grading/rating";
 import { replay } from "@/engine/table";
 import type { SavedHand } from "@/game/protocol";
+import { READS, type ReadId } from "@/game/seen";
 import type { LevelId } from "@/opponents/levels";
+import { STYLE_NAMES, type Style } from "@/opponents/profile";
 
 export interface LessonProgress {
   done: boolean;
@@ -36,6 +38,10 @@ export interface SavedGame {
   level: LevelId;
   net: number;
   hands: SavedHand[];
+  /** What kind of player each opponent was. Shown in the review, never during the game. */
+  players?: Record<string, Style>;
+  /** What the learner thought they were. */
+  reads?: Record<string, ReadId>;
 }
 
 export interface Progress {
@@ -104,7 +110,8 @@ export function parseProgress(text: string): Progress {
     isObject(x) && (x.best === null || isNumber(x.best)) && isNumber(x.rounds) &&
     (x.partial === undefined || (isObject(x.partial) && [x.partial.hands, x.partial.good, x.partial.total].every(isNumber)))));
   // One damaged hand shouldn't cost the rest: leave out only what can't be played back.
-  const sound = games.map((g) => ({ ...g, hands: g.hands.filter(plays) })).filter((g) => g.hands.length);
+  const labels = (x: unknown, allowed: readonly string[]) => (isObject(x) ? Object.fromEntries(Object.entries(x).filter(([, v]) => allowed.includes(v as string))) : undefined);
+  const sound = games.map((g) => ({ ...g, hands: g.hands.filter(plays), players: labels(g.players, Object.keys(STYLE_NAMES)), reads: labels(g.reads, READS.map((r) => r.id)) })).filter((g) => g.hands.length);
   return { version: 1, lessons, skills, rated, games: sound, practice, missed, welcomed: raw.welcomed === true } as unknown as Progress;
 }
 

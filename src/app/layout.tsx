@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const terms = readGlossary().map(({ id, term, also, def }) => ({ id, term, also, def }));
+  const terms = readGlossary().map(({ id, term, also, quiet, def }) => ({ id, term, also, quiet, def }));
   return (
     <html lang="en">
       <body>

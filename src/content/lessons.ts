@@ -110,6 +110,9 @@ export interface Term {
   id: string;
   term: string;
   also: string[];
+  /** An everyday word, marked only where a lesson asks for it. */
+  quiet: boolean;
+  topic: string;
   def: string;
   say: string;
   chapter: string;
@@ -118,8 +121,8 @@ export interface Term {
 export const termId = (term: string) => term.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export function readGlossary(): Term[] {
-  const raw = load(readFileSync(path.join(DIR, "glossary.yaml"), "utf8")) as { term: string; also?: string[]; def: string; say: string; in: string }[];
-  return raw
-    .map((t) => ({ id: termId(t.term), term: t.term, also: t.also ?? [], def: t.def, say: t.say, chapter: t.in }))
+  const raw = load(readFileSync(path.join(DIR, "glossary.yaml"), "utf8")) as Record<string, { term: string; also?: string[]; quiet?: boolean; def: string; say: string; in: string }[]>;
+  return Object.entries(raw)
+    .flatMap(([topic, terms]) => terms.map((t) => ({ id: termId(t.term), term: t.term, also: t.also ?? [], quiet: t.quiet ?? false, topic, def: t.def, say: t.say, chapter: t.in })))
     .sort((a, b) => a.term.localeCompare(b.term));
 }

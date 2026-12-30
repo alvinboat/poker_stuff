@@ -64,7 +64,7 @@ function useSweep(view: TableView): { key: number; bets: { seat: number; amount:
   return sweep;
 }
 
-export function PokerTable({ view, help, center, handKey = 0 }: { view: TableView; help: Help; center?: ReactNode; handKey?: number | string }) {
+export function PokerTable({ view, help, center, handKey = 0, onSeat }: { view: TableView; help: Help; center?: ReactNode; handKey?: number | string; onSeat?: (name: string) => void }) {
   const spots = seatSpots(view.seats.length);
   const sweep = useSweep(view);
   const waiting = view.seats.reduce((a, s) => a + s.bet, 0);
@@ -94,7 +94,7 @@ export function PokerTable({ view, help, center, handKey = 0 }: { view: TableVie
                 {showBacks && <><PlayingCard card={null} size="xs" /><PlayingCard card={null} size="xs" /></>}
               </div>
               <div className="seat-plate">
-                <span className="seat-name">{s.name}{!view.hideSeats && <small data-term={TERMS[s.position]}>{s.position}</small>}</span>
+                <span className="seat-name">{onSeat && i > 0 ? <button type="button" title={`What you've seen of ${s.name}`} onClick={() => onSeat(s.name)}>{s.name}</button> : s.name}{!view.hideSeats && <small data-term={TERMS[s.position]}>{s.position}</small>}</span>
                 <span className="seat-stack">
                   {i === 0 || help.stacks ? `$${s.stack}` : s.stack === 0 ? (view.done ? "$0" : "All in") : <span title="About how many chips they have">~${Math.max(5, Math.round(s.stack / 25) * 25)}</span>}
                 </span>

@@ -98,6 +98,10 @@ Level 3 is the target: it represents the mediocre casino players this app trains
 | 4. Regulars | Mostly solid, few easy mistakes | 1,200–1,500 | None |
 | 5. Tough table | Strong, balanced, hard to read | 1,500–1,800 | None |
 
+### Reading opponents
+
+Click a player's name to see what anyone could have noticed: how many hands they've played, how often they raised, bet, called and folded, and the hands they've shown with how they bet them. You can note which of the four types you think they are. The app gives no answer during the game. The review lists every opponent with their real type next to your read.
+
 ### Opponents
 
 Opponents behave like people, not scripts. Each is generated for the game with a skill rating and a personality: how many hands they play, how aggressive they are, how often they bluff, and how hard they are to push off a hand.
@@ -140,7 +144,7 @@ Its answers are based on the app's calculated numbers, not its own arithmetic. D
 
 ## Glossary
 
-The glossary holds about 250 terms: everything used in the lessons, everything you're likely to hear at a \$1/\$2 table, and what you'll see on the signs and lists in a poker room.
+The glossary holds about 300 terms: everything used in the lessons, everything you're likely to hear at a \$1/\$2 table, and what you'll see on the signs and lists in a poker room.
 
 Each entry has a plain one- or two-sentence definition, an example of someone saying it, and a link to the lesson that covers it. The page is searchable and can be narrowed by topic. In lessons and reviews, hovering over a term shows its definition.
 
