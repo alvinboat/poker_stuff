@@ -1,0 +1,280 @@
+---
+intro: Yesterday you were the one betting. Today someone bets at you, and you have to decide what your hand is worth.
+---
+## Sort your hand first
+
+When someone bets the flop, put your hand in one of four groups before you think about anything else.
+
+| Group | Examples | Usual play |
+| --- | --- | --- |
+| **Very strong** | Sets, two pair with both your cards, straights | Raise |
+| **Good** | Top pair, an overpair | Call, sometimes raise |
+| **Hopeful** | Flush draws, open-ended straight draws, middle pair | Call if the price is right |
+| **Nothing** | No pair, no real draw | Fold |
+
+Most hands are in the last group. That's normal. You paid to see three cards, and they didn't help. Folding the flop is the cheapest place to be wrong.
+
+```hand
+ask: You called a raise from the button. They bet $12 into $19.
+hole: 8s 7s
+board: Kh Qd 4c
+choices: [Fold, Call $12, Raise to $40]
+answer: Fold
+why: No pair and no draw. There are three groups that continue, and this isn't one of them.
+verify: play 3 BTN f f r8 f f f c f f r12
+```
+
+## Nothing: fold without regret
+
+"They might be bluffing." They might. A c-bet is often a bluff, as you know from yesterday. But having nothing yourself, you'd have to call now, and probably again on the turn, and then win without a hand.
+
+There's one exception worth knowing. With **two overcards and position**, against a small bet from one opponent, you can call once. Six outs isn't nothing, and they'll often give up on the turn.
+
+```hand
+ask: The cutoff raised, you called on the button, and they bet small, $6 into $19.
+hole: As Qs
+board: 9d 6c 2s
+choices: [Fold, Call $6, Raise to $60]
+answer: Call $6
+why: "A cheap price, two overcards and position. An ace or a queen usually wins, and they may stop betting. Against a big bet, or out of position, fold."
+verify: play 3 BTN f f f f f r8 c f f r6
+```
+
+## Hopeful: use the price
+
+For draws, you already know how to do this. Count your outs, use times 2 for the next card, work out what the call needs, and add implied odds if there's plenty of money left.
+
+The rough answer on the flop, with deep stacks:
+
+- **Flush draw or open-ended straight draw:** call a bet of up to about two thirds of the pot. The price alone is a bit short, and what you win later makes up for it.
+- **Inside straight draw:** fold, unless it's very cheap.
+- **Both at once:** you're nearly even with top pair. Raise or call, and be glad.
+
+```hand
+ask: Two players see the flop and they bet $12 into $19. Everyone has $190 left.
+hole: Jh 10h
+board: 9h 4h 2c
+choices: [Fold, Call $12]
+answer: Call $12
+why: "Nine hearts, and a jack or ten may help too. The price needs {{need 31 12}} and you have about {{outs 9 47 1}} for the next card, with a lot more to win later."
+verify: play 3 BTN f f r8 f f f c f f r12
+```
+
+```hand
+ask: Same bet, different draw.
+hole: Jc 10d
+board: Ah 8c 7s
+choices: [Fold, Call $12]
+answer: Fold
+why: "Only a nine helps. That's four outs, about {{outs 4 47 1}}, against a price of {{need 31 12}}. Too far short."
+verify: play 3 BTN f f r8 f f f c f f r12
+```
+
+**Middle pair** is in this group as well. It beats bluffs and loses to top pair. Call once against a normal bet, then decide again on the turn. Don't raise it: worse hands fold and better ones don't.
+
+```hand
+ask: They bet $9 into $19 on the flop.
+hole: 9s 8s
+board: Qd 9c 3h
+choices: [Fold, Call $9, Raise to $30]
+answer: Call $9
+why: A pair of nines beats every missed hand. One call at this price is right. If they bet big again on the turn, you can fold.
+verify: play 3 BTN f f f f f r8 c f f r9
+```
+
+## Good: call and keep them in
+
+Top pair with a decent kicker is a hand you want to continue with, but not one you want to play for your whole stack. Calling is usually best:
+
+- It keeps their bluffs and weaker pairs in.
+- It keeps the pot a sensible size for one pair.
+- You see what they do on the turn, with position if you have it.
+
+Raise when the board is wet and they could have draws, or when they're the kind of player who calls raises with anything.
+
+```hand
+ask: The hijack raised and bets $12 into $19.
+hole: Kh Qh
+board: Ks 8d 3c
+choices: [Fold, Call $12, Raise all in]
+answer: Call $12
+why: You have top pair with a good kicker on a dry board. Let them keep betting worse hands.
+verify: play 3 BTN f f f f r8 f c f f r12
+```
+
+## Very strong: raise
+
+With two pair or a set, raise. Beginners love to just call here, to trap people. Look at what it costs:
+
+- The pot stays small when you have your best hand of the night.
+- Draws get a cheap card.
+- A scary card on the turn may stop them from paying you.
+
+At low stakes, someone who bet with top pair will call your raise. Let them.
+
+**How much?** About three times their bet. If they bet $12, make it $35 to $40.
+
+```hand
+ask: They raised before the flop, you called, and they bet $12 into $19.
+hole: 5c 5d
+board: 9h 5h 2c
+choices: [Call $12, Raise to $38]
+answer: Raise to $38
+why: "You have a set, there's a flush draw, and they may have a big pair that won't fold. This is exactly why you called with fives."
+verify: play 3 BTN f f r8 f f f c f f r12
+```
+
+```hand
+ask: They bet $12 into $19. You have two pair.
+hole: Js 10s
+board: Jd 10h 4c
+choices: [Fold, Call $12, Raise to $38]
+answer: Raise to $38
+why: "It's a strong hand on a wet board. Any queen, king, nine, eight or ace could slow down the betting. Get money in now."
+verify: play 3 BTN f f r8 f f f c f f r12
+```
+
+## Who's betting?
+
+The same bet means different things from different people:
+
+- **The player who raised before the flop** bets often, with good hands and bad. That's a c-bet. Give it normal respect.
+- **A player who only called before the flop** and now bets into the raiser usually has something. Give it more.
+- **Someone who bets into three or four people** nearly always has something. Give it a lot.
+
+And count the players **behind** you. If two people still have to act, you need a better hand to call, for the same reason you did before the flop.
+
+```hand
+ask: Five players see the flop. The first one bets $20 into $30. You have second pair, and three players are still to act.
+hole: Ad 9d
+board: Kc 9s 5h
+choices: [Fold, Call $20, Raise to $60]
+answer: Fold
+why: Someone bet into four opponents, so they have a king or better most of the time. And three people behind you could have one too.
+```
+
+## Check-raising
+
+If you're first to act with a strong hand against the raiser, you have a nice option. **Check**, let them make their c-bet, and then **raise**. That's a **check-raise**. It wins an extra bet from all the hands they were going to c-bet with.
+
+Use it with your very strong hands and your best draws. Don't use it with one pair, and don't try it if you think they'll check too.
+
+```hand
+ask: You called from the big blind. The button raised before the flop and c-bets nearly every time.
+hole: 8d 7d
+board: 8s 7c 2h
+choices: ["Check, then raise when they bet", "Bet $10 yourself", "Check, then just call"]
+answer: "Check, then raise when they bet"
+why: "They'll bet with everything they have. Let them, and then make it about three times as much."
+```
+
+> **Common mistake.** Calling the flop "to see what happens" and folding the turn to any bet. If you wouldn't call the turn on most cards, you're usually better off folding now.
+
+```worked
+title: Middle pair, played for its price
+you: BTN
+hole: Jd 10d
+board: Qs 10c 4h 2c 7s
+shows: {HJ: As Kc}
+level: 3
+steps:
+  - play: f f f f r8 f
+    say: "The hijack raises to $8. You're on the button with J♦ 10♦."
+  - you: c
+    ask: What makes this a good call?
+    choices: ["Suited, connected, in position, with deep stacks", "It's the best hand", "You've already folded a lot"]
+    answer: "Suited, connected, in position, with deep stacks"
+    why: Everything a calling hand needs. AJ offsuit in the same spot would be closer, because it can be dominated.
+  - play: f f
+    say: "The blinds fold. The flop is Q♠ 10♣ 4♥. The pot is $19."
+  - play: r10
+    say: "They bet $10. You have second pair. Which group is that?"
+  - you: c
+    ask: What do you do?
+    choices: [Fold, Call $10, Raise to $32]
+    answer: Call $10
+    why: "Hopeful: a middle pair, at a price of {{need 29 10}}. You beat all their misses, like AK. A raise would only keep queens in."
+  - play: k
+    say: "The turn is the 2♣. The pot is $39 and they check. They've stopped telling the story."
+  - you: k
+    ask: Should you bet now?
+    choices: ["Check: medium hand, small pot", "Bet $30"]
+    answer: "Check: medium hand, small pot"
+    why: "A small bet would be fine as well. But you have a medium hand, so a cheap showdown suits you. Better hands won't fold and few worse ones call."
+  - play: k
+    say: "The river is the 7♠ and they check again."
+  - you: k
+    ask: Last chance to bet.
+    choices: ["Check and show it down", "Bet $30"]
+    answer: "Check and show it down"
+    why: "If they had a queen, they'd probably have bet by now. But what worse hand would call you? Ace high might fold. Take the pot."
+  - play: ""
+    say: "They show A♠ K♣, a miss. Your tens win $39. If you'd folded to the first bet, they'd have taken it with nothing. If you'd raised, you'd have won the same or lost more."
+```
+
+```remember
+- "Sort your hand: very strong, good, hopeful or nothing."
+- "Nothing folds. Good hands call. Very strong hands raise, to about three times the bet."
+- "Draws and middle pairs depend on the price."
+- "A bet into several players is a real hand far more often than a bet into one."
+- "Don't call the flop if you already know you'll fold the turn."
+```
+
+```check
+- ask: You have no pair and no draw, and someone bets the flop. What do you usually do?
+  choices: [Fold, Call once to see, Raise as a bluff]
+  answer: Fold
+  why: Most hands miss. The flop is the cheapest place to give up.
+- ask: You flopped a set and someone bets into you. Why raise instead of trapping?
+  choices: [The pot grows while they still like their hand, Sets are weak, You want them to fold]
+  answer: The pot grows while they still like their hand
+  why: At low stakes they'll call with top pair, and a scary card later could stop the betting.
+- ask: They bet $15. About how much is a normal raise?
+  choices: ["$45", "$20", "$150"]
+  answer: "$45"
+  why: About three times the bet.
+- ask: Top pair with a good kicker, dry board, one bet from the raiser. What's usually best?
+  choices: [Call, Fold, Go all in]
+  answer: Call
+  why: It keeps bluffs and worse hands in, and the pot stays sensible for one pair.
+- ask: Why not raise with middle pair?
+  choices: [Worse hands fold and better hands stay, It's against the rules, It's too strong]
+  answer: Worse hands fold and better hands stay
+  why: You'd turn a hand that beats bluffs into one that beats almost nothing that's left.
+- ask: Which bettor most likely has a strong hand?
+  choices: [Someone betting into four opponents, The pre-flop raiser against one opponent, The button after everyone checks]
+  answer: Someone betting into four opponents
+  why: A bluff has to get through all four, so most people wait for a real hand.
+- ask: What is a check-raise?
+  choices: [Checking and then raising after someone bets, Raising after you've been raised, Checking twice]
+  answer: Checking and then raising after someone bets
+  why: It's a strong play, best with strong hands and big draws.
+- ask: You have an inside straight draw and they bet two thirds of the pot. What do you do?
+  choices: [Fold, Call, Raise]
+  answer: Fold
+  why: Four outs is about {{outs 4 47 1}} for the next card, and the price needs {{need 167 67}}.
+- ask: You have a flush draw with deep stacks and they bet half the pot on the flop. What do you do?
+  choices: [Fold, Call]
+  answer: Call
+  why: The price needs 25%. You're close to that with one card, and you can win a big bet when you hit.
+- ask: You call the flop with second pair. The turn is a blank and they bet big again. What now?
+  choices: [Usually fold, Always call, Raise]
+  answer: Usually fold
+  why: A second big bet means a real hand far more often. One call was the right price, two usually isn't.
+- ask: A player who only called before the flop bets into the raiser. What does it usually mean?
+  choices: [They hit the flop, They're bluffing, They forgot who raised]
+  answer: They hit the flop
+  why: Most players check to the raiser when they have nothing.
+- ask: You have two pair, using both your cards, on a board with two hearts. What's the danger in just calling?
+  choices: [Draws see the next card cheaply, They might fold, The pot gets too big]
+  answer: Draws see the next card cheaply
+  why: Raise now, while you're ahead and they'll pay.
+- ask: Two players are still to act behind you when someone bets. How does that change things?
+  choices: [You need a better hand to call, You can call with more hands, It doesn't matter]
+  answer: You need a better hand to call
+  why: Either of them could have a strong hand or raise.
+- ask: You have A♠ K♠ on Q♠ 7♠ 2♦ and they bet. Which group is your hand in?
+  choices: ["Hopeful, and near the top of it", "Nothing", "Very strong"]
+  answer: "Hopeful, and near the top of it"
+  why: Nine flush outs, plus an ace or king that may win. You can call or raise.
+```

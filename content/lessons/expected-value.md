@@ -3,15 +3,15 @@ intro: Expected value is what a decision earns on average if you could repeat it
 ---
 ## One number for a decision
 
-**Expected value**, or **EV**, adds up each result times how often it happens.
+**Expected value**, or **EV**, adds up every result, times how often it happens.
 
 Say you call $20 to win a pot of $80, and you win 30% of the time:
 
-- 30% of the time you win $80: +$24
-- 70% of the time you lose $20: −$14
-- Total: **+$10**
+- 30% of the time you win $80. That's worth 0.30 × $80 = +$24.
+- 70% of the time you lose $20. That's 0.70 × $20 = −$14.
+- Together: **+$10**.
 
-You'll lose that hand seven times in ten. It's still a good call, worth $10 every time you make it.
+You'll lose that hand seven times out of ten. It's still a good call, and it's worth $10 every time you make it. Make it a hundred times and you'll be about $1,000 ahead.
 
 ```hand
 ask: You call $50 to win $100. You win 40% of the time. What's the call worth on average?
@@ -20,49 +20,174 @@ answer: "+$10"
 why: 40% of $100 is $40. 60% of $50 is $30. The difference is +$10.
 ```
 
+Pot odds and EV are the same idea from two sides. If you win more often than the price needs, the EV is positive. Pot odds tell you **whether** a call is right. EV tells you **by how much**.
+
+You won't calculate EV at the table. You'll use it afterwards, to look back and ask: was that a good decision?
+
 ## Good decisions, bad results
 
-Results in one hand say very little about how well you played. If you get all your money in with aces against kings, you'll lose {{equity KdKc v AsAh}} of the time. That loss doesn't make it a mistake.
+This is the hardest lesson in poker, and it isn't mathematical.
 
-This is why Fifth Street grades your decisions and not your winnings. A bad call that wins is still marked as a mistake.
+If you get all your money in with aces against kings, you'll lose {{equity KdKc v AsAh}} of the time. When it happens, it feels like you did something wrong. You didn't. You'd do it again tomorrow, and the day after.
 
-## Implied odds
+The other way round is more dangerous. You call a big bet with an inside straight draw, the card comes, and you win $300. It feels like a good call. It was a bad one, and if you learn the wrong lesson from it, you'll pay that $300 back many times.
 
-Pot odds count only the money in the pot now. If you hit your draw, you can often win more on later streets. That extra money is your **implied odds**.
+Results in one hand say almost nothing about how well you played. That's why Fifth Street grades your decisions and not your winnings. A bad call that wins is still marked as a mistake.
 
 ```hand
-ask: On the turn you have a flush draw, about {{outs 9 46 1}} to hit. The pot is $60, they bet $30, and you both have $200 left. Is calling reasonable?
-hole: 8s 7s
-board: Ks 9s 2d 4h
-facts: {Pot before the bet: $60, Bet to you: $30}
-choices: ["Yes, if they'll pay you when you hit", "No, never"]
-answer: "Yes, if they'll pay you when you hit"
-why: "The price needs {{need 90 30}}, and you have about {{outs 9 46 1}}. You're short by a little. Winning about $35 more on the river when you hit makes up the difference."
+ask: You folded a flush draw to a pot-sized bet. The next card would have made your flush. Was the fold a mistake?
+choices: ["No, the price was wrong", "Yes, you would have won", "Only if the pot was big"]
+answer: "No, the price was wrong"
+why: You'd have hit about one time in five and needed one in three. One card doesn't change that.
 ```
 
-Implied odds are best when:
+## Implied odds: the money still to come
 
-- your draw is hidden, like a set or an inside straight
-- they have a hand they won't want to fold
-- there's plenty of money left behind
+Pot odds count only what's in the pot now. But if you hit your draw, you'll often win more on later streets. That extra money is your **implied odds**.
 
-They're worst when your draw is obvious. If a fourth heart lands, everyone slows down.
+Here's how to use the idea. If the price is wrong by itself, work out how much more you'd need to win when you hit, and ask whether that's realistic.
 
-## Calling with small pairs
+Take a flush draw on the turn, about {{outs 9 46 1}} to hit. The pot is $60 and they bet $30. The price needs {{need 90 30}}, so you're short.
 
-A pair flops three of a kind, called a **[[set]]**, about {{hit 2 50 3}} of the time, or 1 in {{oneIn 2 50 3}}. The call loses most of the time, so you need to win a lot when it works. A common guideline is that you and your opponent should both have at least 15 to 20 times the call.
+Out of five tries, you'll miss about four times and lose $30 each: $120. So the one time you hit, you need to win $120 to break even. There's $90 in the pot now. You need about **$30 more** on the river. If they have $200 left and a hand they like, that's very realistic.
 
 ```hand
-ask: Someone raises to $30 and has only $90 more behind. You have a pair of fours and expect to need a set to win. Call?
+ask: You're on the turn with a flush draw. The pot was $60 and they bet $30. You both have $200 left. Is calling reasonable?
+hole: 8s 7s
+board: Ks 9s 2d 4h
+facts: {Pot before the bet: $60, Bet to you: $30, Left behind: $200 each}
+choices: ["Yes, if you can win $30 or more on the river when you hit", "No, never", "Yes, a flush draw is always a call"]
+answer: "Yes, if you can win $30 or more on the river when you hit"
+why: By price alone it's short. The money behind makes up the difference.
+```
+
+```hand
+ask: The same hand, but they have only $10 left after this bet. Call or fold?
+hole: 8s 7s
+board: Ks 9s 2d 4h
+facts: {Pot before the bet: $60, Bet to you: $30, They have left: $10}
+choices: [Call, Fold]
+answer: Fold
+why: You'd need about $30 more when you hit, and they don't have it. No money behind means no implied odds.
+```
+
+## When implied odds are good
+
+Three things decide it:
+
+1. **How much money is left.** The smaller of your two stacks is the most you can win.
+2. **Whether your draw is hidden.** If a third spade lands and you suddenly bet big, everyone sees the flush. A set or an inside straight is much harder to spot, so you get paid more.
+3. **Whether they have something they won't let go.** A player with top pair pays you. A player who was bluffing doesn't.
+
+```hand
+ask: You hit your draw on the river. Which one is most likely to be paid off in full?
+choices: ["A set, when they have an overpair", "A flush, with four of the suit on the board", "A straight, with 9 8 7 6 on the board"]
+answer: "A set, when they have an overpair"
+why: Nothing on the board looks dangerous, and they have a hand they love. The other two are obvious to everyone.
+```
+
+## Playing small pairs
+
+This is where implied odds matter most before the flop. A pair flops a set about {{hit 2 50 3}} of the time, once in {{oneIn 2 50 3}}. The other times you usually fold.
+
+So you lose your call about eight times for every time you hit. You also don't win a big pot every time you do. That's where the guideline comes from: you and your opponent should both have at least **15 times the call** behind.
+
+```hand
+ask: Someone raises to $30 and has only $90 more behind. You have a pair of fours. Call?
 hole: 4c 4d
 choices: ["No", "Yes"]
 answer: "No"
-why: You hit about 1 time in {{oneIn 2 50 3}}, but can win only about 4 times your call. The price isn't there.
+why: You hit about 1 time in {{oneIn 2 50 3}}, but the most you can win is about 4 times your call. The price isn't there.
+```
+
+```hand
+ask: Someone raises to $8 and you both have $250. You're on the button with a pair of fours. Call?
+hole: 4c 4d
+choices: ["Yes", "No"]
+answer: "Yes"
+why: There's 30 times the call behind. Even if you only win a big pot half the times you hit, it pays for all the misses.
 ```
 
 ## Reverse implied odds
 
-Sometimes hitting your hand costs you money. If you call with A♣ 6♦ and flop an ace, you'll lose a small pot to a player with nothing and a big pot to a player with AK. Hands that make second-best pairs win little and lose a lot. That's another reason to fold them before the flop.
+Sometimes hitting your hand costs you money. Suppose you call with A♣ 6♦ and flop an ace. A player with nothing folds, and you win a small pot. A player with AK calls you down, and you lose a big one.
+
+That's **reverse implied odds**: you win little when you're ahead and lose a lot when you're behind. Hands that cause it:
+
+- weak aces and kings
+- low flush draws, like 5♠ 4♠
+- the bottom end of a straight
+
+It's the real reason those hands are folds before the flop. They look like they can win. They win the wrong pots.
+
+```hand
+ask: Which draw should worry you most, even when it hits?
+choices: ["4♦ 3♦ on K♦ 10♦ 7♠", "A♦ 3♦ on K♦ 10♦ 7♠", "J♣ 10♣ on 9♦ 8♠ 2♥"]
+answer: "4♦ 3♦ on K♦ 10♦ 7♠"
+why: If a diamond comes and someone puts in a lot of money, they may have a bigger flush. With the ace you'd have the best one.
+```
+
+## Thinking in averages
+
+A few habits follow from today:
+
+- **Judge the decision before you see the result.** Say to yourself "I like this call" or "I don't", then look at the river.
+- **Small edges add up.** A call worth $3 on average is worth making every time, though you'll never notice it on the night.
+- **Avoid big negatives.** One bad $100 call costs as much as thirty good decisions earn.
+
+> **Common mistake.** Changing a good play because it lost twice. If the reasoning was sound, keep doing it.
+
+```worked
+title: Playing a small pair for the set
+you: BTN
+hole: 5h 5s
+board: Kd 5c 2s 9h Jd
+shows: {UTG: Ac Kh}
+level: 3
+steps:
+  - play: r8 f f f f f
+    say: "Under the gun raises to $8 and it's folded to you on the button with two fives. You both have $200."
+  - you: c
+    ask: What makes this a call?
+    choices: ["$8 to try for a set, with 24 times that behind", "Fives are ahead of their hand", "The pot odds alone are good enough"]
+    answer: "$8 to try for a set, with 24 times that behind"
+    why: "Under the gun has bigger cards or a bigger pair nearly always. You're playing for the one time in {{oneIn 2 50 3}} that a five comes."
+  - play: f f
+    say: "The blinds fold. The flop is K♦ 5♣ 2♠. That's the one. The pot is $19."
+  - play: r12
+    say: They bet $12. On this board they probably have a king, or a big pair.
+  - you: r38
+    ask: You have a set. What are you trying to do for the rest of the hand?
+    choices: ["Get as much of their $180 into the pot as you can. Raise", "Win the pot right now. Go all in", "Keep the pot small. Call"]
+    answer: "Get as much of their $180 into the pot as you can. Raise"
+    why: "This is what all the folded small pairs were paying for. Raise to about three times the bet, $38. A player with a pair of kings won't fold to that."
+  - play: c
+    say: "They call. The turn is the 9♥. The pot is $95."
+  - play: k
+    say: They check. They're a little worried now, but they haven't gone anywhere.
+  - you: r70
+    ask: You both have $154 left. What's the plan?
+    choices: ["Bet $70, and the rest on the river", "Check to look weak"]
+    answer: "Bet $70, and the rest on the river"
+    why: "Two streets, $154. A bet of $70 now leaves $84 for the river, which will look small next to the pot."
+  - play: c k
+    say: "They call. The river is the J♦. The pot is $235 and they check."
+  - you: r84
+    ask: And?
+    choices: [Check, Bet $84]
+    answer: Bet $84
+    why: All of it. That's the plan you made on the flop.
+  - play: c
+    say: "They call and show A♣ K♥, a pair of kings. You win $403. Now look back at the $8 call. Most of the time you'd have folded on the flop. This one hand pays for more than twenty of those."
+```
+
+```remember
+- "EV is the average result. Positive means do it again, whatever happened this time."
+- "Judge decisions, not results."
+- "Implied odds: how much more can I win if I hit? Look at the smaller stack."
+- "Small pairs need about 15 times the call behind."
+- "Weak aces, low flushes and low straights win small pots and lose big ones."
+```
 
 ```check
 - ask: A call wins $60 a quarter of the time and loses $10 the rest. What's it worth?
@@ -70,12 +195,12 @@ Sometimes hitting your hand costs you money. If you call with A♣ 6♦ and flop
   answer: "+$7.50"
   why: A quarter of $60 is $15. Three quarters of $10 is $7.50. The difference is +$7.50.
 - ask: You made a call with positive EV and lost. Was it a mistake?
-  choices: ["No", "Yes"]
+  choices: ["No", "Yes", "Only if it was a big pot"]
   answer: "No"
   why: The decision was profitable on average. One result doesn't change that.
 - ask: Which draw has the best implied odds?
-  choices: [An inside straight with one card in your hand making it hard to see, A flush draw when everyone can see three of the suit on the board, A draw against someone who's nearly out of chips]
-  answer: An inside straight with one card in your hand making it hard to see
+  choices: [An inside straight that's hard to see, A flush draw when everyone can see three of the suit on the board, A draw against someone who's nearly out of chips]
+  answer: An inside straight that's hard to see
   why: They won't see it coming, so they'll pay you when it hits.
 - ask: About how often does a pocket pair flop a set?
   choices: ["{{hit 2 50 3}}", "25%", "4%"]
@@ -85,4 +210,40 @@ Sometimes hitting your hand costs you money. If you call with A♣ 6♦ and flop
   choices: [Losing extra when you hit a second-best hand, Winning extra when you hit, The odds of your opponent folding]
   answer: Losing extra when you hit a second-best hand
   why: A weak ace or a low flush can hit and still cost you a big pot.
+- ask: You win $200 with a call you know was bad. What should you think?
+  choices: [It was still a bad call, It must have been a good call, Results are what count]
+  answer: It was still a bad call
+  why: If you repeat it, you'll lose money. Being paid for a mistake is the worst way to learn.
+- ask: You call $25 to win $75. You win 20% of the time. What's it worth?
+  choices: ["−$5", "+$5", "+$15"]
+  answer: "−$5"
+  why: 20% of $75 is $15. 80% of $25 is $20. The difference is −$5.
+- ask: A raise to $15. The raiser has $120 behind and you have $400. Is a pair of threes a good call?
+  choices: ["No, there's only 8 times the call to win", "Yes, you have plenty of chips", "Yes, any pair is a call"]
+  answer: "No, there's only 8 times the call to win"
+  why: The smaller stack decides what you can win. You want about 15 times.
+- ask: Why is a set worth more than a flush in most games, though a flush beats it?
+  choices: [Nobody sees it coming, It's easier to make, It can't be beaten]
+  answer: Nobody sees it coming
+  why: Three spades on the board slow everyone down. A set looks like nothing.
+- ask: Your call needs 25% and you have 20%. When can it still be right?
+  choices: [When you can win enough more money after you hit, When you feel lucky, When you've already put a lot in]
+  answer: When you can win enough more money after you hit
+  why: That's what implied odds are.
+- ask: Which hand causes reverse implied odds most often?
+  choices: ["A♠ 4♦", "8♣ 8♦", "Q♠ Q♥"]
+  answer: "A♠ 4♦"
+  why: When an ace comes, better aces take your money and worse hands fold.
+- ask: You make a decision worth +$4 on average fifty times in a week. About how much is that worth?
+  choices: ["$200", "$4", "It depends on whether you win"]
+  answer: "$200"
+  why: Small edges, repeated, are where a winning player's money comes from.
+- ask: When is the best time to judge a decision?
+  choices: [Before you see how it turned out, After you know the result, At the end of the night]
+  answer: Before you see how it turned out
+  why: Afterwards, the result colors everything.
+- ask: You have a flush draw and your opponent is all in. How much are your implied odds worth?
+  choices: [Nothing, A lot, It depends on your draw]
+  answer: Nothing
+  why: They have no more money to lose, so only the price counts.
 ```

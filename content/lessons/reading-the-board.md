@@ -1,11 +1,69 @@
 ---
 intro: The same hand can be great on one board and worthless on another. Reading the board means seeing what it could give everyone else.
 ---
-## Dry and wet
+## Your hand has no fixed value
 
-A **dry** board has few draws: ranks far apart, different suits. Whoever is ahead usually stays ahead.
+You have two pair, nines and eights. Is that good?
 
-A **wet** board has many: two or three of a suit, ranks close together. The best hand can change on any card.
+- On 9♠ 8♦ 2♣ it's excellent. Only a few hands beat you.
+- On 9♥ 8♥ 7♥ 6♣ it's in terrible shape. Any ten, any five and any two hearts are ahead.
+
+It's the same two pair. So "I have two pair" isn't enough. The better sentence is "I have two pair **on this board**".
+
+Today gives you three tools: finding the best possible hand, judging how wet the board is, and working out how strong you really are.
+
+## Tool 1: find the nuts
+
+The best possible hand on a board is called **the nuts**. Finding it takes a few seconds, and it tells you exactly how worried to be.
+
+Go down this list and stop at the first yes:
+
+1. **Is there a pair on the board?** Four of a kind is possible, and so are full houses.
+2. **Are three or more cards the same suit?** A flush is possible. The best one uses the highest missing card of that suit.
+3. **Do three of the ranks fit inside five in a row,** like 9, 8 and 6? A straight is possible. The best one uses the highest cards that fit.
+4. **None of these?** The best hand is three of the highest card on the board.
+
+(A straight flush is possible when three close cards share a suit. It's so rare that you can ignore it.)
+
+```hand
+ask: What are the nuts here?
+board: Qd 9d 4d Kc 2s
+choices: [A flush with the ace of diamonds, A straight, Three kings]
+answer: A flush with the ace of diamonds
+why: The board isn't paired. Three diamonds make a flush possible, and the one with the ace is best.
+```
+
+```hand
+ask: And here?
+board: Jc 8s 8h 4d 2c
+choices: [Four eights, A full house with jacks, A straight]
+answer: Four eights
+why: The board is paired, so someone could hold the other two eights. After that come jacks full of eights.
+```
+
+```hand
+ask: And here?
+board: Kd 10c 6s 3h 2d
+choices: [Three kings, A straight, A flush]
+answer: Three kings
+why: No pair, no three of a suit, and no three ranks close enough for a straight. So it's a set of the top card.
+```
+
+```hand
+ask: One more. What's the best hand on this flop?
+board: Jh 10c 8d
+choices: ["A straight, queen high", "Three jacks", "A flush"]
+answer: "A straight, queen high"
+why: "Q and 9 make Q J 10 9 8. The other straight, with 9 and 7, is jack high and loses to it."
+```
+
+Do this on every flop, even when you've folded. After a week you'll see it at a glance.
+
+## Tool 2: wet or dry
+
+A **dry** board has few draws. The ranks are far apart and the suits don't match. Whoever is ahead usually stays ahead.
+
+A **wet** board has many: two or three of a suit, ranks close together. The best hand can change on any card, and lots of hands want to stay in.
 
 ```diagram
 kind: boards
@@ -15,44 +73,45 @@ items:
   - {label: "Wet: straights, flush draws and pairs everywhere", board: 10h 9h 8c}
 ```
 
+Why it matters:
+
+- **On a dry board,** a good hand is safe. You can bet small or even wait.
+- **On a wet board,** a good hand is in danger. You need to charge people now, and be careful when the draw comes in.
+
 ```hand
-ask: On which flop is a pair of aces with this hand in more danger?
+ask: On which flop is a pair of aces in more danger?
 hole: As Ad
-choices: ["J♣ 10♣ 9♦", "A pair-free Q♠ 7♦ 2♥"]
+choices: ["J♣ 10♣ 9♦", "Q♠ 7♦ 2♥"]
 answer: "J♣ 10♣ 9♦"
 why: Straights, two pairs, sets and strong draws are all likely there. On the other flop, almost nothing beats you.
 ```
 
-## Find the best possible hand
+A paired flop such as 8♣ 8♦ 3♠ is dry in a special way. It's hard for anyone to have anything, because there are only two eights left. But when someone does, they have a lot.
 
-The best possible hand on a board is called **the nuts**. Make a habit of finding it on every street. It takes a few seconds and tells you how worried to be.
+## Tool 3: how strong are you, really?
 
-1. Are there three of a suit? A flush is possible.
-2. Do three of the ranks fit inside five in a row, like 9, 8 and 6? A straight is possible.
-3. Is the board paired? A full house or four of a kind is possible.
-4. If none of these, the best hand is a set of the top card.
+Names mislead. Try this instead: of all the hands someone could hold, how many do you beat?
 
-```hand
-ask: What are the nuts here?
-board: Qd 9d 4d Kc 2s
-choices: [A flush with the ace of diamonds, A straight, Three kings]
-answer: A flush with the ace of diamonds
-why: Three diamonds make a flush possible, and the ace-high flush is the best one. The board isn't paired, so there are no full houses.
-```
+- Top pair with a good kicker on a dry flop beats about nine hands in ten.
+- Middle pair beats about three in four.
+- Ace high, with no pair, beats about half.
+
+Those sound comfortable. But people don't stay in with random hands. Once someone has called two bets, the bad half of their hands is gone, and what's left is much stronger. So your "nine in ten" shrinks with every bet they call.
 
 ```hand
-ask: And here?
-board: Jc 8s 8h 4d 2c
-choices: [Four eights, A full house with jacks, A straight]
-answer: Four eights
-why: The board is paired, so someone could hold the other two eights.
+ask: You have top pair and they've called a bet on the flop and a bet on the turn. Compared with the flop, how strong is your hand now?
+choices: ["Weaker, because the hands that would fold are gone", "The same, because your cards haven't changed", "Stronger, because they only called"]
+answer: "Weaker, because the hands that would fold are gone"
+why: Your cards are the same, but theirs are better on average than they were. You may still be ahead, with less room to spare.
 ```
 
-## How your hand changes
+## Who does this card help?
 
-Rank your hand against what's possible, not by its name. Two pair sounds strong. On 9♥ 8♥ 7♥ 6♣ it loses to any ten, any five and any two hearts.
+Every time a card arrives, ask: **who does this help?**
 
-A useful question on each new card is: **who does this help?** Cards that complete obvious draws help the player who has been calling. High cards often help the player who raised before the flop.
+- **Cards that complete a draw** help the player who has been calling. That's what they were calling for.
+- **High cards,** especially aces and kings, help the player who raised before the flop. They hold more of them.
+- **Low, unconnected cards** help nobody. Players call these **blanks**.
 
 ```hand
 ask: You bet the flop and turn with this hand and got called twice. The river is the 5♥. They suddenly bet the full pot. How strong is your hand now?
@@ -63,17 +122,84 @@ answer: Much weaker than it was
 why: The third heart completes the draw they were most likely calling with, and now they bet for the first time. One pair rarely wins here.
 ```
 
-## Boards that hit the raiser
+```hand
+ask: You raised before the flop, bet a flop of 9♣ 6♦ 2♠, and got one call. Which turn card is best for you, even if you have nothing?
+choices: [An ace, An eight, A six]
+answer: An ace
+why: You'd often have an ace after raising, and they usually wouldn't. The eight and the six help the medium cards that callers have.
+```
 
-The player who raised before the flop has more big cards: aces, kings, high pairs. The caller has more medium pairs and connected cards.
+## Boards that suit the raiser, boards that suit the caller
 
-- **A K 5 or K 7 2** suits the raiser. Bet often, and small.
-- **8 7 6 or 7 6 5** suits the caller. Slow down without a real hand.
+The player who raised before the flop has more big cards: aces, kings and high pairs. The caller has more small pairs and connected middle cards. So some flops belong to one side:
+
+| Flop | Better for |
+| --- | --- |
+| A K 5, K 7 2, Q J 4 | The raiser |
+| 8 7 6, 7 6 5, 9 8 6 | The caller |
+| J 8 3, 10 6 2 | Close to even |
+
+You'll use this in two days, when you decide whether to bet a flop you missed.
+
+> **Common mistake.** Looking only at your own two cards. When a new card comes, most beginners check whether it helped them. Ask first who else it helped.
+
+```worked
+title: A good hand that gets worse
+you: CO
+hole: Ah Qh
+board: Qs 8c 3d 9s 10s
+shows: {BTN: Js 7s}
+level: 3
+steps:
+  - play: f f f f f
+    say: Everyone folds to you in the cutoff with A♥ Q♥.
+  - you: r8
+    ask: First in with AQ suited.
+    choices: [Fold, Raise to $8]
+    answer: Raise to $8
+    why: A strong hand from any seat.
+  - play: c f f
+    say: "The button calls. The flop is Q♠ 8♣ 3♦. The pot is $19. What are the nuts? No pair, no three of a suit, no straight, so three queens. You have top pair with the best kicker."
+  - you: r10
+    ask: Is this board wet or dry, and what do you do?
+    choices: ["Dry. Bet about half the pot", "Wet. Bet the full pot", "Dry. Check and fold"]
+    answer: "Dry. Bet about half the pot"
+    why: "Few draws are possible. Weaker queens, eights and pairs like tens will call a modest bet."
+  - play: c
+    say: "They call. The turn is the 9♠. The pot is $39. Look again: now J 10 makes a straight (Q J 10 9 8), and there are two spades."
+  - you: r26
+    ask: You're probably still ahead. What's different?
+    choices: ["There are draws now, so a bigger bet makes sense", "Nothing", "You're beaten, so check and fold"]
+    answer: "There are draws now, so a bigger bet makes sense"
+    why: "The board got wetter. Weaker queens still call, and spades and straight draws should pay to see the river. Two thirds of the pot is about right."
+  - play: c
+    say: "They call again. The river is the 10♠. The pot is $91. Go down the list: no pair, but three spades, so a flush is possible. Any jack also makes a straight."
+  - you: k
+    ask: Your hand hasn't changed. Has its value?
+    choices: ["Yes, a lot. Check", "No. Bet again for value"]
+    answer: "Yes, a lot. Check"
+    why: "Every draw that called you just got there: flushes, and any hand with a jack. What worse hand calls a bet now? Almost none."
+  - play: r60
+    say: They bet $60 into $91.
+  - you: f
+    ask: The price needs {{need 151 60}}. Do you win that often?
+    choices: [Call $60, Fold]
+    answer: Fold
+    why: "On this card, from a player who only called before, a big bet is nearly always a flush or a straight. They had J♠ 7♠. You bet when you were ahead and stopped when the board changed. That's a well-played hand, even though you lost $44."
+```
+
+```remember
+- "Find **the nuts** on every street: paired board, flush, straight, or a set of the top card."
+- "Dry board: your good hand is safe. Wet board: charge the draws now."
+- "Each bet they call makes the rest of their hands stronger."
+- "New card? Ask who it helps before you ask whether it helped you."
+- "High flops suit the raiser. Low, connected flops suit the caller."
+```
 
 ```check
 - ask: Which flop is driest?
-  choices: [K♠ 7♦ 2♣, Q♥ J♥ 9♣, 8♠ 7♠ 6♦]
-  answer: K♠ 7♦ 2♣
+  choices: ["K♠ 7♦ 2♣", "Q♥ J♥ 9♣", "8♠ 7♠ 6♦"]
+  answer: "K♠ 7♦ 2♣"
   why: No flush draw, and the ranks are too far apart for a straight draw to matter.
 - ask: What does "the nuts" mean?
   choices: [The best possible hand on this board, Any flush or better, A lucky river card]
@@ -91,4 +217,40 @@ The player who raised before the flop has more big cards: aces, kings, high pair
   choices: [Fragile, Nearly unbeatable]
   answer: Fragile
   why: Any five or ten makes a straight and any two spades make a flush.
+- ask: What are the nuts on K♥ 9♠ 5♦ 2♣ 2♠?
+  choices: [Four twos, A full house with kings, Three kings]
+  answer: Four twos
+  why: The board has a pair of twos, so the other two are possible.
+- ask: What are the nuts on A♣ J♣ 6♦ 4♣ 9♥?
+  choices: [A flush with the king of clubs, Three aces, A flush with the ace of clubs]
+  answer: A flush with the king of clubs
+  why: The ace is on the board already, so the king is the highest club anyone can hold.
+- ask: What are the nuts on Q♦ 9♠ 5♥?
+  choices: [Three queens, A straight, Two pair]
+  answer: Three queens
+  why: "Queen, nine and five don't fit inside five in a row, and there are no three cards of one suit."
+- ask: What is a blank?
+  choices: [A new card that probably helps nobody, A card dealt face down, A hand with no pair]
+  answer: A new card that probably helps nobody
+  why: On K 9 8 with a flush draw, a black deuce on the turn is a blank.
+- ask: The turn brings a third heart. Who does it usually help?
+  choices: [The player who has been calling, The player who has been betting, Nobody]
+  answer: The player who has been calling
+  why: Flush draws call. Now they've arrived.
+- ask: Which hand is strongest compared with what's possible?
+  choices: ["Top pair on K♦ 7♣ 2♠", "Two pair on J♠ 10♠ 9♠", "Three nines on 9♦ 8♦ 7♦ 6♦"]
+  answer: "Top pair on K♦ 7♣ 2♠"
+  why: Little beats top pair on a dry board. The other boards are full of straights and flushes.
+- ask: You have ace high on the flop and one opponent. Before any betting, about how many hands do you beat?
+  choices: [About half, Almost none, About nine in ten]
+  answer: About half
+  why: Most hands miss most flops, so ace high is often best until someone shows interest.
+- ask: Why is 7♦ 6♣ 5♠ a bad flop for someone who raised before the flop with A♠ K♠?
+  choices: [Callers have more hands that fit it, It has no high cards to beat, Aces don't count there]
+  answer: Callers have more hands that fit it
+  why: Small pairs, 87 and 65 are calling hands. The raiser mostly has big cards.
+- ask: The board is 9♣ 9♦ 4♠. Two players check. What does it probably mean?
+  choices: [Nobody has much, Someone surely has a nine, A flush is coming]
+  answer: Nobody has much
+  why: With two nines on the board, only two are left. Paired flops usually miss everyone.
 ```

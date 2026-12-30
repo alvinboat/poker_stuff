@@ -28,7 +28,9 @@ function gradeAt(setup: HandSetup, before: readonly Action[], action: Action, le
 }
 
 /** Turns an answer such as "Raise to $24" into a move. */
-function moveFrom(text: string): Action | null {
+function moveFrom(answer: string): Action | null {
+  // "Medium: check" and "You have the nuts. Bet $95" end with the move.
+  const text = answer.split(/[:.] /).at(-1)!.replace(/^./, (c) => c.toUpperCase());
   const amount = /\$(\d+)/.exec(text);
   if (/^Fold/.test(text)) return { type: "fold" };
   if (/^Check/.test(text)) return { type: "check" };
