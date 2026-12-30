@@ -1,0 +1,119 @@
+# Each term: definition, an example someone might say, and the chapter that covers it.
+# `also` lists other spellings and forms that should be recognised in lessons.
+- {term: Action, def: "Betting, raising and calling. Also whose turn it is.", say: "The action's on you.", in: how-a-hand-works}
+- {term: Aggressive, def: "Betting and raising more than checking and calling.", say: "She's aggressive, so expect a raise.", in: player-types}
+- {term: All in, also: [all-in], def: "Betting every chip you have in front of you.", say: "I'm all in.", in: how-a-hand-works}
+- {term: Backdoor, def: "A draw that needs both the turn and the river to complete.", say: "I hit a backdoor flush.", in: outs-and-equity}
+- {term: Bad beat, def: "Losing with a hand that was a big favorite.", say: "Aces cracked again. What a bad beat.", in: bankroll}
+- {term: Bankroll, def: "Money set aside only for poker.", say: "My bankroll can't handle that game.", in: bankroll}
+- {term: Big blind, def: "The larger of the two forced bets, and the player who posts it. Stacks are often measured in big blinds.", say: "I had about 100 big blinds.", in: how-a-hand-works}
+- {term: Blank, def: "A new board card that helps nobody.", say: "The turn was a blank.", in: turn-and-river}
+- {term: Blinds, def: "Forced bets that two players post before the cards are dealt.", say: "Blinds are one and two.", in: how-a-hand-works}
+- {term: Blocker, def: "A card you hold that makes it less likely someone else has a certain hand.", say: "I had the ace of spades as a blocker.", in: ranges}
+- {term: Bluff, also: [bluffs, bluffing, bluffed], def: "A bet with a weak hand, made to get better hands to fold.", say: "Nice hand. I was on a bluff.", in: bluffing}
+- {term: Bluff catcher, def: "A medium hand that only beats a bluff.", say: "All I had was a bluff catcher.", in: turn-and-river}
+- {term: Board, def: "The shared cards in the middle of the table.", say: "Look at that board. Four hearts.", in: how-a-hand-works}
+- {term: Button, def: "The marker for the dealer's position, and the seat that acts last after the flop.", say: "I raised on the button.", in: position}
+- {term: Buy-in, also: [buy-ins], def: "The chips you start with, or the amount allowed at a table.", say: "What's the max buy-in here?", in: customs}
+- {term: Call, def: "Match the current bet.", say: "I call.", in: how-a-hand-works}
+- {term: Calling station, also: [calling stations], def: "A player who calls far too often and rarely raises.", say: "Don't bluff him, he's a calling station.", in: player-types}
+- {term: Cap, def: "The most the house will take from one pot, or the most you may buy in for.", say: "Ten percent, five-dollar cap.", in: customs}
+- {term: Cash game, def: "A game where chips are worth real money and you can leave any time.", say: "I only play cash games.", in: customs}
+- {term: Check, def: "Pass without betting when there's nothing to call.", say: "Check.", in: how-a-hand-works}
+- {term: Check-raise, def: "Checking, then raising after someone else bets.", say: "He check-raised me on the turn.", in: turn-and-river}
+- {term: Chop, def: "Split the pot. Also when both blinds agree to take their bets back.", say: "Want to chop?", in: customs}
+- {term: Coin flip, also: [flip], def: "A matchup close to fifty-fifty, usually a pair against two higher cards.", say: "We were flipping, queens against ace-king.", in: outs-and-equity}
+- {term: Cold call, def: "Calling a raise when you haven't put money in yet.", say: "She cold called from the cutoff.", in: starting-hands}
+- {term: Combo, also: [combos, combinations], def: "One specific pair of cards. There are 6 combos of any pair and 16 of any unpaired hand.", say: "There are only three combos of kings left.", in: ranges}
+- {term: Connectors, also: [suited connectors], def: "Two cards next to each other in rank, such as 9 and 8.", say: "I like suited connectors on the button.", in: starting-hands}
+- {term: Continuation bet, also: [c-bet, continuation bets], def: "A flop bet by the player who raised before the flop.", say: "I c-bet and everyone folded.", in: why-you-bet}
+- {term: Cooler, def: "A hand where two very strong hands meet and the loser couldn't have done much.", say: "Set over set. Just a cooler.", in: bankroll}
+- {term: Counterfeit, also: [counterfeited], def: "When a board card makes your hand worse, such as pairing the board and cancelling your two pair.", say: "The river counterfeited me.", in: hand-rankings}
+- {term: Cutoff, def: "The seat just to the right of the button.", say: "It folded to me in the cutoff.", in: position}
+- {term: Dealer, def: "The casino employee who deals. In home games, the player on the button.", say: "Dealer, how much is that bet?", in: customs}
+- {term: Dominated, def: "Sharing a card with a better hand, such as AJ against AK.", say: "I was dominated the whole way.", in: starting-hands}
+- {term: Draw, also: [draws, drawing], def: "A hand that isn't good yet but could be with the right card.", say: "I was on a draw.", in: outs-and-equity}
+- {term: Drawing dead, def: "Having no card left that can win.", say: "You were drawing dead on the turn.", in: outs-and-equity}
+- {term: Dry board, also: [dry boards], def: "A board with few possible draws.", say: "It was such a dry board, I bet small.", in: reading-the-board}
+- {term: Early position, def: "The first seats to act, just left of the blinds.", say: "He raised from early position, so I folded.", in: position}
+- {term: Effective stack, def: "The smaller of two players' stacks, which is the most they can win from each other.", say: "Effective stacks were about two hundred.", in: bet-sizing}
+- {term: Equity, def: "Your average share of the pot if all the cards were dealt out now.", say: "I had 40% equity with the draw.", in: outs-and-equity}
+- {term: Expected value, also: [EV], def: "What a decision earns or loses on average.", say: "It's a positive EV call.", in: expected-value}
+- {term: Fifth street, def: "Another name for the river, and the name of this app.", say: "He got there on fifth street.", in: how-a-hand-works}
+- {term: Fish, def: "An unkind word for a weak player. Don't say it at the table.", say: "There were three fish in that game.", in: player-types}
+- {term: Floor, def: "The manager who settles disputes in a poker room.", say: "Floor, please!", in: customs}
+- {term: Flop, def: "The first three shared cards, and the betting round that follows.", say: "I missed the flop.", in: how-a-hand-works}
+- {term: Flush, def: "Five cards of one suit.", say: "Flush. Ace high.", in: hand-rankings}
+- {term: Flush draw, also: [flush draws], def: "Four cards of one suit, needing one more.", say: "I put you on a flush draw.", in: outs-and-equity}
+- {term: Fold, def: "Give up your hand and any claim to the pot.", say: "I fold.", in: how-a-hand-works}
+- {term: Fold equity, def: "The value a bet gains from the chance that they fold.", say: "With no fold equity, I just called.", in: bluffing}
+- {term: Four-bet, also: [4-bet], def: "The raise after a three-bet.", say: "She four-bet, so I got out of the way.", in: starting-hands}
+- {term: Free card, def: "A card you see without having to call a bet.", say: "I checked and took a free card.", in: position}
+- {term: Full house, also: [boat], def: "Three of one rank and two of another. Also called a boat.", say: "Full house, sevens full.", in: hand-rankings}
+- {term: Gutshot, also: [inside straight draw, inside straight], def: "A straight draw that needs one exact rank.", say: "He called with a gutshot and got there.", in: outs-and-equity}
+- {term: Heads-up, def: "Only two players left in the hand or the game.", say: "We went to the flop heads-up.", in: how-a-hand-works}
+- {term: Hero call, def: "Calling a big bet with a modest hand because you think it's a bluff.", say: "Wow, great hero call.", in: turn-and-river}
+- {term: Hijack, def: "The seat two to the right of the button.", say: "I opened from the hijack.", in: position}
+- {term: Hole cards, def: "Your two private cards.", say: "Protect your hole cards.", in: how-a-hand-works}
+- {term: Implied odds, def: "The extra money you can expect to win later if you hit your draw.", say: "I had great implied odds with a small pair.", in: expected-value}
+- {term: In position, def: "Acting after your opponent on every street after the flop.", say: "I called because I was in position.", in: position}
+- {term: Isolate, def: "Raise to play against one weak player alone.", say: "I raised to isolate the limper.", in: starting-hands}
+- {term: Kicker, also: [kickers], def: "A side card that breaks ties between similar hands.", say: "Same pair, but your kicker plays.", in: hand-rankings}
+- {term: Late position, def: "The cutoff and the button.", say: "You can play more hands in late position.", in: position}
+- {term: Limp, also: [limps, limping, limped, limper, limpers], def: "Just call the big blind instead of raising.", say: "Four people limped in.", in: starting-hands}
+- {term: Lojack, def: "The seat three to the right of the button.", say: "The lojack raised.", in: position}
+- {term: Loose, def: "Playing many hands.", say: "It's a loose table tonight.", in: player-types}
+- {term: Made hand, def: "A hand that's already worth something, as opposed to a draw.", say: "I had a made hand and wanted to charge the draws.", in: outs-and-equity}
+- {term: Maniac, def: "A player who bets and raises constantly.", say: "Sit to the left of the maniac.", in: player-types}
+- {term: Muck, also: [mucks], def: "Throw your cards away without showing. Also the pile of discarded cards.", say: "I'll muck.", in: customs}
+- {term: Multiway, def: "A pot with three or more players.", say: "Don't bluff multiway.", in: bluffing}
+- {term: Nit, def: "A very tight, cautious player.", say: "A nit just raised. I'm out.", in: player-types}
+- {term: Nuts, also: [the nuts], def: "The best possible hand on this board.", say: "I had the nuts.", in: reading-the-board}
+- {term: Offsuit, def: "Two hole cards of different suits.", say: "Ace-jack offsuit is a fold there.", in: starting-hands}
+- {term: Open, def: "Make the first raise before the flop.", say: "He opened to ten.", in: starting-hands}
+- {term: Open-ended, also: [open-ended straight draw], def: "Four cards in a row that can become a straight at either end.", say: "I was open-ended with two cards to come.", in: outs-and-equity}
+- {term: Out of position, def: "Acting before your opponent on every street after the flop.", say: "I hate playing big pots out of position.", in: position}
+- {term: Outs, def: "The cards that would give you the best hand.", say: "I had nine outs.", in: outs-and-equity}
+- {term: Overbet, def: "A bet bigger than the pot.", say: "He overbet the river.", in: bet-sizing}
+- {term: Overcard, also: [overcards], def: "A card higher than any on the board, or a board card higher than your pair.", say: "I had two overcards and a flush draw.", in: outs-and-equity}
+- {term: Overpair, def: "A pocket pair higher than every card on the board.", say: "I had an overpair, so I kept betting.", in: why-you-bet}
+- {term: Passive, def: "Checking and calling more than betting and raising.", say: "It's a passive game. Nobody raises.", in: player-types}
+- {term: Pocket pair, also: [pocket pairs], def: "Two hole cards of the same rank.", say: "I had a small pocket pair.", in: starting-hands}
+- {term: Position, def: "Where you sit relative to the button, which decides when you act.", say: "I had position on him.", in: position}
+- {term: Pot, def: "All the chips bet in the hand so far.", say: "How much is in the pot?", in: how-a-hand-works}
+- {term: Pot committed, def: "Having so much in the pot that folding no longer makes sense.", say: "I was pot committed, so I called.", in: pot-odds}
+- {term: Pot control, def: "Checking a medium hand to keep the pot small.", say: "I checked back for pot control.", in: turn-and-river}
+- {term: Pot odds, def: "The price of a call compared with the final pot.", say: "I was getting great pot odds.", in: pot-odds}
+- {term: Preflop, also: [before the flop], def: "The betting round before any shared cards are dealt.", say: "I raised preflop.", in: how-a-hand-works}
+- {term: Protection, def: "Betting so that draws have to pay to see another card.", say: "I bet for protection.", in: why-you-bet}
+- {term: Quads, def: "Four of a kind.", say: "Quads! Finally!", in: hand-rankings}
+- {term: Rainbow, def: "A flop with three different suits.", say: "The flop came king-seven-deuce rainbow.", in: reading-the-board}
+- {term: Rake, def: "The part of each pot the casino keeps.", say: "The rake here is ten percent up to five.", in: customs}
+- {term: Range, also: [ranges], def: "All the hands someone could have, given how they've played.", say: "That's in his range.", in: ranges}
+- {term: Rebuy, def: "Buying more chips after losing some or all of yours.", say: "Rebuy, two hundred.", in: customs}
+- {term: River, def: "The fifth and last shared card.", say: "I got lucky on the river.", in: how-a-hand-works}
+- {term: Runner-runner, def: "Hitting the turn and the river when you needed both.", say: "He went runner-runner for the flush.", in: outs-and-equity}
+- {term: Semi-bluff, also: [semi-bluffs], def: "Betting a draw that can still improve to the best hand.", say: "It was a semi-bluff with nine outs.", in: bluffing}
+- {term: Set, def: "Three of a kind made with a pocket pair.", say: "I flopped a set.", in: expected-value}
+- {term: Showdown, def: "Turning over the cards after the last bet to see who wins.", say: "We checked it down to showdown.", in: how-a-hand-works}
+- {term: Side pot, def: "A separate pot for players who still have chips after someone is all in.", say: "There's forty in the side pot.", in: how-a-hand-works}
+- {term: Slow play, also: [slow-play], def: "Checking or calling with a very strong hand to keep others in. Usually a mistake at low stakes.", say: "I slow played my aces and lost.", in: why-you-bet}
+- {term: Slow roll, def: "Delaying showing a hand you know has won. Very rude.", say: "Don't slow roll people.", in: customs}
+- {term: Small blind, def: "The smaller forced bet, posted by the player left of the button.", say: "I folded my small blind.", in: how-a-hand-works}
+- {term: Splash the pot, def: "Throw chips into the middle so nobody can count them. Bad manners.", say: "Please don't splash the pot.", in: customs}
+- {term: Stack, also: [stacks], def: "The chips you have on the table.", say: "What's your stack?", in: bet-sizing}
+- {term: Straight, def: "Five cards in a row, of any suits.", say: "I made my straight.", in: hand-rankings}
+- {term: String bet, def: "Putting chips in with more than one motion without announcing the amount. Not allowed.", say: "String bet. That's just a call.", in: customs}
+- {term: Suited, def: "Two hole cards of the same suit.", say: "Ace-ten suited.", in: starting-hands}
+- {term: Table stakes, def: "You can only bet what you had on the table when the hand began.", say: "It's table stakes, so you can't add on now.", in: customs}
+- {term: Tell, also: [tells], def: "A habit that gives away how strong someone's hand is.", say: "Shaking hands can be a tell.", in: player-types}
+- {term: Three-bet, also: [3-bet], def: "The first re-raise before the flop. The big blind counts as the first bet.", say: "I three-bet with ace-king.", in: starting-hands}
+- {term: Tight, def: "Playing few hands.", say: "She's really tight.", in: player-types}
+- {term: Tilt, also: [on tilt], def: "Playing badly because you're upset.", say: "He's on tilt after that last hand.", in: bankroll}
+- {term: Top pair, def: "A pair made with the highest card on the board.", say: "I had top pair, good kicker.", in: why-you-bet}
+- {term: Trips, def: "Three of a kind made with one hole card and a pair on the board.", say: "I turned trips.", in: hand-rankings}
+- {term: Turn, def: "The fourth shared card.", say: "The turn paired the board.", in: how-a-hand-works}
+- {term: Under the gun, also: [UTG], def: "The first player to act before the flop.", say: "Under the gun raises to eight.", in: position}
+- {term: Value bet, also: [value betting], def: "A bet you want worse hands to call.", say: "That was a pure value bet.", in: why-you-bet}
+- {term: Variance, def: "The ups and downs that come from luck.", say: "It's just variance.", in: bankroll}
+- {term: Wet board, def: "A board with many possible draws.", say: "I bet big because it was a wet board.", in: reading-the-board}

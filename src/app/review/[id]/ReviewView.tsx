@@ -1,0 +1,184 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import type { ReviewFacts } from "@/coach/prompt";
+import { CardRow } from "@/components/Card";
+import { Coach, useCoach } from "@/components/Coach";
+import { FULL_HELP, PokerTable } from "@/components/PokerTable";
+import { DecisionNote, VerdictTag } from "@/components/Verdict";
+import { cardsLabel } from "@/engine/cards";
+import { replay, STREET_NAMES } from "@/engine/table";
+import { historyLines } from "@/game/history";
+import { viewOf, type SavedHand } from "@/game/protocol";
+import { actionWords } from "@/grading/explain";
+import { gradeHand, VERDICTS, type Decision, type Verdict } from "@/grading/grade";
+import { LOSS_CAP, MIN_HANDS, ratingOf } from "@/grading/rating";
+import { levelById } from "@/opponents/levels";
+import { useProgress } from "@/storage/useProgress";
+
+const HERO = 0;
+const money = (x: number) => `${x >= 0 ? "+" : "−"}$${Math.abs(x)}`;
+const worst = (ds: Decision[]): Verdict | null => (ds.length ? VERDICTS[Math.max(...ds.map((d) => VERDICTS.indexOf(d.verdict)))] : null);
+
+export function ReviewView({ id }: { id: string }) {
+  const p = useProgress();
+  const game = p?.games.find((g) => g.id === id);
+  const [graded, setGraded] = useState<Decision[][]>([]);
+  const [open, setOpen] = useState<{ hand: number; step: number } | null>(null);
+  const hands = game?.hands;
+  const level = game?.level;
+
+  // Grading is repeatable, so only the hands are stored. Work in small pieces to keep the page responsive.
+  useEffect(() => {
+    if (!hands || !level) return;
+    let live = true;
+    const typical = levelById(level).typical;
+    void (async () => {
+      const out: Decision[][] = [];
+      for (const h of hands) {
+        out.push(gradeHand(h.record, HERO, typical));
+        await new Promise((r) => setTimeout(r));
+        if (!live) return;
+        if (out.length % 5 === 0) setGraded([...out]);
+      }
+      setGraded(out);
+    })();
+    return () => { live = false; };
+  }, [hands, level]);
+
+  if (!p) return <div className="page" aria-busy="true" />;
+  if (!game) return <div className="page"><h1>Game not found</h1><p>Only your 30 most recent games are kept. <Link href="/play">Play a new one</Link>.</p></div>;
+
+  if (open) {
+    return <Replay key={open.hand} hand={game.hands[open.hand]} number={open.hand + 1} total={game.hands.length} decisions={graded[open.hand] ?? []} startAt={open.step}
+      onClose={() => setOpen(null)} onGo={(n) => setOpen({ hand: n - 1, step: 0 })} />;
+  }
+
+  const ready = graded.length === game.hands.length;
+  const all = graded.flatMap((ds, hand) => ds.map((d) => ({ d, hand })));
+  const costly = all.filter(({ d }) => d.verdict === "mistake" || d.verdict === "big mistake").sort((a, b) => b.d.loss - a.d.loss);
+  const counted = graded.flatMap((ds, i) => (ds.length && !game.hands[i].hinted ? [{ level: game.level, loss: ds.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0) }] : []));
+  const rating = ratingOf(counted);
+  return (
+    <div className="page review">
+      <p className="muted"><Link href="/play">Play</Link></p>
+      <h1>Game review</h1>
+      <p className="lead">{game.hands.length} {game.hands.length === 1 ? "hand" : "hands"} at level {game.level}, {levelById(game.level).name.toLowerCase()}. You finished {money(game.net)}.</p>
+      {!ready ? <p role="status">Going over your hands: {graded.length} of {game.hands.length}.</p> : (
+        <>
+          <dl className="tally">
+            {VERDICTS.map((v) => <div key={v}><dt><VerdictTag verdict={v} /></dt><dd>{all.filter(({ d }) => d.verdict === v).length}</dd></div>)}
+          </dl>
+          <p>{rating !== null
+            ? <>You played this game at a rating of about <strong>{rating}</strong>.</>
+            : `A single game needs ${MIN_HANDS} rated hands for its own rating. These still count toward your overall one.`}</p>
+          <section>
+            <h2>Costliest mistakes</h2>
+            {costly.length === 0 ? <p>None. Every decision was good or close.</p> : (
+              <ol className="costly">
+                {costly.slice(0, 5).map(({ d, hand }) => (
+                  <li key={`${hand}-${d.step}`}>
+                    <DecisionNote d={d} showCards />
+                    <button type="button" className="link" onClick={() => setOpen({ hand, step: d.step })}>Step through hand {hand + 1}</button>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+          <section>
+            <h2>All hands</h2>
+            <ol className="hand-list">
+              {game.hands.map((h, i) => {
+                const w = worst(graded[i]);
+                return (
+                  <li key={i}><button type="button" onClick={() => setOpen({ hand: i, step: 0 })}>
+                    <span className="muted">{i + 1}</span>
+                    <CardRow cards={h.record.setup.holes[HERO]} size="xs" />
+                    <span>{money(h.net)}</span>
+                    <span>{w ? <VerdictTag verdict={w} /> : <span className="muted">No decision</span>}</span>
+                    <span className="muted">{h.hinted ? "Hint used, not rated" : ""}</span>
+                  </button></li>
+                );
+              })}
+            </ol>
+          </section>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Replay({ hand, number, total, decisions, startAt, onClose, onGo }: {
+  hand: SavedHand; number: number; total: number; decisions: Decision[]; startAt: number; onClose: () => void; onGo: (n: number) => void;
+}) {
+  const last = hand.record.actions.length;
+  const [step, setStep] = useState(startAt);
+  const [showAll, setShowAll] = useState(false);
+  const coach = useCoach();
+  const state = useMemo(() => replay(hand.record, step), [hand, step]);
+  const view = viewOf(state, hand.names, HERO, showAll ? "all" : "showdown");
+  // The decision about to be made here, or the one just made when stepping past it.
+  const index = decisions.findIndex((d) => d.step === step);
+  const d = decisions[index];
+  const lines = useMemo(() => historyLines(state, hand.names), [state, hand]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (/INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName)) return;
+      if (e.key === "ArrowRight") setStep((s) => Math.min(last, s + 1));
+      if (e.key === "ArrowLeft") setStep((s) => Math.max(0, s - 1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [last]);
+
+  const facts = async (): Promise<ReviewFacts> => ({
+    history: historyLines(replay(hand.record), hand.names),
+    cards: cardsLabel(hand.record.setup.holes[HERO]),
+    focus: index >= 0 ? index : null,
+    decisions: decisions.map((x) => ({
+      street: STREET_NAMES[x.street], played: actionWords(x.action, x.street, x.toCall > 0), better: actionWords(x.best, x.street, x.toCall > 0),
+      verdict: x.verdict, why: x.why, equity: x.numbers?.equity ?? null, required: x.numbers && x.toCall ? x.numbers.required : null,
+      options: x.numbers?.options.map((o) => `${actionWords(o.action, x.street, x.toCall > 0)} ${o.ev >= 0 ? "+" : "-"}$${Math.abs(o.ev).toFixed(1)}`) ?? [],
+    })),
+  });
+
+  return (
+    <div className="play replay">
+      <div className="play-bar">
+        <button type="button" className="link" onClick={onClose}>Back to the review</button>
+        <span>Hand {number} of {total}</span>
+        <label><input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show everyone's cards</label>
+        <button type="button" className="link" disabled={number === 1} onClick={() => onGo(number - 1)}>Previous hand</button>
+        <button type="button" className="link" disabled={number === total} onClick={() => onGo(number + 1)}>Next hand</button>
+      </div>
+      <PokerTable view={view} help={FULL_HELP} />
+      <div className="controls row">
+        <button type="button" onClick={() => setStep(Math.max(0, step - 1))} disabled={step === 0}>Back</button>
+        <button type="button" className="primary" onClick={() => setStep(Math.min(last, step + 1))} disabled={step === last}>Next</button>
+        {decisions.length > 0 && <button type="button" onClick={() => setStep((decisions.find((x) => x.step > step) ?? decisions[0]).step)}>Go to your next decision</button>}
+        <span className="muted" role="status">{lines.at(-1)}</span>
+      </div>
+      {d && <section className="feedback"><DecisionNote d={d} />{d.numbers && <Numbers d={d} />}</section>}
+      {coach && <section className="feedback"><h2>Ask the coach</h2><Coach mode="review" getFacts={facts} placeholder="Why was this wrong? What if I had position?" /></section>}
+    </div>
+  );
+}
+
+function Numbers({ d }: { d: Decision }) {
+  const n = d.numbers!;
+  return (
+    <table className="numbers">
+      <caption>Average result of each option, compared with folding</caption>
+      <tbody>
+        {n.options.map((o) => (
+          <tr key={JSON.stringify(o.action)} className={JSON.stringify(o.action) === JSON.stringify(d.action) ? "chosen" : ""}>
+            <th scope="row">{actionWords(o.action, d.street, d.toCall > 0)}</th>
+            <td>{o.ev >= 0 ? "+" : "−"}${Math.abs(o.ev).toFixed(1)}</td>
+            <td className="muted">{JSON.stringify(o.action) === JSON.stringify(d.action) ? "Your choice" : ""}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

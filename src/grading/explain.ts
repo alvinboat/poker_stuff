@@ -1,4 +1,4 @@
-import { boardOf, POSITION_NAMES, STREET_NAMES, type Action, type HandState } from "@/engine/table";
+import { boardOf, POSITION_NAMES, type Action, type HandState } from "@/engine/table";
 import { textureOf, textureWord } from "@/strategy/board";
 import type { Analysis } from "@/strategy/ev";
 import type { PreflopSpot } from "@/strategy/preflop";
@@ -133,4 +133,3 @@ export function explainPostflop(x: {
 }
 
 const same = (a: Action, b: Action) => a.type === b.type && (a.type !== "raise" || a.to === (b as { to: number }).to);
-export { STREET_NAMES };
