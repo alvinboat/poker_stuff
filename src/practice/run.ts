@@ -39,6 +39,15 @@ export function judge(recipe: SpotRecipe, spot: Spot, action: Action, key: boole
   const judged = key ? recipe.judge?.(s, action, decision) : null;
   if (judged) return { decision, ...judged };
   const fine = decision.verdict === "good" || decision.verdict === "close";
+  if (key && spot.lesson) {
+    // Hands here were chosen because the lesson's rule and the best play agree.
+    const { plays, because } = spot.lesson;
+    // Where the lesson allows two plays, the slightly worse one still passes. A poor size doesn't.
+    const good = plays.includes(action.type) && (fine || (decision.verdict === "mistake" && action.type !== decision.best.type && plays.includes(decision.best.type)));
+    if ((good && fine) || !plays.includes(decision.best.type)) return { decision, good, note: because };
+    const better = doing(decision.best, s.street, legalActions(s).callAmount > 0);
+    return { decision, good, note: `${because} Better: ${better}.` };
+  }
   if (fine && key && action.type !== spot.best.kind && spot.best.gap >= 0.05 && decision.best.type === spot.best.kind) {
     // A normal game would let this go. Here the point is to find the better play.
     const best = gradeDecision(s, decision.best, spot.read, step);

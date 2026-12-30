@@ -44,16 +44,9 @@ answer: "K♠ K♥"
 why: Nearly everyone re-raises with kings. So when a scary board comes, you don't need to fear them.
 ```
 
-## Step 2: count the combinations
+## Step 2: remember that pairs are rare
 
-Some hands are more common than others, because there are more ways to be dealt them:
-
-- A particular **pair**, such as QQ: **6** ways
-- A particular **unpaired** hand, such as AK: **16** ways (4 suited and 12 offsuit)
-
-Say someone plays QQ, KK, AA and AK the same way. That's 18 combinations of pairs and 16 of AK. Nearly half the time they have AK, which has nothing until it hits.
-
-**Cards you can see reduce the count.** If one ace is on the board, only 3 ways to have AA are left instead of 6. If you hold one too, just 1.
+There are more ways to be dealt two different cards than a pair. You can hold AK in 16 ways, and QQ in only 6. So if someone would play both the same way, they usually have AK.
 
 ```hand
 ask: You think they have either AK or a pair of queens. The board is 9♠ 6♦ 2♣. Which is more likely?
@@ -62,14 +55,18 @@ answer: AK
 why: There are 16 ways to hold AK and only 6 to hold queens.
 ```
 
-```hand
-ask: The board is K♠ 8♦ 3♣ and you hold K♥ Q♥. How many ways are left for them to have a pair of kings in their hand?
-choices: ["1", "3", "6"]
-answer: "1"
-why: Two kings are left, and two cards make just one pair. A set of kings is very unlikely here.
-```
+Cards you can see also make hands rarer. If you have a king and there's one on the board, it's very unlikely that they have a pair of kings.
 
-You don't have to do this exactly at the table. The habit that matters is: unpaired hands are more common than pairs, and anything using a card you can see is rarer than you think.
+```more
+title: counting the ways
+text: |
+  - A **pair**, such as QQ: 6 ways.
+  - An **unpaired** hand, such as AK: 16 ways, 4 suited and 12 offsuit.
+
+  Say someone plays QQ, KK, AA and AK the same way. That's 18 ways to have a pair and 16 to have AK. Nearly half the time they have AK, which has nothing until it hits.
+
+  Cards you can see lower the count. With one ace on the board, only 3 ways to hold AA are left instead of 6. If you hold one too, just 1.
+```
 
 ## Step 3: narrow it street by street
 
@@ -179,14 +176,6 @@ steps:
   choices: [All the hands someone could have here, The size of a bet, The distance between two cards]
   answer: All the hands someone could have here
   why: You then compare your hand with the whole list.
-- ask: How many ways can someone be dealt pocket kings, if you can't see any kings?
-  choices: ["6", "4", "16"]
-  answer: "6"
-  why: Four kings make six different pairs.
-- ask: There's a king on the board. How many ways are left to hold pocket kings?
-  choices: ["3", "6", "1"]
-  answer: "3"
-  why: Three kings remain, and they form three pairs.
 - ask: They called before the flop, then raised big on the turn. What happens to their range?
   choices: [It gets stronger and narrower, It gets wider, It stays the same]
   answer: It gets stronger and narrower

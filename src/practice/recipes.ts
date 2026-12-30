@@ -9,6 +9,7 @@ import type { LevelId } from "@/opponents/levels";
 import { drawOuts, textureOf, textureWord } from "@/strategy/board";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { facing, facingShare, hasLead, heroActed, raisesSoFar, rivals, type SpotFilter } from "./finder";
+import { TAUGHT } from "./taught";
 import { boardQuiz, moneyQuiz, outsQuiz, rangeQuiz, reasonQuiz, seatQuiz, typeQuiz, whoWonQuiz, type Quiz } from "./quizzes";
 
 /** Says whether a decision met the day's aim, when that's narrower than the general verdict. */
@@ -162,7 +163,7 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "You're drawing and someone has bet. Compare the price with your chance of getting there.",
     tips: ["Outs times 2 for the next card.", "Needed: the call divided by the final pot.", "Half-pot bet: 25%. Full pot: 33%."],
     finds: [1, 2, 2].map((street) => () => ({
-      level: 3, street: street as 1 | 2, want: ["call", "fold", "raise"], clear: 0.08,
+      level: 3, street: street as 1 | 2, want: ["call", "fold"], clear: 0.05, rule: TAUGHT.potOdds,
       cards: (h, b) => draws(h, b.slice(0, street + 2)), at: (s) => facing(s) > 0,
     })),
   },
@@ -171,10 +172,10 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "The price isn't quite right, or the stacks are short. Decide whether you can win enough later.",
     tips: ["How much is behind? No money left means no implied odds.", "Hidden draws get paid. Obvious ones don't.", "Small pairs need about 15 times the call behind."],
     finds: [
-      () => ({ level: 3, street: 1, want: ["call", "fold"], clear: 0.08, cards: (h, b) => draws(h, b.slice(0, 3)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.4 }),
-      (rng) => ({ level: 2, street: 1, want: ["call", "fold"], clear: 0.08, stacks: (_, n) => even(n, 50 + Math.floor(rng() * 4) * 10), cards: (h, b) => draws(h, b.slice(0, 3)), at: (s) => facing(s) > 0 }),
+      () => ({ level: 3, street: 1, want: ["call", "fold"], clear: 0.05, rule: TAUGHT.impliedOdds, cards: (h, b) => draws(h, b.slice(0, 3)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.4 }),
+      (rng) => ({ level: 2, street: 1, want: ["call", "fold"], clear: 0.05, rule: TAUGHT.impliedOdds, stacks: (_, n) => even(n, 50 + Math.floor(rng() * 4) * 10), cards: (h, b) => draws(h, b.slice(0, 3)), at: (s) => facing(s) > 0 }),
       (rng) => ({
-        level: 3, street: 0, positions: [...LATE, "BB"], want: ["call", "fold"], stacks: (_, n) => even(n, rng() < 0.5 ? 60 : 200),
+        level: 3, street: 0, positions: [...LATE, "BB"], want: ["call", "fold"], rule: TAUGHT.impliedOdds, stacks: (_, n) => even(n, rng() < 0.5 ? 60 : 200),
         cards: (h) => handClass(h[0], h[1]).length === 2 && rankOf(h[0]) <= 7, at: (s) => raisesSoFar(s, 0) === 1,
       }),
     ],
@@ -194,14 +195,14 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "You raised before the flop and it's your turn to bet or check.",
     tips: ["One opponent and a dry board: bet often, and small.", "Several opponents: bet when you have something.", "Strong hands on wet boards: bet bigger."],
     finds: [1, 1, 2].map((most) => () => ({
-      level: 3, street: 1, want: ["raise", "raise", "check"], at: (s) => hasLead(s) && canCheck(s) && (most === 1 ? rivals(s) === 1 : rivals(s) >= 2), clear: 0.08,
+      level: 3, street: 1, want: ["raise", "raise", "check"], at: (s) => hasLead(s) && canCheck(s) && (most === 1 ? rivals(s) === 1 : rivals(s) >= 2), clear: 0.05, rule: TAUGHT.flopLead,
     })),
   },
   "flop-facing-a-bet": {
     kind: "spots", playOn: true, count: 15, goal: 12,
     brief: "You called before the flop and now someone bets. Fold, call or raise.",
     tips: ["Top pair or a good draw: continue.", "Two pair or better: usually raise.", "Nothing and no draw: fold without regret."],
-    finds: [() => ({ level: 3, street: 1, want: ["fold", "call", "raise"], at: (s) => facing(s) > 0 && !heroActed(s, 1), clear: 0.08, cards: (h, b) => percentile(h) < 0.4 && (connects(h, b.slice(0, 3)) || draws(h, b.slice(0, 3)) || percentile(h) < 0.25) })],
+    finds: [() => ({ level: 3, street: 1, want: ["fold", "call", "raise"], at: (s) => facing(s) > 0 && !heroActed(s, 1), clear: 0.05, rule: TAUGHT.flopCalled, cards: (h, b) => percentile(h) < 0.4 && (connects(h, b.slice(0, 3)) || draws(h, b.slice(0, 3)) || percentile(h) < 0.25) })],
   },
   "week-2-game": {
     kind: "game", level: 2, count: 30, goal: 22,
@@ -215,7 +216,7 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "You have a hand worth betting. Pick a size that suits the board.",
     tips: ["Dry board: a third to a half.", "Wet board: two thirds or more.", "River, with a good hand: half the pot or more.", "Work out the pot first."],
     finds: [1, 1, 2, 3].map((street) => () => ({
-      level: 3, street: street as 1 | 2 | 3, want: ["raise"], clear: 0.08,
+      level: 3, street: street as 1 | 2 | 3, want: ["raise"], clear: 0.05, rule: TAUGHT.sizing,
       cards: (h, b) => topPairPlus(h, b.slice(0, street + 2)) && percentile(h) < 0.35, at: canCheck,
     })),
   },
@@ -223,22 +224,24 @@ export const RECIPES: Record<string, Recipe> = {
     kind: "spots", playOn: true, count: 15, goal: 12,
     brief: "You bet the flop and got called. The turn is out: bet again or slow down?",
     tips: ["Still ahead of the hands that call? Bet again.", "Decent hand that hates a raise? Check.", "Picked up a draw? Betting gives you two ways to win."],
-    finds: [() => ({ level: 3, street: 2, want: ["raise", "check"], at: (s) => hasLead(s) && canCheck(s), clear: 0.08 })],
+    finds: [() => ({ level: 3, street: 2, want: ["raise", "check"], at: (s) => hasLead(s) && canCheck(s), clear: 0.05, rule: TAUGHT.turn })],
   },
   "turn-and-river": {
     kind: "spots", playOn: false, count: 15, goal: 12,
     brief: "It's the river and nobody has bet. Get paid, or take the showdown?",
     tips: ["Which worse hands would call?", "If they've been calling, don't be shy.", "Medium hands check."],
-    finds: [() => ({ level: 2, street: 3, want: ["raise", "check"], at: (s) => canCheck(s) && rivals(s) <= 2, clear: 0.08, cards: (h, b) => connects(h, b) })],
+    finds: [() => ({ level: 2, street: 3, want: ["raise", "check"], at: (s) => canCheck(s) && rivals(s) <= 2, clear: 0.05, rule: TAUGHT.river, cards: (h, b) => connects(h, b) })],
   },
   "facing-big-bets": {
     kind: "spots", playOn: false, count: 15, goal: 11,
     brief: "You have a decent hand and someone puts in a big bet or a raise. Is it good enough?",
     tips: ["What does the price need?", "What would this player do this with?", "Quiet players who wake up on the turn or river have it."],
     finds: [
-      () => ({ level: 3, street: 2, want: ["fold", "call"], clear: 0.08, cards: (h, b) => connects(h, b.slice(0, 4)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.5 }),
-      () => ({ level: 3, street: 3, want: ["fold", "call"], clear: 0.08, cards: (h, b) => connects(h, b), at: (s) => facing(s) > 0 && facingShare(s) >= 0.45 }),
-      () => ({ level: 2, street: 2, want: ["fold", "call"], clear: 0.08, cards: (h, b) => topPairPlus(h, b.slice(0, 4)), at: (s) => heroActed(s, 2) && raisesSoFar(s, 2) >= 2 }),
+      () => ({ level: 3, street: 2, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b.slice(0, 4)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.5 }),
+      () => ({ level: 3, street: 2, want: ["call"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => topPairPlus(h, b.slice(0, 4)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.5 }),
+      () => ({ level: 3, street: 3, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b), at: (s) => facing(s) > 0 && facingShare(s) >= 0.45 }),
+      () => ({ level: 3, street: 3, want: ["call", "raise"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b) && made(h, b) >= Category.TwoPair, at: (s) => facing(s) > 0 && facingShare(s) >= 0.45 }),
+      () => ({ level: 2, street: 2, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => topPairPlus(h, b.slice(0, 4)), at: (s) => heroActed(s, 2) && raisesSoFar(s, 2) >= 2 }),
     ],
   },
   bluffing: {
@@ -246,9 +249,9 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "You don't have much. Is this a spot to bluff, or one to leave alone?",
     tips: ["How many opponents have to fold?", "Can you still improve?", "A bluff of half the pot needs to work one time in three."],
     finds: [
-      () => ({ level: 3, street: 1, want: ["raise", "check"], clear: 0.08, cards: (h, b) => !connects(h, b.slice(0, 3)), at: canCheck }),
-      () => ({ level: 4, street: 2, want: ["raise", "check"], clear: 0.08, cards: (h, b) => !connects(h, b.slice(0, 4)), at: canCheck }),
-      () => ({ level: 2, street: 3, want: ["raise", "check"], clear: 0.08, cards: (h, b) => !connects(h, b), at: canCheck }),
+      () => ({ level: 3, street: 1, want: ["raise", "raise", "check"], clear: 0.05, rule: TAUGHT.bluffs, cards: (h, b) => !connects(h, b.slice(0, 3)), at: canCheck }),
+      () => ({ level: 4, street: 2, want: ["raise"], clear: 0.05, rule: TAUGHT.bluffs, cards: (h, b) => draws(h, b.slice(0, 4), 8), at: canCheck }),
+      () => ({ level: 2, street: 3, want: ["check"], clear: 0.05, rule: TAUGHT.bluffs, cards: (h, b) => !connects(h, b), at: canCheck }),
     ],
   },
   "stack-depth": {
@@ -256,7 +259,7 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "The stacks are short, so one or two bets decide everything. Commit or get out.",
     tips: ["Compare the smaller stack with the pot.", "Stack no bigger than the pot: top pair is usually good enough to go all in.", "Against an all-in, only the price matters."],
     finds: [
-      (rng) => ({ level: 3, street: 1, want: ["raise", "check", "call", "fold"], clear: 0.08, stacks: (_, n) => even(n, 40 + Math.floor(rng() * 5) * 10), at: (s) => s.players[0].stack <= potOf(s) * 2.5 }),
+      (rng) => ({ level: 3, street: 1, want: ["raise", "check", "call", "fold"], clear: 0.05, rule: TAUGHT.shortStacks, stacks: (_, n) => even(n, 40 + Math.floor(rng() * 5) * 10), at: (s) => s.players[0].stack <= potOf(s) * 2.5 }),
       (rng) => ({ level: 3, street: 0, want: ["call", "fold"], clear: 0.08, stacks: (_, n) => Array.from({ length: n }, (__, i) => (i ? 20 + Math.floor(rng() * 6) * 5 : 200)), cards: (h) => percentile(h) < 0.3, at: (s) => raisesSoFar(s, 0) >= 1 && s.players.some((p, i) => i > 0 && p.allIn) }),
     ],
   },
@@ -282,11 +285,11 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "Now you know who you're up against. The label under their name tells you. Play to beat that kind of player.",
     tips: ["Calling station: value bets, no bluffs.", "Tight player: steal small pots, believe big bets.", "Maniac: call them down with decent hands."],
     finds: [
-      () => ({ level: 2, street: 3, styles: ["station"], want: ["raise", "check"], clear: 0.08, at: canCheck }),
-      () => ({ level: 3, street: 1, styles: ["nit"], want: ["raise", "check"], clear: 0.08, at: canCheck }),
-      () => ({ level: 3, street: 2, styles: ["maniac"], want: ["call", "raise", "fold"], clear: 0.08, cards: (h) => percentile(h) < 0.35, at: (s) => facing(s) > 0 }),
-      () => ({ level: 3, street: 2, styles: ["nit"], want: ["fold", "call"], clear: 0.08, cards: (h) => percentile(h) < 0.35, at: (s) => facing(s) > 0 }),
-      () => ({ level: 2, street: 2, styles: ["station"], want: ["raise", "check"], clear: 0.08, at: canCheck }),
+      () => ({ level: 2, street: 3, styles: ["station"], want: ["raise", "check"], clear: 0.05, rule: TAUGHT.byType("station"), at: canCheck }),
+      () => ({ level: 3, street: 1, styles: ["nit"], want: ["raise"], clear: 0.05, rule: TAUGHT.byType("nit"), at: canCheck }),
+      () => ({ level: 3, street: 2, styles: ["maniac"], want: ["call", "call", "fold"], clear: 0.05, rule: TAUGHT.byType("maniac"), cards: (h) => percentile(h) < 0.35, at: (s) => facing(s) > 0 }),
+      () => ({ level: 3, street: 2, styles: ["nit"], want: ["fold"], clear: 0.05, rule: TAUGHT.byType("nit"), cards: (h) => percentile(h) < 0.35, at: (s) => facing(s) > 0 }),
+      () => ({ level: 2, street: 2, styles: ["station"], want: ["raise", "check"], clear: 0.05, rule: TAUGHT.byType("station"), at: canCheck }),
     ],
   },
   multiway: {
@@ -294,8 +297,8 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "At least three opponents saw the flop. Somebody usually has something.",
     tips: ["Bluff less. Everyone has to fold.", "Bet strong hands bigger: there are more people to pay you.", "One pair is worth less than it looks."],
     finds: [
-      () => ({ level: 2, street: 1, want: ["raise", "check"], clear: 0.08, at: (s) => canCheck(s) && rivals(s) >= 3 }),
-      () => ({ level: 2, street: 1, want: ["fold", "call", "raise"], clear: 0.08, cards: (h) => percentile(h) < 0.5, at: (s) => facing(s) > 0 && rivals(s) >= 3 }),
+      () => ({ level: 2, street: 1, want: ["raise", "check"], clear: 0.05, rule: TAUGHT.crowd, at: (s) => canCheck(s) && rivals(s) >= 3 }),
+      () => ({ level: 2, street: 1, want: ["fold", "call", "raise"], clear: 0.05, rule: TAUGHT.crowd, cards: (h) => percentile(h) < 0.5, at: (s) => facing(s) > 0 && rivals(s) >= 3 }),
     ],
   },
   customs: {

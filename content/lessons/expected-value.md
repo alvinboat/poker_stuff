@@ -32,7 +32,7 @@ If you get all your money in with aces against kings, you'll lose {{equity KdKc 
 
 The other way round is more dangerous. You call a big bet with an inside straight draw, the card comes, and you win $300. It feels like a good call. It was a bad one, and if you learn the wrong lesson from it, you'll pay that $300 back many times.
 
-Results in one hand say almost nothing about how well you played. That's why Fifth Street grades your decisions and not your winnings. A bad call that wins is still marked as a mistake.
+Results in one hand say almost nothing about how well you played. That's why this app grades your decisions and not your winnings. A bad call that wins is still marked as a mistake.
 
 ```hand
 ask: You folded a flush draw to a pot-sized bet. The next card would have made your flush. Was the fold a mistake?
@@ -45,11 +45,24 @@ why: You'd have hit about one time in five and needed one in three. One card doe
 
 Pot odds count only what's in the pot now. But if you hit your draw, you'll often win more on later streets. That extra money is your **implied odds**.
 
-Here's how to use the idea. If the price is wrong by itself, work out how much more you'd need to win when you hit, and ask whether that's realistic.
+So when the price alone is a little short, ask one question: **if I hit, will they pay me enough extra?** For a flush draw, a simple guide is:
 
-Take a flush draw on the turn, about {{outs 9 46 1}} to hit. The pot is $60 and they bet $30. The price needs {{need 90 30}}, so you're short.
+| They bet | When you hit, you need to win about |
+| --- | --- |
+| Half the pot | One more bet of that size |
+| The full pot | Two more bets of that size |
 
-Out of five tries, you'll miss about four times and lose $30 each: $120. So the one time you hit, you need to win $120 to break even. There's $90 in the pot now. You need about **$30 more** on the river. If they have $200 left and a hand they like, that's very realistic.
+If they have that much left and a hand they like, call. If not, fold.
+
+```more
+title: where those numbers come from
+text: |
+  Take a flush draw on the turn, about {{outs 9 46 1}} to hit. The pot is $60 and they bet $30.
+
+  Out of five tries, you'll miss about four times and lose $30 each: $120. So the one time you hit, you need to win $120 to break even. There's $90 in the pot now, so you need about $30 more on the river. That's one more bet of the same size.
+
+  With a pot-sized bet of $60, four misses cost $240 and the pot holds $120. You need $120 more, which is two bets.
+```
 
 ```hand
 ask: You're on the turn with a flush draw. The pot was $60 and they bet $30. You both have $200 left. Is calling reasonable?

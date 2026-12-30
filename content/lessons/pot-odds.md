@@ -174,7 +174,7 @@ steps:
     ask: What does this call need, and what do you have?
     choices: ["Needs {{need 23 6}}, you have about {{outs 9 47 1}} for the next card", "Needs 33%, you have 9%", "Needs 50%, you have 36%"]
     answer: "Needs {{need 23 6}}, you have about {{outs 9 47 1}} for the next card"
-    why: "$6 for a final pot of $29. It's a bit short on the next card alone, but an ace may help too, and the price is about right. Easy call. A raise would also be fine."
+    why: "$6 for a final pot of $29. It's a bit short on the next card alone, but an ace may help too, and there's more money to win later. That makes up for it, as you'll see tomorrow. A raise would also be fine."
   - play: r20
     say: "The turn is the 5♥. The pot was $29. They bet $20, so there's $49 to win."
   - you: c

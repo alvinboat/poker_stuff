@@ -19,7 +19,7 @@ The best possible hand on a board is called **the nuts**. Finding it takes a few
 Go down this list and stop at the first yes:
 
 1. **Is there a pair on the board?** Four of a kind is possible, and so are full houses.
-2. **Are three or more cards the same suit?** A flush is possible. The best one uses the highest missing card of that suit.
+2. **Are three or more cards the same suit?** A flush is possible. The best one is held with the highest card of that suit that isn't on the board. If the A♣ is out there, that's the K♣.
 3. **Do three of the ranks fit inside five in a row,** like 9, 8 and 6? A straight is possible. The best one uses the highest cards that fit.
 4. **None of these?** The best hand is three of the highest card on the board.
 

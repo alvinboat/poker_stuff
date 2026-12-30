@@ -19,6 +19,7 @@ import { analyse } from "@/strategy/ev";
 import { boardProfile, drawOuts, textureOf, textureWord } from "@/strategy/board";
 import { TableRead } from "@/strategy/read";
 import { findSpot, type Spot, type SpotFilter } from "./finder";
+import { groupOf } from "./taught";
 
 export interface Quiz {
   view: TableView;
@@ -290,15 +291,14 @@ export function boardQuiz(rng: Rng): Quiz {
   if (kind === "strength") {
     const { made } = boardProfile(board);
     const beats = made[comboIndex(hole[0], hole[1])];
-    const bands = [0.25, 0.5, 0.75, 0.9, 0.98];
-    const labels = ["About 25", "About 50", "About 75", "About 90", "Nearly all of them"];
-    const right = bands.reduce((b, x, i) => (Math.abs(x - beats) < Math.abs(bands[b] - beats) ? i : b), 0);
-    if (Math.abs(bands[right] - beats) > 0.08) return boardQuiz(rng);
+    const group = beats >= 0.9 ? 0 : beats >= 0.65 && beats <= 0.82 ? 1 : beats <= 0.52 ? 2 : -1;
+    if (group < 0) return boardQuiz(rng);
     return {
       view,
       question: {
-        text: "Compare your hand with every other hand someone could hold on this board. Out of 100, how many does yours beat right now?", choices: labels, answer: right,
-        explain: `You have ${describeHand([...hole, ...board])}, which is ahead of ${pct(beats)} of the possible hands. Players who keep betting and calling have better hands than average, so against them it wins less often than that.`,
+        text: "How strong is your hand on this board, compared with every other hand someone could hold?",
+        choices: ["Strong: it beats nine in ten or more", "Medium: it beats about three in four", "Weak: it beats about half, or fewer"], answer: group,
+        explain: `You have ${describeHand([...hole, ...board])}, which is ahead of ${pct(beats)} of the possible hands. Against someone who keeps betting or calling, it wins less often than that.`,
       },
     };
   }
@@ -312,6 +312,8 @@ export function boardQuiz(rng: Rng): Quiz {
   }
   const ranked = [...top.values()].sort((a, b) => b.score - a.score);
   const nuts = ranked[0];
+  // The lesson says to ignore straight flushes, so don't ask about one.
+  if (categoryOf(nuts.score) >= Category.StraightFlush) return boardQuiz(rng);
   const name = (x: { score: number }) => { const t = describeScore(x.score).replace(/^an? /, ""); return t[0].toUpperCase() + t.slice(1); };
   const impossible = ["Flush, ace high", "Four aces", "Straight, king high", "Full house, kings full of aces"].filter((t) => !ranked.some((x) => name(x) === t));
   const options = shuffle(rng, [name(nuts), ...ranked.slice(1, 3).map(name), pick(rng, impossible)]);
@@ -325,7 +327,6 @@ export function boardQuiz(rng: Rng): Quiz {
 }
 
 function nutsReason(board: readonly Card[], category: number): string {
-  if (category >= Category.StraightFlush) return "Close cards of one suit make a straight flush possible.";
   if (category === Category.Quads) return "The board has a pair, so four of a kind is possible.";
   if (category === Category.Flush) return "Three cards of one suit make a flush possible, and the board isn't paired.";
   if (category === Category.Straight) return "No flush is possible and the board isn't paired, but three of the ranks fit into five in a row.";
@@ -334,32 +335,37 @@ function nutsReason(board: readonly Card[], category: number): string {
 
 // ---------------------------------------------------------------- day 13: why are you betting?
 
+/** The lesson's three kinds of hand, against someone whose habits are known: strong, medium, or nothing. */
 export function reasonQuiz(rng: Rng): Quiz {
-  const want = pick(rng, ["value", "bluff", "check"] as const);
-  const filter: SpotFilter = { level: 3, street: pick(rng, [2, 3] as const), at: (s) => legalActions(s).canCheck && s.players.filter((p) => !p.folded).length === 2, want: want === "check" ? ["check"] : ["raise"], clear: 0.07 };
-  for (;;) {
-    const spot = findSpot(filter, rng);
-    const s = spot.hand;
-    const a = analyse(s, spot.read, 1200, seededRng(4));
-    let best = 0;
-    a.options.forEach((o, i) => { if (o.ev > a.options[best].ev) best = i; });
-    const bets = a.options[best].action.type === "raise";
-    const called = a.calledEquity[best];
-    const found = !bets ? "check" : called > 0.55 ? "value" : called < 0.3 && a.foldChance[best] > 0.35 ? "bluff" : null;
-    if (!found || found !== want) continue;
-    const hand = describeHand([...s.setup.holes[HERO], ...boardOf(s)]);
-    const villain = spot.names[s.players.findIndex((p, i) => i !== HERO && !p.folded)];
-    const f = pct(a.foldChance[best]);
-    return {
-      view: still(viewOf(s, spot.names, HERO)),
-      question: {
-        text: `${villain} is the only one left. What's your plan with ${hand}?`, choices: ["Bet for value", "Bet as a bluff", "Check"], answer: ["value", "bluff", "check"].indexOf(found),
-        explain: found === "value" ? `If ${villain} calls a bet, you still win about ${pct(called)} of the time. Worse hands will pay you, so bet for value.`
-          : found === "bluff" ? `${a.equity < 0.05 ? "You almost never win by checking" : `You win only about ${pct(a.equity)} of the time by checking`}, but ${villain} folds to a bet about ${f} of the time. That's enough to make a bluff pay.`
-          : `Few worse hands would call a bet and few better ones would fold. You win about ${pct(a.equity)} of the time at the showdown, so take it for free.`,
-      },
-    };
-  }
+  const style = pick(rng, ["nit", "station"] as const);
+  const want = pick(rng, ["value", "medium", "nothing"] as const);
+  const bet = want === "value" || (want === "nothing" && style === "nit");
+  const cards = pick(rng, [3, 4, 5] as const);
+  const fits = (hole: readonly Card[], board: readonly Card[]) => {
+    // On a paired board, everyone's hand has a pair in its name. That's a lesson for another day.
+    if (new Set(board.map((c) => c >> 2)).size < board.length) return false;
+    const g = groupOf(hole, board);
+    return want === "value" ? g === "strong" || g === "very strong" : want === "medium" ? g === "middle pair" || g === "small pair" : g === "nothing" && drawOuts(hole, board) === 0;
+  };
+  const spot = findSpot({
+    level: 3, street: (cards - 2) as 1 | 2 | 3, styles: [style], clear: 0.05, want: [bet ? "raise" : "check"],
+    cards: (h, b) => fits(h, b.slice(0, cards)), at: (s) => legalActions(s).canCheck,
+  }, rng);
+  const s = spot.hand;
+  const hand = describeHand([...s.setup.holes[HERO], ...boardOf(s)]);
+  const villain = spot.names[s.players.findIndex((p, i) => i !== HERO && !p.folded)];
+  const habit = style === "nit" ? "folds unless they have something" : "calls with almost anything";
+  return {
+    view: still(viewOf(s, spot.names, HERO)),
+    question: {
+      text: `${villain} is the only one left, and ${habit}. What's your plan with ${hand}?`,
+      choices: ["Bet for value", "Bet as a bluff", "Check"], answer: want === "value" ? 0 : bet ? 1 : 2,
+      explain: want === "value" ? `A strong hand. Worse hands will call, so bet for value.`
+        : want === "medium" ? "A medium hand. A bet folds out worse hands and gets called by better ones, so check and try to win at the showdown."
+        : bet ? `You can't win by checking, and ${villain} can fold. That's what a bluff needs.`
+        : `You have nothing, and ${villain} doesn't fold. A bluff can't work, so check and give up.`,
+    },
+  };
 }
 
 // ---------------------------------------------------------------- day 24: ranges
@@ -389,9 +395,9 @@ export function rangeQuiz(rng: Rng): Quiz {
       if (!why || (kinds.has(why) && kinds.size < 2 && wrong.length)) continue;
       kinds.add(why);
       wrong.push(i);
-      if (wrong.length === 3) break;
+      if (wrong.length === 2) break;
     }
-    if (wrong.length < 3) continue;
+    if (wrong.length < 2) continue;
     const right = pick(rng, likely);
     const label = (i: number) => ALL_COMBOS[i].map(cardLabel).join(" ");
     const options = shuffle(rng, [right, ...wrong]);
@@ -400,7 +406,7 @@ export function rangeQuiz(rng: Rng): Quiz {
       question: {
         text: `Think back over ${name}'s actions in this hand. Which of these is ${name} most likely to hold?`,
         lines: storyOf(s, seat, name), choices: options.map(label), answer: options.indexOf(right),
-        explain: `${label(right)} fits everything ${name} did. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
+        explain: `${label(right)} makes ${describeHand([...ALL_COMBOS[right], ...boardOf(s)])} and fits everything ${name} did. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
       },
     };
   }
@@ -459,6 +465,16 @@ const TYPE_ADVICE: Record<string, string> = {
   maniac: "Wait for a decent hand and let them do the betting.", solid: "Stay out of big pots without a strong hand.",
 };
 
+/** Whether a record looks like its type by the lesson's own numbers: tight is up to two hands in ten, loose is five or more. */
+function looksLike(style: Style, played: number, raised: number, bets: number): boolean {
+  const tight = played <= 0.22;
+  const loose = played >= 0.45;
+  return style === "station" ? loose && raised <= 0.1 && bets <= 0.3
+    : style === "nit" ? tight && raised <= played / 2 && bets <= 0.4
+    : style === "maniac" ? loose && raised >= 0.25 && bets >= 0.4
+    : played <= 0.28 && raised >= played * 0.6 && bets >= 0.35;
+}
+
 export function typeQuiz(rng: Rng): Quiz {
   const style = pick(rng, TYPES);
   const level = levelById(2);
@@ -499,6 +515,7 @@ export function typeQuiz(rng: Rng): Quiz {
       moments.push(`${["", "Flop", "Turn", "River"][biggest.street]}: ${biggest.word} $${biggest.amount}, then showed ${cardsLabel(s.setup.holes[0])} on ${cardsLabel(s.setup.runout)}`);
     }
   }
+  if (!looksLike(style, played / hands, raises / hands, chances ? bets / chances : 0)) return typeQuiz(rng);
   const view = last ?? startHand(dealHand(rng, { stacks: Array<number>(9).fill(BUY_IN), button: 3, smallBlind: SMALL_BLIND, bigBlind: BIG_BLIND, rake: null }));
   const labels = TYPES.map((t) => STYLE_NAMES[t]);
   const v = still(viewOf(view, names, -1, "showdown"));

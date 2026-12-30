@@ -17,7 +17,7 @@ Cards and hands:
 - {term: Counterfeit, also: [counterfeited], def: "When a board card makes your hand worse, such as pairing the board and cancelling your two pair.", say: "The river counterfeited me.", in: hand-rankings}
 - {term: Double-paired board, also: [double-paired], def: "A board with two pairs on it. Anyone with one of those cards has a full house.", say: "It's double-paired, so be careful.", in: reading-the-board}
 - {term: Down cards, quiet: true, def: "Another name for hole cards.", say: "What were your down cards?", in: how-a-hand-works}
-- {term: Dry board, also: [dry boards], def: "A board with few possible draws.", say: "It was such a dry board, I bet small.", in: reading-the-board}
+- {term: Dry board, also: [dry boards, dry], def: "A board with few possible draws.", say: "It was such a dry board, I bet small.", in: reading-the-board}
 - {term: Face card, also: [face cards, picture card, picture cards], def: "A king, queen or jack.", say: "I hadn't seen a face card in an hour.", in: hand-rankings}
 - {term: Fifth street, def: "Another name for the river, and the name of this app.", say: "He got there on fifth street.", in: how-a-hand-works}
 - {term: Flop, also: [flops, flopped], def: "The first three shared cards, and the betting round that follows.", say: "I missed the flop.", in: how-a-hand-works}
@@ -61,7 +61,7 @@ Cards and hands:
 - {term: Two pair, def: "Two cards of one rank and two of another.", say: "Two pair, kings up.", in: hand-rankings}
 - {term: Two-tone, also: [two-tone flop], def: "A flop with two cards of one suit, so a flush draw is possible.", say: "It was a two-tone flop, so I bet more.", in: reading-the-board}
 - {term: Underpair, also: [underpairs], def: "A pocket pair lower than the cards on the board.", say: "I had an underpair and gave up.", in: flop-facing-a-bet}
-- {term: Wet board, also: [wet boards], def: "A board with many possible draws.", say: "I bet big because it was a wet board.", in: reading-the-board}
+- {term: Wet board, also: [wet boards, wet], def: "A board with many possible draws.", say: "I bet big because it was a wet board.", in: reading-the-board}
 - {term: Wheel, def: "The lowest straight: A 2 3 4 5.", say: "I made a wheel.", in: hand-rankings}
 
 Betting and the pot:

@@ -35,7 +35,7 @@ export function DecisionNote({ d, showCards = false }: { d: Decision; showCards?
           <span className="muted">Pot ${d.pot}{facing ? `, $${d.toCall} to call` : ""}</span>
         </div>
       )}
-      <p><Annotated text={d.why} /></p>
+      {d.rule ? <><p><Annotated text={d.rule} /></p><p className="note-numbers">In numbers: <Annotated text={d.why} /></p></> : <p><Annotated text={d.why} /></p>}
       {(d.verdict === "mistake" || d.verdict === "big mistake") && (
         <p className="note-links">
           Costs about {dollars(d.loss * BIG_BLIND)} each time, on average.{" "}

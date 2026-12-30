@@ -47,6 +47,8 @@ verify: play 1 BTN f f f f f f r8 f c k r12 c k r25 c k
 
 What about hands that are only a little ahead? Top pair with a medium kicker. Second pair against someone who never folds.
 
+On earlier streets, medium hands check. On the river, you can sometimes get one small bet out of them.
+
 Use this test: **if they call, do I win more than half the time?** You don't need to be sure. You need to be ahead of more than half the hands that call.
 
 When it's close, bet smaller. A third to a half of the pot gets called by weaker hands that would fold to a bigger bet. It also costs less when you're wrong. This is called a **thin value bet**.

@@ -20,7 +20,7 @@ Two consequences:
 - A good night doesn't mean you played well.
 - A bad night doesn't mean you played badly.
 
-That's why Fifth Street shows you a rating based on your decisions. It settles much faster than money does.
+That's why this app shows you a rating based on your decisions. It settles much faster than money does.
 
 ```hand
 ask: You lose $300 in one session. You review your hands and find no big mistakes. What should you change?
@@ -126,7 +126,7 @@ There's no such limit on winning. If the game is good and you're playing well, s
 
 ## When you're ready
 
-Fifth Street says you're ready for the casino when your rating stays above 1,200 across 500 hands at level 3 or higher. It means you should be making better decisions than most of a typical $1/$2 table. It isn't a promise that you'll win on a particular night.
+This app says you're ready for the casino when your rating stays above 1,200 across 500 hands at level 3 or higher. It means you should be making better decisions than most of a typical $1/$2 table. It isn't a promise that you'll win on a particular night.
 
 If poker stops being fun, if you hide how much you play, or if you're playing with money you need, stop and talk to someone. In the United States, you can call 1-800-GAMBLER or 1-800-MY-RESET for free and confidential help.
 

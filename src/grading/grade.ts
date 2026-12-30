@@ -27,6 +27,8 @@ export interface Decision {
   /** Value given up, in big blinds. Can be 0 even when `best` is a different play: the gap was too small to count. */
   loss: number;
   why: string;
+  /** The reason in the course's own words, when one of its rules fits. */
+  rule?: string;
   lesson: Lesson;
   /** Numbers behind the verdict. Preflop decisions have a chart instead. */
   numbers: { equity: number; required: number; options: { action: Action; ev: number }[] } | null;

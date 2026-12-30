@@ -17,6 +17,7 @@ import { createStyled, createTable, styleTraits, type Opponent, type Style } fro
 import { analyse } from "@/strategy/ev";
 import { isBorderline, preflopSpot, soundPlay, type Traits } from "@/strategy/preflop";
 import { TableRead } from "@/strategy/read";
+import type { Lesson, Rule } from "./taught";
 
 export type Kind = "fold" | "check" | "call" | "raise";
 
@@ -35,6 +36,8 @@ export interface SpotFilter {
   at: (s: HandState) => boolean;
   /** Best plays to mix evenly, so the answer isn't always the same. */
   want?: readonly Kind[];
+  /** What the lesson says. Hands it doesn't settle, or where it disagrees with the best play, are skipped. */
+  rule?: Rule;
   /** Smallest gap between the best kind of play and the next, as a share of the pot. */
   clear?: number;
 }
@@ -47,6 +50,8 @@ export interface Spot {
   names: string[];
   /** The best kind of play at the key decision, and its lead over the next best as a share of the pot. */
   best: { kind: Kind; gap: number };
+  /** What the day's lesson says about the key decision. */
+  lesson: Lesson | null;
 }
 
 /** How the learner's seat is played until the decision arrives: soundly. */
@@ -120,11 +125,15 @@ export function findSpot(f: SpotFilter, rng: Rng, budgetMs = 1500): Spot {
       opponents,
       names: opponents.map((o) => o?.name ?? "You"),
       best: { kind: "check", gap: 0 },
+      lesson: null,
     };
     const s = spot.hand;
     while (!s.done && s.street <= f.street && !s.players[HERO].folded) {
       if (s.toAct === HERO && s.street === f.street && f.at(s) && (typed < 0 || onlyRival(s) === typed)) {
+        const lesson = (spot.lesson = f.rule?.(s) ?? null);
+        if (lesson && (wanted ? !lesson.plays.includes(wanted) : !lesson.plays.length)) break;
         const { kind, gap } = (spot.best = bestKind(s, spot.read, rng));
+        if (lesson && !lesson.plays.includes(kind)) break;
         if (gap >= (f.clear ?? CLEAR) && (!wanted || kind === wanted)) return spot;
         if (!fallback && gap >= 0.03) fallback = spot;
         break;

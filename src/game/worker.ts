@@ -3,6 +3,7 @@ import { cardsLabel } from "@/engine/cards";
 import { boardOf, legalActions, POSITION_NAMES, positionOf, potOf, STREET_NAMES } from "@/engine/table";
 import { actionWords } from "@/grading/explain";
 import { gradeDecision, gradeHand } from "@/grading/grade";
+import { withRules } from "@/practice/taught";
 import { historyLines } from "./history";
 import { framesBetween, viewOf, type FromWorker, type TableView, type ToWorker } from "./protocol";
 import { HERO, Session } from "./session";
@@ -28,7 +29,7 @@ function publish(frames: TableView[] = []) {
     frames,
     all: viewOf(g.hand, names(), HERO, "all"),
     hand: { record: g.record, names: names(), net: g.hand.net[HERO], hinted: false },
-    decisions: gradeHand(g.record, HERO, g.level.typical),
+    decisions: withRules(g.record, gradeHand(g.record, HERO, g.level.typical)),
     stack: g.hand.players[HERO].stack,
     boughtIn: g.boughtIn,
     styles: Object.fromEntries(g.seats.flatMap((s) => (s.opponent ? [[s.opponent.name, s.opponent.style]] : []))),

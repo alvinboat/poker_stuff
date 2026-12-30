@@ -43,6 +43,12 @@ export default async function Page({ params }: Props) {
           case "text": return <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: annotateHtml(b.html, matcher, seen) }} />;
           case "diagram": return <Diagram key={i} spec={b.diagram} />;
           case "worked": return <WorkedHand key={i} title={b.worked.title} steps={b.worked.steps} />;
+          case "more": return (
+            <details key={i} className="more">
+              <summary>Go deeper: {b.title}</summary>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: annotateHtml(b.html, matcher, new Set(seen)) }} />
+            </details>
+          );
           case "hand": return <section key={i} className="try" aria-label="Your turn"><QuestionCard q={b.question} /></section>;
         }
       })}

@@ -21,7 +21,9 @@ export type Block =
   | { type: "text"; html: string }
   | { type: "hand"; question: Question }
   | { type: "diagram"; diagram: Diagram }
-  | { type: "worked"; worked: Worked };
+  | { type: "worked"; worked: Worked }
+  /** Extra detail, folded away. Nothing in the practice or the quick check depends on it. */
+  | { type: "more"; title: string; html: string };
 
 export interface LessonText {
   slug: string;
@@ -91,7 +93,7 @@ export function readLesson(slug: string): LessonText {
   let check: Question[] = [];
   let remember: string[] = [];
   // Odd pieces are the fenced blocks.
-  const pieces = body.split(/^```(hand|diagram|worked|remember|check)\n([\s\S]*?)^```$/m);
+  const pieces = body.split(/^```(hand|diagram|worked|more|remember|check)\n([\s\S]*?)^```$/m);
   for (let i = 0; i < pieces.length; i += 3) {
     if (pieces[i].trim()) blocks.push({ type: "text", html: marked.parse(fillFigures(pieces[i]), { async: false }) });
     const kind = pieces[i + 1];
@@ -100,7 +102,10 @@ export function readLesson(slug: string): LessonText {
     if (kind === "hand") blocks.push({ type: "hand", question: toQuestion(data as RawQuestion, slug) });
     else if (kind === "diagram") blocks.push({ type: "diagram", diagram: data as Diagram });
     else if (kind === "worked") blocks.push({ type: "worked", worked: buildWorked(data as RawWorked, slug) });
-    else if (kind === "remember") remember = (data as string[]).map((t) => marked.parseInline(fillFigures(t), { async: false }));
+    else if (kind === "more") {
+      const { title, text } = data as { title: string; text: string };
+      blocks.push({ type: "more", title, html: marked.parse(fillFigures(text), { async: false }) });
+    } else if (kind === "remember") remember = (data as string[]).map((t) => marked.parseInline(fillFigures(t), { async: false }));
     else check = (data as RawQuestion[]).map((q) => ({ ...toQuestion(q, slug), id: `${slug}:${q.ask}` }));
   }
   return { slug, intro, blocks, remember, check };

@@ -46,7 +46,7 @@ why: If they call $50 as often as $30, the extra $20 is free money.
 | Size | When |
 | --- | --- |
 | **A third** | Dry boards, and flop bets with nothing |
-| **Half** | When in doubt, and medium boards |
+| **Half** | Boards in between |
 | **Two thirds to three quarters** | Boards with draws, and value bets against people who call |
 | **The full pot or more** | Very strong hands on the turn and river, when they're likely to have something good too |
 

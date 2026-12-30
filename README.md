@@ -43,7 +43,7 @@ Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/fi
 
 After changing a lesson, run `npx tsx scripts/check-lessons.ts <lesson>`. It names anything that doesn't add up.
 
-Practice tables are described in `src/practice/recipes.ts`: which hands to look for, how many, and the goal.
+Practice tables are described in `src/practice/recipes.ts`: which hands to look for, how many, and the goal. What each lesson says to do is in `src/practice/taught.ts`. If you change the advice in a lesson, change its rule there too.
 
 ## Checks
 
@@ -54,6 +54,7 @@ npx tsx scripts/check-table.ts 3    # how does level 3 play: pots, hands played,
 npx tsx scripts/check-folds.ts 3    # does the grader predict their folds correctly?
 npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets correctly?
 npx tsx scripts/check-practice.ts    # are practice hands quick to find, varied and fair?
+npx tsx scripts/check-taught.ts      # can you pass each practice table by following the lessons?
 npx tsx scripts/follow-course.ts 500 3    # does following each week's lessons earn good marks?
 npx tsx scripts/learn.ts sam day 1   # take the course as plain text, without a browser
 npm run calibrate -- 3        # measure the rating scale at one level (then: -- merge)

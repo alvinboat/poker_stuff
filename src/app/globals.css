@@ -176,6 +176,9 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .remember { background: var(--green-pale); border-radius: 12px; padding: 1.4rem 1.6rem; }
 .remember ul { margin: 0; padding-left: 1.2rem; }
 .remember li { margin-bottom: 0.4rem; }
+.more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0.8rem 0; }
+.more summary { cursor: pointer; color: var(--green-dark); }
+.more[open] summary { margin-bottom: 0.8rem; }
 .practice-link { border-top: 1px solid var(--line); padding-top: 2.2rem; }
 .worked { margin: 2.2rem -7rem !important; padding: 1.3rem 1.6rem 1.5rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
 .worked h3 { font-size: 1.2rem; }
@@ -350,6 +353,7 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .note-head { display: flex; gap: 0.8rem; align-items: baseline; }
 .note-cards { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.8rem; }
 .note-links { font-size: 0.92rem; }
+.note .note-numbers { font-size: 0.92rem; color: var(--soft); }
 .verdict { flex: none; font-size: 0.8rem; font-weight: 600; padding: 0.12rem 0.55rem; border-radius: 6px; white-space: nowrap; }
 .verdict.good { background: var(--green-pale); color: var(--green-dark); }
 .verdict.close { background: #e9ebe6; color: #4b5452; }

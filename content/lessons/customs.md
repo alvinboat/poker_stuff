@@ -41,7 +41,7 @@ It's the same game you've been playing here, with a few things done by people:
 4. The dealer collects the bets into the pot after each round.
 5. The dealer reads the hands at the end and pushes the pot to the winner.
 
-**Nobody tells you the size of the pot.** In a no-limit game the dealer won't say, so count it yourself. They will tell you how much a bet is if you ask: "How much is it?"
+**Nobody tells you the size of the pot.** In a no-limit game the dealer won't say, so count it yourself: the chips in the middle, plus every bet still in front of a player. They will tell you how much a bet is if you ask: "How much is it?"
 
 ## Betting so everyone understands
 
@@ -117,11 +117,16 @@ In the United States, players usually tip the dealer when they win a pot. A doll
 
 - **Straddle:** a player puts out a voluntary bet, often $5, before the cards are dealt. It doubles the stakes for that hand, and the straddler usually acts last before the flop and can raise. Treat it as a bigger big blind, and play a bit tighter. You never have to do it.
 - **Chopping the blinds:** if everyone folds to the two blinds, they often agree to take their bets back and move to the next hand. You can say yes or no, but do the same every time, whatever your cards are. If you're not sure, chop.
-- **Bomb pots and other side games:** everyone puts in a set amount, say $10, and the hand starts on the flop. You can say no and sit that hand out.
-- **Running it twice:** two players who are all in agree to deal the remaining cards twice and split the pot. Say "once, please" if you'd rather not.
-- **High hand jackpots:** the room pays a bonus for the best hand of the hour. Nice if it happens. Don't change how you play for it.
-- **Must-move tables:** you start at a second table and get moved to the main game when a seat opens.
-- **Misdeals and exposed cards:** the dealer sorts them out. You don't have to do anything.
+
+```more
+title: rarer things
+text: |
+  - **Bomb pots and other side games:** everyone puts in a set amount, say $10, and the hand starts on the flop. You can say no and sit that hand out.
+  - **Running it twice:** two players who are all in agree to deal the remaining cards twice and split the pot. Say "once, please" if you'd rather not.
+  - **High hand jackpots:** the room pays a bonus for the best hand of the hour. Nice if it happens. Don't change how you play for it.
+  - **Must-move tables:** you start at a second table and get moved to the main game when a seat opens.
+  - **Misdeals and exposed cards:** the dealer sorts them out. You don't have to do anything.
+```
 
 ```hand
 ask: Someone puts out $5 before the cards are dealt, "straddling". You're next to act before the flop with K♣ 9♦. What's changed?

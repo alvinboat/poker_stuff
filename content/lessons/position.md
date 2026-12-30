@@ -60,6 +60,8 @@ This catches everyone at first, so take a moment with it.
 
 So the big blind has the last word before the flop and then the first word on every street after it. That's a bad trade, and it's why the blinds are the hardest seats to play.
 
+To count how many players act after you before the flop, go clockwise from your seat up to the big blind.
+
 The button is the only seat that acts last on the flop, the turn and the river, every time.
 
 ```hand

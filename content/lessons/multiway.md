@@ -123,7 +123,7 @@ why: A bet and a raise into a crowd on that board means a straight, a set, two p
 The best way to handle a five-way pot is not to be in one with the wrong hand.
 
 - With **big pairs and big cards**, raise enough to thin the field. If $8 gets five callers, try $15.
-- With **small pairs and suited hands**, welcome company. Call cheaply, and hope to hit big.
+- With **small pairs (fives or lower) and suited hands**, welcome company. Call cheaply, and hope to hit big.
 
 If you raise with aces and four people call anyway, that's fine. You still have the best hand going in, and it wins more money in total. It just wins less often: {{equity AsAd v 9h8h}} against one opponent, and only a bit over half the time against four. Be ready to let them go when the board and the betting tell you to.
 

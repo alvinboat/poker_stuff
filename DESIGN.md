@@ -60,7 +60,8 @@ A weak check or practice result suggests more work on that day. It never blocks 
 A practice table is a game built around one idea. It uses the same table, opponents and grading as a mock game, but it skips the hands that don't teach anything.
 
 - **Hands that matter.** The app plays real hands against the computer opponents until one reaches the kind of decision the day is about, then hands you the seat. On pot odds day, you're always on a draw and facing a bet.
-- **Feedback straight away.** You see the verdict after each decision, in terms of that day's idea. You can play the hand on or go to the next one.
+- **No trick hands.** A hand is only dealt when the lesson's own rule and the calculated best play agree. If you follow the lesson, you'll be right. Hands that don't fit the rules come up in the mock games.
+- **Feedback straight away.** You see the verdict after each decision, with the lesson's reason in a sentence. You can play the hand on or go to the next one.
 - **A goal,** such as 12 good decisions out of 15. Falling short suggests another round.
 - **Not rated.** The hands are hand-picked, so they don't count toward the skill rating. Mistakes do feed the daily mix.
 - **From anywhere.** The Play page also lists every practice table, so one idea can be practiced again at any time.

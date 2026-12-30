@@ -31,21 +31,22 @@ verify: outs
 
 ## The draws worth knowing by heart
 
-| You have | Outs | Hit on the next card | Hit by the river, from the flop |
-| --- | --- | --- | --- |
-| A pair, hoping for three of a kind | 2 | {{outs 2 47 1}} | {{outs 2 47 2}} |
-| Inside straight draw | 4 | {{outs 4 47 1}} | {{outs 4 47 2}} |
-| Two cards higher than the board | 6 | {{outs 6 47 1}} | {{outs 6 47 2}} |
-| Open-ended straight draw | 8 | {{outs 8 47 1}} | {{outs 8 47 2}} |
-| Flush draw | 9 | {{outs 9 47 1}} | {{outs 9 47 2}} |
-| Flush draw and inside straight draw | 12 | {{outs 12 47 1}} | {{outs 12 47 2}} |
-| Flush draw and open-ended straight draw | 15 | {{outs 15 47 1}} | {{outs 15 47 2}} |
+| You have | Outs | Hit on the next card |
+| --- | --- | --- |
+| A pair, hoping for three of a kind | 2 | {{outs 2 47 1}} |
+| Inside straight draw | 4 | {{outs 4 47 1}} |
+| Two cards higher than the board | 6 | {{outs 6 47 1}} |
+| Open-ended straight draw | 8 | {{outs 8 47 1}} |
+| Flush draw | 9 | {{outs 9 47 1}} |
+| Flush draw and open-ended straight draw | 15 | {{outs 15 47 1}} |
 
-Look at the first and last lines. A pair hoping to improve almost never does. A big combined draw is better than even money by the river. Both are "drawing", and they're nothing alike.
+Look at the first and last lines. A pair hoping to improve almost never does. A big combined draw gets there one time in three on the very next card. Both are "drawing", and they're nothing alike.
+
+Learn the outs. The next section gives you a shortcut for the percentages.
 
 ## The 2 and 4 shortcut
 
-You don't have to remember the table. Multiply your outs:
+Multiply your outs:
 
 - **times 2** for the next card
 - **times 4** for both cards, from the flop
@@ -142,13 +143,27 @@ answer: "8♥ 7♥"
 why: "Every card in 87 is different from theirs, so all six can help. The other two share a card and are dominated."
 ```
 
-On the flop, things move fast:
+Two things to keep: a big favorite before the flop still loses often, so don't be shocked when aces lose. And a draw is worth much more against one pair than against a set.
 
-- A flush draw against top pair has about {{equity 6h5h v AsKd on Kh9h2c}}.
-- The biggest draws can be favorites. 8♥ 7♥ on 9♥ 6♥ 2♣ beats a pair of aces {{equity 8h7h v AsAd on 9h6h2c}} of the time.
-- Against a set, even a flush draw drops to {{equity 6h5h v 9s9d on Kh9h2c}}.
+```more
+title: how draws do against made hands
+text: |
+  On the flop, with both cards still to come:
 
-Two lessons follow. A big favorite before the flop still loses often, so don't be shocked when aces lose. And a draw against one pair is worth playing for, while the same draw against a set isn't worth nearly as much.
+  - A flush draw against top pair wins about {{equity 6h5h v AsKd on Kh9h2c}}.
+  - The biggest draws can be favorites. 8♥ 7♥ on 9♥ 6♥ 2♣ beats a pair of aces {{equity 8h7h v AsAd on 9h6h2c}} of the time.
+  - Against a set, a flush draw drops to {{equity 6h5h v 9s9d on Kh9h2c}}, because the set can become a full house.
+
+  And how often each draw arrives by the river, if you see both cards:
+
+  | You have | By the river |
+  | --- | --- |
+  | Inside straight draw | {{outs 4 47 2}} |
+  | Two higher cards | {{outs 6 47 2}} |
+  | Open-ended straight draw | {{outs 8 47 2}} |
+  | Flush draw | {{outs 9 47 2}} |
+  | Flush draw and open-ended straight draw | {{outs 15 47 2}} |
+```
 
 ```worked
 title: Counting as you go

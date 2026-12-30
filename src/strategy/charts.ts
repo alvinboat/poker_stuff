@@ -6,7 +6,7 @@ import { parseRange, type HandClass } from "@/engine/ranges";
 import type { Position } from "@/engine/table";
 
 /** Hands to raise when everyone before you has folded, tightest seat first. */
-const OPEN_TEXT: [Position, string][] = [
+export const OPEN_TEXT: [Position, string][] = [
   ["UTG", "66+, ATs+, A5s, KTs+, QTs+, JTs, T9s, AJo+, KQo"],
   ["UTG+1", "55+, ATs+, A5s-A4s, KTs+, QTs+, J9s+, T9s, 98s, AJo+, KQo"],
   ["UTG+2", "44+, A9s+, A5s-A3s, KTs+, Q9s+, J9s+, T9s, 98s, 87s, ATo+, KQo"],

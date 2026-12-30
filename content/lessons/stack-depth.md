@@ -16,7 +16,7 @@ why: Neither of you can lose more than $90 to the other.
 
 It's easier to think in big blinds. At $1/$2, $200 is 100 big blinds. At $1/$3, $300 is.
 
-| Effective stack | Called | At $1/$2 |
+| Effective stack | Name | At $1/$2 |
 | --- | --- | --- |
 | Up to 30 big blinds | Short | Up to $60 |
 | 30 to 70 | Medium | $60 to $140 |
@@ -105,15 +105,19 @@ why: When it hits a set, it can win 50 times the call. The other two mostly make
 
 ## Planning your bets
 
-If you flop a very strong hand, you want all the money in by the river. Work out how many bets that takes.
+If you flop a very strong hand, you want all the money in by the river. Bets are a share of the pot, so each one makes the next one bigger. That's why you start on the flop: **if you wait, you run out of streets.** It's also why you raise with a set instead of just calling.
 
-Say the pot is $20 and you have $180. If you bet two thirds of the pot on every street and get called:
+```more
+title: how many bets it takes
+text: |
+  Say the pot is $20 and you have $180. If you bet two thirds of the pot on every street and get called:
 
-- flop: $13, and the pot is $46
-- turn: $31, and the pot is $108
-- river: $72, and the pot is $252
+  - flop: $13, and the pot is $46
+  - turn: $31, and the pot is $108
+  - river: $72, and the pot is $252
 
-That's $116 in total. To get all $180 in, you need slightly bigger bets, or a raise somewhere. That's why you raise with a set instead of just calling: **if you don't start on the flop, you run out of streets.**
+  That's $116 in total. To get all $180 in, you need slightly bigger bets, or a raise somewhere.
+```
 
 ```hand
 ask: You have a set on the flop. The pot is $20 and you both have $180. You check the flop to be tricky, and so do they. What's the cost?

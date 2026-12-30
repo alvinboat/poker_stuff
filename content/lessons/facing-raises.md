@@ -82,7 +82,7 @@ Suited connectors need even deeper stacks, about 20 times, because a flush or st
 
 A re-raise before the flop is called a **3-bet**. The big blind is counted as the first bet, the raise as the second, and the re-raise as the third.
 
-Do it with your strongest hands. Against an early raise that's queens or better and AK. Against a late raise you can add jacks, tens, AQ and AJ suited.
+Do it with your strongest hands. Against an early raise that's queens or better and AK. Against a late raise you can add a pair of jacks or tens, AQ, and AJ suited.
 
 Why not just call with aces to trap people? Because at low stakes, they call. A re-raise builds a big pot with the best hand, and gets rid of players who might get lucky cheaply.
 
@@ -142,8 +142,8 @@ If there have been **four** bets or more, at low stakes someone nearly always ha
 
 Live games are full of raises to $12, $15 and $20. The bigger the raise, the better the hand it represents, and the less room there is to win it back later.
 
-- Up to about $10: play as above.
-- $12 to $15: play as if the raise came from an earlier seat.
+- Up to $10: play as above.
+- $11 to $19: play as if the raise came from an earlier seat.
 - $20 or more: only your re-raising hands, plus jacks, tens and AQ suited.
 
 ```hand

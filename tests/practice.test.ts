@@ -5,7 +5,12 @@ import { legalActions, replay } from "@/engine/table";
 import { seenOf } from "@/game/seen";
 import { HERO, Session } from "@/game/session";
 import type { SavedHand } from "@/game/protocol";
+import type { Spot } from "@/practice/finder";
+import { typeQuiz } from "@/practice/quizzes";
 import { RECIPES } from "@/practice/recipes";
+import { PracticeRun } from "@/practice/run";
+import { withRules } from "@/practice/taught";
+import { gradeHand } from "@/grading/grade";
 import { readLesson } from "@/content/lessons";
 import { CHAPTERS, dayOf } from "@/content/titles";
 import { emptyProgress, parseProgress } from "@/storage/progress";
@@ -47,6 +52,53 @@ describe("practice tables", () => {
       }
     }, 20000);
   }
+});
+
+describe("practice hands follow the lesson", () => {
+  for (const [slug, r] of Object.entries(RECIPES)) {
+    if (r.kind !== "spots" || !r.finds.some((f) => f(seededRng(1)).rule)) continue;
+    it(`${slug}: the lesson's rule and the best play agree`, () => {
+      const run = new PracticeRun(slug, 3);
+      for (let i = 0; i < 3; i++) {
+        const spot = run.prepare() as Spot;
+        if (!spot.lesson) continue;
+        expect(spot.lesson.plays).toContain(spot.best.kind);
+        expect(spot.lesson.because).toMatch(/[.:].*$/);
+      }
+    }, 30_000);
+  }
+
+  it("shows player types with records that match the lesson's numbers", () => {
+    const rng = seededRng(12);
+    for (let i = 0; i < 4; i++) {
+      const q = typeQuiz(rng).question;
+      const [played, raised] = q.facts!.slice(0, 2).map(([, v]) => Number.parseInt(v, 10) / 40);
+      const type = q.choices[q.answer];
+      if (type === "Calling station" || type === "Maniac") expect(played).toBeGreaterThanOrEqual(0.45);
+      else expect(played).toBeLessThan(0.3);
+      if (type === "Calling station") expect(raised).toBeLessThanOrEqual(0.1);
+      if (type === "Maniac") expect(raised).toBeGreaterThanOrEqual(0.25);
+    }
+  }, 30_000);
+});
+
+describe("rules in game feedback", () => {
+  it("adds the lesson's reason without changing the grade", () => {
+    const g = new Session(2, 41);
+    let explained = 0;
+    for (let i = 0; i < 25; i++) {
+      g.deal();
+      while (!g.hand.done) {
+        if (!g.waitingForHero) g.stepOpponent();
+        else g.apply(legalActions(g.hand).canCheck ? { type: "check" } : { type: "call" });
+      }
+      const graded = gradeHand(g.record, HERO, g.level.typical, 200);
+      const told = withRules(g.record, graded);
+      expect(told.map(({ rule: _, ...d }) => d)).toEqual(graded);
+      explained += told.filter((d) => d.rule).length;
+    }
+    expect(explained).toBeGreaterThan(5);
+  }, 30_000);
 });
 
 describe("what you've seen of a player", () => {

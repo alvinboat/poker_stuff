@@ -28,11 +28,13 @@ import { HERO, Session } from "@/game/session";
 import type { TableView } from "@/game/protocol";
 import { actionWords } from "@/grading/explain";
 import { gradeHand } from "@/grading/grade";
+import { withRules } from "@/practice/taught";
 import { LOSS_CAP, ratingForLoss } from "@/grading/rating";
 import { levelById, type LevelId } from "@/opponents/levels";
 import { RECIPES } from "@/practice/recipes";
 import { PracticeRun } from "@/practice/run";
 import { emptyProgress } from "@/storage/progress";
+import { OPEN_TEXT } from "@/strategy/charts";
 import type { DrillId } from "@/content/titles";
 
 interface Pending {
@@ -65,6 +67,7 @@ const slugOf = (day: string | number) => {
   return c.slug;
 };
 const plain = (html: string) => html
+  .replace(/\[\[([^\]]+)\]\]/g, "$1").replace(/\s*\n\s*(?=<\/?(td|th|tr)\b)/g, "")
   .replace(/<\/(td|th)>/g, " | ").replace(/<li>/g, "- ").replace(/<h2[^>]*>/g, "\n## ").replace(/<\/(p|h2|h3|li|tr|blockquote)>/g, "\n").replace(/<[^>]+>/g, "")
   .replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\n{2,}/g, "\n").trim();
 
@@ -158,13 +161,13 @@ function openTable(p: Pending, t: number): { g: Session; done: number; ended: { 
     }
     done++;
     const names = g.seats.map((x) => x.opponent?.name ?? "You");
-    const ds = gradeHand(g.record, HERO, g.level.typical);
+    const ds = withRules(g.record, gradeHand(g.record, HERO, g.level.typical));
     const bad = ds.filter((d) => d.verdict === "mistake" || d.verdict === "big mistake");
     const shown = g.hand.showdown ? g.hand.players.flatMap((x, i) => (x.folded || i === HERO ? [] : [`${names[i]} showed ${cardsLabel(g.hand.setup.holes[i])}`])) : [];
     ended.push({
       loss: ds.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0), good: ds.length - bad.length, total: ds.length,
       text: `Table ${t + 1}, hand ${done} over: ${cardsLabel(g.hand.setup.holes[HERO])}${g.hand.street ? ` on ${cardsLabel(boardOf(g.hand))}` : ""}, you ${g.hand.net[HERO] >= 0 ? "won" : "lost"} $${Math.abs(g.hand.net[HERO])}.${shown.length ? ` ${shown.join(", ")}.` : ""}`
-        + bad.map((d) => `\n    ${d.verdict.toUpperCase()} on the ${STREET_NAMES[d.street].toLowerCase()}: you chose to ${actionWords(d.action, d.street, d.toCall > 0)}. ${d.why}`).join(""),
+        + bad.map((d) => `\n    ${d.verdict.toUpperCase()} on the ${STREET_NAMES[d.street].toLowerCase()}: you chose to ${actionWords(d.action, d.street, d.toCall > 0)}. Better: ${actionWords(d.best, d.street, d.toCall > 0)}. ${d.rule ? `${d.rule} In numbers: ` : ""}${d.why}`).join(""),
     });
   }
   return { g, done, ended };
@@ -279,8 +282,9 @@ switch (command) {
     say(`DAY ${args[0]}: ${c.title}`, lesson.intro);
     for (const b of lesson.blocks) {
       if (b.type === "text") say(plain(b.html));
+      if (b.type === "more") say(`(Optional reading, folded away: "${b.title}". Not needed for the practice or the quick check.)`);
       if (b.type === "hand") say("", questionText(b.question, ++n));
-      if (b.type === "diagram") say(b.diagram.kind === "range" ? `(A chart of the hands to raise from the ${b.diagram.seat}. See the text.)` : "(A picture of the same thing.)");
+      if (b.type === "diagram") say(b.diagram.kind === "range" ? `(Chart. Raise these from ${b.diagram.seat}: ${OPEN_TEXT.find(([p]) => p === (b.diagram as { seat: string }).seat)?.[1]}. "66+" means sixes and every higher pair, "ATs+" means AT suited up to AK suited.)` : "(A picture of the same thing.)");
       if (b.type === "worked") {
         say("", `WORKED HAND: ${b.worked.title}`);
         for (const st of b.worked.steps) say(`  ${st.street}: ${st.text}${st.ask ? ` ${st.ask.question} Best: ${st.ask.choices[st.ask.answer]}. ${st.ask.why}` : ""}`);

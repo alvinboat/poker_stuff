@@ -19,7 +19,7 @@ for (const { slug } of CHAPTERS) {
     const prose = readFileSync(`content/lessons/${slug}.md`, "utf8").replace(/^```[\s\S]*?^```$/gm, "").split(/\s+/).length;
     words += prose;
     const seen = new Set<string>();
-    for (const b of l.blocks) if (b.type === "text") annotateHtml(b.html, matcher, seen);
+    for (const b of l.blocks) if (b.type === "text" || b.type === "more") annotateHtml(b.html, matcher, seen);
     const count = (t: string) => l.blocks.filter((b) => b.type === t).length;
     const problems = verifyLesson(l);
     failed += problems.length;

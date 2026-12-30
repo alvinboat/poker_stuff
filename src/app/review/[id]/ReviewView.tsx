@@ -14,6 +14,7 @@ import { framesBetween, viewOf, type SavedHand, type TableView } from "@/game/pr
 import { READS, readFits, seenOf } from "@/game/seen";
 import { actionWords } from "@/grading/explain";
 import { gradeHand, VERDICTS, type Decision, type Verdict } from "@/grading/grade";
+import { withRules } from "@/practice/taught";
 import { LOSS_CAP, MIN_HANDS, ratingOf } from "@/grading/rating";
 import { levelById } from "@/opponents/levels";
 import { STYLE_NAMES } from "@/opponents/profile";
@@ -59,7 +60,7 @@ export function ReviewView({ id }: { id: string }) {
       const out: Decision[][] = [];
       for (const h of hands) {
         try {
-          out.push(gradeHand(h.record, HERO, typical));
+          out.push(withRules(h.record, gradeHand(h.record, HERO, typical)));
         } catch (e) {
           // One hand that can't be graded shouldn't hide the rest.
           console.error("Couldn't grade a hand", e);

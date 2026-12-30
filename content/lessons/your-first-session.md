@@ -23,12 +23,12 @@ You know which hands to play from which seat. You can price a call, name a reaso
 **Leave** when you reach your time limit, your loss limit, or the moment you notice you're not thinking.
 
 ```hand
-ask: You've been at the table for five minutes and don't know anyone. You're on the button, and two players limp.
+ask: An hour into the night, you're on the button and two players limp. You haven't seen either of them fold to a raise.
 hole: Jd 9d
 facts: {Your seat: Button, In the pot: $7}
 choices: [Call $2, Raise to $12, Fold]
 answer: Call $2
-why: "Suited, connected, in position and cheap. Later, when you know that the limpers fold to raises, you could raise. For now, keep it simple."
+why: "Suited, connected, in position and cheap. If these two folded to raises, you could raise instead. They don't, so keep it simple."
 ```
 
 ## The whole course on one page
@@ -37,9 +37,9 @@ why: "Suited, connected, in position and cheap. Later, when you know that the li
 
 1. Seat, action, cards. In that order.
 2. First in: raise or fold. Four big blinds.
-3. Over limpers: four, plus one for each.
+3. After limpers: raise good hands to $8, plus $2 for each limper. Call with small pairs and suited cards.
 4. Facing a raise: only your better hands. The earlier the raise, the tighter you are.
-5. Facing a re-raise: big pairs and AK.
+5. Facing a re-raise: tens or better and AK. Fold the tens and jacks if a very tight player did it.
 
 **After the flop**
 
@@ -89,7 +89,7 @@ why: The right size is the one that gets one or two callers. If $12 is normal he
 You'll be more nervous in the first half hour than at any time after. So make it easy on yourself:
 
 1. Sit down, stack your chips, order some water.
-2. Fold your first few hands unless they're very good.
+2. Play only clear hands at first. If you aren't sure, fold.
 3. When you play one, say the amount out loud.
 4. After the first pot you win, breathe. Tip a dollar.
 

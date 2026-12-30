@@ -53,7 +53,7 @@ why: Limpers show weakness. Four big blinds plus two gives $12, and you'll often
 verify: chart limped CO
 ```
 
-Three situations and three different answers, with the same two cards. That's Week 1.
+The same two cards every time. Only the seat and the action changed, and so did the answer. That's Week 1.
 
 ## What to do after the flop, for now
 

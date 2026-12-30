@@ -197,10 +197,10 @@ steps:
   choices: [Call, Fold every time, Raise all in]
   answer: Call
   why: You showed weakness and they bluff sometimes. You need to win only one time in four.
-- ask: What does the size of a bet depend on when the board has many draws?
-  choices: [Making the draws pay too much, Not scaring anyone, Saving chips]
-  answer: Making the draws pay too much
-  why: Two thirds or more charges them more than their chance is worth.
+- ask: You have a good hand on a board with many draws. What should your bet size do?
+  choices: [Charge the draws more than their chance is worth, Stay small so that nobody leaves, Save chips for later]
+  answer: Charge the draws more than their chance is worth
+  why: Two thirds of the pot or more does that.
 - ask: You have the third-best flush possible on an unpaired board, and it's bet and raised in front of you by two quiet players. What does that tell you?
   choices: [Your flush may not be best, You should raise, They're both bluffing]
   answer: Your flush may not be best
