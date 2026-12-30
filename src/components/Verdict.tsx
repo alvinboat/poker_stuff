@@ -36,7 +36,7 @@ export function DecisionNote({ d, showCards = false }: { d: Decision; showCards?
         <p className="note-links">
           Costs about {d.loss < 10 ? d.loss.toFixed(1) : Math.round(d.loss)} big blinds on average.{" "}
           <Link href={`/guide/${d.lesson.chapter}`}>Read {chapterTitle(d.lesson.chapter)}</Link> or{" "}
-          <Link href={`/drills/${d.lesson.drill}`}>practise {drillTitle(d.lesson.drill)}</Link>.
+          <Link href={`/drills/${d.lesson.drill}`}>practice {drillTitle(d.lesson.drill)}</Link>.
         </p>
       )}
     </div>

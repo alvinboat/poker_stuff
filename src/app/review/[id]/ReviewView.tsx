@@ -17,7 +17,7 @@ import { levelById } from "@/opponents/levels";
 import { useProgress } from "@/storage/useProgress";
 
 const HERO = 0;
-const money = (x: number) => `${x >= 0 ? "+" : "−"}$${Math.abs(x)}`;
+const money = (x: number) => (x === 0 ? "$0" : `${x > 0 ? "+" : "−"}$${Math.abs(x)}`);
 const worst = (ds: Decision[]): Verdict | null => (ds.length ? VERDICTS[Math.max(...ds.map((d) => VERDICTS.indexOf(d.verdict)))] : null);
 
 export function ReviewView({ id }: { id: string }) {
@@ -63,7 +63,7 @@ export function ReviewView({ id }: { id: string }) {
     <div className="page review">
       <p className="muted"><Link href="/play">Play</Link></p>
       <h1>Game review</h1>
-      <p className="lead">{game.hands.length} {game.hands.length === 1 ? "hand" : "hands"} at level {game.level}, {levelById(game.level).name.toLowerCase()}. You finished {money(game.net)}.</p>
+      <p className="lead">{game.hands.length} {game.hands.length === 1 ? "hand" : "hands"} at level {game.level}, {levelById(game.level).name.toLowerCase()}. You finished {game.net === 0 ? "even" : `${game.net > 0 ? "up" : "down"} $${Math.abs(game.net)}`}.</p>
       {!ready ? <p role="status">Going over your hands: {graded.length} of {game.hands.length}.</p> : (
         <>
           <dl className="tally">

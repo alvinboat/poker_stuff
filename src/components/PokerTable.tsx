@@ -58,7 +58,7 @@ export function PokerTable({ view, help, center }: { view: TableView; help: Help
               <div className="seat-plate">
                 <span className="seat-name">{s.name}<small>{s.position}</small></span>
                 <span className="seat-stack">
-                  {i === 0 || help.stacks ? `$${s.stack}` : s.allIn ? "All in" : <span title="A look at their chips">about ${Math.max(5, Math.round(s.stack / 25) * 25)}</span>}
+                  {i === 0 || help.stacks ? `$${s.stack}` : s.allIn ? "All in" : <span title="A look at their chips">~${Math.max(5, Math.round(s.stack / 25) * 25)}</span>}
                 </span>
                 <span className="seat-last">{s.won ? `Wins $${s.won}` : s.last ?? "\u00a0"}</span>
               </div>

@@ -14,7 +14,7 @@ export interface SkillProgress {
   right: number;
   /** Steps along the review schedule: 0 means "again tomorrow". */
   stage: number;
-  /** When to practise again (ms since 1970). */
+  /** When to practice again (ms since 1970). */
   due: number;
   /** Recent misses, in drills and in games. Fades with right answers. */
   misses: number;

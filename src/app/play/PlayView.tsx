@@ -63,7 +63,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
                 <span>{new Date(x.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                 <span>{levelById(x.level).name}</span>
                 <span>{x.hands.length} {x.hands.length === 1 ? "hand" : "hands"}</span>
-                <span>{x.net >= 0 ? "+" : "−"}${Math.abs(x.net)}</span>
+                <span>{x.net === 0 ? "Even" : `${x.net > 0 ? "+" : "−"}$${Math.abs(x.net)}`}</span>
               </Link></li>
             ))}
           </ul>
@@ -108,7 +108,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       <div className="play-bar">
         <span>Level {level.id}: {level.name}</span>
         <span className="muted">Hand {game.handsPlayed + (view.done ? 0 : 1)}</span>
-        <span className="muted">{game.net >= 0 ? "Up" : "Down"} ${Math.abs(game.net)}</span>
+        <span className="muted">{game.net === 0 ? "Even" : `${game.net > 0 ? "Up" : "Down"} $${Math.abs(game.net)}`}</span>
         <button type="button" className="link" onClick={onLeave}>{game.handsPlayed ? "Leave and review" : "Leave"}</button>
       </div>
       {g.error && <p className="error" role="alert">{g.error}</p>}

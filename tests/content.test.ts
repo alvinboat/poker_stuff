@@ -54,6 +54,16 @@ describe("lessons", () => {
     });
   }
 
+  it("doesn't give the answer away by its place in the list", () => {
+    const all = CHAPTERS.flatMap(({ slug }) => {
+      const l = readLesson(slug);
+      return [...l.check, ...l.blocks.flatMap((b) => (b.type === "hand" ? [b.question] : []))];
+    });
+    const first = all.filter((q) => q.answer === 0).length / all.length;
+    expect(first).toBeGreaterThan(0.25);
+    expect(first).toBeLessThan(0.5);
+  });
+
   it("works figures out from the engine", () => {
     expect(fillFigures("{{outs 9 47 2}} {{need 150 50}} {{folds 50 100}}")).toBe("35% 25% 33%");
     expect(() => fillFigures("{{nope 1}}")).toThrow();

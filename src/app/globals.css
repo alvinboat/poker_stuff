@@ -189,12 +189,13 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 
 /* Cards and chips */
 .card { display: block; flex: none; }
-.card-row { display: inline-flex; gap: 5px; align-items: center; }
+.card-row { display: flex; gap: 5px; align-items: center; }
 .card-face { fill: #fff; stroke: #cbd0c8; }
 .card-rank { font: 600 25px var(--serif); }
 .suit-black { fill: #24292b; }
 .suit-red { fill: #b0392e; }
-.card.dim { opacity: 0.45; }
+.card.dim .card-face { fill: #e9ece5; }
+.card.dim text, .card.dim g { opacity: 0.45; }
 .card-back { fill: var(--green); stroke: var(--green-dark); }
 .card-back-inner { fill: none; stroke: #fff; stroke-opacity: 0.35; }
 .card-slot { border: 1px dashed rgb(255 255 255 / 0.28); border-radius: 6px; }
@@ -221,14 +222,15 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .seat { position: absolute; transform: translate(-50%, -50%); width: 124px; display: grid; justify-items: center; }
 .seat-cards { display: flex; gap: 3px; height: 42px; align-items: flex-end; margin-bottom: -8px; }
 .seat-cards .card + .card { margin-left: 0; }
-.seat-plate { position: relative; width: 100%; background: var(--raised); border: 1.5px solid var(--line); border-radius: 10px; padding: 0.3rem 0.6rem 0.35rem; font-size: 0.8rem; line-height: 1.3; display: grid; grid-template-columns: 1fr auto; }
+.seat-plate { position: relative; width: 100%; background: var(--raised); border: 1.5px solid var(--line); border-radius: 10px; padding: 0.3rem 0.6rem 0.35rem; font-size: 0.8rem; line-height: 1.3; display: grid; grid-template-columns: 1fr auto; column-gap: 0.4rem; }
 .seat-name { font-weight: 600; grid-column: 1 / -1; display: flex; justify-content: space-between; }
 .seat-name small { color: var(--soft); font-weight: 500; font-size: 0.7rem; align-self: center; }
 .seat-stack { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .seat-last { text-align: right; white-space: nowrap; }
 .seat.active .seat-plate { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
 .seat.winner .seat-plate { border-color: var(--green); background: var(--green-pale); }
-.seat.folded .seat-plate { opacity: 0.55; }
+.seat.folded .seat-plate { background: #eef0ea; }
+.seat.folded .seat-plate * { color: #868e89; }
 .seat.hero { width: 150px; }
 .seat.hero .seat-cards { height: 76px; margin-bottom: -4px; }
 .seat.hero .seat-plate { font-size: 0.88rem; }

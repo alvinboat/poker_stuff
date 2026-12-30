@@ -3,6 +3,7 @@ import path from "node:path";
 import { load } from "js-yaml";
 import { marked } from "marked";
 import { parseCards } from "@/engine/cards";
+import { seededRng, shuffle } from "@/engine/rng";
 import type { Question } from "@/drills/question";
 import { fillFigures } from "./figures";
 
@@ -44,6 +45,17 @@ const cards = (text: string) => parseCards(text.replaceAll("10", "T"));
 
 function toQuestion(raw: RawQuestion, where: string): Question {
   const choices = raw.choices.map((c) => fillFigures(String(c)));
+  // Authors tend to write the right answer first, so mix the order (the same way every time).
+  // Amounts and table actions keep their natural order.
+  if (!choices.some((c) => /^([$+−~\d]|About|Fold|Call|Check$|Bet|Raise|Split|You$)/.test(c)) || choices.every((c) => /^(Fold|Call|Check|Bet|Raise|All in)\b.{12,}/.test(c))) {
+    shuffle(seededRng([...raw.ask].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)), choices);
+  } else if (choices.every((c) => /^[$+−]?\$?\d/.test(c))) {
+    const value = (c: string) => Number(c.replace("−", "-").replace(/[^\d.-]/g, ""));
+    choices.sort((a, b) => value(a) - value(b));
+  } else if (choices.every((c) => /^(Fold|Call|Check|Bet|Raise|All in)/.test(c))) {
+    const rank = (c: string) => ["Fold", "Check", "Call", "Bet", "Raise", "All in"].findIndex((w) => c.startsWith(w));
+    choices.sort((a, b) => rank(a) - rank(b));
+  }
   const answer = choices.indexOf(fillFigures(String(raw.answer)));
   if (answer < 0) throw new Error(`${where}: the answer "${raw.answer}" isn't one of the choices`);
   // An unquoted comma in the file splits a choice or fact in two.

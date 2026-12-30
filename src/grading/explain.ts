@@ -13,9 +13,10 @@ export interface Lesson {
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const usd = (x: number) => `$${Math.round(x)}`;
 
-/** "QQ" -> "pocket queens" stays short: "QQ", "AK suited", "T9 offsuit". */
+/** "pocket QQ", "AK suited", "9-4 offsuit" (a dash keeps two digits from reading as one number). */
 export function handWords(h: string): string {
-  const ranks = h.slice(0, 2).replaceAll("T", "10");
+  const digits = !/[AKQJ]/.test(h.slice(0, 2));
+  const ranks = [h[0], h[1]].map((r) => (r === "T" ? "10" : r)).join(digits && h.length === 3 ? "-" : "");
   return h.length === 2 ? `pocket ${ranks}` : `${ranks} ${h[2] === "s" ? "suited" : "offsuit"}`;
 }
 

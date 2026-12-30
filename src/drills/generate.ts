@@ -1,4 +1,4 @@
-import { shuffledDeck, type Card } from "@/engine/cards";
+import { rankName, shuffledDeck, type Card } from "@/engine/cards";
 import { hitChance, requiredEquity } from "@/engine/equity";
 import { categoryOf, describeScore, evaluate } from "@/engine/evaluate";
 import { ALL_CLASSES, dealClass } from "@/engine/ranges";
@@ -32,6 +32,16 @@ function numberChoices(rng: Rng, right: number, wrong: number[], show: (n: numbe
   return { choices: values.map(show), answer: values.indexOf(right) };
 }
 
+/** Says which card settles a contest between two hands of the same kind. */
+function tieBreak(scores: number[]): string {
+  const [best, next] = [...scores].sort((a, b) => b - a);
+  for (let shift = 16; shift >= 0; shift -= 4) {
+    const [a, b] = [(best >> shift) & 15, (next >> shift) & 15];
+    if (a !== b) return ` They have the same kind of hand, and the first card that differs decides it: ${rankName(a)} over ${rankName(b)}.`;
+  }
+  return "";
+}
+
 function whoWins(rng: Rng): Question {
   // Mostly deal contests where both players connect, since those are the hard ones.
   const wantTie = rng() < 0.12;
@@ -53,7 +63,7 @@ function whoWins(rng: Rng): Question {
       answer: winners > 1 ? names.length : scores.indexOf(best),
       explain: names.map((n, i) => `Hand ${n} has ${describeScore(scores[i])}.`).join(" ") +
         (winners > 1 ? " The best five cards are equal, so the pot is split."
-          : scores.filter((s) => categoryOf(s) === categoryOf(best)).length > 1 ? " Same kind of hand, so the higher cards decide it." : ""),
+          : scores.filter((s) => categoryOf(s) === categoryOf(best)).length > 1 ? tieBreak(scores) : ""),
     };
   });
 }
