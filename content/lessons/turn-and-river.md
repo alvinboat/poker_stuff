@@ -1,91 +1,238 @@
 ---
-intro: The bets get bigger on the turn and river, so mistakes cost more. The guide here is simple. Keep betting good hands, and believe big bets from quiet players.
+intro: No more cards, and the biggest pot of the hand. The river is simpler than it feels, because every hand is one of three kinds.
 ---
-## The turn: keep going or stop
+## Three kinds of hand
 
-You bet the flop and got called. Now what?
+On the river, draws are finished. They either got there or became nothing. So you have:
 
-**Bet again** when you still beat most of the hands that called, when you picked up a strong draw, or when the new card is good for you.
+1. **A hand that worse hands will call.** Bet it.
+2. **A hand that wins sometimes, but only gets called by better.** Check it.
+3. **A hand that can't win at a showdown.** Give up, or bluff.
 
-**Check** when the turn helped them more than you, or when your hand is decent but you'd hate to face a raise. Checking a medium hand keeps the pot small. That's called **pot control**.
+Sort your hand into one of the three and the play follows. Today is about telling 1 from 2, because that's where the money is. Bluffing gets its own day.
 
 ```hand
-ask: You bet the flop and one player called. They check the turn.
-hole: As Kh
-board: Kd 9d 4c 2s
-facts: {Pot: $50}
-choices: [Bet $35, Check]
-answer: Bet $35
-why: The 2♠ changes nothing. Weaker kings, nines and diamond draws will all pay again. Checking lets the draws see the river for free.
+ask: You have the third-best pair on the river. Your opponent checks. Which kind is it?
+hole: 8c 7c
+board: Ks Jd 8h 3c 2d
+facts: {Pot: $30}
+choices: ["Kind 2: check", "Kind 1: bet for value", "Kind 3: bluff"]
+answer: "Kind 2: check"
+why: Kings and jacks call and beat you. Almost nothing worse calls. But you may well win if it's just checked.
+verify: play 3 BTN f f f f f f r8 f c k r6 c k k k
 ```
 
-```hand
-ask: Different hand. You bet the flop with middle pair and got called. They check the turn.
-hole: 10c 9c
-board: Ks 10d 5h 7c
-facts: {Pot: $36}
-choices: [Check, Bet $36]
-answer: Check
-why: Hands that call a second bet mostly beat a pair of tens. Check, see the river, and aim for a cheap showdown.
-```
+## The most expensive mistake
 
-## The river: no more cards
+Here it is: **checking a good hand on the river.**
 
-On the river, draws are finished. Every hand is one of three kinds:
+You've bet the flop and turn, they've called, and the river is a blank. You have top pair with a good kicker. A little voice says: "What if they have two pair? I'll just check and win what's there."
 
-1. **Strong enough to bet for value.** Worse hands will call. Bet.
-2. **Medium.** It wins sometimes at showdown, but a bet only gets called by better. Check.
-3. **Nothing.** You can't win by checking. Give up or bluff.
+Sometimes they do have two pair. But you've seen how these players call: with weaker top pairs, second pairs, pocket pairs, ace high. You beat most of what they hold, and this is the last time they can pay you.
 
-The biggest leak for most new players is checking the first kind. If you have a good hand and they've been calling, bet.
+A river bet is the biggest bet of the hand. Skipping it means giving up about half of what your good hands could earn.
 
 ```hand
-ask: You've bet twice and been called twice. They check the river. What kind of hand is this?
+ask: You've bet twice and been called twice by someone who calls a lot. They check the river. What kind of hand is this?
 hole: Qd Qs
 board: Jh 7c 4s 3d 2c
 facts: {Pot: $90}
 choices: [Bet $60 for value, Check]
 answer: Bet $60 for value
 why: Any jack, and many smaller pairs, will call again. Very few hands beat you on this board.
+verify: play 1 BTN f f f f f f r8 f c k r12 c k r25 c k
 ```
 
-## When they raise
+## Thin value
 
-At low stakes, a raise on the turn or river almost always means a strong hand. These players will happily call with weak hands but seldom bluff-raise. When someone who has been calling suddenly raises, one pair is usually beaten.
+What about hands that are only a little ahead? Top pair with a medium kicker. Second pair against someone who never folds.
+
+Use this test: **if they call, do I win more than half the time?** You don't need to be sure. You need to be ahead of more than half the hands that call.
+
+When it's close, bet smaller. A third to a half of the pot gets called by weaker hands that would fold to a bigger bet. It also costs less when you're wrong. This is called a **thin value bet**.
 
 ```hand
-ask: You bet the turn with this hand. A quiet player who only calls now raises to $120.
-hole: Ah Kc
-board: Ks 8s 7d 6c
-facts: {Pot: $220, To call: $80, Player: "Calls a lot, never raises"}
-choices: [Fold, Call $80, Raise all in]
-answer: Fold
-why: "The price needs {{need 220 80}}. That looks cheap, but a passive player's turn raise here is nearly always two pair, a set or a straight, and another bet is coming."
+ask: You bet the flop, and the turn was checked by both of you. They check the river too.
+hole: Kc 10c
+board: Kh 7d 4s 4c 2h
+facts: {Pot: $33}
+choices: [Check, Bet $16, Bet $80]
+answer: Bet $16
+why: "They've shown no strength at all, so your king is nearly always best. Sevens, small pairs and maybe ace high call a small bet. Nothing worse calls $80."
+verify: play 3 BTN f f f f f f r8 f c k r8 c k k k
 ```
 
-## Calling on the river
+```hand
+ask: You have top pair with a weak kicker. A tight player called your flop and turn bets, and now checks.
+hole: Ac 4c
+board: As 10d 7h Kc 9s
+facts: {Pot: $80, Opponent: "Tight, folds weak hands"}
+choices: [Check, Bet $50]
+answer: Check
+why: "Who calls? A tight player with a smaller pair folds. An ace that calls has a better kicker, and K 10, Q J and 8 6 beat you too. You win at a showdown often, and rarely when called."
+```
 
-When you can only beat a bluff, use pot odds. Ask how often this player really bluffs. Against a bet of two thirds of the pot, you need to be right {{need 167 67}} of the time. Some players bluff that often. Many at $1/$2 don't come close.
+The two hands look alike. The difference is who you're up against and what they'd call with. **Value depends on the caller, not on your cards.**
+
+## Being first to act
+
+Out of position you have to choose without knowing what they'll do.
+
+- **With a good hand, bet.** Don't check and hope they bet. At low stakes they usually check behind, and you've lost a bet.
+- **With a medium hand, check.** If they bet, use the price to decide.
+
+There's one exception. If they've been betting the whole way, you can check and let them bet a third time.
+
+```hand
+ask: You're first to act on the river with a set. They called your bets on the flop and turn. Should you check and hope to raise?
+choices: ["No, bet", "Yes, check and wait"]
+answer: "No, bet"
+why: They've been calling, not betting. If you check, they'll happily check behind, and you win nothing more.
+```
+
+## What size?
+
+From yesterday and the day before:
+
+| Situation | Size |
+| --- | --- |
+| Strong hand, they've called twice | Two thirds of the pot |
+| Very strong hand, and they seem strong too | The full pot |
+| Slightly better than what calls | A third to a half |
+
+Don't change your mind halfway. If you decide it's a value bet, make it a real one.
+
+## The river card that changes everything
+
+Before you bet, look at the last card once more. Ask who it helped.
+
+- **It completes the obvious draw:** your top pair moves from kind 1 to kind 2. Check.
+- **It pairs the board:** if they had the card that paired, they have three of a kind. If it's a low card, it usually changes little.
+- **It's a blank:** carry on as planned.
+
+```hand
+ask: You bet the flop and turn with top pair and got called twice. The river brings a third spade. They check.
+hole: Ad Kd
+board: Ks 9s 5d 3c 7s
+facts: {Pot: $90}
+choices: [Check, Bet $60]
+answer: Check
+why: "The flush draw arrived, and 8 6 made a straight. Many of the hands that called twice now beat you, and the ones that missed won't call. Take the showdown."
+```
+
+Is checking right every time here? No. Against a very loose caller a small bet can still be good. It's a close one, and close ones aren't where you lose money.
+
+## Showing down
+
+When you're called on the river, or when you both check, turn your cards face up right away if you think you've won. Don't make people wait. If you've lost, you can usually throw your cards away without showing.
+
+And look at what they show. That's free information about every hand they'll play for the rest of the night. "She called two bets with second pair" is worth more than the pot you just lost.
+
+> **Common mistake.** Betting tiny amounts on the river "to be safe". $10 into $90 gets called by everything that would have called $50. You've left $40 on the table.
+
+```worked
+title: From kind 1 to a thin one
+you: HJ
+hole: As 10s
+board: Ad 8c 4h Qd 4c
+shows: {BB: 9d 8d}
+level: 2
+steps:
+  - play: f f f f
+    say: "It's folded to you in the hijack with A♠ 10♠."
+  - you: r8
+    ask: Your move.
+    choices: [Fold, Raise to $8]
+    answer: Raise to $8
+    why: A suited ace with a high kicker is a raise from every seat.
+  - play: f f f c k
+    say: "Only the big blind calls. The flop is A♦ 8♣ 4♥. The pot is $17 and they check."
+  - you: r8
+    ask: What size?
+    choices: ["$8, about half", "$17, the full pot", "Check"]
+    answer: "$8, about half"
+    why: Dry board, top pair. Let eights and small pairs stay.
+  - play: c k
+    say: "They call. The turn is the Q♦. The pot is $33. They check. Two diamonds now."
+  - you: r18
+    ask: Still ahead of what called?
+    choices: ["Yes. Bet $18", "No. Check"]
+    answer: "Yes. Bet $18"
+    why: "Eights, small pairs and weaker aces are all still there, and a few hands now have a flush draw. About half the pot."
+  - play: c k
+    say: "They call. The river is the 4♣, which pairs the lowest card. The pot is $69. They check a third time."
+  - you: r30
+    ask: Your kicker isn't great. If they call, do you win more than half the time?
+    choices: ["Yes. A modest $30", "No. Check", "Yes. Bet $100"]
+    answer: "Yes. A modest $30"
+    why: "The draws missed. They've never raised, so a better ace is unlikely. An eight or a pair like nines might pay a smaller bet. That's a thin value bet."
+  - play: c
+    say: "They think, shrug, and call with 9♦ 8♦: a pair of eights with a missed flush draw. You win $129. If you'd checked, it would have been $69."
+```
+
+```remember
+- "River hands: worse calls, bet. Only better calls, check. Can't win, give up or bluff."
+- "Checking a good hand on the river is the most common expensive mistake."
+- "Thin value: bet if you win more than half the time **when called**, and size it down."
+- "First to act with a good hand? Bet. They won't do it for you."
+- "Look at the river card before you bet. Did the draw get there?"
+```
 
 ```check
 - ask: You have a strong hand on the river and they check. What's the usual mistake?
   choices: [Checking behind, Betting too much, Showing your cards]
   answer: Checking behind
   why: It's your last chance to be paid.
-- ask: What is pot control?
-  choices: [Checking a medium hand to keep the pot small, Counting the pot, Betting to win the pot now]
-  answer: Checking a medium hand to keep the pot small
-  why: You reach the showdown without paying off better hands.
-- ask: A passive player raises your river bet. What does it usually mean?
-  choices: [A very strong hand, A bluff, A draw]
-  answer: A very strong hand
-  why: There are no draws left on the river, and passive players rarely bluff-raise.
 - ask: You have a medium pair on the river and they check to you. Worse hands won't call. What do you do?
   choices: [Check, Bet half the pot, Go all in]
   answer: Check
   why: A bet would fold out worse hands and get called by better ones.
-- ask: Which turn card is best for the player who raised before the flop on 9♣ 6♦ 2♠?
-  choices: [An ace, An eight, A six]
-  answer: An ace
-  why: Raisers hold more aces. Eights and sixes help the medium cards that callers have.
+- ask: What is a thin value bet?
+  choices: [A bet with a hand only slightly better than what will call, A very small bluff, A bet with the nuts]
+  answer: A bet with a hand only slightly better than what will call
+  why: You expect to win a bit more than half the time when called.
+- ask: What's the test for a value bet on the river?
+  choices: ["If they call, do I win more than half the time?", "Do I have top pair?", "Did they check?"]
+  answer: "If they call, do I win more than half the time?"
+  why: Being ahead of everything they could hold isn't enough. Think about the hands that call.
+- ask: You're first to act on the river with a very good hand, against someone who has been calling. What do you do?
+  choices: [Bet, Check and hope to raise, Check and call]
+  answer: Bet
+  why: Callers check behind when they can. You have to bet for them.
+- ask: The pot is $90 and you bet $10 with a strong hand. What did you lose?
+  choices: [The money a normal bet would have won, Nothing, The pot]
+  answer: The money a normal bet would have won
+  why: Hands that call $10 usually call $50 as well.
+- ask: The river completes the flush draw. You have top pair and they check. What's usually best?
+  choices: [Check, Bet the full pot, Fold]
+  answer: Check
+  why: Hands that called for the flush now beat you, and the rest won't call much.
+- ask: Your opponent folds everything except strong hands. How does that change your value bets?
+  choices: [You need a stronger hand to bet, You can bet with anything, It doesn't]
+  answer: You need a stronger hand to bet
+  why: What calls you is better on average, so fewer of your hands are ahead of it.
+- ask: Your opponent calls with any pair. How does that change your value bets?
+  choices: [You can bet with more hands and bet bigger, You should check more, You should bluff more]
+  answer: You can bet with more hands and bet bigger
+  why: Second pair can be a value bet against someone who calls with third pair.
+- ask: You both checked the turn, and they check the river too. You have top pair with a medium kicker. What do you do?
+  choices: [Bet a third to half of the pot, Check, Bet twice the pot]
+  answer: Bet a third to half of the pot
+  why: They've shown no strength. A small bet gets called by pairs you beat.
+- ask: You win at the showdown. What else should you take from it?
+  choices: [What they called you with, How lucky you were, Nothing]
+  answer: What they called you with
+  why: It tells you what they'll call with next time.
+- ask: The river pairs the lowest card on the board. You've bet twice with top pair and a good kicker. What now?
+  choices: [Usually bet again, Always check, Fold if they check]
+  answer: Usually bet again
+  why: Few hands contain that low card. It rarely changes who's ahead.
+- ask: You have a busted flush draw with ten high. Which kind of river hand is it?
+  choices: [One that can't win at a showdown, One that worse hands call, A medium hand]
+  answer: One that can't win at a showdown
+  why: Give it up, or bluff if the spot is right. Checking wins almost nothing.
+- ask: "You're the kind of player who thinks \"I'm probably ahead, but what if...\" What should you ask instead?"
+  choices: ["Which worse hands call?", "What's the worst that could happen?", "How much have I put in?"]
+  answer: "Which worse hands call?"
+  why: You can always imagine a better hand. If you can name more worse ones that pay, bet.
 ```

@@ -1,0 +1,216 @@
+---
+intro: Three weeks in, you can play a whole hand with a plan. Today you practice the one skill that ties it together, thinking ahead, against players who punish mistakes.
+---
+## A plan, not three separate bets
+
+Beginners play one street at a time. They bet the flop, see what happens, and then wonder what to do on the turn.
+
+Before you bet the flop, answer three quick questions:
+
+1. **How many streets of betting is my hand worth?** One, two or three.
+2. **Which cards change my mind?** Name the bad ones now, before they come.
+3. **What do I do if they raise?**
+
+It takes a moment, and it stops you from making things up under pressure.
+
+```hand
+ask: You have top pair with a good kicker on this flop. Which turn cards should make you slow down?
+hole: Ad Qc
+board: Qh 9h 4s
+choices: [A heart or a card like a ten or jack, A two or a three, Another queen]
+answer: A heart or a card like a ten or jack
+why: "Hearts complete the flush, and tens and jacks complete straights and two pairs. If you've thought of it already, you won't freeze when it comes."
+```
+
+## How many streets?
+
+| Your hand | Streets of value |
+| --- | --- |
+| Set, straight, flush, strong two pair | Three, and raise if you can |
+| Top pair with a top kicker, an overpair | Three normal bets against callers, two against tight players |
+| Top pair with a weak kicker | Two |
+| Second pair | One |
+| Ace high | None. Bluff or check |
+
+Notice how the player changes the number. Against someone who calls everything, add a street. Against someone who only calls with strong hands, take one away.
+
+```hand
+ask: You have top pair with a weak kicker, in position against one average player. How many streets do you plan to bet?
+hole: Kd 8d
+board: Ks 9c 4h
+choices: ["Two", "Three big ones", "None"]
+answer: "Two"
+why: Bet two of the three streets. Which one you skip depends on the cards. Checking the turn is common.
+```
+
+## When the plan breaks
+
+A plan isn't a promise. Change it when you learn something new:
+
+- **They raise, and they never raise.** Your hand just lost a lot of value.
+- **The board got worse.** A top pair worth three streets is now worth one.
+- **They check twice, and they usually bet.** Your medium hand just got better.
+
+What's **not** a reason to change it: a bad feeling, the size of the pot, or the last hand.
+
+```hand
+ask: You planned three streets with an overpair. On the turn, a quiet player raises big. What happens to the plan?
+choices: [Stop. Something important changed, Carry on. A plan is a plan]
+answer: Stop. Something important changed
+why: This is exactly the new information worth listening to.
+```
+
+## Your river checklist
+
+The river has the biggest bets, so give it the most thought:
+
+1. What are the nuts? Did the river complete something?
+2. Which of the three kinds is my hand?
+3. If I bet, what calls? If they bet, what does the price need?
+4. Is this player the type to do what I'm imagining?
+
+```hand
+ask: You bet the flop and turn with this hand and one player called twice. They check the river. Go through the checklist.
+hole: Ah Jh
+board: Jc 8s 3d 5h 2c
+facts: {Pot: $75}
+choices: [Bet $50, Check]
+answer: Bet $50
+why: "The nuts are a straight with 6 4, very unlikely. No flush. You have kind 1: worse jacks and eights call. The most common mistake here is to check."
+verify: play 3 BTN f f f f f f r8 f c k r10 c k r20 c k
+```
+
+```hand
+ask: You called with this hand on the flop and turn. The river is another blank, and a quiet player bets $90 into $100 for the third time.
+hole: Kc 10c
+board: Kd 8h 4s 2c 6d
+facts: {Pot before the bet: $100, Bet to you: $90}
+choices: [Fold, Call $90, Raise all in]
+answer: Fold
+why: "You need {{need 190 90}}. A quiet player who bets three times, bigger each time, has KQ or better almost always. You beat only a bluff."
+```
+
+## Today's game
+
+Today's table is the card room regulars. They're tighter than before and make fewer silly calls. You'll notice:
+
+- your raises before the flop win the blinds more often
+- your bluffs work a bit more, and your thin value bets a bit less
+- when they put in a lot of money, they have it
+
+Play your normal game. Forty hands. In the review, pick your **two worst decisions**, and open the lesson each one links to. That's how you should review from now on: two hands, properly, instead of twenty in a hurry.
+
+```worked
+title: A plan that changes
+you: CO
+hole: Ac Kh
+board: Kc 9c 5d 2s 8c
+shows: {BTN: Qc Jc}
+level: 3
+steps:
+  - play: f f f f f
+    say: "It's folded to you in the cutoff with A♣ K♥."
+  - you: r8
+    ask: Standard?
+    choices: [Fold, Raise to $8]
+    answer: Raise to $8
+    why: AK is a raise from anywhere.
+  - play: c f f
+    say: "The button calls. The flop is K♣ 9♣ 5♦. The pot is $19. You're first to act. Make a plan before you bet."
+  - you: r12
+    ask: Which plan fits?
+    choices: ["Up to three streets. Slow down on a club, or if they raise big", "One small bet, then check", "Three streets whatever happens"]
+    answer: "Up to three streets. Slow down on a club, or if they raise big"
+    why: "Top pair, top kicker, one opponent. The flush draw is the main danger, so bet about two thirds and make it pay."
+  - play: c
+    say: "They call. The turn is the 2♠, a blank. The pot is $43."
+  - you: r30
+    ask: Does the plan still hold?
+    choices: ["Yes. Bet $30", "No. Check"]
+    answer: "Yes. Bet $30"
+    why: "Nothing changed. Weaker kings, nines and club draws all call. This is the street where draws make their mistake."
+  - play: c
+    say: "They call. The river is the 8♣. That's the card you named on the flop. The pot is $103."
+  - you: k
+    ask: What does the plan say?
+    choices: ["Check", "Bet $70"]
+    answer: "Check"
+    why: "The flush is there. Many hands that called twice now beat you. A worse king might call a bet, but there are fewer of those than flushes."
+  - play: r65
+    say: "They bet $65 into $103."
+  - you: f
+    ask: The price needs {{need 168 65}}. This player calls more than they bluff.
+    choices: ["Fold", "Call $65"]
+    answer: "Fold"
+    why: "They called twice and bet when the third club came. It's the story of a flush from start to finish. They had Q♣ J♣. You bet when you were ahead, made them pay two bad prices, and lost the minimum. You'd make money playing it this way every time."
+```
+
+```remember
+- "Before you bet the flop: how many streets, which cards change my mind, what if they raise?"
+- "New information changes a plan. Feelings don't."
+- "River: the nuts, my kind of hand, what calls, what this player does."
+- "Review two hands properly instead of twenty in a hurry."
+```
+
+```check
+- ask: When should you decide how many streets your hand is worth?
+  choices: [Before you bet the flop, On the river, After they call]
+  answer: Before you bet the flop
+  why: Then the turn and river are easier, because you've already named the bad cards.
+- ask: How many streets is second pair usually worth?
+  choices: ["One", "Three", "None"]
+  answer: "One"
+  why: It beats bluffs and small pairs, and little else that calls twice.
+- ask: Which is a good reason to change your plan?
+  choices: [A quiet player suddenly raises, You lost the last hand, The pot is getting big]
+  answer: A quiet player suddenly raises
+  why: That's new information about their hand. The other two aren't.
+- ask: You have an overpair. Your opponent calls everything. How many streets do you bet?
+  choices: ["Three", "One", "Two at most"]
+  answer: "Three"
+  why: Against callers, add a street. They'll pay on every one.
+- ask: The pot is $75 on the river, and your strong hand has been called twice. What's a good bet?
+  choices: ["$50", "$10", "$200"]
+  answer: "$50"
+  why: About two thirds. It's an amount that weaker hands still call.
+- ask: You bluff $40 into $80. How often do they have to fold?
+  choices: ["{{folds 40 80}}", "50%", "25%"]
+  answer: "{{folds 40 80}}"
+  why: 40 ÷ (80 + 40) is one third.
+- ask: A re-raised pot is $60 with $160 behind. You have an overpair on a dry flop. How do you feel?
+  choices: [Happy to get all the money in, Ready to fold to a second bet, "Worried, so check every street"]
+  answer: Happy to get all the money in
+  why: The stack is under three times the pot. Overpairs are strong there.
+- ask: You have a draw and one careful opponent who checks. Which play has two ways to win?
+  choices: [Betting, Checking, Folding]
+  answer: Betting
+  why: They may fold now, or you may hit later.
+- ask: Which turn card should worry you most, holding A♠ K♠ on K♥ 10♥ 4♦?
+  choices: ["The 9♥", "The 2♣", "The 4♠"]
+  answer: "The 9♥"
+  why: It completes the flush draw and helps straight draws too.
+- ask: They bet $20 into $100 on the river and you have second pair. What does the price need?
+  choices: ["{{need 120 20}}", "20%", "33%"]
+  answer: "{{need 120 20}}"
+  why: "$20 for a final pot of $140. A cheap call with a hand that beats bluffs."
+- ask: You checked the turn with a medium hand, and a loose player bets half the pot on the river. What's reasonable?
+  choices: [Call, Fold every time, Raise all in]
+  answer: Call
+  why: You showed weakness and they bluff sometimes. You need to win only one time in four.
+- ask: What does the size of a bet depend on when the board has many draws?
+  choices: [Making the draws pay too much, Not scaring anyone, Saving chips]
+  answer: Making the draws pay too much
+  why: Two thirds or more charges them more than their chance is worth.
+- ask: You have the third-best flush possible on an unpaired board, and it's bet and raised in front of you by two quiet players. What does that tell you?
+  choices: [Your flush may not be best, You should raise, They're both bluffing]
+  answer: Your flush may not be best
+  why: Two quiet players putting in big money means strong hands. Look at what beats you before you act.
+- ask: In a review, what's the best use of ten minutes?
+  choices: [Studying your two worst decisions closely, Skimming every hand, Counting your winnings]
+  answer: Studying your two worst decisions closely
+  why: Most of your losses come from a few repeated mistakes.
+- ask: You're first to act with two pair on the river. They've called you twice. What's right?
+  choices: [Bet, Check and hope they bet]
+  answer: Bet
+  why: Callers check behind. If you want the money, ask for it.
+```

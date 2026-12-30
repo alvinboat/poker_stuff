@@ -1,96 +1,242 @@
 ---
-intro: Bluffing is part of the game, but at low stakes it's a small part. Pick good spots, and skip the rest without regret.
+intro: Bluffing is the most famous part of poker and the most overused. Today you learn when a bluff makes money, which is less often than the films suggest.
 ---
-## The math of a bluff
+## What a bluff has to do
 
-A pure bluff wins when they fold and loses when they call. To break even, they need to fold at least:
+A bluff wins only when everyone folds. So it comes down to one number: how often do they need to fold?
 
-**your bet ÷ (your bet + the pot)**
+**Your bet ÷ (the pot + your bet).**
 
-| Your bet | They must fold |
+| Your bluff | They must fold |
 | --- | --- |
 | A third of the pot | {{folds 33 100}} |
-| Half | {{folds 50 100}} |
+| Half the pot | {{folds 50 100}} |
 | Two thirds | {{folds 67 100}} |
 | The full pot | {{folds 100 100}} |
+| Twice the pot | {{folds 200 100}} |
 
-Small bluffs don't have to work often. Big ones do.
+A small bluff doesn't need to work often. A big one has to work most of the time.
 
 ```hand
-ask: You bluff $30 into a $60 pot on the river. How often must they fold for it to break even?
-choices: ["{{folds 30 60}}", "50%", "25%"]
+ask: The pot is $60 and you bluff $30. How often must they fold for the bluff to break even?
+facts: {Pot: $60, Your bet: $30}
+choices: ["{{folds 30 60}}", "50%", "20%"]
 answer: "{{folds 30 60}}"
-why: 30 ÷ (30 + 60) is one third.
+why: You risk $30 to win $60. 30 ÷ 90 is one third.
 ```
 
-## Semi-bluffs
+## Who are you bluffing?
 
-The best bluffs can still win when called. Betting a strong draw is a **semi-bluff**. You win right away if they fold, and you may hit if they don't. With a flush draw on the flop, you'll get there about {{outs 9 47 2}} of the time by the river.
+This matters more than everything else today.
+
+At a $1/$2 table, many players came to play, and folding isn't playing. They call with second pair, third pair, ace high. Against them the math above can't be met. If someone folds one time in five, no normal bluff makes money.
+
+So before any bluff, ask: **have I seen this person fold a decent hand?** If not, don't.
 
 ```hand
-ask: One careful opponent checks to you.
-hole: Ac 5c
-board: Kc 9c 3d
-facts: {Pot: $24}
-choices: [Bet $16, Check]
-answer: Bet $16
-why: They'll often fold, and when they don't you have nine clubs and three aces that may win.
+ask: You missed your draw. A player who has called every bet tonight, down to third pair, checks to you on the river. The pot is $50. What do you do?
+facts: {Pot: $50}
+choices: [Check and give up, Bet $40 as a bluff, Bet $150 as a bluff]
+answer: Check and give up
+why: The bet needs folds and this player doesn't make them. A bigger bluff only loses more.
 ```
 
-## A checklist for bluffing
+Good targets are players who:
 
-A good bluff has most of these:
+- have folded to bets on the turn or river before
+- are tight, and careful with their money
+- have shown weakness in this hand, by checking when they'd usually bet
 
-- **One opponent**, or two at the most. If each of three players folds 60% of the time, they all fold only {{power 0.6 3}} of the time.
-- **Someone who can fold.** Never bluff a player who calls everything.
-- **A believable story.** Your bets should look like the way you'd play a real hand.
-- **Nothing to lose by betting.** If your hand might win at showdown, check it.
+And there should be just **one** of them. Two opponents have to fold at the same time, and that's much rarer than it sounds. If each folds half the time, both fold only one time in four.
+
+## Semi-bluffs: the best kind
+
+A **semi-bluff** is a bet with a hand that isn't good yet, but can become good. Usually it's a flush draw or an open-ended straight draw.
+
+It can win two ways:
+
+1. They fold now.
+2. They call, and you hit.
+
+That makes a big difference. A flush draw on the flop gets there {{outs 9 47 2}} of the time by the river. So even if the bluff "fails", you're often still winning the pot.
 
 ```hand
-ask: You missed your draw. Your opponent has called every bet you've seen them face tonight.
-hole: 8d 7d
-board: Kd 9d 4s 2c Jh
-facts: {Pot: $60, Opponents: "One, who hates folding"}
-choices: [Give up, Bluff $45]
-answer: Give up
-why: You'd need them to fold {{folds 45 60}} of the time. This player won't. Wait for a real hand and let them call that.
+ask: One opponent checks to you. You raised before the flop.
+hole: Ah 8h
+board: Kh 7h 3c
+facts: {Pot: $25}
+choices: [Bet $15, Check and give up]
+answer: Bet $15
+why: They may fold, and if they call you still have nine hearts, plus an ace that might be good.
+verify: play 3 BTN f f f f f f r12 f c k
+```
+
+Most of your bluffs should be semi-bluffs on the flop and turn. If you follow only that rule, you'll already bluff better than most of the table.
+
+## Tell a story that makes sense
+
+Every bet you make tells them something about your hand. A good bluff is the last line of a story they already believe.
+
+You raised before the flop, bet a K 8 3 flop, and bet again when an ace came. That story says "I have an ace or a king". It's believable, because you'd play a real ace exactly like that.
+
+But if you check the flop, check the turn, and then bet big on a river that changes nothing, what hand are you supposed to have? They may not think it through in words, but they'll feel it, and call.
+
+Test: **would I play my good hands this way?** If yes, the bluff is believable. If no, don't.
+
+```hand
+ask: You raised before the flop and bet the flop. Which turn card makes a second bluff most believable?
+board: 9c 6d 2h
+choices: ["A♠", "2♠", "7♦"]
+answer: "A♠"
+why: You'd often have an ace after raising. The two changes nothing, and the seven helps the hands that call.
+```
+
+## Cards in your hand that help
+
+If you hold a card that their strong hands need, they're less likely to have one. This is called a **blocker**.
+
+Say three hearts are on the board and you hold the A♥ with nothing else. Nobody else can have the best flush. So when you bet, they can't be sure of theirs, and there are fewer flushes around in general.
+
+It's a small effect. Use it to choose between two possible bluffs, never as the reason to make one.
+
+## River bluffs
+
+On the river, there are no outs left. A bluff has only one way to win. So be strict. All of these should be true:
+
+1. You can't win by checking.
+2. There's one opponent, and they can fold.
+3. Your story makes sense.
+4. A draw or a scary card came in that you could have.
+
+At low stakes, if you make one or two river bluffs a night, that's plenty.
+
+```hand
+ask: You bet a flush draw on the flop and turn against one tight player, who called both. The river misses you. They check. The pot is $80. They seldom call a third bet without a strong hand. What now?
+hole: 9s 8s
+board: As Ks 5d 3h 2c
+facts: {Pot: $80, Opponent: "Tight, folds to big bets"}
+choices: [Bet $55 as a bluff, Check and hope nine high wins, Bet $5]
+answer: Bet $55 as a bluff
+why: "You can't win by checking. One tight opponent, and you've told the story of an ace the whole way. You need folds {{folds 55 80}} of the time, and this player gives you more than that."
 ```
 
 ```hand
-ask: You raised, bet the flop and bet the turn. A tight player called each time, and the river is an ace. They check.
-hole: 9h 8h
-board: Kc 7h 6d 2s Ad
-facts: {Pot: $80, Opponents: "One, tight"}
-choices: [Bluff $55, Check]
-answer: Bluff $55
-why: You can't win by checking. You'd often have an ace after raising, and a tight player with a king or a seven will find it hard to call again.
+ask: Same cards and board, but two players called both of your bets, and one of them never folds. What now?
+hole: 9s 8s
+board: As Ks 5d 3h 2c
+facts: {Pot: $120, Opponents: Two}
+choices: [Check and give up, Bet $80 as a bluff]
+answer: Check and give up
+why: Both would have to fold, and one of them doesn't. Good players give up lots of pots like this one.
 ```
 
-## How often?
+## Bluffs to stay away from
 
-Against typical $1/$2 players, bluff less than you think you should. Most of your bluffs should be continuation bets and semi-bluffs on the flop. Large river bluffs should be rare, and never against a caller.
+- **Into three or more players.** Somebody has something.
+- **Because you're losing** and want it back quickly.
+- **Because you've already bet twice.** That money's gone. Each bet needs its own reason.
+- **To show them.** Nobody's giving out prizes, and once they've seen a bluff, they'll call you more.
 
-Losing a bluff feels bad. It isn't proof you were wrong. If it needed to work one time in three, it's supposed to fail often.
+That last one has a use, though. If you do get caught bluffing, don't be embarrassed. Players will call you more for the next hour. Just value bet them.
+
+> **Should I bluff at all?** Yes, a little. C-bets on good flops, semi-bluffs with draws, and a river bluff now and then against the right person. If you never bluff against people who pay attention, they'll stop paying off your good hands. But if you never bluffed at a typical $1/$2 table, you'd still win.
+
+```worked
+title: A semi-bluff with two ways to win
+you: BTN
+hole: Ad 5d
+board: Kd 9d 4s 7c 2h
+shows: {BB: 10h 9s}
+level: 4
+steps:
+  - play: f f f f f f
+    say: "It's folded to you on the button with A♦ 5♦."
+  - you: r8
+    ask: A suited ace in the best seat.
+    choices: [Fold, Raise to $8]
+    answer: Raise to $8
+    why: "It often wins the blinds, and it can make the best possible flush."
+  - play: f c k
+    say: "The big blind calls. They've been playing carefully and have folded to several big bets. The flop is K♦ 9♦ 4♠. The pot is $17 and they check."
+  - you: r12
+    ask: You have nothing yet. Why bet?
+    choices: ["They may fold, and nine diamonds make the best flush", "To find out what they have", "Don't bet, just check"]
+    answer: "They may fold, and nine diamonds make the best flush"
+    why: "That's a semi-bluff. The king also suits your story."
+  - play: c k
+    say: "They call. The turn is the 7♣. The pot is $41. They check again."
+  - you: r28
+    ask: Bet again?
+    choices: ["Bet $28", "Check"]
+    answer: "Bet $28"
+    why: "You need folds {{folds 28 41}} of the time by pure math, but you also have nine diamonds and three aces when they call. A careful player with a nine will find this hard. Checking to see the river for free would also be fine."
+  - play: f
+    say: "They think for a while and fold, showing a nine. You win the pot with ace high. Notice what made it work: one opponent, someone who can fold, a story about a king, and outs in case they called."
+```
+
+```remember
+- "A half-pot bluff has to work one time in three. A full-pot bluff, half the time."
+- "First question: can this person fold? If you haven't seen it, don't bluff."
+- "Most bluffs should be semi-bluffs: a fold now, or a hand later."
+- "One opponent. Never into three."
+- "Would I play a real hand like this? If not, they won't believe it."
+```
 
 ```check
-- ask: You bet the full pot as a bluff. How often must it work to break even?
+- ask: What is a semi-bluff?
+  choices: [A bet with a hand that can still improve, A very small bluff, A bluff before the flop]
+  answer: A bet with a hand that can still improve
+  why: It can win right away or later, which makes it the best kind of bluff.
+- ask: You bluff the size of the pot. How often must it work to break even?
   choices: ["{{folds 100 100}}", "33%", "67%"]
   answer: "{{folds 100 100}}"
-  why: You risk one pot to win one pot.
-- ask: What's a semi-bluff?
-  choices: [Betting a draw that can still improve, Betting half the pot, Pretending to think]
-  answer: Betting a draw that can still improve
-  why: You can win by a fold now or by hitting later.
-- ask: Who is the worst player to bluff?
-  choices: [One who calls too much, One who folds too much, A solid regular]
-  answer: One who calls too much
-  why: A bluff needs a fold.
-- ask: You have a weak pair on the river that might be best. They check. Should you turn it into a bluff?
-  choices: ["No, check and see", "Yes, bet big"]
-  answer: "No, check and see"
-  why: It can win for free. Bluff with hands that can't win any other way.
-- ask: Why are bluffs into several players bad?
-  choices: [Every one of them has to fold, The pot is too big, It's against the rules]
-  answer: Every one of them has to fold
-  why: The chances multiply, so even likely folds become unlikely together.
+  why: You risk as much as you can win.
+- ask: Against whom should you almost never bluff?
+  choices: [A player who calls too much, A tight player, Someone who just folded twice]
+  answer: A player who calls too much
+  why: A bluff earns money only when they fold.
+- ask: Which hand is the best semi-bluff on Q♠ 8♠ 3♦?
+  choices: ["J♠ 10♠", "7♥ 7♣", "A♦ 4♣"]
+  answer: "J♠ 10♠"
+  why: It has a flush draw and an inside straight draw. The others have little to improve to.
+- ask: Four players are still in and you missed. Should you bluff?
+  choices: ["No", "Yes", "Only if the pot is big"]
+  answer: "No"
+  why: All of them would have to fold, and one of them usually has something.
+- ask: You bluff $20 into a $40 pot. How often must it work?
+  choices: ["{{folds 20 40}}", "50%", "25%"]
+  answer: "{{folds 20 40}}"
+  why: 20 ÷ (40 + 20) is one third.
+- ask: You checked the flop and turn, and nothing scary has come. Why is a big river bluff hard to believe?
+  choices: [A strong hand would usually have bet earlier, The river is always called, It's against the rules]
+  answer: A strong hand would usually have bet earlier
+  why: Your story doesn't fit together, so they'll call more.
+- ask: What is a blocker?
+  choices: [A card in your hand that makes their strong hands less likely, A card that ruins your draw, A player who acts after you]
+  answer: A card in your hand that makes their strong hands less likely
+  why: Holding the A♥ means nobody else can have the best heart flush.
+- ask: Two opponents each fold half the time. How often does a bluff get past both?
+  choices: ["One time in four", "Half the time", "Every time"]
+  answer: "One time in four"
+  why: Half of a half. That's why you bluff one player, not two.
+- ask: You've bet the flop and turn as a bluff. The river changes nothing. Which is the worst reason to bet again?
+  choices: [You've already put in two bets, They look ready to fold, You can't win by checking]
+  answer: You've already put in two bets
+  why: That money's gone. The third bet has to make sense on its own.
+- ask: You got caught bluffing. What will probably happen over the next hour?
+  choices: [They'll call you more, so bet your good hands, They'll fold more, so bluff again, Nothing]
+  answer: They'll call you more, so bet your good hands
+  why: Being seen to bluff gets your value bets paid.
+- ask: Which river spot is best for a bluff?
+  choices: ["One tight opponent, and a scary card you could have", "Two callers, and a blank", "One player who never folds, and a big pot"]
+  answer: "One tight opponent, and a scary card you could have"
+  why: They can fold, and your story makes sense.
+- ask: You have a weak pair that might win if everyone checks. Should you turn it into a bluff?
+  choices: [Usually not, Always, Only with a small bet]
+  answer: Usually not
+  why: A hand that can win a showdown doesn't need to bluff. Use the ones that can't win any other way.
+- ask: A flush draw on the flop bets, and gets called. About how often will it get there by the river?
+  choices: ["{{outs 9 47 2}}", "20%", "50%"]
+  answer: "{{outs 9 47 2}}"
+  why: That's why a called semi-bluff isn't a disaster.
 ```
