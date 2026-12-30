@@ -36,8 +36,8 @@ The times-4 rule assumes you'll see both cards. If they can bet again on the tur
 ask: On the turn, about how often will the river complete your flush?
 hole: Ad 5d
 board: Kd 9d 3c 7s
-choices: [About 10%, About 20%, About 35%]
-answer: About 20%
+choices: [About 10%, "About {{outs 9 46 1}}", About 35%]
+answer: "About {{outs 9 46 1}}"
 why: "Nine outs times 2 is 18%. The exact answer is {{outs 9 46 1}}."
 ```
 
@@ -66,7 +66,7 @@ verify: outs
 - Two high cards against two low ones: AK beats 87 {{equity AsKd v 8h7c}} of the time.
 - A flush draw against top pair on the flop: about {{equity 6h5h v AsKd on Kh9h2c}}.
 
-Two things follow. A big favorite before the flop still loses often. And a strong draw is never far behind.
+Two things follow. A big favorite before the flop still loses often. And on the flop, a strong draw isn't far behind one pair.
 
 ```check
 - ask: You have a flush draw on the flop. How many outs?
@@ -78,8 +78,8 @@ Two things follow. A big favorite before the flop still loses often. And a stron
   answer: "2"
   why: Only two sixes are left.
 - ask: You have eight outs with one card to come. About how likely are you to hit?
-  choices: ["About 17%", "About 32%", "About 8%"]
-  answer: "About 17%"
+  choices: ["About {{outs 8 46 1}}", "About 32%", "About 8%"]
+  answer: "About {{outs 8 46 1}}"
   why: Eight times 2 is 16%, close to the exact {{outs 8 46 1}}.
 - ask: When should you use the times-4 rule?
   choices: [When you'll surely see both the turn and river, Always on the flop, On the turn]

@@ -93,4 +93,24 @@ why: This flop is great for the hands that call raises. Out of four players, som
   choices: [One in three, One in two, One in ten]
   answer: One in three
   why: That's why a flop bet against one player works so often.
+- ask: You have a full house on the river. They'll call with any pair. What kind of bet is this?
+  choices: [A value bet, A bluff, A continuation bet]
+  answer: A value bet
+  why: Worse hands call, and that's how you get paid.
+- ask: You have nothing on the river, and they'll fold most hands that beat you. What kind of bet is this?
+  choices: [A bluff, A value bet, Protection]
+  answer: A bluff
+  why: You want better hands to fold. If they call, you lose.
+- ask: You raised before the flop, four players called, and you missed the flop. What's usually best?
+  choices: [Check, Bet anyway, Go all in]
+  answer: Check
+  why: Against four players, somebody nearly always has a hand worth calling with.
+- ask: You have top pair on a flop with two hearts. Why not check to be tricky?
+  choices: [A free card lets a flush draw catch up for nothing, Checking is against the rules, They'll think you're weak]
+  answer: A free card lets a flush draw catch up for nothing
+  why: Worse hands and draws will call a bet now, so make them pay.
+- ask: On the river, how often do you need to win when called for a value bet to make money?
+  choices: [More than half the time, Every time, One time in four]
+  answer: More than half the time
+  why: When they call, you risk the same amount you can win.
 ```

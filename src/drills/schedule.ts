@@ -9,6 +9,7 @@ export const newSkill = (): SkillProgress => ({ seen: 0, right: 0, stage: 0, due
 /** Records one drill answer. */
 export function recordAnswer(s: SkillProgress | undefined, right: boolean, now: number): SkillProgress {
   const x = { ...(s ?? newSkill()) };
+  x.stage = Math.max(0, Math.min(GAPS.length - 1, Math.round(x.stage)));
   x.seen++;
   if (right) {
     x.right++;
@@ -21,7 +22,7 @@ export function recordAnswer(s: SkillProgress | undefined, right: boolean, now: 
   } else {
     x.misses = Math.min(10, x.misses + 1);
     x.stage = 0;
-    x.due = Math.min(x.due || Infinity, now + DAY);
+    x.due = now + DAY;
   }
   return x;
 }
@@ -39,6 +40,14 @@ export function recordGameMistake(s: SkillProgress | undefined, now: number): Sk
 export function skillWeight(s: SkillProgress | undefined, now: number): number {
   if (!s) return 2;
   return (s.due <= now ? 2 : 0.5) + Math.min(4, s.misses);
+}
+
+/** Saves the answer to any question: drills feed the schedule, quick-check misses come back until they're right. */
+export function recordQuestion(p: Progress, q: { id?: string; drill?: string }, right: boolean, now: number): Progress {
+  let next = p;
+  if (q.drill) next = withSkill(next, q.drill, (s) => recordAnswer(s, right, now));
+  if (q.id) next = { ...next, missed: right ? next.missed.filter((m) => m !== q.id) : [...new Set([...next.missed, q.id])] };
+  return next;
 }
 
 export function withSkill(p: Progress, id: string, change: (s: SkillProgress | undefined) => SkillProgress): Progress {

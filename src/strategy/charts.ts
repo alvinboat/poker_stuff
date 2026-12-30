@@ -35,12 +35,12 @@ export type Group = "early" | "middle" | "late";
 export const groupOf = (p: Position): Group =>
   p.startsWith("UTG") ? "early" : p === "LJ" || p === "HJ" ? "middle" : "late";
 
-/** Facing one raise, by where the raise came from. */
+/** Facing one raise of about 3 to 5 big blinds, by where the raise came from. `soundPlay` adjusts for other sizes. */
 export const VS_RAISE: Record<"seat" | "SB" | "BB", Record<Group, Response>> = {
   // From any seat that isn't a blind, acting after the raiser for the rest of the hand.
   seat: {
-    early: response("QQ+, AKs, AKo", "JJ-66, AQs-AJs, KQs, QJs, JTs, AQo"),
-    middle: response("JJ+, AQs+, A5s, AKo", "TT-44, AJs-ATs, KJs+, QJs, JTs, T9s, 98s, AQo"),
+    early: response("QQ+, AKs, AKo", "JJ-22, AQs-AJs, KQs, QJs, JTs, AQo"),
+    middle: response("JJ+, AQs+, A5s, AKo", "TT-22, AJs-ATs, KJs+, QJs, JTs, T9s, 98s, AQo"),
     late: response("TT+, AJs+, A5s-A4s, KQs, AQo+", "99-22, ATs-A9s, KTs-KJs, QTs+, J9s+, T9s, 98s, 87s, 76s, AJo, KQo"),
   },
   // The small blind acts first on every later street, so it raises or folds more than it calls.
@@ -53,7 +53,7 @@ export const VS_RAISE: Record<"seat" | "SB" | "BB", Record<Group, Response>> = {
   BB: {
     early: response("QQ+, AKs, AKo", "JJ-22, AQs-ATs, A5s-A2s, KTs+, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, AQo-AJo, KQo"),
     middle: response("JJ+, AQs+, A5s, AKo", "TT-22, AJs-A6s, A4s-A2s, K9s+, Q9s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, AQo-ATo, KJo+, QJo"),
-    late: response("TT+, AJs+, A5s-A4s, KQs, AQo+", "99-22, ATs-A6s, A3s-A2s, K2s-KJs, Q6s+, J7s+, T7s+, 96s+, 85s+, 75s+, 64s+, 54s, 43s, AJo-A5o, K9o+, Q9o+, J9o+, T9o, 98o"),
+    late: response("TT+, AJs+, A5s-A4s, KQs, AQo+", "99-22, ATs-A6s, A3s-A2s, K6s-KJs, Q8s+, J8s+, T7s+, 96s+, 85s+, 75s+, 64s+, 54s, AJo-A8o, KTo+, Q9o+, J9o+, T9o, 98o"),
   },
 };
 
@@ -66,11 +66,11 @@ export const VS_LIMP: Record<Group | "SB" | "BB", Response> = {
   BB: response("99+, ATs+, KJs+, QJs, AJo+, KQo", ""),
 };
 
-/** You raised first and someone re-raised. */
+/** You raised first and someone re-raised. Live re-raises are mostly QQ+ and AK, so these are tight. */
 export const VS_THREE_BET: Record<Group, Response> = {
-  early: response("KK+, AKs", "QQ-TT, AQs, KQs, AKo"),
-  middle: response("QQ+, AKs, AKo", "JJ-99, AQs-AJs, KQs, QJs, JTs, AQo"),
-  late: response("QQ+, AKs, AKo", "JJ-77, AQs-ATs, KJs+, QJs, JTs, T9s, AQo"),
+  early: response("KK+, AKs", "QQ-TT, AKo"),
+  middle: response("QQ+, AKs, AKo", "JJ-99, AQs"),
+  late: response("QQ+, AKs, AKo", "JJ-77, AQs-AJs, KQs, AQo"),
 };
 
 /** There has already been a raise and a re-raise, and you haven't raised. */

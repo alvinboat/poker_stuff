@@ -2,12 +2,10 @@ import { seededRng, type Rng } from "@/engine/rng";
 import { act, dealHand, startHand, type Action, type HandRecord, type HandState } from "@/engine/table";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
-import { createOpponent, createTable, currentTraits, updateMood, type Opponent } from "@/opponents/profile";
+import { createOpponent, createTable, currentTraits, isDecent, updateMood, type Opponent } from "@/opponents/profile";
 import { TableRead } from "@/strategy/read";
+import { BIG_BLIND, BUY_IN, SMALL_BLIND } from "./stakes";
 
-export const SMALL_BLIND = 1;
-export const BIG_BLIND = 2;
-export const BUY_IN = 200;
 /** The learner always sits here. */
 export const HERO = 0;
 
@@ -25,6 +23,8 @@ export class Session {
   hand!: HandState;
   read!: TableRead;
   record!: HandRecord;
+  /** What changed at the table before this hand. */
+  notice = "";
   /** Dollars the learner has put on the table. */
   boughtIn = BUY_IN;
   readonly rng: Rng;
@@ -57,27 +57,36 @@ export class Session {
     this.read = new TableRead(setup.stacks.map(() => this.level.typical));
   }
 
-  /** Carries results over: stacks, moods, top-ups and new faces. */
+  /** Carries results over: stacks, moods, top-ups and new faces. Notes anything the learner would wonder about. */
   private settleTable(): void {
+    const news: string[] = [];
     this.seats.forEach((seat, i) => {
       seat.stack = this.hand.players[i].stack;
       const o = seat.opponent;
       if (!o) {
         if (seat.stack < BUY_IN / 2) {
-          this.boughtIn += BUY_IN - seat.stack;
+          const added = BUY_IN - seat.stack;
+          this.boughtIn += added;
           seat.stack = BUY_IN;
+          news.push(`You add $${added} to get back to $${BUY_IN}.`);
         }
         return;
       }
       updateMood(o, this.hand.net[i] / BIG_BLIND);
-      if (seat.stack === 0 && this.rng() < 0.5) {
-        const names = this.seats.flatMap((x) => (x.opponent ? [x.opponent.name] : []));
-        seat.opponent = createOpponent(this.rng, this.level, names);
-      }
-      if (seat.stack < 60) seat.stack = BUY_IN;
+      const broke = seat.stack === 0;
       // Someone who has won a great deal cashes out, which keeps the table near normal depth.
-      if (seat.stack > 700) seat.stack = BUY_IN;
+      const cashesOut = seat.stack > 700;
+      if (cashesOut || (broke && this.rng() < 0.5)) {
+        const names = this.seats.flatMap((x) => (x.opponent ? [x.opponent.name] : []));
+        seat.opponent = createOpponent(this.rng, this.level, names, isDecent(o));
+        news.push(`${o.name} ${cashesOut ? `leaves with $${seat.stack}` : "is out of chips and leaves"}. ${seat.opponent.name} takes the seat.`);
+        seat.stack = BUY_IN;
+      } else if (seat.stack < 60) {
+        if (broke) news.push(`${o.name} buys back in for $${BUY_IN}.`);
+        seat.stack = BUY_IN;
+      }
     });
+    this.notice = news.join(" ");
   }
 
   get waitingForHero(): boolean {

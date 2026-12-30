@@ -49,10 +49,10 @@ if (process.argv[2] === "merge") {
     if (hands % 9 === 0) {
       // Five players of known rating among four who belong at this table.
       table = Array.from({ length: 9 }, (_, i) => {
-        if (i % 2 || i === 8) return { o: createOpponent(rng, level), anchor: -1 };
+        if (i % 2 || i === 8) return { o: createOpponent(rng, level, [], i === 1), anchor: -1 };
         const anchor = ((i / 2) + hands / 9) % ANCHORS.length;
         const home = LEVELS[anchor];
-        const o = createOpponent(rng, home);
+        const o = createOpponent(rng, home, [], rng() < 0.2);
         o.traits.skill = skillFromRating(ANCHORS[anchor]);
         return { o, anchor };
       });

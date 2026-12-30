@@ -5,6 +5,7 @@ import "@fontsource-variable/literata/opsz-italic.css";
 import "@fontsource-variable/instrument-sans/index.css";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { StorageNotice } from "@/components/StorageNotice";
 import { TermProvider } from "@/components/Terms";
 import { readGlossary } from "@/content/lessons";
 
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <TermProvider terms={terms}>
           <Nav />
+          <StorageNotice />
           <main>{children}</main>
         </TermProvider>
       </body>

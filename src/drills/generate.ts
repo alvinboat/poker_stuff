@@ -1,15 +1,14 @@
 import { rankName, shuffledDeck, type Card } from "@/engine/cards";
 import { hitChance, requiredEquity } from "@/engine/equity";
 import { categoryOf, describeScore, evaluate } from "@/engine/evaluate";
-import { ALL_CLASSES, dealClass } from "@/engine/ranges";
+import { ALL_CLASSES, dealClass, handClass } from "@/engine/ranges";
 import { pick, randomInt, shuffle, type Rng } from "@/engine/rng";
 import { POSITION_NAMES, type Position } from "@/engine/table";
+import { OPEN, OPENING_SEATS } from "@/strategy/charts";
 import { handWords } from "@/grading/explain";
-import { chartAnswer, isBorderline } from "@/grading/grade";
 import { drawOuts, textureOf } from "@/strategy/board";
-import { OPENING_SEATS } from "@/strategy/charts";
 import { HAND_PERCENTILE } from "@/strategy/hands";
-import type { PreflopSpot } from "@/strategy/preflop";
+import { isBorderline, isSpeculative, soundPlay, type PreflopSpot } from "@/strategy/preflop";
 import type { DrillId } from "@/content/titles";
 import type { Question } from "./question";
 
@@ -75,7 +74,7 @@ export function makeSpot(kind: "open" | "raised" | "limped", position: Position,
   return {
     kind, position, raiser, limpers: kind === "limped" ? limpers : 0, callers: 0,
     toCall: bet - blind, currentBet: bet, pot: 1.5 + (kind === "raised" ? 4 : kind === "limped" ? limpers : 0),
-    stack: 100, canCheck: bet === blind, inPosition: kind === "raised" && position !== "SB" && position !== "BB",
+    stack: 100, behind: 100 - bet, canCheck: bet === blind, inPosition: kind === "raised" && position !== "SB" && position !== "BB",
   };
 }
 
@@ -90,20 +89,23 @@ function startingHands(rng: Rng): Question {
     const hand = pick(rng, ALL_CLASSES);
     // Hopeless hands teach little, and borderline ones have no clear answer.
     if (HAND_PERCENTILE[hand] > 0.62) return null;
-    const answer = chartAnswer(hand, spot);
-    if (isBorderline(hand, spot, "fold") !== (answer === "fold") && answer !== "raise" && kind !== "limped") return null;
+    const answer = soundPlay(hand, spot);
     if ((["fold", "call", "raise"] as const).some((a) => a !== answer && isBorderline(hand, spot, a))) return null;
     const passive = spot.canCheck ? "Check" : "Call";
     const where = POSITION_NAMES[seat];
     const story =
       kind === "open" ? "Everyone before you folds."
-      : kind === "raised" ? `The ${POSITION_NAMES[raiser!]} raises to $8 and it folds to you.`.replace("The under the gun", "The under-the-gun player")
-      : "One player calls $2 and it folds to you.";
+      : kind === "raised" ? `${raiser!.startsWith("UTG") ? "The player" : "The"} ${POSITION_NAMES[raiser!]} raises to $8, and everyone else folds to you.`
+      : "One player calls $2, and everyone else folds to you.";
     const right = answer === "call" ? passive.toLowerCase() : answer;
     const reason =
-      answer === "raise" ? "It's near the top of what you should play here, so make the pot bigger while you're likely ahead."
+      answer === "raise" && isSpeculative(hand) && HAND_PERCENTILE[hand] > 0.07
+        ? kind === "raised" ? "Re-raising now and then with a hand like this wins the pot at once, and it can still make something big when called."
+          : "It isn't strong yet, but few players are left, so you'll often win the blinds. When you're called, it can make straights, flushes or three of a kind."
+      : answer === "raise" ? "It's near the top of what you should play here, so make the pot bigger while you're likely ahead."
       : answer === "call" ? (spot.canCheck ? "Checking is free, and the hand isn't strong enough to raise." : "It's good enough to see a flop but would mostly be called by better hands if you raised.")
-      : kind === "open" ? "Too many players are left to act, or the hand makes too many second-best pairs." : "Hands that already put money in usually beat this one.";
+      : kind === "open" ? "Too many players are left to act, or the hand makes too many second-best pairs."
+      : kind === "limped" ? "Even cheaply, it makes too many second-best hands to be worth it." : "Hands that already put money in usually beat this one.";
     return {
       text: `$1/$2. ${story} What do you do?`, hole: dealClass(hand, randomInt(rng, 12)),
       facts: [["Your seat", where]], choices: ["Fold", passive, "Raise"], answer: ["fold", "call", "raise"].indexOf(answer),
@@ -205,13 +207,19 @@ function trackPot(rng: Rng): Question {
   };
 }
 
+/** True when a single card in someone's hand would make a straight. */
+function oneCardStraight(board: Card[]): boolean {
+  const suitless = board.map((c, i) => (c >> 2) * 4 + (i % 4));
+  return Array.from({ length: 13 }, (_, r) => r).some((r) => categoryOf(evaluate([...suitless, r * 4 + 1].filter((c, i, all) => all.indexOf(c) === i))) === 4);
+}
+
 /** A made hand worth betting: a strong top pair or better that uses a hole card. */
 function dealValue(rng: Rng, size: 3 | 5, test: (board: Card[]) => boolean) {
   return until(() => {
     const d = shuffledDeck(rng);
     const hole = d.slice(0, 2);
     const board = d.slice(2, 2 + size);
-    if (!test(board)) return null;
+    if (!OPEN.CO.has(handClass(hole[0], hole[1])) || !test(board)) return null;
     const top = Math.max(...board.map((c) => c >> 2));
     const mine = categoryOf(evaluate([...hole, ...board]));
     const onBoard = categoryOf(evaluate(board));
@@ -238,7 +246,7 @@ function betSizing(rng: Rng): Question {
   const wet = !river && roll > 0.5;
   const { hole, board } = dealValue(rng, river ? 5 : 3, (b) => {
     const t = textureOf(b);
-    if (river) return t.suited < 3 && !t.paired && evaluate(b) >> 20 === 0;
+    if (river) return t.suited < 3 && !t.paired && evaluate(b) >> 20 === 0 && !oneCardStraight(b);
     return wet ? t.wetness >= 0.5 && t.suited < 3 && !t.paired : t.wetness <= 0.05 && !t.paired;
   });
   const choices = ["Check", `Bet $${size(0.33)} (a third)`, `Bet $${size(0.75)} (three quarters)`, `Bet $${size(2.5)} (two and a half times)`];
@@ -272,7 +280,12 @@ function bluffOrGiveUp(rng: Rng): Question {
   }
   const kind = pick(rng, ["semi", "scare", "station", "crowd", "showdown"] as const);
   if (kind === "semi") {
-    const { hole, board, outs } = dealDraw(rng, 3, [9, 12, 15]);
+    // A draw worth betting uses both hole cards and isn't to a low flush that could cost you a big pot.
+    const { hole, board, outs } = until(() => {
+      const d = dealDraw(rng, 3, [9, 12, 15]);
+      const suited = d.hole[0] % 4 === d.hole[1] % 4 && textureOf(d.board).suited === 2;
+      return suited && Math.max(d.hole[0] >> 2, d.hole[1] >> 2) >= 8 ? d : null;
+    });
     return {
       text: "Your one opponent, a careful player, checks to you on the flop. Bet or check?", hole, board, facts: [["Pot", usd(pot)]],
       choices: ["Bet", "Check"], answer: 0,

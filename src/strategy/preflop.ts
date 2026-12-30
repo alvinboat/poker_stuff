@@ -21,6 +21,8 @@ export interface PreflopSpot {
   currentBet: number;
   pot: number;
   stack: number;
+  /** What both sides would still have left after a call: the most that can be won later. */
+  behind: number;
   canCheck: boolean;
   /** Whether this player acts after the raiser on later streets. */
   inPosition: boolean;
@@ -57,6 +59,10 @@ export function preflopSpot(s: HandState, seat: number): PreflopSpot {
     : raises === 2 ? (iRaised ? "threeBet" : "coldThreeBet")
     : "fourBet";
   const toCall = Math.min(s.currentBet - p.bet, p.stack);
+  // Money that can still go in later, against whoever has shown interest (or anyone, if nobody has).
+  const live = s.players.filter((q, i) => i !== seat && !q.folded);
+  const keen = live.filter((q) => q.bet > bb);
+  const theirs = Math.max(0, ...(keen.length ? keen : live).map((q) => q.stack - Math.max(0, s.currentBet - q.bet)));
   return {
     kind,
     position: pos(seat),
@@ -67,6 +73,7 @@ export function preflopSpot(s: HandState, seat: number): PreflopSpot {
     currentBet: s.currentBet / bb,
     pot: s.players.reduce((a, q) => a + q.committed, 0) / bb,
     stack: p.stack / bb,
+    behind: Math.min(p.stack - Math.max(0, toCall), theirs) / bb,
     canCheck: toCall <= 0,
     inPosition: raiser >= 0 && order(seat) > order(raiser),
   };
@@ -105,6 +112,66 @@ export function chartLadder(spot: PreflopSpot): { ladder: Response[]; index: num
     default: return { ladder: [chartFor(spot)], index: 0 };
   }
 }
+
+export type Play = "fold" | "call" | "raise";
+
+const RANK = "23456789TJQKA";
+const isPair = (h: HandClass) => h.length === 2;
+/** Hands that rarely win unimproved: small and medium pairs, and connected suited cards. */
+export function isSpeculative(h: HandClass): boolean {
+  if (isPair(h)) return RANK.indexOf(h[0]) <= 7;
+  return h[2] === "s" && RANK.indexOf(h[0]) <= 9;
+}
+const BIG_RAISE_CALLS = new Set(["JJ", "TT", "AQs"]);
+
+/**
+ * The sound play before the flop ("call" means check when that's free): the
+ * chart, adjusted for the size of the raise, how much is left to win and how
+ * many players are already in.
+ */
+export function soundPlay(hand: HandClass, spot: PreflopSpot, shift = 0): Play {
+  const { ladder, index } = chartLadder(spot);
+  const at = index + shift;
+  const chart = ladder[at];
+  if (!chart) return "fold";
+  const passive: Play = spot.canCheck ? "call" : "fold";
+
+  if (spot.kind !== "raised") {
+    if (chart.raise.has(hand)) return "raise";
+    if (!chart.call.has(hand)) return passive;
+    return spot.kind === "threeBet" && isPair(hand) && isSpeculative(hand) && spot.behind < 15 * spot.toCall ? "fold" : "call";
+  }
+
+  const size = spot.currentBet;
+  // A bigger raise means a stronger hand, so answer it like a raise from an earlier seat.
+  const strict = size > 5 && at > 0 ? ladder[at - 1] : chart;
+  if (strict.raise.has(hand)) return "raise";
+  if (size > 8) return BIG_RAISE_CALLS.has(hand) || chart.raise.has(hand) ? "call" : "fold";
+  const deep = spot.behind >= (spot.callers >= 2 ? 12 : isPair(hand) ? 15 : 20) * spot.toCall;
+  if (isSpeculative(hand)) {
+    if (!deep) return "fold";
+    // With several callers, hands that can make something big get a good price.
+    const connected = !isPair(hand) && RANK.indexOf(hand[0]) - RANK.indexOf(hand[1]) <= 2 && RANK.indexOf(hand[1]) >= 2;
+    if (spot.callers >= 2 && (isPair(hand) || connected) && size <= 6) return "call";
+  }
+  if (strict.call.has(hand) || chart.raise.has(hand)) return "call";
+  // In the big blind with a crowd in for a small raise, the price is too good to pass up.
+  const price = spot.toCall / (spot.pot + spot.toCall);
+  if (spot.position === "BB" && price < 0.13 && HAND_PERCENTILE[hand] < 0.6) return "call";
+  return "fold";
+}
+
+/** True when the neighbouring seat's chart would make this play, so the hand is borderline. */
+export const isBorderline = (hand: HandClass, spot: PreflopSpot, played: Play) => {
+  const { ladder, index } = chartLadder(spot);
+  const p = HAND_PERCENTILE[hand];
+  // The weakest hands in the tightest seat could just as well be folded.
+  if (spot.kind === "open" && index === 0 && played === "fold" && p > 0.065) return true;
+  // Half a bet into a crowd: reasonable people complete with a lot of hands, or don't.
+  if (spot.kind === "limped" && spot.position === "SB" && spot.limpers >= 3 && played !== "raise" && p > 0.1 && p < 0.6) return true;
+  if (spot.kind === "raised" && spot.position === "BB" && spot.toCall / (spot.pot + spot.toCall) < 0.1 && played === "call") return true;
+  return [-1, 1].some((d) => ladder[index + d] && soundPlay(hand, spot, d) === played);
+};
 
 /** A sensible raise, as a total in big blinds. */
 export function standardRaise(spot: PreflopSpot): number {
@@ -160,24 +227,24 @@ export function preflopPolicy(hand: HandClass, spot: PreflopSpot, t: Traits): Po
   return mix;
 }
 
-/** Sound play: the chart, mixed near its edges. */
+/** Sound play, mixed near the edges of the charts. */
 function chartPolicy(hand: HandClass, spot: PreflopSpot): Policy {
-  const { ladder, index } = chartLadder(spot);
-  const chart = ladder[index];
-  // Oversized raises shrink the range that can continue.
-  const tooBig = spot.kind === "raised" && spot.currentBet > 7;
-  if (chart.raise.has(hand)) {
-    const edge = index > 0 && !ladder[index - 1].raise.has(hand);
-    if (edge) return spot.kind === "open" ? { fold: 0.2, call: 0, raise: 0.8 } : { fold: 0.1, call: 0.4, raise: 0.5 };
+  // Against an all-in there is nothing to play for later, only the price.
+  const price = spot.toCall / (spot.pot + spot.toCall);
+  if (!spot.canCheck && spot.kind !== "open" && spot.kind !== "limped" && spot.behind < spot.toCall * 0.3) {
+    const upTo = { raised: 0.09, threeBet: 0.05, coldThreeBet: 0.03, fourBet: 0.025 }[spot.kind] + Math.max(0, 0.4 - price) * 0.9;
+    const plays = logistic((upTo - HAND_PERCENTILE[hand]) / 0.012);
+    return { fold: 1 - plays, call: plays * 0.8, raise: plays * 0.2 };
+  }
+  const play = soundPlay(hand, spot);
+  if (play === "raise") {
+    if (isBorderline(hand, spot, "fold") && spot.kind === "open") return { fold: 0.2, call: 0, raise: 0.8 };
+    if (isBorderline(hand, spot, "call")) return { fold: 0.05, call: 0.4, raise: 0.55 };
     return { fold: 0, call: 0.05, raise: 0.95 };
   }
-  if (chart.call.has(hand)) {
-    if (tooBig && HAND_PERCENTILE[hand] > 0.08) return { fold: 0.75, call: 0.25, raise: 0 };
-    return { fold: 0.08, call: 0.87, raise: 0.05 };
-  }
-  const next = ladder[index + 1];
-  if (next?.raise.has(hand) && spot.kind === "open") return { fold: 0.85, call: 0, raise: 0.15 };
-  return { fold: 0.98, call: 0.01, raise: 0.01 };
+  if (play === "call") return { fold: 0.08, call: 0.87, raise: 0.05 };
+  if (spot.kind === "open" && isBorderline(hand, spot, "raise")) return { fold: 0.85, call: 0, raise: 0.15 };
+  return { fold: 0.985, call: 0.01, raise: spot.kind === "open" ? 0.005 : 0.001 };
 }
 
 /** Unschooled play: "is this hand pretty enough?", with little regard for seat or price. */

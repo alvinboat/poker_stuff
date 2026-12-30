@@ -15,6 +15,8 @@ export interface Level {
   rake: Rake | null;
   /** How common each kind of player is. */
   styles: Partial<Record<Style, number>>;
+  /** Fewest and most decent players among the opponents, rated in the top third of the level. */
+  decent?: [number, number];
   /** What a typical player here does. Used to estimate ranges, since real habits are hidden. */
   typical: Traits;
 }
@@ -40,7 +42,8 @@ export const LEVELS: Level[] = [
     id: 3, name: "Casino table", blurb: "A mix of weak players and one or two decent ones.",
     rating: [900, 1200], help: { pot: false, bets: true, hand: false },
     helpText: "Bet amounts only", hints: true, rake: RAKE,
-    styles: { station: 4, nit: 2, maniac: 1, solid: 2 },
+    styles: { station: 4, nit: 2, maniac: 1 },
+    decent: [1, 2],
     typical: { skill: 0.46, looseness: 0.34, aggression: 0.42, bluff: 0.22, stickiness: 0.58 },
   },
   {

@@ -8,7 +8,7 @@ const MatcherContext = createContext<Matcher | null>(null);
 
 /** Shows a definition when a marked term is hovered or focused, anywhere in the app. */
 export function TermProvider({ terms, children }: { terms: TipTerm[]; children: ReactNode }) {
-  const matcher = useMemo(() => makeMatcher(terms), [terms]);
+  const matcher = useMemo(() => makeMatcher(terms, "feedback"), [terms]);
   const [tip, setTip] = useState<{ term: TipTerm; x: number; y: number; below: boolean } | null>(null);
 
   useEffect(() => {

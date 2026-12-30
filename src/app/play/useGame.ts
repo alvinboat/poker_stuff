@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { recordGameMistake, withSkill } from "@/drills/schedule";
 import type { Action } from "@/engine/table";
 import type { FromWorker, LiveFacts, SavedHand, TableView, ToWorker } from "@/game/protocol";
@@ -19,13 +19,20 @@ export interface Game {
   level: LevelId;
   view: TableView;
   finished: FinishedHand | null;
+  /** Hands completed so far. */
   handsPlayed: number;
-  boughtIn: number;
+  /** Dollars won or lost as of the last finished hand. */
   net: number;
+  /** What changed at the table before this hand. */
+  notice: string;
 }
 
 /** How long an opponent "thinks", in milliseconds. */
-const PACE = { playing: 750, folded: 260 };
+const PACE = { playing: 750, folded: 480 };
+/** How long to leave the last action of a street, and each card of a run-out, on screen. */
+const PAUSE = { action: 750, card: 900 };
+/** Clicks and keys this soon after the choices change were meant for the previous ones. */
+const SETTLE = 300;
 
 function saveHand(id: string, level: LevelId, f: FinishedHand, net: number) {
   const now = Date.now();
@@ -44,72 +51,167 @@ function saveHand(id: string, level: LevelId, f: FinishedHand, net: number) {
   });
 }
 
-export function useGame() {
-  const worker = useRef<Worker | null>(null);
-  const [game, setGame] = useState<Game | null>(null);
-  const [error, setError] = useState("");
-  const hinted = useRef(false);
-  const current = useRef<{ id: string; level: LevelId } | null>(null);
-  const factsWaiting = useRef<((f: LiveFacts) => void) | null>(null);
-  const post = (m: ToWorker) => worker.current?.postMessage(m);
+/**
+ * The game in progress. It lives outside the page, so looking something up in
+ * the glossary or a lesson and coming back leaves the table as it was.
+ */
+class LiveGame {
+  private state: { game: Game | null; error: string } = { game: null, error: "" };
+  private listeners = new Set<() => void>();
+  private worker: Worker | null = null;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  private watchers = 0;
+  private hinted = false;
+  private dealNext = false;
+  private changedAt = 0;
+  /** Jumps to the end of the moments being shown, if any. */
+  private pending: (() => void) | null = null;
+  private factsWaiting: ((f: LiveFacts) => void) | null = null;
 
-  const stop = useCallback(() => {
-    worker.current?.terminate();
-    worker.current = null;
-    current.current = null;
-    setGame(null);
-  }, []);
-  useEffect(() => () => worker.current?.terminate(), []);
-
-  const start = useCallback((level: LevelId) => {
-    worker.current?.terminate();
-    const w = new Worker(new URL("../../game/worker.ts", import.meta.url), { type: "module" });
-    worker.current = w;
-    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-    current.current = { id, level };
-    hinted.current = false;
-    setError("");
-    w.onerror = (e) => setError(e.message || "The game stopped unexpectedly.");
-    w.onmessage = ({ data }: MessageEvent<FromWorker>) => {
-      if (data.type === "error") return setError(data.message);
-      if (data.type === "facts") {
-        factsWaiting.current?.(data.facts);
-        factsWaiting.current = null;
-        return;
-      }
-      const net = (data.type === "finished" ? data.stack : data.view.seats[0].stack + data.view.seats[0].bet) - data.boughtIn;
-      let finished: FinishedHand | null = null;
-      if (data.type === "finished") {
-        finished = { hand: { ...data.hand, hinted: hinted.current }, decisions: data.decisions, all: data.all };
-        hinted.current = false;
-        saveHand(id, level, finished, net);
-      }
-      setGame((g) => ({
-        id, level, view: data.view, finished, boughtIn: data.boughtIn,
-        handsPlayed: (g?.id === id ? g.handsPlayed : 0) + (finished ? 1 : 0), net,
-      }));
+  readonly snapshot = () => this.state;
+  readonly subscribe = (fn: () => void) => {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
     };
-    w.postMessage({ type: "start", level, seed: (Math.random() * 2 ** 32) >>> 0 } satisfies ToWorker);
-  }, []);
+  };
+  private set(next: Partial<LiveGame["state"]>) {
+    this.state = { ...this.state, ...next };
+    this.listeners.forEach((fn) => fn());
+  }
+  private post(m: ToWorker) {
+    this.worker?.postMessage(m);
+  }
+  private get settled() {
+    return performance.now() - this.changedAt > SETTLE;
+  }
 
-  // Opponents act one at a time so you can follow along.
-  const view = game?.view;
-  useEffect(() => {
-    if (!view || view.done || view.legal) return;
-    const t = setTimeout(() => post({ type: "step" }), view.seats[0].folded ? PACE.folded : PACE.playing);
-    return () => clearTimeout(t);
-  }, [view]);
+  /** Opponents only act while the table is on screen. */
+  readonly watch = () => {
+    this.watchers++;
+    this.schedule();
+    return () => {
+      this.watchers--;
+      if (this.watchers) return;
+      clearTimeout(this.timer);
+      this.pending?.();
+    };
+  };
 
+  private schedule() {
+    clearTimeout(this.timer);
+    const view = this.state.game?.view;
+    if (this.pending || !this.watchers || !view || view.done || view.legal) return;
+    this.timer = setTimeout(() => this.post({ type: "step" }), view.seats[0].folded ? PACE.folded : PACE.playing);
+  }
+
+  readonly start = (level: LevelId) => {
+    this.stop();
+    const w = new Worker(new URL("../../game/worker.ts", import.meta.url), { type: "module" });
+    this.worker = w;
+    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    this.hinted = false;
+    this.dealNext = false;
+    w.onerror = (e) => this.set({ error: e.message || "The game stopped unexpectedly. Your finished hands are saved." });
+    w.onmessage = ({ data }: MessageEvent<FromWorker>) => this.receive(id, level, data);
+    this.post({ type: "start", level, seed: (Math.random() * 2 ** 32) >>> 0 });
+  };
+
+  private receive(id: string, level: LevelId, data: FromWorker) {
+    if (data.type === "error") return this.set({ error: data.message });
+    if (data.type === "facts") {
+      this.factsWaiting?.(data.facts);
+      this.factsWaiting = null;
+      return;
+    }
+    const before = this.state.game;
+    let net = before?.net ?? 0;
+    let finished: FinishedHand | null = null;
+    if (data.type === "finished") {
+      net = data.stack - data.boughtIn;
+      finished = { hand: { ...data.hand, hinted: this.hinted }, decisions: data.decisions, all: data.all };
+      this.hinted = false;
+      saveHand(id, level, finished, net);
+    }
+    const settled: Game = {
+      id, level, view: data.view, finished, net,
+      handsPlayed: (before?.handsPlayed ?? 0) + (finished ? 1 : 0),
+      notice: data.type === "view" ? data.notice : "",
+    };
+    this.show(before && !this.dealNext ? data.frames : [], settled);
+  }
+
+  /** Shows each passing moment for a while, then the point where play continues. */
+  private show(frames: TableView[], settled: Game, at = 0) {
+    clearTimeout(this.timer);
+    const before = this.state.game;
+    if (before && at < frames.length) {
+      this.pending = () => this.show([], settled);
+      this.set({ error: "", game: { ...before, view: frames[at] } });
+      this.timer = setTimeout(() => this.show(frames, settled, at + 1), at === 0 ? PAUSE.action : PAUSE.card);
+      return;
+    }
+    this.pending = null;
+    const choices = (v?: TableView) => (v ? `${v.done}${v.legal ? `${v.street}${v.pot}` : ""}` : "");
+    if (choices(before?.view) !== choices(settled.view)) this.changedAt = performance.now();
+    this.set({ error: "", game: settled });
+    if (settled.finished && this.dealNext) {
+      this.dealNext = false;
+      return this.post({ type: "deal" });
+    }
+    this.schedule();
+  }
+
+  readonly stop = () => {
+    clearTimeout(this.timer);
+    this.pending = null;
+    this.worker?.terminate();
+    this.worker = null;
+    this.set({ game: null, error: "" });
+  };
+
+  /** Returns false when the click came too soon to have been meant for these choices. */
+  readonly act = (action: Action): boolean => {
+    if (!this.settled || !this.state.game?.view.legal) return false;
+    this.post({ type: "act", action });
+    return true;
+  };
+
+  readonly deal = () => {
+    if (this.settled && this.state.game?.view.done) this.post({ type: "deal" });
+  };
+
+  /** Plays out the rest of a folded hand, stopping at the result or going straight to the next deal. */
+  readonly skip = (toNextHand: boolean) => {
+    const view = this.state.game?.view;
+    if (!view || view.done || !view.seats[0].folded) return;
+    clearTimeout(this.timer);
+    this.dealNext = toNextHand;
+    // If the hand is already over and only being shown, there's nothing left to play out.
+    this.pending?.();
+    if (!this.state.game?.view.done) this.post({ type: "skip" });
+  };
+
+  readonly facts = () =>
+    new Promise<LiveFacts>((resolve) => {
+      this.factsWaiting = resolve;
+      this.post({ type: "facts" });
+    });
+
+  /** Called once the coach has answered: the hand no longer counts toward the rating. */
+  readonly markHinted = () => {
+    this.hinted = true;
+  };
+}
+
+const live = new LiveGame();
+const NOTHING = live.snapshot();
+
+export function useGame() {
+  const { game, error } = useSyncExternalStore(live.subscribe, live.snapshot, () => NOTHING);
+  useEffect(() => live.watch(), []);
   return {
-    game, error, start, stop,
-    act: (action: Action) => post({ type: "act", action }),
-    deal: () => post({ type: "deal" }),
-    skip: () => post({ type: "skip" }),
-    /** Facts for the coach. Asking marks the hand as hinted, so it won't be rated. */
-    facts: () => new Promise<LiveFacts>((resolve) => {
-      hinted.current = true;
-      factsWaiting.current = resolve;
-      post({ type: "facts" });
-    }),
+    game, error,
+    start: live.start, stop: live.stop, act: live.act, deal: live.deal, skip: live.skip, facts: live.facts, markHinted: live.markHinted,
   };
 }

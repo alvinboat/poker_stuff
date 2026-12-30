@@ -12,8 +12,8 @@ So you need to win at least {{need 90 30}} of the time to break even. More often
 ```hand
 ask: The pot is $50 and they bet $50. How often do you need to win?
 facts: {Pot before the bet: $50, Bet to you: $50}
-choices: ["25%", "33%", "50%"]
-answer: "33%"
+choices: ["25%", "{{need 100 50}}", "50%"]
+answer: "{{need 100 50}}"
 why: You pay $50 for a final pot of $150. 50 ÷ 150 is one third.
 ```
 
@@ -77,8 +77,8 @@ why: "You need to win {{need 75 25}} of the time and expect about 10%."
 
 ```check
 - ask: They bet half the pot. How often must you win to break even?
-  choices: ["25%", "33%", "50%"]
-  answer: "25%"
+  choices: ["{{need 150 50}}", "33%", "50%"]
+  answer: "{{need 150 50}}"
   why: "Half-pot is 50 into 100. You pay 50 for a final pot of 200."
 - ask: The pot is $100 and they bet $25. What does a call need?
   choices: ["{{need 125 25}}", "25%", "20%"]
@@ -93,7 +93,7 @@ why: "You need to win {{need 75 25}} of the time and expect about 10%."
   answer: "No, only what it costs now and what you can win"
   why: That money belongs to the pot. Each decision starts fresh.
 - ask: You need 20% and you have about 35%. What should you do?
-  choices: [Call or raise, Fold]
-  answer: Call or raise
-  why: Your chance is well above the price, so putting money in is profitable.
+  choices: [Call, Fold]
+  answer: Call
+  why: Your chance is well above the price, so calling is profitable.
 ```

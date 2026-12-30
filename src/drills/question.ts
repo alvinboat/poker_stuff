@@ -4,6 +4,8 @@ import type { Card } from "@/engine/cards";
 export interface Question {
   /** The drill this belongs to, when it came from one. */
   drill?: string;
+  /** "chapter:question" for questions written for a chapter's quick check. */
+  id?: string;
   text: string;
   /** Your own cards. */
   hole?: Card[];

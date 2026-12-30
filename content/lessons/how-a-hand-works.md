@@ -5,10 +5,10 @@ intro: Poker is a betting game played with hidden cards. This chapter takes you 
 
 You win a hand of No-Limit Texas Hold'em in one of two ways: everyone else folds, or you have the best five cards at the end. The first way is more common than beginners expect.
 
-Each player gets two private cards, called **hole cards**. Five more cards are dealt face up in the middle, called the **board**, and everyone shares them. Your hand is the best five cards out of those seven. You can use both of your hole cards, one, or neither.
+Each player gets two private cards, called **hole cards**. Five more cards are dealt face up in the middle, called the **board**, and everyone shares them. Your hand is the best five cards out of those seven. The next chapter covers what beats what. You can use both of your hole cards, one, or neither.
 
 ```hand
-ask: Who wins this hand?
+ask: "Two pair beats one pair. Who wins this hand?"
 hands:
   You: Ah 7h
   Them: Kc Qd
@@ -31,14 +31,14 @@ kind: seats
 
 1. **Preflop.** Everyone has two cards. The player left of the big blind acts first.
 2. **Flop.** Three board cards are dealt together.
-3. **Turn.** The fourth board card.
+3. **[[Turn]].** The fourth board card.
 4. **River.** The fifth and last.
 
 After the flop, the first player still in to the left of the button acts first on every round. The button acts last, which is a real advantage.
 
 ## Your choices
 
-If nobody has bet, you can **check** (pass for free) or **bet**. If someone has bet, you can **fold** (give up), **call** (match it) or **raise** (make it bigger). A raise must be at least as big as the last bet or raise. In no-limit, the most you can bet is every chip in front of you, called going **all in**.
+If nobody has bet, you can **[[check]]** (pass for free) or **bet**. If someone has bet, you can **[[fold]]** (give up), **[[call]]** (match it) or **raise** (make it bigger). A raise must be at least as big as the last bet or raise. In no-limit, the most you can bet is every chip in front of you, called going **all in**.
 
 A round ends when everyone still in has put in the same amount, or is all in.
 
@@ -67,10 +67,10 @@ why: "The main pot is $50 from each of three players, or $150. The later $160 go
 If two or more players are left after the river betting, they turn over their cards and the best hand takes the pot. Equal hands split it. If everyone folds to one player, that player wins without showing anything.
 
 ```check
-- ask: You're in the big blind for $2. Nobody raises and the action comes back to you. What can you do?
+- ask: You're the big blind, so you already have $2 in. Other players just call the $2, and now it's your turn. What can you do?
   choices: [Check or raise, Call or fold, Only fold]
   answer: Check or raise
-  why: Your blind already matches the bet, so checking is free. You also have the option to raise.
+  why: Your blind already matches the bet, so checking is free. You can also raise if you like your hand.
 - ask: Who acts first after the flop?
   choices: [The first player still in to the left of the button, The button, Whoever raised before the flop]
   answer: The first player still in to the left of the button

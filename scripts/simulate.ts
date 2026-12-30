@@ -26,7 +26,7 @@ for (let l = 0; l < LEVELS.length - 1; l++) {
   for (let h = 0; h < hands; h++) {
     if (h % 40 === 0) {
       table = Array.from({ length: 8 }, (_, i) => ({
-        side: i % 2 ? "high" as const : "low" as const, o: createOpponent(rng, i % 2 ? high : low),
+        side: i % 2 ? "high" as const : "low" as const, o: createOpponent(rng, i % 2 ? high : low, [], i < 2),
       }));
     }
     const s = startHand(dealHand(rng, { stacks: table.map(() => 200), button: h % 8, smallBlind: 1, bigBlind: 2, rake: null }));

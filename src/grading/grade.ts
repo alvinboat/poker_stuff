@@ -1,12 +1,14 @@
-import { handClass } from "@/engine/ranges";
+import { equityVsRanges } from "@/engine/equity";
+import { Category, categoryOf, evaluate } from "@/engine/evaluate";
+import { ALL_CLASSES, handClass } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, boardOf, legalActions, startHand, type Action, type HandRecord, type HandState, type Street } from "@/engine/table";
 import type { Card } from "@/engine/cards";
 import { analyse, candidateRaises, type Analysis } from "@/strategy/ev";
 import { HAND_PERCENTILE } from "@/strategy/hands";
-import { chartFor, chartLadder, preflopSpot, standardRaise, type PreflopSpot, type Traits } from "@/strategy/preflop";
+import { isBorderline, preflopSpot, soundPlay, standardRaise, type Play, type PreflopSpot, type Traits } from "@/strategy/preflop";
 import { TableRead } from "@/strategy/read";
-import { explainPostflop, explainPreflop, type Lesson } from "./explain";
+import { explainAllIn, explainPostflop, explainPreflop, type Lesson } from "./explain";
 
 export type Verdict = "good" | "close" | "mistake" | "big mistake";
 export const VERDICTS: Verdict[] = ["good", "close", "mistake", "big mistake"];
@@ -22,7 +24,7 @@ export interface Decision {
   action: Action;
   best: Action;
   verdict: Verdict;
-  /** Value given up, in big blinds. */
+  /** Value given up, in big blinds. Can be 0 even when `best` is a different play: the gap was too small to count. */
   loss: number;
   why: string;
   lesson: Lesson;
@@ -57,7 +59,7 @@ export function gradeDecision(s: HandState, action: Action, read: TableRead, ste
     action,
   };
   return s.street === 0
-    ? { ...base, ...gradePreflop(s, action) }
+    ? { ...base, ...gradePreflop(s, action, read, samples) }
     : { ...base, ...gradePostflop(s, action, read, samples) };
 }
 
@@ -65,34 +67,18 @@ type Graded = Pick<Decision, "best" | "verdict" | "loss" | "why" | "lesson" | "n
 
 // ---------------------------------------------------------------- before the flop
 
-const kindOf = (a: Action): "fold" | "call" | "raise" => (a.type === "check" ? "call" : a.type);
+const kindOf = (a: Action): Play => (a.type === "check" ? "call" : a.type);
 
-/** What the chart says, with "call" meaning check when checking is free. */
-export function chartAnswer(hand: string, spot: PreflopSpot): "fold" | "call" | "raise" {
-  const chart = chartFor(spot);
-  if (chart.raise.has(hand)) return "raise";
-  if (spot.canCheck) return "call";
-  // A tiny price in the big blind (a minimum raise) is worth calling with any chart hand.
-  return chart.call.has(hand) ? "call" : "fold";
-}
-
-/** True when a neighbouring seat's chart would accept the play, so the hand is borderline. */
-export function isBorderline(hand: string, spot: PreflopSpot, played: "fold" | "call" | "raise"): boolean {
-  const { ladder, index } = chartLadder(spot);
-  return [ladder[index - 1], ladder[index + 1]].some((c) => {
-    if (!c) return false;
-    const says = c.raise.has(hand) ? "raise" : c.call.has(hand) ? "call" : "fold";
-    return says === played;
-  });
-}
-
-function gradePreflop(s: HandState, action: Action): Graded {
+function gradePreflop(s: HandState, action: Action, read: TableRead, samples: number): Graded {
   const seat = s.toAct;
   const spot = preflopSpot(s, seat);
-  const hand = handClass(...s.setup.holes[seat]);
-  const answer = chartAnswer(hand, spot);
-  const played = kindOf(action);
   const legal = legalActions(s);
+  // Once a call ends the betting, the charts don't apply. It's a question of price.
+  if (!spot.canCheck && spot.currentBet > 1 && spot.behind < spot.toCall * 0.3) return gradeAllIn(s, action, read, samples, spot);
+
+  const hand = handClass(...s.setup.holes[seat]);
+  const answer = soundPlay(hand, spot);
+  const played = kindOf(action);
   const bb = s.setup.bigBlind;
   const suggested = Math.round(standardRaise(spot) * bb);
   const raiseTo = suggested > legal.maxTo * 0.45 ? legal.maxTo : Math.max(legal.minTo, Math.min(legal.maxTo, suggested));
@@ -102,13 +88,11 @@ function gradePreflop(s: HandState, action: Action): Graded {
     : answer === "fold" ? { type: "fold" }
     : { type: legal.canCheck ? "check" : "call" };
 
-  // Short stacks: when a call is nearly all-in for a good price, the chart doesn't fit.
-  const cheapAllIn = !spot.canCheck && spot.toCall / (spot.pot + spot.toCall) < 0.2;
   const p = HAND_PERCENTILE[hand];
-  const chart = chartFor(spot);
   let widest = 0;
-  for (const h of [...chart.raise, ...chart.call]) widest = Math.max(widest, HAND_PERCENTILE[h]);
+  for (const h of ALL_CLASSES) if (soundPlay(h, spot) !== (spot.canCheck ? "call" : "fold")) widest = Math.max(widest, HAND_PERCENTILE[h]);
   const depth = Math.max(0, Math.min(1, (widest - p) / Math.max(0.02, widest)));
+  const borderline = isBorderline(hand, spot, played);
 
   let loss = 0;
   if (played === answer || (answer === "raise" && !legal.canRaise && played === "call")) {
@@ -116,28 +100,56 @@ function gradePreflop(s: HandState, action: Action): Graded {
       // Size matters a little: far too small invites everyone, far too big only gets called by better hands.
       const ratio = action.to / Math.max(1, suggested);
       if (action.to < legal.maxTo && ratio < 0.7) loss = 0.25;
-      else if (ratio > 2.2 && spot.stack > 40) loss = Math.min(2.5, 0.35 * (ratio - 1.4));
+      else if (ratio > 2.6 && spot.stack > 40) loss = Math.min(2.5, 0.3 * (ratio - 1.8));
     }
-  } else if (isBorderline(hand, spot, played)) {
+  } else if (borderline) {
     loss = 0.12;
   } else if (answer === "raise" && played === "call") {
     // Limping or just calling with a raising hand: wins less with the best hands.
     loss = 0.25 + 1.4 * depth ** 4;
   } else if (played === "fold") {
-    loss = (answer === "raise" ? 0.2 : 0.15) + 4.5 * depth ** 4 * (spot.canCheck ? 1.5 : 1);
+    loss = spot.canCheck ? 0.3 : (answer === "raise" ? 0.2 : 0.15) + 4.5 * depth ** 4;
+  } else if (played === "raise" && answer === "call") {
+    loss = Math.min(4, 0.3 + (spot.canCheck ? action.type === "raise" ? action.to / bb : 0 : spot.currentBet) * 0.1);
   } else {
-    // Playing a hand the chart folds costs more the worse the hand and the bigger the price.
+    // Playing a hand that should be folded costs more the worse the hand and the bigger the price.
     const reach = Math.max(0, p - widest) / Math.max(0.1, 1 - widest);
     const price = played === "raise" ? Math.max(3, spot.currentBet * 1.2) : spot.toCall;
-    loss = Math.min(8, (0.14 + 0.4 * reach) * Math.max(1, price) ** 0.85);
-    if (played === "call" && cheapAllIn) loss *= 0.35;
-    if (played === "raise" && answer === "call") loss = Math.min(loss, 0.3 + spot.currentBet * 0.1);
+    loss = Math.max(0.22, Math.min(8, (0.14 + 0.4 * reach) * Math.max(1, price) ** 0.85));
   }
 
-  const verdict: Verdict = loss < 0.05 ? "good" : loss < 0.2 ? "close" : loss < 1 ? "mistake" : "big mistake";
-  // A borderline hand played the chart's way is still simply good.
+  const verdict: Verdict = loss < 0.05 ? "good" : loss < 0.2 ? "close" : loss < 2 ? "mistake" : "big mistake";
   if (verdict === "good") best = action;
-  return { best, verdict, loss: round(loss), numbers: null, ...explainPreflop({ hand, spot, answer, action, verdict, bb, suggested }) };
+  return {
+    best, verdict, loss: round(loss), numbers: null,
+    ...explainPreflop({ hand, spot, answer, action, verdict, borderline, bb, suggested }),
+  };
+}
+
+/** Facing an all-in: compare the chance of winning with the price. */
+function gradeAllIn(s: HandState, action: Action, read: TableRead, samples: number, spot: PreflopSpot): Graded {
+  const seat = s.toAct;
+  const hole = s.setup.holes[seat];
+  const bb = s.setup.bigBlind;
+  // Whoever has put in more than the big blind is in the hand for real. Leave out players who may still fold.
+  const rivals = s.players.flatMap((q, i) => (i !== seat && !q.folded && q.committed > bb ? [i] : []));
+  const equity = equityVsRanges(hole, [], rivals.map((i) => read.rangeFor(i, hole)), samples, seededRng(17 + s.events.length));
+  const pot = spot.pot * bb;
+  const toCall = spot.toCall * bb;
+  const required = toCall / (pot + toCall);
+  const ev = equity * (pot + toCall) - toCall;
+  const goes = action.type !== "fold";
+  const callIsBest = ev > 0;
+  const lossDollars = goes === callIsBest ? 0 : Math.abs(ev);
+  const share = lossDollars / (pot + toCall);
+  const near = Math.abs(ev) / (pot + toCall) < 0.04;
+  const verdict: Verdict = near ? "close" : lossDollars === 0 ? "good" : share < 0.1 ? "close" : share < 0.2 || lossDollars / bb < 3 ? "mistake" : "big mistake";
+  const best: Action = lossDollars === 0 ? action : callIsBest ? { type: "call" } : { type: "fold" };
+  return {
+    best, verdict, loss: near ? 0 : round(lossDollars / bb),
+    numbers: { equity, required, options: [{ action: { type: "fold" }, ev: 0 }, { action: { type: "call" }, ev: round(ev) }] },
+    ...explainAllIn({ equity, required, near }),
+  };
 }
 
 // ---------------------------------------------------------------- after the flop
@@ -152,11 +164,15 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   const rng = seededRng(s.setup.runout.reduce((h, c) => h * 53 + c, s.players.length + s.events.length));
   const a = analyse(s, read, samples, rng, { raises });
   const same = (x: Action, y: Action) => x.type === y.type && (x.type !== "raise" || x.to === (y as { to: number }).to);
-  const chosen = a.options.find((o) => same(o.action, action))!;
+  const chosen = a.options.find((o) => same(o.action, action));
+  if (!chosen) throw new Error(`"${action.type}" isn't possible here`);
   let best = a.options.reduce((x, y) => (y.ev > x.ev ? y : x));
   const bb = s.setup.bigBlind;
+  const hole = s.setup.holes[s.toAct];
+  const board = boardOf(s);
   const scale = a.pot + a.toCall;
-  const lossDollars = Math.max(0, best.ev - chosen.ev);
+  // Bets not yet made are the least certain part of the estimate, so missing one is never charged at more than the pot.
+  const lossDollars = Math.min(Math.max(0, best.ev - chosen.ev), action.type === "check" ? a.pot : Infinity);
   const share = lossDollars / scale;
   const loss = lossDollars / bb;
 
@@ -164,23 +180,42 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   let verdict: Verdict;
   if (share < 0.045 || loss < 0.3) verdict = "good";
   else if (share < 0.1 || loss < 0.8) verdict = "close";
-  else if (share < 0.28 || loss < 3) verdict = "mistake";
+  else if (loss < 12 && (share < 0.28 || loss < 3)) verdict = "mistake";
   else verdict = "big mistake";
+  let counted = verdict === "good" ? 0 : loss;
+
+  // Three differences it can't judge firmly, so it never calls them mistakes:
+  // calling instead of raising, or checking instead of betting, with a modest
+  // made hand; and one normal bet size against another.
+  const onePair = categoryOf(evaluate([...hole, ...board])) <= Category.Pair;
+  const middling = onePair && a.made < 0.89;
+  const normalSize = (to: number) => {
+    const f = (to - s.currentBet) / (a.pot + a.toCall);
+    return f >= 0.28 && f <= 1.05;
+  };
+  const debatable =
+    (action.type === "call" && best.action.type === "raise" && onePair) ||
+    (action.type === "check" && best.action.type === "raise" && middling) ||
+    (action.type === "raise" && best.action.type === "raise" && normalSize(action.to));
+  if (debatable && verdict !== "good") {
+    verdict = "close";
+    counted = Math.min(counted, 0.4);
+  }
 
   if (verdict === "good") {
     // Nearly equal alternatives of a different kind make this a close decision, not a clear one.
     const rivalsEv = a.options.filter((o) => o.action.type !== action.type).map((o) => o.ev);
     const gap = (chosen.ev - Math.max(...rivalsEv, -Infinity)) / scale;
     if (gap < 0.025) verdict = "close";
-    best = chosen;
+    // Keep the better play on record when it's a different one, even if it's only better by a hair.
+    if (best.action.type === action.type) best = chosen;
   }
-  const counted = verdict === "good" || (verdict === "close" && best === chosen) ? 0 : loss;
   return {
     best: best.action,
     verdict,
     loss: round(counted),
     numbers: { equity: a.equity, required: a.required, options: a.options.map((o) => ({ action: o.action, ev: round(o.ev) })) },
-    ...explainPostflop({ s, action, best: best.action, verdict, analysis: a }),
+    ...explainPostflop({ s, action, best: best.action, verdict, debatable, analysis: a }),
   };
 }
 

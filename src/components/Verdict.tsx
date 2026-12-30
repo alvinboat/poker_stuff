@@ -1,10 +1,14 @@
 import type { Decision, Verdict } from "@/grading/grade";
 import { actionWords } from "@/grading/explain";
 import { STREET_NAMES } from "@/engine/table";
+import { BIG_BLIND } from "@/game/stakes";
 import Link from "next/link";
 import { CardRow } from "./Card";
 import { Annotated } from "./Terms";
 import { chapterTitle, drillTitle } from "@/content/titles";
+
+/** "$0.60", "$14" */
+const dollars = (x: number) => (x < 1.95 ? `$${x.toFixed(2)}` : `$${Math.round(x)}`);
 
 export const VERDICT_WORDS: Record<Verdict, string> = { good: "Good", close: "Close", mistake: "Mistake", "big mistake": "Big mistake" };
 
@@ -13,7 +17,7 @@ export function VerdictTag({ verdict }: { verdict: Verdict }) {
 }
 
 export function DecisionNote({ d, showCards = false }: { d: Decision; showCards?: boolean }) {
-  const differs = d.verdict !== "good" && JSON.stringify(d.action) !== JSON.stringify(d.best);
+  const differs = d.loss > 0 && (d.verdict === "mistake" || d.verdict === "big mistake") && JSON.stringify(d.action) !== JSON.stringify(d.best);
   const facing = d.toCall > 0;
   return (
     <div className="note">
@@ -34,7 +38,7 @@ export function DecisionNote({ d, showCards = false }: { d: Decision; showCards?
       <p><Annotated text={d.why} /></p>
       {(d.verdict === "mistake" || d.verdict === "big mistake") && (
         <p className="note-links">
-          Costs about {d.loss < 10 ? d.loss.toFixed(1) : Math.round(d.loss)} big blinds on average.{" "}
+          Costs about {dollars(d.loss * BIG_BLIND)} each time, on average.{" "}
           <Link href={`/guide/${d.lesson.chapter}`}>Read {chapterTitle(d.lesson.chapter)}</Link> or{" "}
           <Link href={`/drills/${d.lesson.drill}`}>practice {drillTitle(d.lesson.drill)}</Link>.
         </p>

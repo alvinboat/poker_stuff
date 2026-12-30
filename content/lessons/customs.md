@@ -5,7 +5,7 @@ intro: Casino poker has its own customs. None of them are hard, and knowing them
 
 Go to the desk in the poker room and ask for the game you want: "One-two no-limit, please." If there's no open seat, they'll put your name on a list. Then someone will take you to a table.
 
-You'll buy chips at the desk or the table. Each room sets a minimum and maximum. For a $1/$2 game, 100 big blinds is $200, which is what this app teaches you to play with.
+You'll buy chips at the desk or the table. In most rooms, white chips are $1, red are $5, green are $25 and black are $100. This app uses the same colors. Each room sets a minimum and maximum. For a $1/$2 game, 100 big blinds is $200, which is what this app teaches you to play with.
 
 You can only bet what's on the table when the hand starts. This rule is called **table stakes**. You can add chips between hands, but you can't take some off and keep playing.
 
@@ -67,7 +67,7 @@ In the United States, players usually tip the dealer when they win a pot. A doll
 - Put your phone away during a hand. Some rooms require it.
 - Don't touch anyone else's chips or cards.
 
-If anything goes wrong, say "Floor, please." The floor manager settles disputes. Every room has its own rules, so ask if you're unsure. Telling the dealer it's your first time is fine, and they'll help.
+If anything goes wrong, say "Floor, please." The [[floor]] manager settles disputes. Every room has its own rules, so ask if you're unsure. Telling the dealer it's your first time is fine, and they'll help.
 
 ```check
 - ask: It's your turn and you say "raise", then regret it. What happens?

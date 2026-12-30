@@ -1,4 +1,4 @@
-import { pick, type Rng } from "@/engine/rng";
+import { pick, shuffle, type Rng } from "@/engine/rng";
 import { CHAPTERS, DRILLS, type DrillId } from "@/content/titles";
 import type { Progress } from "@/storage/progress";
 import { makeQuestion } from "./generate";
@@ -17,16 +17,19 @@ export function openDrills(p: Progress): DrillId[] {
 export const dueDrills = (p: Progress, now: number) => openDrills(p).filter((id) => (p.skills[id]?.due ?? 0) <= now);
 
 /** A short set that leans toward skills that are due or shaky. */
-export function dailyMix(p: Progress, now: number, rng: Rng, size = MIX_SIZE): Question[] {
+export function dailyMix(p: Progress, now: number, rng: Rng, checks: readonly Question[] = [], size = MIX_SIZE): Question[] {
   const open = openDrills(p);
-  if (!open.length) return [];
+  // Up to a third of the set brings back quick-check questions that went wrong.
+  const again = shuffle(rng, checks.filter((q) => q.id && p.missed.includes(q.id))).slice(0, Math.floor(size / 3));
+  if (!open.length) return again;
   const weights = open.map((id) => skillWeight(p.skills[id], now));
   const total = weights.reduce((a, b) => a + b, 0);
-  return Array.from({ length: size }, (_, n) => {
+  const fresh = Array.from({ length: size - again.length }, (_, n) => {
     // The first few questions touch each open skill once, so nothing is left out.
     if (n < Math.min(open.length, 4)) return makeQuestion(open[n % open.length], rng);
     let roll = rng() * total;
     for (let i = 0; i < open.length; i++) if ((roll -= weights[i]) <= 0) return makeQuestion(open[i], rng);
     return makeQuestion(pick(rng, open), rng);
   });
+  return shuffle(rng, [...again, ...fresh]);
 }

@@ -2,6 +2,7 @@ import type { Card } from "@/engine/cards";
 import { boardOf, legalActions, potOf, positionOf, type Action, type HandRecord, type HandState, type LegalActions, type Position, type Street } from "@/engine/table";
 import type { Decision } from "@/grading/grade";
 import type { LevelId } from "@/opponents/levels";
+import { historyLines } from "./history";
 
 export interface SeatView {
   name: string;
@@ -32,6 +33,8 @@ export interface TableView {
   rake: number;
   smallBlind: number;
   bigBlind: number;
+  /** The hand so far in plain words. */
+  log: string[];
 }
 
 export function viewOf(s: HandState, names: readonly string[], hero: number, reveal: "hero" | "showdown" | "all" = "showdown"): TableView {
@@ -70,7 +73,57 @@ export function viewOf(s: HandState, names: readonly string[], hero: number, rev
     rake: s.rakeTaken,
     smallBlind: s.setup.smallBlind,
     bigBlind: s.setup.bigBlind,
+    log: historyLines(s, names),
   };
+}
+
+/**
+ * The moments between one action and what follows it: the action itself, with
+ * the bets still out, then each new board card. Without these, the last call of
+ * a street would vanish the instant it was made. Empty when play just moves on.
+ */
+export function framesBetween(before: HandState, after: HandState, names: readonly string[], hero: number, reveal: "hero" | "showdown" | "all" = "hero"): TableView[] {
+  const fresh = after.events.slice(before.events.length);
+  const action = fresh.find((e) => e.type === "action");
+  const streets = fresh.flatMap((e) => (e.type === "street" ? [e.street] : []));
+  if (!action || (!streets.length && !after.done)) return [];
+  const lines = historyLines(after, names);
+  const shown = reveal === "all" ? "all" : "hero";
+
+  const first = viewOf(before, names, hero, shown);
+  const word = { fold: "Fold", check: "Check", call: "Call", bet: "Bet", raise: "Raise" }[action.action];
+  const actor = first.seats[action.seat];
+  first.seats[action.seat] = {
+    ...actor,
+    stack: actor.stack - action.amount,
+    bet: action.to,
+    folded: action.action === "fold",
+    allIn: action.allIn,
+    last: action.allIn && action.action !== "fold" ? "All in" : word,
+  };
+  const frames = [{ ...first, pot: first.pot + action.amount, toAct: -1, legal: null, log: lines.slice(0, before.events.length + 1) }];
+
+  // When the betting is over early, the rest of the board still comes a street at a time.
+  const last = viewOf(after, names, hero, shown);
+  const dealt = after.done ? streets : streets.slice(0, -1);
+  for (const street of dealt) {
+    const upTo = after.events.findIndex((e) => e.type === "street" && e.street === street) + 1;
+    frames.push({
+      ...last,
+      street,
+      board: after.setup.runout.slice(0, street + 2),
+      done: false, showdown: false, toAct: -1, legal: null, rake: 0,
+      seats: last.seats.map((s, i) => ({
+        ...s,
+        won: 0, bet: 0, last: null,
+        stack: s.stack - s.won,
+        allIn: !s.folded && s.stack - s.won === 0,
+        cards: shown === "all" || i === hero ? s.cards : null,
+      })),
+      log: lines.slice(0, upTo),
+    });
+  }
+  return frames;
 }
 
 /** A finished hand as saved for review. */
@@ -109,7 +162,8 @@ export type ToWorker =
   | { type: "facts" };
 
 export type FromWorker =
-  | { type: "view"; view: TableView; boughtIn: number }
-  | { type: "finished"; view: TableView; all: TableView; hand: SavedHand; decisions: Decision[]; stack: number; boughtIn: number }
+  /** `frames` are shown briefly, in order, before `view`. `notice` is news from between hands. */
+  | { type: "view"; view: TableView; frames: TableView[]; notice: string }
+  | { type: "finished"; view: TableView; frames: TableView[]; all: TableView; hand: SavedHand; decisions: Decision[]; stack: number; boughtIn: number }
   | { type: "facts"; facts: LiveFacts }
   | { type: "error"; message: string };

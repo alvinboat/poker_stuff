@@ -7,7 +7,7 @@ You bet the flop and got called. Now what?
 
 **Bet again** when you still beat most of the hands that called, when you picked up a strong draw, or when the new card is good for you.
 
-**Check** when the turn helped them more than you, or when your hand is good but can't take much heat. Checking a medium hand keeps the pot small. That's called **pot control**.
+**Check** when the turn helped them more than you, or when your hand is decent but you'd hate to face a raise. Checking a medium hand keeps the pot small. That's called **pot control**.
 
 ```hand
 ask: You bet the flop and one player called. They check the turn.
@@ -57,10 +57,10 @@ At low stakes, a raise on the turn or river almost always means a strong hand. T
 ask: You bet the turn with this hand. A quiet player who only calls now raises to $120.
 hole: Ah Kc
 board: Ks 8s 7d 6c
-facts: {Pot: $185, To call: $80, Player: "Calls a lot, never raises"}
+facts: {Pot: $220, To call: $80, Player: "Calls a lot, never raises"}
 choices: [Fold, Call $80, Raise all in]
 answer: Fold
-why: "The price needs {{need 185 80}}. That looks cheap, but a passive player's turn raise here is nearly always two pair, a set or a straight, and another bet is coming."
+why: "The price needs {{need 220 80}}. That looks cheap, but a passive player's turn raise here is nearly always two pair, a set or a straight, and another bet is coming."
 ```
 
 ## Calling on the river

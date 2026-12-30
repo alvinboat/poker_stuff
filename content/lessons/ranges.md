@@ -78,4 +78,24 @@ Against the top hands, QQ or better and AK, a pair of jacks wins about {{vsrange
   choices: [A wide range of medium and weak hands, Aces, Exactly one hand]
   answer: A wide range of medium and weak hands
   why: Players like this limp with nearly anything and usually raise their best hands.
+- ask: Which are you more likely to be up against, if they'd play both the same way?
+  choices: [AK, AA, They're equally likely]
+  answer: AK
+  why: There are 16 ways to be dealt AK and 6 ways to be dealt AA.
+- ask: They call your bet on a flop with two spades. The turn is a third spade and they suddenly bet big. What should you add weight to?
+  choices: [Flushes, Hands that missed, Small pairs]
+  answer: Flushes
+  why: A flush draw fits both actions. They called to hit it, and now they're betting it.
+- ask: A tight player raises under the gun. The flop is 7♣ 6♣ 5♦. What do they mostly have?
+  choices: [Big cards and big pairs, Straights, Small connected cards]
+  answer: Big cards and big pairs
+  why: Tight players fold hands like 98 and 43 from that seat, so this flop rarely helps them.
+- ask: You hold a king and there's a king on the board. How does that change their chance of having a pair of kings?
+  choices: [It's less likely, It's more likely, It doesn't change]
+  answer: It's less likely
+  why: Only two kings are left for them to hold.
+- ask: Someone checks the flop, the turn and the river. What does their range look like?
+  choices: [Mostly weak hands, Mostly very strong hands, Only draws]
+  answer: Mostly weak hands
+  why: People bet their good hands at some point. Checking three times usually means there wasn't one.
 ```

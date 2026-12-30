@@ -28,7 +28,7 @@ why: Straights, two pairs, sets and strong draws are all likely there. On the ot
 The best possible hand on a board is called **the nuts**. Make a habit of finding it on every street. It takes a few seconds and tells you how worried to be.
 
 1. Are there three of a suit? A flush is possible.
-2. Are there three ranks within five of each other? A straight is possible.
+2. Do three of the ranks fit inside five in a row, like 9, 8 and 6? A straight is possible.
 3. Is the board paired? A full house or four of a kind is possible.
 4. If none of these, the best hand is a set of the top card.
 
@@ -79,7 +79,7 @@ The player who raised before the flop has more big cards: aces, kings, high pair
   choices: [The best possible hand on this board, Any flush or better, A lucky river card]
   answer: The best possible hand on this board
   why: It changes with each new card, so look for it again on every street.
-- ask: The board is 10♠ 10♦ 6♣ 3♥ and you have a flush draw… but there's no flush possible yet. What should you also worry about?
+- ask: The board is 10♠ 10♦ 6♠ 3♥ and you hold two spades, so any spade gives you a flush. What should you still worry about?
   choices: [A full house already beating a flush, Running out of time, Nothing]
   answer: A full house already beating a flush
   why: On a paired board, some hands beat a flush even when you hit.

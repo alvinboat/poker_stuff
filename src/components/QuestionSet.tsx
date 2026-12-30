@@ -17,7 +17,7 @@ export function QuestionSet({ questions, onAnswer, onDone, end }: {
   const finished = at >= questions.length;
 
   useEffect(() => {
-    if (answered) next.current?.focus();
+    if (answered) next.current?.focus({ preventScroll: false });
   }, [answered]);
 
   if (finished) return <div className="set-end">{end(right)}</div>;

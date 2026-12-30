@@ -21,6 +21,7 @@
 - {term: Cash game, def: "A game where chips are worth real money and you can leave any time.", say: "I only play cash games.", in: customs}
 - {term: Check, def: "Pass without betting when there's nothing to call.", say: "Check.", in: how-a-hand-works}
 - {term: Check-raise, def: "Checking, then raising after someone else bets.", say: "He check-raised me on the turn.", in: turn-and-river}
+- {term: Chips, def: "Tokens used as money. In most rooms white is $1, red is $5, green is $25 and black is $100.", say: "Can I get some red chips?", in: customs}
 - {term: Chop, def: "Split the pot. Also when both blinds agree to take their bets back.", say: "Want to chop?", in: customs}
 - {term: Coin flip, also: [flip], def: "A matchup close to fifty-fifty, usually a pair against two higher cards.", say: "We were flipping, queens against ace-king.", in: outs-and-equity}
 - {term: Cold call, def: "Calling a raise when you haven't put money in yet.", say: "She cold called from the cutoff.", in: starting-hands}
@@ -81,7 +82,7 @@
 - {term: Pocket pair, also: [pocket pairs], def: "Two hole cards of the same rank.", say: "I had a small pocket pair.", in: starting-hands}
 - {term: Position, def: "Where you sit relative to the button, which decides when you act.", say: "I had position on him.", in: position}
 - {term: Pot, def: "All the chips bet in the hand so far.", say: "How much is in the pot?", in: how-a-hand-works}
-- {term: Pot committed, def: "Having so much in the pot that folding no longer makes sense.", say: "I was pot committed, so I called.", in: pot-odds}
+- {term: Pot committed, def: "Having so little left, compared with the pot, that the price makes calling right.", say: "I was pot committed, so I called.", in: pot-odds}
 - {term: Pot control, def: "Checking a medium hand to keep the pot small.", say: "I checked back for pot control.", in: turn-and-river}
 - {term: Pot odds, def: "The price of a call compared with the final pot.", say: "I was getting great pot odds.", in: pot-odds}
 - {term: Preflop, also: [before the flop], def: "The betting round before any shared cards are dealt.", say: "I raised preflop.", in: how-a-hand-works}

@@ -4,19 +4,28 @@ import { boardOf, legalActions, POSITION_NAMES, positionOf, potOf, STREET_NAMES 
 import { actionWords } from "@/grading/explain";
 import { gradeDecision, gradeHand } from "@/grading/grade";
 import { historyLines } from "./history";
-import { viewOf, type FromWorker, type ToWorker } from "./protocol";
+import { framesBetween, viewOf, type FromWorker, type TableView, type ToWorker } from "./protocol";
 import { HERO, Session } from "./session";
 
 let game: Session | null = null;
 const send = (m: FromWorker) => self.postMessage(m);
 const names = () => game!.seats.map((s) => s.opponent?.name ?? "You");
 
-function publish() {
+/** Applies one move and returns the moments worth showing before the next choice. */
+function play(move: () => void): TableView[] {
   const g = game!;
-  if (!g.hand.done) return send({ type: "view", view: viewOf(g.hand, names(), HERO), boughtIn: g.boughtIn });
+  const before = structuredClone(g.hand);
+  move();
+  return framesBetween(before, g.hand, names(), HERO);
+}
+
+function publish(frames: TableView[] = []) {
+  const g = game!;
+  if (!g.hand.done) return send({ type: "view", view: viewOf(g.hand, names(), HERO), frames, notice: g.notice });
   send({
     type: "finished",
     view: viewOf(g.hand, names(), HERO),
+    frames,
     all: viewOf(g.hand, names(), HERO, "all"),
     hand: { record: g.record, names: names(), net: g.hand.net[HERO], hinted: false },
     decisions: gradeHand(g.record, HERO, g.level.typical),
@@ -59,27 +68,26 @@ self.onmessage = ({ data }: MessageEvent<ToWorker>) => {
       return publish();
     }
     if (!game) throw new Error("No game in progress");
+    const g = game;
+    // Late or repeated messages are ignored, so a hand can't be finished or counted twice.
     switch (data.type) {
       case "deal":
-        if (!game.hand.done) return;
-        game.deal();
-        break;
+        if (!g.hand.done) return;
+        g.deal();
+        return publish();
       case "step":
-        if (game.hand.done || game.waitingForHero) return;
-        game.stepOpponent();
-        break;
+        if (g.hand.done || g.waitingForHero) return;
+        return publish(play(() => g.stepOpponent()));
       case "skip":
-        while (!game.hand.done && !game.waitingForHero) game.stepOpponent();
-        break;
+        if (g.hand.done || g.waitingForHero) return;
+        while (!g.hand.done && !g.waitingForHero) g.stepOpponent();
+        return publish();
       case "act":
-        // Ignore a second click that arrives after the turn has moved on.
-        if (!game.waitingForHero) return;
-        game.apply(data.action);
-        break;
+        if (!g.waitingForHero) return;
+        return publish(play(() => g.apply(data.action)));
       case "facts":
-        return game.waitingForHero ? facts() : undefined;
+        return g.waitingForHero ? facts() : undefined;
     }
-    publish();
   } catch (e) {
     send({ type: "error", message: e instanceof Error ? e.message : String(e) });
   }

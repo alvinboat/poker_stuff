@@ -5,17 +5,29 @@ import { CardRow } from "./Card";
 import { Annotated } from "./Terms";
 
 /** Asks one question, then explains the answer. */
-export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAnswer?: (right: boolean) => void; keys?: boolean }) {
+export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAnswer?: (right: boolean) => void; /** One question at a time: answer with number keys, and take focus. */ keys?: boolean }) {
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const done = useRef(false);
 
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
+
   const choose = (i: number) => {
-    if (done.current || i >= q.choices.length) return;
+    // A second click on "Next" can land on an answer. Nobody answers this fast on purpose.
+    if (done.current || i >= q.choices.length || performance.now() - shownAt.current < 250) return;
     done.current = true;
     setPicked(i);
     onAnswer?.(i === q.answer);
   };
+
+  const heading = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    // The button that led here is gone, so bring keyboard and screen reader users to the new question.
+    if (keys && document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
+  }, [keys]);
 
   useEffect(() => {
     if (!keys) return;
@@ -30,7 +42,7 @@ export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAns
 
   return (
     <div className="question">
-      <p className="question-text">{q.text}</p>
+      <p className="question-text" ref={heading} tabIndex={keys ? -1 : undefined}>{q.text}</p>
       {(q.hole || q.board || q.hands || q.facts) && (
         <div className="question-scene">
           {q.hole && <figure><CardRow cards={q.hole} /><figcaption>Your cards</figcaption></figure>}
@@ -50,7 +62,7 @@ export function QuestionCard({ q, onAnswer, keys = false }: { q: Question; onAns
             key={c} type="button" onClick={() => choose(i)} disabled={answered}
             className={answered ? (i === q.answer ? "right" : i === picked ? "wrong" : "other") : ""}
           >
-            {keys && <kbd>{i + 1}</kbd>}{c}
+            {keys && <kbd>{i + 1}</kbd>}{answered && i === q.answer && <span aria-hidden="true">✓ </span>}{answered && i === picked && i !== q.answer && <span aria-hidden="true">✗ </span>}{c}
           </button>
         ))}
       </div>

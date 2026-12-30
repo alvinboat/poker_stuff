@@ -13,13 +13,13 @@ export function RatingChart({ hands, rating }: { hands: readonly RatedHand[]; ra
   const last = points[points.length - 1];
   return (
     <div className="rating">
-      <p className="rating-now"><strong>{rating}</strong><span className="muted">over your last {Math.min(500, hands.length)} rated hands</span></p>
+      <p className="rating-now"><strong>{rating.toLocaleString("en-US")}</strong><span className="muted">over your last {Math.min(500, hands.length)} rated hands</span></p>
       {points.length > 1 && (
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Rating over time, now ${rating}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Rating over time, now ${rating}. Casino ready is above 1,200.`}>
           {[600, 900, 1200, 1500, 1800].map((r) => (
             <g key={r}>
               <line x1={L} x2={W - R} y1={y(r)} y2={y(r)} className={r === READY_RATING ? "ready-line" : "grid"} />
-              <text x={L - 8} y={y(r) + 4} textAnchor="end">{r}</text>
+              <text x={L - 8} y={y(r) + 4} textAnchor="end">{r.toLocaleString("en-US")}</text>
             </g>
           ))}
           <text x={W - R} y={y(READY_RATING) - 6} textAnchor="end" className="ready-label">Casino ready</text>

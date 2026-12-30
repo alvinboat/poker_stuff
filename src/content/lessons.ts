@@ -62,6 +62,9 @@ function toQuestion(raw: RawQuestion, where: string): Question {
   if (choices.some((c) => /^[a-z]/.test(c)) || Object.values(raw.facts ?? {}).some((v) => v === null)) {
     throw new Error(`${where}: "${raw.ask}" has a choice or fact that needs quotes`);
   }
+  if (/\d%/.test(String(raw.answer)) && !String(raw.answer).includes("{{")) {
+    throw new Error(`${where}: the answer "${raw.answer}" should be worked out with a {{figure}}`);
+  }
   if (!raw.why) throw new Error(`${where}: "${raw.ask}" has no explanation`);
   return {
     text: fillFigures(raw.ask),
@@ -89,7 +92,7 @@ export function readLesson(slug: string): LessonText {
     const data = load(pieces[i + 2]);
     if (kind === "hand") blocks.push({ type: "hand", question: toQuestion(data as RawQuestion, slug), verify: (data as RawQuestion).verify });
     else if (kind === "diagram") blocks.push({ type: "diagram", diagram: data as Diagram });
-    else check = (data as RawQuestion[]).map((q) => toQuestion(q, slug));
+    else check = (data as RawQuestion[]).map((q) => ({ ...toQuestion(q, slug), id: `${slug}:${q.ask}` }));
   }
   return { slug, intro, blocks, check };
 }

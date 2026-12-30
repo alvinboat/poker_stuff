@@ -1,4 +1,4 @@
-import { gaussian, pick, shuffle, type Rng } from "@/engine/rng";
+import { gaussian, pick, randomInt, shuffle, type Rng } from "@/engine/rng";
 import type { Traits } from "@/strategy/preflop";
 import type { Level } from "./levels";
 
@@ -41,8 +41,16 @@ const NAMES = [
 export const skillFromRating = (rating: number) => Math.max(0, Math.min(1, (rating - 400) / 1400));
 const unit = (x: number) => Math.max(0.02, Math.min(0.98, x));
 
-export function createOpponent(rng: Rng, level: Level, taken: readonly string[] = []): Opponent {
-  const [low, high] = level.rating;
+/** Whether someone is one of the level's few decent players. */
+export const isDecent = (o: Opponent) => o.style === "solid" || o.style === "loose";
+
+export function createOpponent(rng: Rng, level: Level, taken: readonly string[] = [], decent = false): Opponent {
+  let [low, high] = level.rating;
+  if (level.decent) {
+    const line = high - (high - low) / 3;
+    if (decent) low = line;
+    else high = line;
+  }
   const rating = Math.round(low + rng() * (high - low));
   const entries = Object.entries(level.styles) as [Style, number][];
   let roll = rng() * entries.reduce((a, [, w]) => a + w, 0);
@@ -52,6 +60,7 @@ export function createOpponent(rng: Rng, level: Level, taken: readonly string[] 
     roll -= w;
     if (roll <= 0) break;
   }
+  if (level.decent && decent) style = "solid";
   const base = STYLE_TRAITS[style];
   const vary = (x: number, spread: number) => unit(x + gaussian(rng) * spread);
   return {
@@ -72,7 +81,8 @@ export function createOpponent(rng: Rng, level: Level, taken: readonly string[] 
 
 export function createTable(rng: Rng, level: Level, count: number): Opponent[] {
   const table: Opponent[] = [];
-  while (table.length < count) table.push(createOpponent(rng, level, table.map((o) => o.name)));
+  const decent = level.decent ? level.decent[0] + randomInt(rng, level.decent[1] - level.decent[0] + 1) : 0;
+  while (table.length < count) table.push(createOpponent(rng, level, table.map((o) => o.name), table.length < decent));
   return shuffle(rng, table);
 }
 

@@ -1,4 +1,5 @@
 import type { RatedHand } from "@/grading/rating";
+import { replay } from "@/engine/table";
 import type { SavedHand } from "@/game/protocol";
 import type { LevelId } from "@/opponents/levels";
 
@@ -35,15 +36,19 @@ export interface Progress {
   /** One entry per rated hand, oldest first. */
   rated: (RatedHand & { at: number })[];
   games: SavedGame[];
+  /** Quick-check questions answered wrong, as "chapter:question". They return in the daily mix. */
+  missed: string[];
   welcomed: boolean;
 }
 
-export const emptyProgress = (): Progress => ({ version: 1, lessons: {}, skills: {}, rated: [], games: [], welcomed: false });
+export const emptyProgress = (): Progress => ({ version: 1, lessons: {}, skills: {}, rated: [], games: [], missed: [], welcomed: false });
 
 /** Where progress lives. Swap this for a server-backed version to add accounts. */
 export interface ProgressStore {
-  load(): Progress;
-  /** Returns what was actually saved, which may drop old games if space runs out. */
+  readonly maxGames: number;
+  /** Never throws. `unreadable` means something was saved but couldn't be used. */
+  load(): { progress: Progress; unreadable: boolean };
+  /** Returns what was actually saved, which may drop old games if space runs out. Throws if nothing fits. */
   save(p: Progress): Progress;
 }
 
@@ -53,6 +58,17 @@ const MAX_RATED = 5000;
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 const isNumber = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
+
+/** True when a saved hand can be played back from start to finish. */
+function plays(h: Record<string, unknown>): boolean {
+  try {
+    const record = h.record as SavedHand["record"];
+    const s = replay(record);
+    return s.done && (h.names as unknown[]).length === record.setup.stacks.length && isNumber(h.net);
+  } catch {
+    return false;
+  }
+}
 
 /** Checks that data really is saved progress before trusting it. */
 export function parseProgress(text: string): Progress {
@@ -71,22 +87,30 @@ export function parseProgress(text: string): Progress {
     Object.values(skills).every((s) => isObject(s) && [s.seen, s.right, s.stage, s.due, s.misses].every(isNumber)) &&
     rated.every((r) => isObject(r) && isNumber(r.loss) && isNumber(r.at) && [1, 2, 3, 4, 5].includes(r.level as number)) &&
     games.every((g) => isObject(g) && typeof g.id === "string" && isNumber(g.at) && isNumber(g.net) && [1, 2, 3, 4, 5].includes(g.level as number) &&
-      Array.isArray(g.hands) && g.hands.every((h) => isObject(h) && Array.isArray(h.names) && isObject(h.record) && isObject(h.record.setup) && Array.isArray(h.record.actions)));
+      Array.isArray(g.hands) && g.hands.every((h) => isObject(h) && Array.isArray(h.names) && h.names.every((n) => typeof n === "string") && isObject(h.record) && isObject(h.record.setup) && Array.isArray(h.record.actions)));
   if (!ok) throw fail();
-  return { version: 1, lessons, skills, rated, games, welcomed: raw.welcomed === true } as unknown as Progress;
+  const missed = Array.isArray(raw.missed) ? raw.missed.filter((m) => typeof m === "string") : [];
+  // One damaged hand shouldn't cost the rest: leave out only what can't be played back.
+  const sound = games.map((g) => ({ ...g, hands: g.hands.filter(plays) })).filter((g) => g.hands.length);
+  return { version: 1, lessons, skills, rated, games: sound, missed, welcomed: raw.welcomed === true } as unknown as Progress;
 }
 
 export const browserStore: ProgressStore = {
+  maxGames: MAX_GAMES,
   load() {
+    let text: string | null = null;
     try {
-      const text = localStorage.getItem(KEY);
-      return text ? parseProgress(text) : emptyProgress();
+      text = localStorage.getItem(KEY);
+      return { progress: text ? parseProgress(text) : emptyProgress(), unreadable: false };
     } catch (e) {
-      // Keep unreadable data aside rather than overwriting it.
-      const text = localStorage.getItem(KEY);
-      if (text) localStorage.setItem(`${KEY}-unreadable`, text);
       console.error("Couldn't read saved progress", e);
-      return emptyProgress();
+      try {
+        // Keep unreadable data aside rather than overwriting it.
+        if (text) localStorage.setItem(`${KEY}-unreadable`, text);
+      } catch {
+        // No room for a second copy, or storage is blocked. Carry on.
+      }
+      return { progress: emptyProgress(), unreadable: true };
     }
   },
   save(p) {

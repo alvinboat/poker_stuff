@@ -20,7 +20,9 @@ Share of hands raised first in, nine-handed, about 100 big blinds:
 The small blind is deliberately tighter than solver charts, which assume good players. Another chart ([Pokerspot](https://pokerspot.gg/poker-preflop-chart)) gives 40%.
 
 - **Re-raising:** a core of QQ+ and AK against early raises, wider against late ones: [PokerPro](https://pokerpro.tools/preflop/3-bet-ranges), [Deepfold](https://deepfold.co/en/blog/three-bet-strategy-guide).
-- **Big blind defense:** about 17% against an early raise and 40% against the button: [MyPokerCoaching](https://www.mypokercoaching.com/big-blind-defense-strategy-cash-games-vs-tournaments/). This app uses about 16% and 38%. A second source for these figures wasn't found.
+- **Big blind defense:** about 17% against an early raise and 40% against the button: [MyPokerCoaching](https://www.mypokercoaching.com/big-blind-defense-strategy-cash-games-vs-tournaments/). Those figures suit raises to 2 to 2.5 big blinds. Live raises are closer to 4, so this app defends less: about 16% against early raises and 32% against late ones. A second source wasn't found.
+- **Calling re-raises:** live players re-raise mostly with QQ+ and AK ([Two Plus Two](https://forumserver.twoplustwo.com/170/live-no-limit-holdem-cash/when-should-you-fold-jj-qq-kk-ak-preflop-1516133/)), so the app folds hands like KQ and, from early seats, AQ.
+- **Size and depth:** the charts assume raises of 3 to 5 big blinds. Against bigger ones the app uses a tighter chart, and small pairs and suited connectors need 15 to 20 times the call left behind. Against an all-in it compares equity with the price.
 - **Raising over limpers:** 3 to 4 big blinds plus one per limper: PokerNews ([1](https://www.pokernews.com/strategy/10-tips-that-will-help-you-destroy-limpers-32206.htm), [2](https://www.pokernews.com/strategy/small-stakes-poker-plays-part-1-isolating-limp-callers-31786.htm)).
 - **Calling behind limpers:** no source was found for exact hands. These entries are judgment.
 - **Hand order:** Bill Chen's published formula.
@@ -42,5 +44,6 @@ The small blind is deliberately tighter than solver charts, which assume good pl
 ## Known limits
 
 - Verdicts after the flop are estimates. The app looks one bet ahead, assumes a typical player for the level, and approximates later betting. Treat a surprising verdict as a question, not a ruling.
-- Opponents and the grader share the same value model, so the rating measures play against that model. It hasn't been checked against human players.
+- Opponents and the grader share the same value model, so the rating measures play against that model. It hasn't been checked against human players. As an outside check, the grader is tested on about 100 textbook spots and agrees with the expected answer on roughly 90% after the flop and 98% before it. Those answers came from an AI review, not a professional player.
+- It never calls these mistakes, because it can't judge them firmly: calling instead of raising with one pair, checking a medium pair instead of betting, or choosing one normal bet size over another.
 - Re-check the "ready for the casino" bar after real play.

@@ -46,7 +46,7 @@ When they call a bad price, you profit even though they'll sometimes get there.
 
 Before you bet the flop, look at the smaller stack. If you want to get it all in by the river, you need to start early, because the pot grows with every bet.
 
-Say the pot is $20 and you each have $180. Bet three quarters on each street and get called: $15, then about $38, then about $94. That's $147. Bet a third each time and you put in only about $48. With a great hand, that's a large difference.
+Say the pot is $20 and you each have $180. Bet three quarters on each street and get called: $15, then about $38, then about $94. That's $147. Bet a third each time and you put in only about $36. With a great hand, that's a large difference.
 
 ```hand
 ask: The pot is $60 and you have $70 left. You have a hand you're happy to play for all of it. What's the simplest good bet?

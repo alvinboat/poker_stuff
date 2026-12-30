@@ -4,6 +4,9 @@ const CHIPS = [
   { value: 5, cls: "chip-5" },
   { value: 1, cls: "chip-1" },
 ];
+/** Drawn width of a stack and height of one chip. */
+const W = 31;
+const STEP = 6;
 
 /** A dollar amount drawn as casino chips: $1 white, $5 red, $25 green, $100 black. */
 export function Chips({ amount, label }: { amount: number; label?: string }) {
@@ -11,21 +14,32 @@ export function Chips({ amount, label }: { amount: number; label?: string }) {
   const piles = CHIPS.flatMap(({ value, cls }) => {
     const count = Math.floor(left / value);
     left -= count * value;
-    return count ? [{ cls, count }] : [];
+    return count ? [{ value, cls, count }] : [];
   });
-  const tallest = Math.max(1, ...piles.map((p) => Math.min(p.count, 10)));
-  const height = 9 + tallest * 4;
+  const tallest = Math.max(1, ...piles.map((p) => Math.min(p.count, 8)));
+  const height = 13 + tallest * STEP;
   return (
-    <svg className="chips" width={piles.length * 23} height={height} viewBox={`0 0 ${piles.length * 23} ${height}`} role="img" aria-label={label ?? "Chips"}>
-      {piles.map((p, x) =>
-        Array.from({ length: Math.min(p.count, 10) }, (_, i) => (
-          <g key={`${x}-${i}`} transform={`translate(${x * 23 + 1} ${height - 9 - i * 4})`} className={p.cls}>
-            <path d="M0 3.5v2.8c0 1.7 4.5 2.7 10 2.7s10-1 10-2.7V3.5Z" className="chip-side" />
-            <ellipse cx="10" cy="3.5" rx="10" ry="3.2" className="chip-top" />
-            <ellipse cx="10" cy="3.5" rx="6" ry="1.8" className="chip-ring" />
-          </g>
-        )),
-      )}
+    <svg className="chips" width={piles.length * W} height={height} viewBox={`0 0 ${piles.length * W} ${height}`} role="img" aria-label={label ?? "Chips"}>
+      {piles.map((p, x) => (
+        <g key={p.value} className={p.cls}>
+          {Array.from({ length: Math.min(p.count, 8) }, (_, i) => (
+            <g key={i} transform={`translate(${x * W + 1} ${height - 14 - i * STEP})`}>
+              <path d="M0.5 4.5v4c0 2.3 6.2 4 14 4s14-1.7 14-4v-4Z" className="chip-side" />
+              <ellipse cx="14.5" cy="4.5" rx="14" ry="4.2" className="chip-top" />
+            </g>
+          ))}
+          <text x={x * W + 15.5} y={height - 14 - (Math.min(p.count, 8) - 1) * STEP + 7.4} className="chip-value">{p.value}</text>
+        </g>
+      ))}
     </svg>
+  );
+}
+
+/** What each color is worth, for tables that don't print amounts. */
+export function ChipKey() {
+  return (
+    <span className="chip-key">
+      {[...CHIPS].reverse().map((c) => <span key={c.value}><Chips amount={c.value} label="" />${c.value}</span>)}
+    </span>
   );
 }

@@ -18,8 +18,8 @@ Small bluffs don't have to work often. Big ones do.
 
 ```hand
 ask: You bluff $30 into a $60 pot on the river. How often must they fold for it to break even?
-choices: ["33%", "50%", "25%"]
-answer: "33%"
+choices: ["{{folds 30 60}}", "50%", "25%"]
+answer: "{{folds 30 60}}"
 why: 30 ÷ (30 + 60) is one third.
 ```
 
@@ -74,8 +74,8 @@ Losing a bluff feels bad. It isn't proof you were wrong. If it needed to work on
 
 ```check
 - ask: You bet the full pot as a bluff. How often must it work to break even?
-  choices: ["50%", "33%", "67%"]
-  answer: "50%"
+  choices: ["{{folds 100 100}}", "33%", "67%"]
+  answer: "{{folds 100 100}}"
   why: You risk one pot to win one pot.
 - ask: What's a semi-bluff?
   choices: [Betting a draw that can still improve, Betting half the pot, Pretending to think]

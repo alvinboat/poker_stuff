@@ -50,7 +50,7 @@ They're worst when your draw is obvious. If a fourth heart lands, everyone slows
 
 ## Calling with small pairs
 
-A pair flops three of a kind, called a **set**, about {{hit 2 50 3}} of the time, or 1 in {{oneIn 2 50 3}}. The call loses most of the time, so you need to win a lot when it works. A common guideline is that you and your opponent should both have at least 15 to 20 times the call.
+A pair flops three of a kind, called a **[[set]]**, about {{hit 2 50 3}} of the time, or 1 in {{oneIn 2 50 3}}. The call loses most of the time, so you need to win a lot when it works. A common guideline is that you and your opponent should both have at least 15 to 20 times the call.
 
 ```hand
 ask: Someone raises to $30 and has only $90 more behind. You have a pair of fours and expect to need a set to win. Call?
@@ -74,7 +74,7 @@ Sometimes hitting your hand costs you money. If you call with A♣ 6♦ and flop
   answer: "No"
   why: The decision was profitable on average. One result doesn't change that.
 - ask: Which draw has the best implied odds?
-  choices: [An inside straight with one card in your hand making it hard to see, A flush draw with four of the suit on the board, A draw against someone who's nearly out of chips]
+  choices: [An inside straight with one card in your hand making it hard to see, A flush draw when everyone can see three of the suit on the board, A draw against someone who's nearly out of chips]
   answer: An inside straight with one card in your hand making it hard to see
   why: They won't see it coming, so they'll pay you when it hits.
 - ask: About how often does a pocket pair flop a set?

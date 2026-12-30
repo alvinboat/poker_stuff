@@ -10,7 +10,7 @@ import { equityOf, requiredEquity } from "@/engine/equity";
 import { evaluate } from "@/engine/evaluate";
 import { handClass } from "@/engine/ranges";
 import type { Position } from "@/engine/table";
-import { chartAnswer } from "@/grading/grade";
+import { soundPlay } from "@/strategy/preflop";
 import { drawOuts } from "@/strategy/board";
 
 describe("lessons", () => {
@@ -47,7 +47,7 @@ describe("lessons", () => {
           expect(said, q.text).toBe(equity > requiredEquity(pot + bet, bet) ? "Call" : "Fold");
         } else if (kind === "chart") {
           const [type, seat, raiser] = args as ["open" | "raised" | "limped", Position, Position?];
-          const answer = chartAnswer(handClass(q.hole![0], q.hole![1]), makeSpot(type, seat, raiser ?? null, 2));
+          const answer = soundPlay(handClass(q.hole![0], q.hole![1]), makeSpot(type, seat, raiser ?? null, 2));
           expect(said.split(" ")[0].toLowerCase(), q.text).toBe(answer);
         } else expect(b.verify, q.text).toBeUndefined();
       }

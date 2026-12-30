@@ -37,16 +37,20 @@ Everything works without it. To turn it on, copy `.env.example` to `.env.local`,
 
 ## Editing lessons
 
-Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/figures.ts`). Put quotes around any choice that contains a comma. A `verify:` line makes the tests check an answer against the engine or the charts.
+Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/figures.ts`). Put quotes around any choice that contains a comma. Glossary terms are marked automatically, except everyday words like "turn", which you mark as `[[turn]]`. A `verify:` line makes the tests check an answer against the engine or the charts.
 
 ## Checks
 
 ```
 npm test                      # rules, odds, grading, drills and every lesson answer
 npm run simulate -- 9000      # do higher levels beat lower ones?
-npx tsx scripts/check-folds.ts 3   # does the grader predict folds correctly at level 3?
+npx tsx scripts/check-table.ts 3    # how does level 3 play: pots, hands played, betting?
+npx tsx scripts/check-folds.ts 3    # does the grader predict their folds correctly?
+npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets correctly?
 npm run calibrate -- 3        # measure the rating scale at one level (then: -- merge)
 ```
+
+`tests/textbook-spots.ts` holds about 100 clear spots with a coach's answers. The grader has to agree with at least 9 in 10. Run `SHOW=1 npx vitest run tests/textbook.test.ts --reporter=verbose` to see where it doesn't.
 
 If you change how opponents play, run `calibrate` for levels 1 to 5 and then `merge`, or ratings will drift.
 

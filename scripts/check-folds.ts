@@ -29,7 +29,7 @@ for (let h = 0; Date.now() < until; h++) {
       const live = s.players.filter((p) => !p.folded).length;
       const size = (a.to - s.players[seat].bet) / potOf(s);
       const said = analyse(s, read, 300, rng, { raises: [a.to] }).foldChance.at(-1)!;
-      open = { seat, said, keys: [`${facing ? "raise" : "bet"} street ${s.street}`, live === 2 ? "heads-up" : "multiway", size < 0.45 ? "small" : size < 0.8 ? "medium" : "large"] };
+      open = { seat, said, keys: [`${facing ? "raise" : "bet"} street ${s.street}`, live === 2 ? "heads-up" : "multiway", size < 0.45 ? "small" : size < 0.8 ? "medium" : size < 1.3 ? "large" : "overbet"] };
     }
     read.observe(s, a);
     act(s, a);

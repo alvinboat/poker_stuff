@@ -25,11 +25,11 @@ kind: seats
 "UTG" stands for **under the gun**, the first player to act before the flop.
 
 ```hand
-ask: You have K♠ 9♦ at a nine-player table. Everyone before you has folded. From which seat should you raise?
+ask: You have K♠ 9♦ at a nine-player table. Everyone before you has folded. Which of these is the best seat to raise it from?
 hole: Ks 9d
-choices: [The button only, Any seat, Under the gun]
-answer: The button only
-why: With two players left to act, K9 offsuit is often best. With eight left, someone usually has better.
+choices: [The button, The lojack, Under the gun]
+answer: The button
+why: "With two players left to act, K9 is often the best hand. With eight left, someone usually has better."
 ```
 
 ## Counting who is left
@@ -42,7 +42,7 @@ hole: Ah 10c
 facts: {Your seat: Under the gun, Players behind you: "8"}
 choices: [Fold, Raise]
 answer: Fold
-why: It looks good, but hands that call or re-raise you from here are often a better ace. The same hand is an easy raise from the hijack onward.
+why: It looks good, but hands that call or re-raise you from here are often a better ace. The same hand is an easy raise from the middle seats onward.
 verify: chart open UTG
 ```
 
@@ -83,4 +83,24 @@ A simple rule: **out of position, play fewer hands and smaller pots. In position
   choices: [See the turn for free, Fold for free, Act first on the turn]
   answer: See the turn for free
   why: You close the action, so checking guarantees you the next card at no cost.
+- ask: Which seat acts first before the flop?
+  choices: [Under the gun, The button, The small blind]
+  answer: Under the gun
+  why: It's the seat just left of the big blind. After the flop the small blind acts first, if still in.
+- ask: It's folded to you in the cutoff. How many players still act after you before the flop?
+  choices: ["3", "2", "5"]
+  answer: "3"
+  why: The button, the small blind and the big blind.
+- ask: You and one opponent see the flop. You're in the lojack and they're in the hijack. Who has position?
+  choices: [They do, You do, Nobody]
+  answer: They do
+  why: The hijack sits to your left, so they act after you on every street.
+- ask: Out of position with a medium hand, which kind of pot do you usually want?
+  choices: [A small one, A big one]
+  answer: A small one
+  why: You'll be guessing on every street, and guesses cost more when the pot is big.
+- ask: Why do the blinds lose money for most players?
+  choices: [They pay before seeing their cards and act first after the flop, They're dealt worse cards, The casino charges them more]
+  answer: They pay before seeing their cards and act first after the flop
+  why: Those are two disadvantages at once. Losing less there is the goal.
 ```

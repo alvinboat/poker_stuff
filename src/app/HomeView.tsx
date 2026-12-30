@@ -11,9 +11,12 @@ import { updateProgress, useProgress } from "@/storage/useProgress";
 export function HomeView() {
   const p = useProgress();
   const [now] = useState(() => Date.now());
+  // Kept here because restoring a file swaps the welcome page for the home page.
+  const [message, setMessage] = useState("");
   if (!p) return <div className="page" aria-busy="true" />;
 
-  if (!p.welcomed) {
+  const started = p.welcomed || p.games.length > 0 || Object.keys(p.skills).length > 0 || Object.keys(p.lessons).length > 0;
+  if (!started) {
     return (
       <div className="page welcome">
         <h1>Learn poker well enough to beat a casino table.</h1>
@@ -31,7 +34,7 @@ export function HomeView() {
           <Link className="button primary" href="/guide/how-a-hand-works" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Start the first lesson</Link>
           <button type="button" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Go to the home page</button>
         </div>
-        <ProgressFile />
+        <ProgressFile message={message} setMessage={setMessage} />
       </div>
     );
   }
@@ -62,7 +65,7 @@ export function HomeView() {
         </section>
         <section>
           <h2>Mock game</h2>
-          <p>{p.games.length ? `You've played ${p.games.length === 1 ? "one game" : `${p.games.length} games`} lately.` : "Eight opponents, five levels of difficulty."}</p>
+          <p>{p.games.length ? `You've played ${p.games.length === 1 ? "one game" : `${p.games.length} games`} lately. Reviews are on the same page.` : "Eight opponents, five levels of difficulty."}</p>
           <Link className="button" href="/play">Choose a table</Link>
         </section>
       </div>
@@ -73,18 +76,17 @@ export function HomeView() {
           : <RatingChart hands={p.rated} rating={rating} />}
         <p className="ready">
           {ready.ready
-            ? <><strong>Ready for the casino.</strong> Your rating is {ready.rating} over your last {READY_HANDS} rated hands at level 3 or higher.</>
-            : <>Ready for the casino means a rating above 1,200 across {READY_HANDS} rated hands at level 3 or higher. You have {ready.hands} so far{ready.rating !== null ? `, rated ${ready.rating}` : ""}.</>}
+            ? <><strong>Ready for the casino.</strong> Your rating is {ready.rating?.toLocaleString("en-US")} over your last {READY_HANDS} rated hands at level 3 or higher.</>
+            : <>Ready for the casino means a rating above 1,200 across {READY_HANDS} rated hands at level 3 or higher. You have {ready.hands} so far{ready.rating !== null ? `, rated ${ready.rating.toLocaleString("en-US")}` : ""}.</>}
         </p>
       </section>
-      <ProgressFile />
+      <ProgressFile message={message} setMessage={setMessage} />
     </div>
   );
 }
 
-function ProgressFile() {
+function ProgressFile({ message, setMessage }: { message: string; setMessage: (m: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
-  const [message, setMessage] = useState("");
   const save = () => {
     updateProgress((p) => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: "application/json" }));

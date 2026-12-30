@@ -2,7 +2,10 @@
 export interface Chapter {
   slug: string;
   title: string;
-  /** Drills that open up in the daily mix once this chapter is done. */
+  /**
+   * Drills this chapter teaches enough to do. They join the daily mix once it's
+   * done and top up its quick check. Empty when the drill belongs to a later chapter.
+   */
   drills: string[];
 }
 
@@ -12,7 +15,7 @@ export const PARTS: { title: string; goal: string; chapters: Chapter[] }[] = [
     chapters: [
       { slug: "how-a-hand-works", title: "How a hand works", drills: ["track-the-pot"] },
       { slug: "hand-rankings", title: "Hand rankings", drills: ["who-wins"] },
-      { slug: "position", title: "Position", drills: ["starting-hands"] },
+      { slug: "position", title: "Position", drills: [] },
       { slug: "starting-hands", title: "Starting hands", drills: ["starting-hands"] },
     ],
   },
@@ -27,17 +30,17 @@ export const PARTS: { title: string; goal: string; chapters: Chapter[] }[] = [
   {
     title: "Betting", goal: "Bet for a reason and choose a sensible size.",
     chapters: [
-      { slug: "why-you-bet", title: "Why you bet", drills: ["bet-sizing"] },
+      { slug: "why-you-bet", title: "Why you bet", drills: [] },
       { slug: "bet-sizing", title: "Bet sizing", drills: ["bet-sizing"] },
       { slug: "reading-the-board", title: "Reading the board", drills: ["who-wins"] },
-      { slug: "turn-and-river", title: "Turn and river play", drills: ["bet-sizing", "bluff-or-give-up"] },
+      { slug: "turn-and-river", title: "Turn and river play", drills: ["bet-sizing"] },
       { slug: "bluffing", title: "Bluffing", drills: ["bluff-or-give-up"] },
     ],
   },
   {
     title: "People", goal: "Change your play based on who you're up against.",
     chapters: [
-      { slug: "ranges", title: "Putting opponents on a range", drills: ["read-the-player"] },
+      { slug: "ranges", title: "Putting opponents on a range", drills: [] },
       { slug: "player-types", title: "Player types and how to beat them", drills: ["read-the-player"] },
     ],
   },

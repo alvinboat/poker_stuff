@@ -23,6 +23,10 @@ export interface Analysis {
   toCall: number;
   /** Chance that everyone folds, for each raise in `options` (same order; 0 otherwise). */
   foldChance: number[];
+  /** Chance of winning when at least one player calls, for each raise (same order; 0 otherwise). */
+  calledEquity: number[];
+  /** True when a call leaves no more betting. */
+  final: boolean;
   opponents: number;
   /** Share of possible holdings this hand beats right now. */
   made: number;
@@ -102,6 +106,7 @@ export function analyse(
   const callEv = { sum: 0 };
   const raiseSum = raises.map(() => 0);
   const foldOut = raises.map(() => 0);
+  const calledWins = raises.map(() => 0);
   let equitySum = 0;
   let runs = 0;
 
@@ -125,10 +130,12 @@ export function analyse(
       } else if (scores[i] === best) tied++;
     }
     const prize = total - rakeOf(total);
+    // With nothing left to bet, nobody can be pushed off a hand.
+    const reach = behind > 0 ? realize : 1;
     // One more bet usually goes in on later streets when a hand can pay it off.
     const later = cardsToCome > 0 && behind > 0 ? Math.min(behind, 0.55 * total) : 0;
-    if (mine > best) return prize * realize + later * payoff(best) * (inPosition ? 1 : 0.8);
-    if (mine === best) return (prize / (tied + 1)) * realize;
+    if (mine > best) return prize * reach + later * payoff(best) * (inPosition ? 1 : 0.8);
+    if (mine === best) return (prize / (tied + 1)) * reach;
     return -later * payoff(mine) * 0.35;
   };
 
@@ -209,7 +216,7 @@ export function analyse(
         const q = rivals[i].p;
         const owes = Math.min(q.stack, to - q.bet);
         const x = powerOf(i);
-        const stay = owes <= 0 || luck[i] < continueChance(x, owes / (total + owes), s.street, rivals[i].traits);
+        const stay = owes <= 0 || luck[i] < continueChance(x, owes / (total + owes), s.street, rivals[i].traits, q.bet > 0);
         stays[i] = stay ? 1 : 0;
         if (!stay) continue;
         anyone = true;
@@ -228,6 +235,13 @@ export function analyse(
       let matched = 0;
       for (let i = 0; i < rivals.length; i++) if (stays[i]) matched = Math.max(matched, rivals[i].p.bet + rivals[i].p.stack);
       const refund = Math.max(0, to - Math.max(matched, s.currentBet));
+      let top = -1;
+      let level = 0;
+      for (let i = 0; i < rivals.length; i++) {
+        if (!stays[i]) continue;
+        if (scores[i] > top) { top = scores[i]; level = 1; } else if (scores[i] === top) level++;
+      }
+      calledWins[o] += mine > top ? 1 : mine === top ? 1 / (level + 1) : 0;
       if (raised && myPower < 0.85 && behind > 0) raiseSum[o] -= cost - refund;
       else raiseSum[o] += settle(mine, total - refund, behind, (i) => stays[i] === 1) - (cost - refund);
     }
@@ -236,19 +250,25 @@ export function analyse(
   const per = runs || 1;
   const options: Option[] = [];
   const foldChance: number[] = [];
+  const calledEquity: number[] = [];
   if (!legal.canCheck) {
     options.push({ action: { type: "fold" }, ev: 0 });
     foldChance.push(0);
+    calledEquity.push(0);
   }
   options.push({ action: { type: legal.canCheck ? "check" : "call" }, ev: callEv.sum / per });
   foldChance.push(0);
+  calledEquity.push(0);
   raises.forEach((to, o) => {
     options.push({ action: { type: "raise", to }, ev: raiseSum[o] / per });
     foldChance.push(foldOut[o] / per);
+    calledEquity.push(calledWins[o] / Math.max(1, per - foldOut[o]));
   });
   return {
     options,
     foldChance,
+    calledEquity,
+    final: cardsToCome === 0 || rivals.every((x) => x.p.allIn || x.p.stack <= s.currentBet - x.p.bet) || me.stack <= legal.callAmount,
     equity: equitySum / per,
     required: legal.canCheck ? 0 : legal.callAmount / (pot + legal.callAmount),
     pot,
