@@ -63,6 +63,7 @@ A practice table is a game built around one idea. It uses the same table, oppone
 - **Feedback straight away.** You see the verdict after each decision, in terms of that day's idea. You can play the hand on or go to the next one.
 - **A goal,** such as 12 good decisions out of 15. Falling short suggests another round.
 - **Not rated.** The hands are hand-picked, so they don't count toward the skill rating. Mistakes do feed the daily mix.
+- **From anywhere.** The Play page also lists every practice table, so one idea can be practiced again at any time.
 - **Different formats.** Some days ask a question about a live hand, such as who won, how much is in the pot, or what the best possible hand is. Each week ends with a normal game of 25 to 40 hands, and the course ends with 100 hands at level 3.
 
 ## Drills
@@ -179,6 +180,7 @@ Wrong advice is the biggest risk, because a beginner can't spot it.
 - Odds in lessons and drills are calculated by the engine, not typed in by hand.
 - Starting-hand charts and strategy advice are checked against at least two respected published sources, listed in the project.
 - Worked hands are played through the engine, and the plays they recommend must pass the app's own grading.
+- A computer learner that follows only the rules taught by the end of each week must earn good marks in a mock game.
 - Opponents play thousands of hands against each other to confirm that higher levels really do beat lower ones.
 
 ## Build order
@@ -187,8 +189,8 @@ Each step leaves something usable.
 
 1. **Engine:** a full hand plays correctly from deal to showdown, with tests.
 2. **Playable table:** the table screen and simple opponents at level 1.
-3. **First lessons:** Part 1 of the guide, its drills, the glossary and the home page.
+3. **First lessons:** week 1 of the guide, its drills, the glossary and the home page.
 4. **Reflection:** grading, per-hand reveal and the end-of-game review.
 5. **Levels and rating:** all five levels, opponent personalities and your skill rating.
-6. **Full course:** Parts 2–5, the remaining drills and the daily mix.
+6. **Full course:** weeks 2 to 4, the practice tables, the remaining drills and the daily mix.
 7. **Chatbot:** hand reviews first, then live hints.

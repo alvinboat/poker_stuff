@@ -34,7 +34,7 @@ export function DrillsView() {
                 <span>{d.asks}</span>
                 <span className="muted">
                   {s?.seen ? `${Math.round((s.right / s.seen) * 100)}% right of ${s.seen}` : "Not tried yet"}
-                  {due.includes(d.id) ? ", due now" : ""}
+                  {s?.seen && due.includes(d.id) ? ", due now" : ""}
                 </span>
               </Link>
             </li>

@@ -44,6 +44,7 @@ The small blind is deliberately tighter than solver charts, which assume good pl
 ## Known limits
 
 - Verdicts after the flop are estimates. The app looks one bet ahead, assumes a typical player for the level, and approximates later betting. Treat a surprising verdict as a question, not a ruling.
+- The course was tried out by simulated learners, not by people. They show whether the lessons, practice and grading agree with each other. They can't show how long the course takes or how much of it a person remembers.
 - Opponents and the grader share the same value model, so the rating measures play against that model. It hasn't been checked against human players. As an outside check, the grader is tested on about 100 textbook spots and agrees with the expected answer on roughly 90% after the flop and 98% before it. Those answers came from an AI review, not a professional player.
 - It never calls these mistakes, because it can't judge them firmly: calling instead of raising with one pair, checking a medium pair instead of betting, or choosing one normal bet size over another.
 - Re-check the "ready for the casino" bar after real play.

@@ -22,7 +22,7 @@ export function GuideView() {
               const state = [
                 practice?.partial ? "Game under way" : practice?.best != null ? "Practiced" : "",
                 lesson?.done ? (lesson.check !== null ? `Check ${Math.round(lesson.check * 100)}%` : "Done") : next?.slug === c.slug ? "Up next" : "",
-              ].filter(Boolean).join(", ");
+              ].filter(Boolean).map((x, k) => (k ? x.toLowerCase() : x)).join(", ");
               return (
                 <li key={c.slug} className={next?.slug === c.slug ? "next" : ""}>
                   <Link href={`/guide/${c.slug}`}>

@@ -13,7 +13,7 @@ import { resultText } from "@/game/result";
 import { guideText } from "@/practice/guided";
 import { ratingOf } from "@/grading/rating";
 import { LEVELS, levelById, type LevelId } from "@/opponents/levels";
-import { chapterTitle } from "@/content/titles";
+import { chapterTitle, PARTS } from "@/content/titles";
 import { useProgress } from "@/storage/useProgress";
 import { useGame } from "./useGame";
 
@@ -61,6 +61,23 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
         ))}
       </ul>
       <p className="chip-note">From level 3 you count the pot yourself, and at levels 4 and 5 the bets too. <ChipKey /></p>
+      <section>
+        <h2>Practice one idea</h2>
+        <p>Every day of the guide has its own table. It deals hands about that day&rsquo;s idea and tells you how you did.</p>
+        <div className="practice-list">
+          {PARTS.map((week, i) => (
+            <div key={week.title}>
+              <h3>Week {i + 1}</h3>
+              <ul>
+                {week.chapters.map((c) => {
+                  const best = p?.practice[c.slug]?.best;
+                  return <li key={c.slug}><Link href={`/practice/${c.slug}`}>{c.title}</Link>{best != null && <span className="muted"> {Math.round(best * 100)}%</span>}</li>;
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
       {games.length > 0 && (
         <section>
           <h2>Recent games</h2>

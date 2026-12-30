@@ -245,6 +245,13 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .level-name strong { display: block; font: 600 1.05rem var(--serif); }
 .level-facts { font-size: 0.82rem; color: var(--soft); display: grid; gap: 0.15rem; }
 .level-tag { font-size: 0.82rem; color: var(--green); font-weight: 600; text-align: right; }
+.practice-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.5rem; }
+.practice-list h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.practice-list ul { list-style: none; margin: 0; padding: 0; }
+.practice-list li { padding: 0.2rem 0; }
+.practice-list li a { color: var(--ink); text-decoration-color: var(--line); }
+.practice-list li a:hover { text-decoration-color: currentColor; }
+.practice-list .muted { font-size: 0.85rem; }
 .recent a { display: grid; grid-template-columns: 5rem 1fr 6rem 5rem; padding: 0.6rem 0.4rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 0.92rem; }
 .recent a:hover { background: var(--green-pale); }
 .recent span:last-child { text-align: right; font-variant-numeric: tabular-nums; }

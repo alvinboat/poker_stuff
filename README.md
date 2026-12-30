@@ -1,6 +1,6 @@
 # Fifth Street
 
-Learn No-Limit Texas Hold'em from zero to a $1/$2 casino table: a 16-chapter guide, eight drills, mock games against five levels of computer players, and a review that grades your decisions instead of your results. The design is in [DESIGN.md](DESIGN.md).
+Learn No-Limit Texas Hold'em from zero to a $1/$2 casino table: a 30-day course with a practice table for every day, eight drills, mock games against five levels of computer players, a glossary of about 300 terms, and a review that grades your decisions instead of your results. The design is in [DESIGN.md](DESIGN.md).
 
 ## Run it
 
@@ -29,6 +29,8 @@ Everything works without it. To turn it on, copy `.env.example` to `.env.local`,
 | `src/strategy/` | Starting-hand charts, board reading, estimated ranges, expected value |
 | `src/opponents/` | Levels, personalities and decisions of the computer players |
 | `src/grading/` | Verdicts, explanations and the skill rating |
+| `src/practice/` | Practice tables: finding hands about one idea, and judging them |
+| `src/content/` | Reads the lessons, fills in the numbers and checks the answers |
 | `src/drills/` | Drill questions, practice schedule and the daily mix |
 | `src/game/` | The table session, which runs in a background worker |
 | `src/storage/` | Saved progress |
@@ -37,7 +39,11 @@ Everything works without it. To turn it on, copy `.env.example` to `.env.local`,
 
 ## Editing lessons
 
-Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/figures.ts`). Put quotes around any choice that contains a comma. Glossary terms are marked automatically, except everyday words like "turn", which you mark as `[[turn]]`. A `verify:` line makes the tests check an answer against the engine or the charts.
+Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/figures.ts`). Put quotes around any choice that contains a comma. Glossary terms are marked automatically, except everyday words like "turn", which you mark as `[[turn]]`. A `verify:` line makes the tests check an answer against the engine or the charts. Worked hands are played through the engine, and the plays they recommend have to pass the app's own grading.
+
+After changing a lesson, run `npx tsx scripts/check-lessons.ts <lesson>`. It names anything that doesn't add up.
+
+Practice tables are described in `src/practice/recipes.ts`: which hands to look for, how many, and the goal.
 
 ## Checks
 
@@ -47,6 +53,9 @@ npm run simulate -- 9000      # do higher levels beat lower ones?
 npx tsx scripts/check-table.ts 3    # how does level 3 play: pots, hands played, betting?
 npx tsx scripts/check-folds.ts 3    # does the grader predict their folds correctly?
 npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets correctly?
+npx tsx scripts/check-practice.ts    # are practice hands quick to find, varied and fair?
+npx tsx scripts/follow-course.ts 500 3    # does following each week's lessons earn good marks?
+npx tsx scripts/learn.ts sam day 1   # take the course as plain text, without a browser
 npm run calibrate -- 3        # measure the rating scale at one level (then: -- merge)
 ```
 
