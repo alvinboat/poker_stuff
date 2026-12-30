@@ -90,20 +90,20 @@ You bet the flop with a miss, someone called, and the turn gives you a flush dra
 Without the draw, give up more often. One bluff on the flop is cheap. A second one, into someone who already called, needs a reason.
 
 ```hand
-ask: You bet the flop with ace high and one careful player called. The turn gives you a flush draw. They check.
+ask: You bet the flop with ace high and one careful player called. The turn is another spade. They check. What do you have, and what do you do?
 hole: As 5s
 board: Ks 8d 3s 10s
 facts: {Pot: $29}
-choices: [Check, Bet $20]
-answer: Bet $20
-why: "Wait, look again. That's four spades with yours... and the board has three. You have five spades: a flush, the best one. This isn't a bluff at all. Bet for value."
+choices: ["A flush draw: check", "A flush: bet $20"]
+answer: "A flush: bet $20"
+why: "Count them: three spades on the board and two in your hand make five. It's the best flush there is, so this isn't a bluff. Bet for value."
 verify: play 3 BTN f f f f f f r8 f c k r6 c k
 ```
 
-That was a trap for tired eyes. Read the board on every card, even when you think you know what you have.
+Read the board on every card, even when you think you know what you have.
 
 ```hand
-ask: Now a real one. You bet the flop with overcards, one careful player called, and they check the turn.
+ask: Now a real draw. You bet the flop with overcards, one careful player called, and they check the turn.
 hole: Ah Qh
 board: 9h 6d 3c 2h
 facts: {Pot: $29}

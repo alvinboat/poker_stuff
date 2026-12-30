@@ -1,8 +1,8 @@
 /** Checks lesson answers against the engine, the charts and the grader. Used by the tests and by scripts/check-lessons.ts. */
 import { parseCards, type Card } from "@/engine/cards";
 import { equityOf, requiredEquity } from "@/engine/equity";
-import { evaluate } from "@/engine/evaluate";
-import { handClass } from "@/engine/ranges";
+import { Category, categoryOf, describeScore, evaluate } from "@/engine/evaluate";
+import { ALL_COMBOS, handClass } from "@/engine/ranges";
 import { act, startHand, type Action, type HandSetup, type Position } from "@/engine/table";
 import type { Question } from "@/drills/question";
 import { makeSpot } from "@/drills/generate";
@@ -55,6 +55,14 @@ export function verifyQuestion(q: Question): string | null {
     case "outs": {
       const outs = drawOuts(q.hole!, q.board!);
       return Number(said) === outs ? null : wrong(`there are ${outs}`);
+    }
+    case "nuts": {
+      const names: [Category, RegExp][] = [
+        [Category.Quads, /^Four/], [Category.FullHouse, /full house/i], [Category.Flush, /flush/i], [Category.Straight, /straight/i], [Category.Trips, /^Three/],
+      ];
+      const best = Math.max(...ALL_COMBOS.filter((c) => !c.some((x) => q.board!.includes(x))).map((c) => evaluate([...c, ...q.board!])));
+      const right = names.find(([c]) => c === categoryOf(best))?.[1];
+      return right?.test(said) ? null : wrong(`the best possible hand is ${describeScore(best)}`);
     }
     // price <pot before the bet> <bet> <their cards>
     case "price": {

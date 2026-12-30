@@ -171,7 +171,7 @@ Learn it in this order, and the grid fills itself in:
 
 1. Under the gun: 66+, suited A10 and up, suited broadway cards, AJ offsuit and KQ offsuit. ("Broadway" means ten and up.)
 2. Button: any pair, any ace, any suited king, and hands that look connected.
-3. Everything between is a slide from the first to the second.
+3. Everything between is a slide from the first to the second. A hand that's on one list and not on the next is close, so either choice is fine.
 
 If a hand is right on the edge, it doesn't matter much which way you go. Being wrong about K♣ 9♦ from the hijack costs pennies. Being wrong about J♠ 4♦ every time costs a lot.
 

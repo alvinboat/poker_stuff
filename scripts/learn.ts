@@ -145,7 +145,7 @@ function questionsFor(p: Pending): Question[] {
 
 const SPOT_DAYS = Object.entries(RECIPES).filter(([, r]) => r.kind === "spots").map(([slug]) => slug);
 /** Each hand gets a table of its own, so an answer can't change the next hand. */
-const runFor = (p: Pending, i: number) => new PracticeRun(p.kind === "exam" ? SPOT_DAYS[i % SPOT_DAYS.length] : p.slug, p.seed + i * 101);
+const runFor = (p: Pending, i: number) => new PracticeRun(p.kind === "exam" ? SPOT_DAYS[i % SPOT_DAYS.length] : p.slug, p.seed + i * 101, p.kind === "exam" ? Math.floor(i / SPOT_DAYS.length) : i);
 
 function openTable(p: Pending, t: number): { g: Session; done: number; ended: { text: string; loss: number; good: number; total: number }[] } {
   const g = new Session(p.level!, p.seed + t * 1009);

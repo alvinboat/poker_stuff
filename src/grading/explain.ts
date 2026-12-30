@@ -65,7 +65,7 @@ export function explainPreflop(x: {
         : `Raising is right, but this is much bigger than you need. Weaker hands fold and only strong ones call. About ${usd(x.suggested)} is standard here.`;
     }
   } else if (x.borderline) {
-    why = `This one is borderline. The chart says ${answer === "call" && free ? "check" : answer} with ${handWords(hand)} ${where}, but one seat over it would agree with you.`;
+    why = `This one is borderline. The chart says ${answer === "call" && free ? "check" : answer} with ${handWords(hand)} ${where}, but it's close.`;
   } else if (free && played === "fold") {
     why = "Checking is free here, so folding gives up a chance to win for nothing.";
   } else if (answer === "fold") {

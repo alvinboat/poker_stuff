@@ -94,13 +94,7 @@ why: They've been calling, not betting. If you check, they'll happily check behi
 
 ## What size?
 
-From yesterday and the day before:
-
-| Situation | Size |
-| --- | --- |
-| Strong hand, they've called twice | Two thirds of the pot |
-| Very strong hand, and they seem strong too | The full pot |
-| Slightly better than what calls | A third to a half |
+Use two thirds of the pot when they've called twice and you have a strong hand. Use a third to a half when you're only slightly better than what calls. Save the full pot for a very strong hand against someone who seems strong too.
 
 Don't change your mind halfway. If you decide it's a value bet, make it a real one.
 

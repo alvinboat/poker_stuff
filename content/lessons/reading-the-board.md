@@ -31,6 +31,7 @@ board: Qd 9d 4d Kc 2s
 choices: [A flush with the ace of diamonds, A straight, Three kings]
 answer: A flush with the ace of diamonds
 why: The board isn't paired. Three diamonds make a flush possible, and the one with the ace is best.
+verify: nuts
 ```
 
 ```hand
@@ -39,14 +40,16 @@ board: Jc 8s 8h 4d 2c
 choices: [Four eights, A full house with jacks, A straight]
 answer: Four eights
 why: The board is paired, so someone could hold the other two eights. After that come jacks full of eights.
+verify: nuts
 ```
 
 ```hand
 ask: And here?
-board: Kd 10c 6s 3h 2d
+board: Kd 8c 7s 3h 2d
 choices: [Three kings, A straight, A flush]
 answer: Three kings
-why: No pair, no three of a suit, and no three ranks close enough for a straight. So it's a set of the top card.
+why: No pair, no three of a suit, and no three ranks that fit inside five in a row. So it's a set of the top card.
+verify: nuts
 ```
 
 ```hand
@@ -55,6 +58,7 @@ board: Jh 10c 8d
 choices: ["A straight, queen high", "Three jacks", "A flush"]
 answer: "A straight, queen high"
 why: "Q and 9 make Q J 10 9 8. The other straight, with 9 and 7, is jack high and loses to it."
+verify: nuts
 ```
 
 Do this on every flop, even when you've folded. After a week you'll see it at a glance.

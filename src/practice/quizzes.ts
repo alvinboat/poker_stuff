@@ -2,7 +2,7 @@
 import { cardLabel, cardsLabel, type Card } from "@/engine/cards";
 import { hitChance } from "@/engine/equity";
 import { categoryOf, Category, describeHand, describeScore, evaluate } from "@/engine/evaluate";
-import { ALL_COMBOS, comboIndex } from "@/engine/ranges";
+import { ALL_COMBOS, comboIndex, handClass } from "@/engine/ranges";
 import { pick, randomInt, seededRng, shuffle, type Rng } from "@/engine/rng";
 import {
   act, boardOf, dealHand, legalActions, liveSeats, POSITION_NAMES, positionOf, potOf, sidePots, startHand, STREET_NAMES, type HandState, type Position,
@@ -17,6 +17,7 @@ import { levelById, type LevelId } from "@/opponents/levels";
 import { createStyled, createTable, STYLE_NAMES, type Opponent, type Style } from "@/opponents/profile";
 import { analyse } from "@/strategy/ev";
 import { boardProfile, drawOuts, textureOf, textureWord } from "@/strategy/board";
+import { HAND_PERCENTILE } from "@/strategy/hands";
 import { TableRead } from "@/strategy/read";
 import { findSpot, type Spot, type SpotFilter } from "./finder";
 import { groupOf } from "./taught";
@@ -384,7 +385,7 @@ export function rangeQuiz(rng: Rng): Quiz {
     const w = spot.read.rangeFor(seat, dead);
     const ids = Array.from({ length: 1326 }, (_, i) => i).filter((i) => !dead.includes(ALL_COMBOS[i][0]) && !dead.includes(ALL_COMBOS[i][1]));
     const top = Math.max(...ids.map((i) => w[i]));
-    const likely = ids.filter((i) => w[i] > top * 0.55);
+    const likely = ids.filter((i) => w[i] > top * 0.55 && ordinary(s, seat, ALL_COMBOS[i]));
     // Wrong answers should look playable, not absurd.
     const unlikely = ids.filter((i) => w[i] < top * 0.03 && Math.max(ALL_COMBOS[i][0] >> 2, ALL_COMBOS[i][1] >> 2) >= 5);
     if (!likely.length || unlikely.length < 40) continue;
@@ -392,6 +393,8 @@ export function rangeQuiz(rng: Rng): Quiz {
     const wrong: number[] = [];
     for (const i of shuffle(rng, unlikely)) {
       const why = dropReason(spot, seat, i, name);
+      // A raiser often bets once with two big cards that missed, so that's never a wrong answer.
+      if (why?.includes("rarely bet") && HAND_PERCENTILE[handClass(...ALL_COMBOS[i])] < 0.2) continue;
       if (!why || (kinds.has(why) && kinds.size < 2 && wrong.length)) continue;
       kinds.add(why);
       wrong.push(i);
@@ -415,6 +418,18 @@ export function rangeQuiz(rng: Rng): Quiz {
 function storyOf(s: HandState, seat: number, name: string): string[] {
   return s.events.flatMap((e) => (e.type === "action" && e.seat === seat
     ? [`${STREET_NAMES[e.street]}: ${name} ${e.action}s${e.action === "check" ? "" : e.action === "call" ? ` $${e.amount}` : e.action === "bet" ? ` $${e.to}` : ` to $${e.to}`}`] : []));
+}
+
+/** Whether a holding fits the lesson's simple picture: big hands raise, limps are weaker, and nobody puts money in later with nothing. */
+function ordinary(s: HandState, seat: number, hole: readonly Card[]): boolean {
+  const strength = HAND_PERCENTILE[handClass(hole[0], hole[1])];
+  const raised = s.events.some((e) => e.type === "action" && e.seat === seat && e.street === 0 && e.action === "raise");
+  if (raised ? strength > 0.3 : strength < 0.05) return false;
+  return s.events.every((e) => {
+    if (e.type !== "action" || e.seat !== seat || e.street === 0 || e.action === "check" || e.action === "fold") return true;
+    const board = s.setup.runout.slice(0, e.street + 2);
+    return groupOf(hole, board) !== "nothing" || drawOuts(hole, board) >= 8;
+  });
 }
 
 /** Which of a player's actions makes a holding least likely, in words. */
@@ -470,7 +485,7 @@ function looksLike(style: Style, played: number, raised: number, bets: number): 
   const tight = played <= 0.22;
   const loose = played >= 0.45;
   return style === "station" ? loose && raised <= 0.1 && bets <= 0.3
-    : style === "nit" ? tight && raised <= played / 2 && bets <= 0.4
+    : style === "nit" ? tight && raised <= played * 0.35 && bets <= 0.4
     : style === "maniac" ? loose && raised >= 0.25 && bets >= 0.4
     : played <= 0.28 && raised >= played * 0.6 && bets >= 0.35;
 }
@@ -525,7 +540,7 @@ export function typeQuiz(rng: Rng): Quiz {
       text: `You've watched ${target.name} for ${hands} hands. What kind of player is this?`,
       facts: [["Hands played", `${played} of ${hands}`], ["Raised before the flop", `${raises} of ${hands}`], ["After the flop", chances ? `bet or raised ${pct(bets / chances)} of the time` : "not seen"]],
       lines: shuffle(rng, moments).slice(0, 2), choices: labels, answer: TYPES.indexOf(style),
-      explain: `${pct(played / hands)} of hands played is ${played / hands > 0.35 ? "a lot" : played / hands < 0.17 ? "very few" : "a sensible number"}, and ${raises > played * 0.5 ? "most of them were raised" : raises ? "few of them were raised" : "none were raised"}. ${target.name} is a ${STYLE_NAMES[style].toLowerCase()}. ${TYPE_ADVICE[style]}`,
+      explain: `${pct(played / hands)} of hands played is ${played / hands > 0.35 ? "a lot" : played / hands < 0.17 ? "very few" : "a sensible number"}, and ${raises > played * 0.5 ? "most of them were raises" : raises ? "few of them were raises" : "none were raises"}. ${target.name} is a ${STYLE_NAMES[style].toLowerCase()}. ${TYPE_ADVICE[style]}`,
     },
   };
 }

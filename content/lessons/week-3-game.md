@@ -24,13 +24,13 @@ why: "Hearts complete the flush, and tens and jacks complete straights and two p
 
 ## How many streets?
 
-| Your hand | Streets of value |
-| --- | --- |
-| Set, straight, flush, strong two pair | Three, and raise if you can |
-| Top pair with a top kicker, an overpair | Three normal bets against callers, two against tight players |
-| Top pair with a weak kicker | Two |
-| Second pair | One |
-| Ace high | None. Bluff or check |
+It's the same guide you saw in Day 20, now for your own bets:
+
+- **Two pair or better:** three streets, and raise if you can.
+- **Top pair with a top kicker, or an overpair:** three normal bets.
+- **Top pair with a weak kicker:** two.
+- **Second pair:** one.
+- **Nothing:** none. Bluff or check.
 
 Notice how the player changes the number. Against someone who calls everything, add a street. Against someone who only calls with strong hands, take one away.
 

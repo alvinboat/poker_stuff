@@ -112,7 +112,7 @@ verify: play 1 BTN f f f f f f r8 f c k r10 c k r22 c k
 
 ## Several opponents: bigger
 
-With more players in, there's more chance that somebody has a draw or a decent hand. Bet bigger with your good hands, closer to three quarters. There are more people to pay you, and more people who could catch up.
+With three or more opponents, there's more chance that somebody has a draw or a decent hand. Bet bigger with your good hands, closer to three quarters, even on a dry board. There are more people to pay you, and more people who could catch up.
 
 ## Before the flop
 

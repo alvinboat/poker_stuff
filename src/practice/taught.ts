@@ -6,6 +6,7 @@
 import { rankOf, suitOf, type Card } from "@/engine/cards";
 import { Category, categoryOf, evaluate } from "@/engine/evaluate";
 import { act, boardOf, potOf, startHand, type HandRecord, type HandState } from "@/engine/table";
+import { doing } from "@/grading/explain";
 import type { Decision } from "@/grading/grade";
 import { HERO } from "@/game/session";
 import { drawOuts, textureOf, textureWord } from "@/strategy/board";
@@ -122,7 +123,7 @@ const flopLead: Rule = (s) => {
   const n = rivals(s);
   const top = Math.max(...boardOf(s).map(rankOf));
   if (g === "very strong") return say("Two pair or better: bet for value.", "raise");
-  if (g === "strong") return dangerous(s) && n > 1 ? unsettled : say("A good pair: worse hands will call, so bet.", "raise");
+  if (g === "strong") return dangerous(s) && n > 1 ? unsettled : say(dangerous(s) ? "A good pair: bet once, and slow down if they call or raise." : "A good pair: worse hands will call, so bet.", "raise");
   if (g === "top pair") return n === 1 && !dangerous(s) ? say("Top pair against one opponent: bet for value.", "raise") : unsettled;
   if (outs(s) >= 8) return n <= 2 ? say("A good draw is the best kind of miss: they may fold, and you can still get there.", "raise") : unsettled;
   if (n >= 3) return say("With three or more opponents, somebody usually has something. Bet only with a real hand.", "check");
@@ -171,7 +172,7 @@ const river: Rule = (s) => {
 
 const bigBets: Rule = (s) => {
   const g = group(s);
-  const raised = heroActed(s);
+  const raised = s.players[HERO].bet > 0;
   if (g !== "very strong" && outs(s) >= 8) return unsettled;
   if (g === "very strong") return scary(s) ? unsettled : say("Two pair or better on a board like this: don't look for reasons to fold.", "call", "raise");
   if (raised) return say("A raise this late is nearly always better than one pair: fold.", "fold");
@@ -190,7 +191,7 @@ const shortStacks: Rule = (s) => {
   const g = group(s);
   const pair = g === "top pair" || g === "strong" || g === "very strong";
   const ratio = Math.min(s.players[HERO].stack, Math.max(...s.players.filter((p, i) => i !== HERO && !p.folded).map((p) => p.stack + p.bet))) / potOf(s);
-  if (pair && ratio <= 3) return facing(s) ? say("The stacks are under three pots, so top pair is enough to go all in.", "raise", "call") : say("The stacks are under three pots, so top pair is enough to go all in.", "raise");
+  if (pair && ratio <= 3) return say("The stacks are under three pots, so top pair or better is enough to go all in.", "raise", ...(facing(s) ? ["call" as const] : []));
   if (g === "nothing" && outs(s) === 0 && overcards(s) === 0) return say("Nothing and no draw: a short stack doesn't change that.", facing(s) ? "fold" : "check");
   return unsettled;
 };
@@ -226,21 +227,34 @@ const crowd: Rule = (s) => {
   return outs(s) >= 4 && facingShare(s) < 0.33 ? unsettled : say("Move every hand down one step in a crowd: this is a fold.", "fold");
 };
 
-export const TAUGHT = { potOdds, impliedOdds, flopLead, flopCalled, sizing, turn, river, bigBets, bluffs, shortStacks, byType, crowd };
+/** Three of a kind or two pair on the board blurs what everyone has, so the simple rules don't apply. */
+const onPlainBoards = (rule: Rule): Rule => (s) => {
+  const board = boardOf(s);
+  return new Set(board.map(rankOf)).size < board.length - 1 ? unsettled : rule(s);
+};
+
+export const TAUGHT = {
+  potOdds, impliedOdds, byType: (style: Parameters<typeof byType>[0]) => onPlainBoards(byType(style)),
+  flopLead: onPlainBoards(flopLead), flopCalled: onPlainBoards(flopCalled), sizing: onPlainBoards(sizing), turn: onPlainBoards(turn),
+  river: onPlainBoards(river), bigBets: onPlainBoards(bigBets), bluffs: onPlainBoards(bluffs), shortStacks: onPlainBoards(shortStacks), crowd: onPlainBoards(crowd),
+};
 
 /** The rule that fits a decision in an ordinary game, or null when the course doesn't settle it. */
 export function ruleOfThumb(s: HandState): Lesson | null {
   if (s.street === 0) return null;
   const several = rivals(s) >= 3;
   const rule = !facing(s)
-    ? s.street === 3 ? (several ? null : river) : !hasLead(s) ? null : s.street === 2 ? (several ? null : turn) : several ? crowd : flopLead
-    : s.street === 1 ? (heroActed(s) ? null : several ? crowd : flopCalled)
-    : facingShare(s) >= 0.5 || heroActed(s) ? bigBets : null;
+    ? s.street === 3 ? (several ? null : TAUGHT.river) : !hasLead(s) ? null : s.street === 2 ? (several ? null : TAUGHT.turn) : several ? TAUGHT.crowd : TAUGHT.flopLead
+    : s.street === 1 ? (heroActed(s) ? null : several ? TAUGHT.crowd : TAUGHT.flopCalled)
+    : facingShare(s) >= 0.5 || s.players[HERO].bet > 0 ? TAUGHT.bigBets : null;
   const lesson = rule?.(s);
   return lesson?.plays.length ? lesson : null;
 }
 
-/** Adds the course's own reason to graded decisions, so the feedback in a game sounds like the lessons. */
+/**
+ * Adds the course's own reason to graded decisions, so the feedback in a game sounds like the lessons.
+ * Following a rule is never called a mistake: when the numbers disagree with it, it's a close decision.
+ */
 export function withRules(record: HandRecord, decisions: Decision[]): Decision[] {
   const s = startHand(record.setup);
   const found = new Map<number, Lesson>();
@@ -256,6 +270,6 @@ export function withRules(record: HandRecord, decisions: Decision[]): Decision[]
     if (!lesson) return d;
     if (lesson.plays.includes(d.best.type)) return { ...d, rule: lesson.because };
     const followed = lesson.plays.includes(d.action.type) && (d.verdict === "mistake" || d.verdict === "big mistake");
-    return followed ? { ...d, rule: "You followed the rule from the lessons, and that's a good habit. This hand is an exception." } : d;
+    return followed ? { ...d, verdict: "close", loss: Math.min(d.loss, 0.4), rule: `You followed the rule from the lessons, so this isn't a mistake. This time the numbers lean towards ${doing(d.best, d.street, d.toCall > 0)}.` } : d;
   });
 }

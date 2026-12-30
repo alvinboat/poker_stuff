@@ -10,7 +10,7 @@ When someone bets the flop, put your hand in one of four groups before you think
 | **Very strong** | Sets, two pair with both your cards, straights | Raise |
 | **Good** | Top pair, an overpair | Call, sometimes raise |
 | **Hopeful** | Flush draws, open-ended straight draws, middle pair | Call if the price is right |
-| **Nothing** | No pair, no real draw | Fold |
+| **Nothing** | No pair, no real draw, a small pair against a big bet | Fold |
 
 Most hands are in the last group. That's normal. You paid to see three cards, and they didn't help. Folding the flop is the cheapest place to be wrong.
 
@@ -70,7 +70,7 @@ why: "Only a nine helps. That's four outs, about {{outs 4 47 1}}, against a pric
 verify: play 3 BTN f f r8 f f f c f f r12
 ```
 
-**Middle pair** is in this group as well. It beats bluffs and loses to top pair. Call once against a normal bet, then decide again on the turn. Don't raise it: worse hands fold and better ones don't.
+**Middle pair** is in this group as well. It beats bluffs and loses to top pair. Call once if the bet is up to about half the pot, then decide again on the turn. A smaller pair is only worth calling a small bet. Don't raise it: worse hands fold and better ones don't.
 
 ```hand
 ask: They bet $9 into $19 on the flop.

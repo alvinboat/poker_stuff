@@ -91,13 +91,15 @@ answer: "A♠"
 why: You'd often have an ace after raising. The two changes nothing, and the seven helps the hands that call.
 ```
 
-## Cards in your hand that help
+```more
+title: cards in your hand that make a bluff better
+text: |
+  If you hold a card that their strong hands need, they're less likely to have one. This is called a **blocker**.
 
-If you hold a card that their strong hands need, they're less likely to have one. This is called a **blocker**.
+  Say three hearts are on the board and you hold the A♥ with nothing else. Nobody else can have the best flush. So when you bet, they can't be sure of theirs.
 
-Say three hearts are on the board and you hold the A♥ with nothing else. Nobody else can have the best flush. So when you bet, they can't be sure of theirs, and there are fewer flushes around in general.
-
-It's a small effect. Use it to choose between two possible bluffs, never as the reason to make one.
+  It's a small effect. Use it to choose between two possible bluffs, never as the reason to make one.
+```
 
 ## River bluffs
 
@@ -211,10 +213,6 @@ steps:
   choices: [A strong hand would usually have bet earlier, The river is always called, It's against the rules]
   answer: A strong hand would usually have bet earlier
   why: Your story doesn't fit together, so they'll call more.
-- ask: What is a blocker?
-  choices: [A card in your hand that makes their strong hands less likely, A card that ruins your draw, A player who acts after you]
-  answer: A card in your hand that makes their strong hands less likely
-  why: Holding the A♥ means nobody else can have the best heart flush.
 - ask: Two opponents each fold half the time. How often does a bluff get past both?
   choices: ["One time in four", "Half the time", "Every time"]
   answer: "One time in four"

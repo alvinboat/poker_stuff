@@ -112,13 +112,13 @@ why: The main pot of $90 goes to Ana. The side pot is the extra $60 from each of
 
 In a casino the dealer builds the side pots. You only need to know what you're playing for.
 
-## Does a short all-in reopen the betting?
+```more
+title: when an all-in is too small to count as a raise
+text: |
+  Suppose you bet $20 and the next player goes all in for $30, only $10 more. That isn't a full raise. If everyone else just calls, you can call the extra $10 or fold, but **you can't raise again**. If the all-in had been $40 or more, you could.
 
-This one surprises people. Suppose you bet $20. The next player goes all in for $30, which is only $10 more. That isn't a full raise. If everyone else just calls, you can call the extra $10 or fold, but **you can't raise again**.
-
-The idea is that you already had your turn to act on a $20 bet, and nobody has really raised you since. If the all-in had been $40 or more, that's a full raise, and you could raise again.
-
-You'll meet this about once a session. When it happens, the dealer will know. The app follows the same rule, and won't show you a raise button when you can't use it.
+  You'll meet this about once a session. The dealer will know, and the app won't show you a raise button when you can't use it.
+```
 
 ## The rake
 

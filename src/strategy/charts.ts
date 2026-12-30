@@ -61,8 +61,8 @@ export const VS_RAISE: Record<"seat" | "SB" | "BB", Record<Group, Response>> = {
 export const VS_LIMP: Record<Group | "SB" | "BB", Response> = {
   early: response("88+, ATs+, KJs+, QJs, AJo+, KQo", "77-22, A9s-A2s, KTs, QTs, JTs, T9s, 98s, 87s"),
   middle: response("77+, A9s+, KTs+, QTs+, JTs, ATo+, KJo+", "66-22, A8s-A2s, K9s, Q9s, J9s, T9s, 98s, 87s, 76s, 65s, QJo"),
-  late: response("66+, A8s+, A5s, K9s+, QTs+, JTs, T9s, ATo+, KJo+, QJo", "55-22, A7s-A6s, A4s-A2s, K8s-K5s, Q9s-Q8s, J9s-J8s, T8s, 97s+, 86s+, 75s+, 65s, 54s, A9o-A8o, KTo, QTo, JTo, T9o"),
-  SB: response("88+, ATs+, KJs+, QJs, AJo+, KQo", "77-22, A9s-A2s, KTs-K5s, QTs-Q8s, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, ATo-A9o, KTo-KJo, QTo+, JTo, T9o"),
+  late: response("66+, A8s+, A5s, K9s+, QTs+, JTs, T9s, ATo+, KJo+, QJo", "55-22, A7s-A6s, A4s-A2s, K8s-K5s, Q9s-Q8s, J9s-J8s, T8s, 97s+, 86s+, 75s+, 64s+, 54s, A9o-A8o, KTo, QTo, JTo, T9o"),
+  SB: response("88+, ATs+, KJs+, QJs, AJo+, KQo", "77-22, A9s-A2s, KTs-K5s, QTs-Q8s, J8s+, T7s+, 96s+, 86s+, 75s+, 64s+, 54s, ATo-A9o, KTo-KJo, QTo+, JTo, T9o"),
   BB: response("99+, ATs+, KJs+, QJs, AJo+, KQo", ""),
 };
 

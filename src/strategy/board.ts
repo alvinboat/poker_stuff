@@ -109,4 +109,4 @@ export function textureOf(board: readonly Card[]): Texture {
   return { paired: distinct.length < board.length, suited, wetness };
 }
 
-export const textureWord = (t: Texture) => (t.wetness >= 0.5 ? "wet" : t.wetness <= 0.2 ? "dry" : "medium");
+export const textureWord = (t: Texture) => (t.wetness >= 0.5 ? "wet" : t.wetness < 0.2 ? "dry" : "medium");

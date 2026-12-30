@@ -79,15 +79,17 @@ const sizeJudge: Judge = (s, action, d) => {
   if (action.type !== "raise") return { good: d.verdict === "good" || d.verdict === "close", note: d.why };
   if (action.to >= legalActions(s).maxTo && share(s, action.to) <= 1.3) return { good: true, note: "You had little enough left that all in is the natural size." };
   const f = share(s, action.to);
-  const [low, high] = { dry: [0.22, 0.55], medium: [0.3, 0.85], wet: [0.58, 1.1], river: [0.48, 1.1] }[word]!;
-  const said = `You bet about ${Math.round(f * 100)}% of the pot${f < low ? ", which is too small here" : f > high ? ", which is more than you need" : ""}. `;
+  const crowd = rivals(s) >= 3;
+  const [low, usual] = { dry: [0.22, 0.7], medium: [0.3, 0.85], wet: [0.58, 1.1], river: [0.48, 1.1] }[word]!;
+  const high = crowd ? 1.1 : usual;
+  const said = `You bet about ${Math.round(f * 100)}% of the pot${f < low ? ", which is too small here" : f > high ? ", which is more than you need" : word === "dry" && f > 0.55 && !crowd ? ". That's fine, and a little more than you need" : ""}. `;
   const reason: Record<string, string> = {
     dry: "This board has few draws, so a third to a half of the pot is enough. It keeps weaker hands in.",
     medium: "This board has some draws. Anything from about a third to three quarters of the pot works.",
     wet: "This board is full of draws. Bet two thirds of the pot or more, so they pay to see the next card.",
     river: "This is the last chance to get paid, and people who have come this far usually call. Half the pot or more is right.",
   };
-  return { good: f >= low && f <= high, note: said + reason[word] };
+  return { good: f >= low && f <= high, note: said + (crowd && f > usual ? "With three or more opponents, a bigger bet is right." : reason[word]) };
 };
 
 // ---------------------------------------------------------------- the tables
@@ -237,10 +239,10 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "You have a decent hand and someone puts in a big bet or a raise. Is it good enough?",
     tips: ["What does the price need?", "What would this player do this with?", "Quiet players who wake up on the turn or river have it."],
     finds: [
-      () => ({ level: 3, street: 2, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b.slice(0, 4)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.5 }),
-      () => ({ level: 3, street: 2, want: ["call"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => topPairPlus(h, b.slice(0, 4)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.5 }),
-      () => ({ level: 3, street: 3, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b), at: (s) => facing(s) > 0 && facingShare(s) >= 0.45 }),
-      () => ({ level: 3, street: 3, want: ["call", "raise"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b) && made(h, b) >= Category.TwoPair, at: (s) => facing(s) > 0 && facingShare(s) >= 0.45 }),
+      () => ({ level: 3, street: 2, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b.slice(0, 4)), at: (s) => facing(s) >= 12 && facingShare(s) >= 0.5 }),
+      () => ({ level: 3, street: 2, want: ["call"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => topPairPlus(h, b.slice(0, 4)), at: (s) => facing(s) >= 12 && facingShare(s) >= 0.5 }),
+      () => ({ level: 3, street: 3, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b), at: (s) => facing(s) >= 12 && facingShare(s) >= 0.45 }),
+      () => ({ level: 3, street: 3, want: ["call", "raise"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b) && made(h, b) >= Category.TwoPair, at: (s) => facing(s) >= 12 && facingShare(s) >= 0.45 }),
       () => ({ level: 2, street: 2, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => topPairPlus(h, b.slice(0, 4)), at: (s) => heroActed(s, 2) && raisesSoFar(s, 2) >= 2 }),
     ],
   },

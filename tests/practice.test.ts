@@ -83,7 +83,7 @@ describe("practice hands follow the lesson", () => {
 });
 
 describe("rules in game feedback", () => {
-  it("adds the lesson's reason without changing the grade", () => {
+  it("adds the lesson's reason, and only softens a grade when the rule was followed", () => {
     const g = new Session(2, 41);
     let explained = 0;
     for (let i = 0; i < 25; i++) {
@@ -94,7 +94,12 @@ describe("rules in game feedback", () => {
       }
       const graded = gradeHand(g.record, HERO, g.level.typical, 200);
       const told = withRules(g.record, graded);
-      expect(told.map(({ rule: _, ...d }) => d)).toEqual(graded);
+      told.forEach(({ rule, ...d }, i) => {
+        if (rule?.startsWith("You followed the rule")) {
+          expect(graded[i].verdict).toMatch(/mistake/);
+          expect(d).toEqual({ ...graded[i], verdict: "close", loss: Math.min(graded[i].loss, 0.4) });
+        } else expect(d).toEqual(graded[i]);
+      });
       explained += told.filter((d) => d.rule).length;
     }
     expect(explained).toBeGreaterThan(5);

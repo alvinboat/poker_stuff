@@ -107,9 +107,7 @@ why: The cards decide, not what someone says. If you throw yours away, you can't
 
 ## The rake and tips
 
-The casino takes a small part of each pot, called the **rake**. At these stakes it's often about 10% up to a few dollars, sometimes with another dollar or two for promotions. Many rooms take nothing if there's no flop. This app uses 10% up to $5.
-
-The rake matters. It makes small pots less worthwhile, which is another reason to fold weak hands.
+You know the rake from Day 3. Some rooms take another dollar or two from each pot for promotions.
 
 In the United States, players usually tip the dealer when they win a pot. A dollar is common for an ordinary one. Drinks servers get a dollar or two as well. Customs differ, so watch what others do.
 

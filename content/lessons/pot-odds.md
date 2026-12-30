@@ -98,11 +98,11 @@ Put the last two days side by side. For one card to come:
 
 | Draw | Your chance | Biggest bet you can call |
 | --- | --- | --- |
-| Inside straight (4 outs) | {{outs 4 46 1}} | About a tenth of the pot |
-| Open-ended straight (8) | {{outs 8 46 1}} | About a quarter |
-| Flush (9) | {{outs 9 46 1}} | About a third |
-| Flush and inside straight (12) | {{outs 12 46 1}} | About half |
-| Flush and open-ended straight (15) | {{outs 15 46 1}} | The full pot, nearly |
+| Inside straight (4 outs) | {{outs 4 47 1}} | About a tenth of the pot |
+| Open-ended straight (8) | {{outs 8 47 1}} | About a quarter |
+| Flush (9) | {{outs 9 47 1}} | About a third |
+| Flush and inside straight (12) | {{outs 12 47 1}} | About half |
+| Flush and open-ended straight (15) | {{outs 15 47 1}} | The full pot, nearly |
 
 By price alone, most draws can't call a normal bet. That surprises people, and it's the most expensive thing beginners don't know. Tomorrow you'll add one more piece, the money you can win **later**, which makes some of these calls right after all. But start from here.
 

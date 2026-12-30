@@ -71,7 +71,7 @@ why: Two hearts and connected cards mean many draws and pairs will call. Charge 
 
 If you have top pair with a good kicker or better, you'll usually bet for value, because worse hands will call. Bet bigger on wet boards.
 
-Slow down with one pair when the flop already allows a straight or a flush, or when four or more players see it. Someone may have you beaten already.
+When the flop already allows a straight or a flush, one pair is worth one bet against one opponent. If they call or raise, slow down. Against two or more, just check.
 
 ```hand
 ask: You raised and three players called. Everyone checks to you.
@@ -89,7 +89,7 @@ verify: play 2 BTN f f f c c f r12 f c c c k k k
 You'll miss two times in three as well, so have a plan for it. Sort your misses:
 
 - **Good misses:** flush draws, straight draws, two overcards with one opponent. Bet these. You win when they fold, and when they don't, you can still get there.
-- **Poor misses:** no draw, no overcards, or several opponents. Check, and fold if someone bets.
+- **Poor misses:** no draw, no overcards, several opponents, or a flop that already allows a straight or a flush. Check, and fold if someone bets.
 
 Giving up is a normal part of this. A player who c-bets every flop is easy to beat: just call them. Aim to bet about half to two thirds of the time against one opponent, and much less against more.
 
@@ -120,6 +120,8 @@ verify: play 3 BTN f f f f f f r8 c c k k
 If they check to you, you have a free choice: bet, or take a free card. That's position doing its work.
 
 If you're first to act, it's harder. You have to decide before knowing anything. A useful rule: out of position, bet your good hands and your good draws, and check more of the rest. Expect to give up more often. It's the cost of the seat, and it's why you raised fewer hands from there.
+
+If someone else made the last raise before the flop, check and let them act.
 
 ## When they raise your c-bet
 
@@ -169,18 +171,20 @@ steps:
     say: "They call. So they have a piece: an eight, a king, or a small pair. The turn is the J♥. The pot is $29."
   - play: k
     say: They check. Now you have second pair with an ace kicker.
-  - you: r15
-    ask: Your miss has turned into a hand. Is it a value bet?
-    choices: ["Yes: eights and small pairs will call", "No: only kings will call"]
-    answer: "Yes: eights and small pairs will call"
-    why: "Someone who called with an eight will often call again, and you beat it. A modest bet keeps those hands in. A king would beat you, but eights, jacks and small pairs are more common."
-  - play: c k
-    say: "They call. The river is the 5♣. They check. The pot is $59."
   - you: k
-    ask: Bet a third time?
-    choices: ["Check: a better hand is as likely to call as a worse one", "Bet $45"]
-    answer: "Check: a better hand is as likely to call as a worse one"
-    why: "You have a medium hand on a board with a king. You've had two streets of value. Take the showdown."
+    ask: Your miss has turned into a medium hand. Bet or check?
+    choices: ["Check, and keep the pot small", "Bet $30"]
+    answer: "Check, and keep the pot small"
+    why: "Second pair is worth about one bet for value. Checking keeps the pot small, and makes your hand look weaker than it is."
+  - play: k
+    say: "The river is the 5♣. They check again. The pot is $29."
+  - you: r15
+    ask: They've checked twice. What now?
+    choices: ["Bet $15: eights and small pairs will call", "Check: only a king will call"]
+    answer: "Bet $15: eights and small pairs will call"
+    why: "Someone with a king would usually have bet by now. An eight often calls a modest bet, and you beat it. That's your one bet for value."
+  - play: c
+    say: "They call."
   - play: ""
     say: "They show 9♣ 8♣ and you win $59. The small flop bet kept you in the lead with nothing, and you were still there when the jack came."
 ```
@@ -190,6 +194,7 @@ steps:
 - "Wet flop with a hand or a draw: about two thirds."
 - "Three or more opponents: bet only with something real."
 - "The best misses to bet are draws and overcards. Give up the rest."
+- "One pair on a flop that already allows a straight or flush: one bet at most."
 - "If a quiet player raises your c-bet, believe it."
 ```
 

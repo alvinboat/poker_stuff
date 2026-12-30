@@ -161,6 +161,9 @@ export function soundPlay(hand: HandClass, spot: PreflopSpot, shift = 0): Play {
   return "fold";
 }
 
+/** Under the gun, the hijack and the button. */
+const SHOWN = [0, 4, 6];
+
 /** True when the neighbouring seat's chart would make this play, so the hand is borderline. */
 export const isBorderline = (hand: HandClass, spot: PreflopSpot, played: Play) => {
   const { ladder, index } = chartLadder(spot);
@@ -170,6 +173,11 @@ export const isBorderline = (hand: HandClass, spot: PreflopSpot, played: Play) =
   // Half a bet into a crowd: reasonable people complete with a lot of hands, or don't.
   if (spot.kind === "limped" && spot.position === "SB" && spot.limpers >= 3 && played !== "raise" && p > 0.1 && p < 0.6) return true;
   if (spot.kind === "raised" && spot.position === "BB" && spot.toCall / (spot.pot + spot.toCall) < 0.1 && played === "call") return true;
+  // The course shows the charts for three seats. Between two of them, a hand they disagree on could go either way.
+  if (spot.kind === "open" && spot.position !== "SB" && !SHOWN.includes(index)) {
+    const [low, high] = index < SHOWN[1] ? [SHOWN[0], SHOWN[1]] : [SHOWN[1], SHOWN[2]];
+    if (played !== "call" && ladder[low].raise.has(hand) !== ladder[high].raise.has(hand)) return true;
+  }
   return [-1, 1].some((d) => ladder[index + d] && soundPlay(hand, spot, d) === played);
 };
 

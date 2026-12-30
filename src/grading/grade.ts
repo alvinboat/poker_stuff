@@ -168,13 +168,17 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   const same = (x: Action, y: Action) => x.type === y.type && (x.type !== "raise" || x.to === (y as { to: number }).to);
   const chosen = a.options.find((o) => same(o.action, action));
   if (!chosen) throw new Error(`"${action.type}" isn't possible here`);
-  let best = a.options.reduce((x, y) => (y.ev > x.ev ? y : x));
+  const top = a.options.reduce((x, y) => (y.ev > x.ev ? y : x));
+  const scale = a.pot + a.toCall;
+  // Sizes this close can't be told apart, so name the one nearest the two thirds of the pot that the course teaches.
+  const usual = (o: { action: Action }) => Math.abs(((o.action as { to: number }).to - s.currentBet) / scale - 0.65);
+  let best = top.action.type !== "raise" ? top
+    : a.options.filter((o) => o.action.type === "raise" && o.ev >= top.ev - 0.03 * scale).reduce((x, y) => (usual(y) < usual(x) ? y : x));
   const bb = s.setup.bigBlind;
   const hole = s.setup.holes[s.toAct];
   const board = boardOf(s);
-  const scale = a.pot + a.toCall;
   // Bets not yet made are the least certain part of the estimate, so missing one is never charged at more than the pot.
-  const lossDollars = Math.min(Math.max(0, best.ev - chosen.ev), action.type === "check" ? a.pot : Infinity);
+  const lossDollars = Math.min(Math.max(0, top.ev - chosen.ev), action.type === "check" ? a.pot : Infinity);
   const share = lossDollars / scale;
   const loss = lossDollars / bb;
 
@@ -189,8 +193,11 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   // Three differences it can't judge firmly, so it never calls them mistakes:
   // calling instead of raising, or checking instead of betting, with a modest
   // made hand; and one normal bet size against another.
-  const onePair = categoryOf(evaluate([...hole, ...board])) <= Category.Pair;
-  const middling = onePair && a.made < 0.89;
+  // On a paired board everyone has that pair, so "two pair" there is really one.
+  const mine = categoryOf(evaluate([...hole, ...board]));
+  const boardPaired = new Set(board.map((c) => c >> 2)).size < board.length;
+  const onePair = mine <= Category.Pair || (mine === Category.TwoPair && boardPaired);
+  const middling = onePair && a.made < (boardPaired ? 0.8 : 0.89);
   const normalSize = (to: number) => {
     const f = (to - s.currentBet) / (a.pot + a.toCall);
     return f >= 0.28 && f <= 1.05;

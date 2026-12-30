@@ -38,7 +38,7 @@ Against one opponent, top pair is a strong hand. Against four, it's a decent one
 | Hand | Against one | Against four |
 | --- | --- | --- |
 | Middle pair | Worth a call | Usually a fold to a bet |
-| Top pair, weak kicker | Good | Careful: one bet |
+| Top pair, weak kicker | Good | One bet or one call, then stop |
 | Top pair, top kicker | Very good | Good, but not for a raise |
 | Two pair | Great | Good, bet it hard |
 | Set | Great | Great |
@@ -76,7 +76,7 @@ verify: play 2 BTN f f f r8 c f c f c k k k
 
 ## Rule 4: draw to the best
 
-In a pot with five players, second-best flushes and straights are expensive. If you make a nine-high flush and someone puts in a big raise, you're often beaten.
+In a pot with five players, second-best flushes and straights are expensive. If you make a small flush and someone puts in a big raise, you're often beaten.
 
 - **Good:** draws to the best flush, with the ace or king. Draws to the high end of a straight. Small pairs hoping for a set.
 - **Bad:** small flush draws, the low end of a straight, and dominated high cards.
@@ -94,7 +94,7 @@ why: "You need {{need 75 15}} and have about {{outs 9 47 1}} on the next card al
 ```
 
 ```hand
-ask: The river. Four players were in the pot. Now one bets $60 into $90 and another raises to $180. You have the nine-high flush.
+ask: The river. Four players were in the pot. Now one bets $60 into $90 and another raises to $180. You have a flush with the 9♥ and 7♥.
 hole: 9h 7h
 board: Kh Jh 4h 8c 2s
 facts: {To call: $180}

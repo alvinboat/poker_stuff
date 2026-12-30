@@ -37,7 +37,7 @@ why: "Suited, connected, in position and cheap. If these two folded to raises, y
 
 1. Seat, action, cards. In that order.
 2. First in: raise or fold. Four big blinds.
-3. After limpers: raise good hands to $8, plus $2 for each limper. Call with small pairs and suited cards.
+3. After limpers: raise good hands to $8, plus $2 for each limper. Call with small pairs and suited cards that are close together.
 4. Facing a raise: only your better hands. The earlier the raise, the tighter you are.
 5. Facing a re-raise: tens or better and AK. Fold the tens and jacks if a very tight player did it.
 

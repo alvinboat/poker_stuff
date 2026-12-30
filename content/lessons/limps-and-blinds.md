@@ -53,7 +53,7 @@ If others have limped, you can limp too with:
 
 - small pairs
 - suited aces and suited connectors
-- in late position, a few more hands with two high or connected cards
+- in late position, other suited cards that are close together, and offsuit cards like Q10 or J10
 
 This isn't the same as limping first in. The pot already has money in it, and several players have shown they're not strong.
 
@@ -79,7 +79,7 @@ why: It's only $2, but what are you hoping for? A pair of queens has a bad kicke
 
 You already have $2 in, and you act last before the flop. That changes two things.
 
-**If nobody raises, never fold.** Checking is free. Raise your strong hands, about the same as you'd isolate with, and check everything else.
+**If nobody raises, never fold.** Checking is free. Raise your strong hands: pairs of nines or better, AJ, KQ and strong suited cards. That's a bit tighter than from the button, because you'll be first to act. Check everything else.
 
 **If someone raises, you can call with more hands** than from other seats. It costs you less, and nobody can raise behind you. How many more depends on where the raise came from:
 
@@ -125,7 +125,7 @@ verify: chart raised BB BTN
 This is the worst seat. You pay half a blind, and you act first on every street after the flop. The best plan is to play few hands and re-raise or fold more than you call.
 
 - **Someone raised:** re-raise your best hands, call with a few strong ones, and fold the rest.
-- **Only limpers:** it costs $1 to see a flop. Call with anything that has potential. Fold real junk, even for a dollar.
+- **Only limpers:** it costs $1 to see a flop. Call with any pair, any two suited cards that are high or close together, and offsuit cards like Q10 or 98. Fold real junk, even for a dollar.
 - **Everyone folded:** raise a good hand and fold the rest. In a casino, the big blind may ask if you want to "chop", which means you both take your blinds back. Day 28 covers it.
 
 ```hand

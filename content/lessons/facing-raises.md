@@ -52,7 +52,8 @@ verify: chart raised BTN CO
 The best calling hands are good but not great, and they improve in ways that win big pots:
 
 - **Pairs.** You're hoping for a set.
-- **Strong suited cards,** like AQ, KQ and JTs.
+- **Strong suited cards,** like AQ and KQ.
+- **Suited connectors,** when they're high enough for the raise: J10 suited against an early raise, 98 suited or better against a middle one, 76 suited or better against a late one.
 
 You'll flop a set about {{hit 2 50 3}} of the time, or once in {{oneIn 2 50 3}} tries. So you miss most of the time. It's worth it only if you can win a lot when you hit. A good guideline: both you and the raiser should have at least **15 times the call** still in front of you.
 
@@ -112,8 +113,9 @@ You raised to $8. A quiet player makes it $25. This feels personal. It almost ne
 
 At $1/$2, a 3-bet usually means exactly what it says: a big pair or AK. So:
 
-- **Raise again** with aces and kings from any seat, and with queens and AK if you raised from a middle or late seat.
-- **Call** with queens and AK if you raised from an early seat, and with jacks and tens. Add AQ suited if you raised from a middle or late seat. You need enough money behind to win when you hit, and against a very tight player you fold jacks, tens and AQ.
+- **Raise again** with aces and kings.
+- **Raise again or call** with queens and AK. Both are fine.
+- **Call** with jacks and tens if there's 15 times the call behind, and with AQ suited if you raised from a middle or late seat. Against a very tight player, fold these too.
 - **Fold** the rest. That includes hands you were happy to raise with, like KQ, AJ and A10 suited.
 
 Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.

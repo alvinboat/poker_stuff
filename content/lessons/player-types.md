@@ -58,6 +58,7 @@ A **nit** is a tight, cautious player. They wait for great hands and play them c
 
 **How to spot them:**
 - folds hand after hand, sometimes for an hour
+- mostly calls when they do play, and seldom raises
 - bets only with something strong, and often small
 - shows a good hand every time there's a showdown
 
@@ -80,7 +81,7 @@ They raise constantly, often with nothing. It's stressful, and it's profitable i
 They play few hands, and play them well. They bet good hands, fold bad ones and pay attention. You want to be this player.
 
 **How to spot them:**
-- folds a lot, raises when they enter
+- folds a lot, and raises most of the hands they do play
 - seldom limps
 - watches the table when they aren't in the hand
 

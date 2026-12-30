@@ -67,10 +67,10 @@ export class PracticeRun {
   readonly recipe: SpotRecipe | QuizRecipe;
   private readonly rng: Rng;
   private spot: Spot | null = null;
-  private dealt = 0;
   private decided = 0;
 
-  constructor(readonly slug: string, seed: number) {
+  /** `dealt` picks up the rotation of hand types where another run left off. */
+  constructor(readonly slug: string, seed: number, private dealt = 0) {
     const recipe = recipeFor(slug);
     if (!recipe || recipe.kind === "game") throw new Error(`No practice table for "${slug}"`);
     this.recipe = recipe;
