@@ -28,6 +28,8 @@ export interface PracticeProgress {
   /** Best share of good decisions, 0 to 1. Null until one is finished. */
   best: number | null;
   rounds: number;
+  /** The latest finished course game. */
+  last?: number;
   /** A course game that isn't finished yet, so it can be continued another time. */
   partial?: { hands: number; good: number; total: number };
 }

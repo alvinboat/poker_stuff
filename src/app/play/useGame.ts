@@ -22,6 +22,8 @@ export interface CourseGame {
   slug: string;
   /** Hands to play. */
   hands: number;
+  /** Share of good or close decisions to aim for. */
+  aim: number;
   /** Explains each step, and isn't graded, rated or saved. */
   guided: boolean;
 }
@@ -64,14 +66,15 @@ function countForCourse(p: Progress, course: CourseGame, decisions: readonly Dec
   const share = course.guided || !partial.total ? 1 : partial.good / partial.total;
   const next = partial.hands < course.hands
     ? { ...old, partial }
-    : { best: Math.max(old.best ?? 0, share), rounds: old.rounds + 1 };
+    : { best: Math.max(old.best ?? 0, share), rounds: old.rounds + 1, last: share };
   return { ...p, practice: { ...p.practice, [course.slug]: next } };
 }
 
-function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, course: CourseGame | null, styles: Record<string, Style>, reads: Record<string, ReadId>) {
+function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, course: CourseGame | null, styles: Record<string, Style>, reads: Record<string, ReadId>, counts: boolean) {
   const now = Date.now();
   updateProgress((saved) => {
-    const p = course ? countForCourse(saved, course, f.decisions) : saved;
+    // Hands played after the last one of a course game are extra.
+    const p = course && counts ? countForCourse(saved, course, f.decisions) : saved;
     if (course?.guided) return { ...p, welcomed: true };
     const old = p.games.find((g) => g.id === id);
     const game = { id, level, at: old?.at ?? now, net, hands: [...(old?.hands ?? []), f.hand], players: { ...old?.players, ...styles }, reads };
@@ -168,7 +171,7 @@ class LiveGame {
       net = data.stack - data.boughtIn;
       finished = { hand: { ...data.hand, hinted: this.hinted }, decisions: data.decisions, all: data.all };
       this.hinted = false;
-      saveHand(id, level, finished, net, course, data.styles, before?.reads ?? {});
+      saveHand(id, level, finished, net, course, data.styles, before?.reads ?? {}, !course || (before?.courseHands ?? 0) < course.hands);
     }
     const settled: Game = {
       id, level, view: data.view, finished, net,

@@ -79,7 +79,7 @@ function GameIntro({ info }: { info: PracticeInfo }) {
       <button
         type="button" className="primary"
         onClick={() => {
-          g.start(info.level!, { slug: info.slug, hands: info.count, guided: info.guided });
+          g.start(info.level!, { slug: info.slug, hands: info.count, aim: info.goal / info.count, guided: info.guided });
           router.push("/play");
         }}
       >

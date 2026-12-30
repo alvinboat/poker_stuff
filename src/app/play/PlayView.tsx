@@ -98,6 +98,12 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
   );
 }
 
+function courseResult(share: number | undefined, hands: number, aim: number): string {
+  if (share === undefined) return "\u00a0";
+  const [got, want] = [share, aim].map((x) => Math.round(x * 100));
+  return `That's all ${hands} hands. ${got}% of your decisions were good or close${got >= want ? `. The aim was ${want}%.` : `. The aim is ${want}%, so look at the review before you go on.`}`;
+}
+
 type GameApi = ReturnType<typeof useGame>;
 
 function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi["game"]>; onLeave: () => void }) {
@@ -117,6 +123,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   const yourTurn = view.legal !== null;
   const { course } = game;
   const guided = course?.guided ?? false;
+  const p = useProgress();
   const courseDone = course !== null && view.done && game.courseHands >= course.hands;
 
   useEffect(() => {
@@ -175,7 +182,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       />
       <p className="sr-only" role="status">{view.done ? resultText(view) : yourTurn ? `${latest}. Your turn. ${view.legal!.canCheck ? "You can check." : `$${view.legal!.callAmount} to call.`}` : latest}</p>
       {guided && <p className="guided" role="status">{guideText(view)}</p>}
-      <p className="hand-help">{level.help.hand && !view.done && !hero.folded && hero.cards ? `You have ${describeHand([...hero.cards, ...view.board])}.` : "\u00a0"}</p>
+      <p className="hand-help">{courseDone && !guided && game.courseHands === course.hands ? courseResult(p?.practice[course.slug]?.last, course.hands, course.aim) : level.help.hand && !view.done && !hero.folded && hero.cards ? `You have ${describeHand([...hero.cards, ...view.board])}.` : "\u00a0"}</p>
       <div className="controls" ref={controls} tabIndex={-1}>
         {view.legal ? (
           <ActionBar key={decisionKey} legal={view.legal} view={view} help={level.help} onAct={g.act} />

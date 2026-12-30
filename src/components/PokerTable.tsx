@@ -33,7 +33,7 @@ function seatSpots(n: number): { seat: Spot; bet: Spot; dealer: Spot }[] {
       seat: { left: 50 + 43.5 * x, top: 50 + 39 * y },
       bet,
       // On the felt beside the bet, on the side away from the middle of the table.
-      dealer: { left: inside.left + (Math.abs(x) < 0.05 ? 9 : Math.sign(x) * (Math.abs(x) > 0.9 ? 0 : 6.5)), top: inside.top + (Math.abs(x) > 0.9 ? 9 : y > 0 ? 6 : -3.5) },
+      dealer: { left: inside.left + (Math.abs(x) < 0.05 ? 9 : Math.sign(x) * (Math.abs(x) > 0.9 ? 0 : y > 0 ? 5.5 : 6.5)), top: inside.top + (Math.abs(x) > 0.9 ? 9 : i === 0 ? 6 : y > 0 ? 1 : -3.5) },
     };
   });
 }
