@@ -70,8 +70,8 @@ why: Fold, and wait for a better spot. There's always another hand in two minute
 A real table is slower and louder than this app. Some things to expect:
 
 - **It's slow.** Around 25 to 30 hands an hour. You'll play five or six of them. The rest is waiting.
-- **You'll be nervous.** Your hands may shake when you have a big hand. It's adrenaline, and it goes away after the first hour. Nobody can tell what it means.
-- **Raises are bigger.** At many tables the usual raise is $10 to $15. Do what the table does.
+- **You'll be nervous.** Your hands may shake when you have a big hand. It's adrenaline, and it goes away after the first hour. Experienced players read it as strength, so rest your hands on the table after you bet.
+- **Raises are bigger.** At many tables the usual raise is $10 to $15. Do what the table does. At $1/$3, start from $10 to $12, plus $3 for each limper.
 - **People talk.** They'll comment on your play. Smile. You don't owe anyone an explanation, and don't teach them.
 - **You'll make mistakes.** You'll misread a hand or forget to count the pot. Everyone does. Write it down, and move on to the next hand.
 - **You'll see bad plays win.** Often. That's how it's supposed to look.

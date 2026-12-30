@@ -98,7 +98,7 @@ Today's table is the casino table: still plenty of weak players, and one or two 
 - your bluffs work a bit more, and your thin value bets a bit less
 - when they put in a lot of money, they have it
 
-Play your normal game. Forty hands. In the review, pick your **two worst decisions**, and open the lesson each one links to. That's how you should review from now on: two hands, properly, instead of twenty in a hurry.
+Play your normal game. Thirty hands. In the review, pick your **two worst decisions**, and open the lesson each one links to. That's how you should review from now on: two hands, properly, instead of twenty in a hurry.
 
 ```worked
 title: A plan that changes

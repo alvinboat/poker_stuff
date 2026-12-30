@@ -113,17 +113,17 @@ At low stakes, if you make one or two river bluffs a night, that's plenty.
 ```hand
 ask: You bet a flush draw on the flop and turn against one tight player, who called both. The river misses you. They check. The pot is $80. They seldom call a third bet without a strong hand. What now?
 hole: 9s 8s
-board: As Ks 5d 3h 2c
+board: As Ks 5d 3h Qh
 facts: {Pot: $80, Opponent: "Tight, folds to big bets"}
 choices: [Bet $55 as a bluff, Check and hope nine high wins, Bet $5]
 answer: Bet $55 as a bluff
-why: "You can't win by checking. One tight opponent, and you've told the story of an ace the whole way. You need folds {{folds 55 80}} of the time, and this player gives you more than that."
+why: "You can't win by checking. One tight opponent, and you've told the story of an ace the whole way. The queen helps the story too: it completes J 10. You need folds {{folds 55 80}} of the time, and this player gives you more than that."
 ```
 
 ```hand
 ask: Same cards and board, but two players called both of your bets, and one of them never folds. What now?
 hole: 9s 8s
-board: As Ks 5d 3h 2c
+board: As Ks 5d 3h Qh
 facts: {Pot: $120, Opponents: Two}
 choices: [Check and give up, Bet $80 as a bluff]
 answer: Check and give up

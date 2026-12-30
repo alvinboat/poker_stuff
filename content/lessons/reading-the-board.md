@@ -148,7 +148,7 @@ title: A good hand that gets worse
 you: CO
 hole: Ah Qh
 board: Qs 8c 3d 9s 10s
-shows: {BTN: Js 7s}
+shows: {BTN: 8s 7s}
 level: 3
 steps:
   - play: f f f f f
@@ -185,7 +185,7 @@ steps:
     ask: The price needs {{need 151 60}}. Do you win that often?
     choices: [Call $60, Fold]
     answer: Fold
-    why: "On this card, from a player who only called before, a big bet is nearly always a flush or a straight. They had J♠ 7♠. You bet when you were ahead and stopped when the board changed. That's a well-played hand, even though you lost $44."
+    why: "On this card, from a player who only called before, a big bet is nearly always a flush or a straight. They had 8♠ 7♠: a pair on the flop, a flush draw on the turn and a flush now. You bet when you were ahead and stopped when the board changed. That's a well-played hand, even though you lost $44."
 ```
 
 ```remember

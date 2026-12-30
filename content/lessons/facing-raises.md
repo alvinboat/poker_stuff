@@ -112,8 +112,8 @@ You raised to $8. A quiet player makes it $25. This feels personal. It almost ne
 
 At $1/$2, a 3-bet usually means exactly what it says: a big pair or AK. So:
 
-- **Raise again** with aces and kings, and usually queens and AK if you raised from late position.
-- **Call** with jacks, tens and AQ suited, if there's enough money behind and you're not facing a rock.
+- **Raise again** with aces and kings from any seat, and with queens and AK if you raised from a middle or late seat.
+- **Call** with queens and AK if you raised from an early seat, and with jacks and tens. Add AQ suited if you raised from a middle or late seat. You need enough money behind to win when you hit, and against a very tight player you fold jacks, tens and AQ.
 - **Fold** the rest. That includes hands you were happy to raise with, like KQ, AJ and A10 suited.
 
 Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.

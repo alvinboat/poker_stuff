@@ -137,7 +137,7 @@ seat: BTN
 
 On the button that means any pair, any ace, any suited king, and most hands with two cards close together. Only two players are left, both will act before you for the rest of the hand, and often both just fold.
 
-Taking the blinds this way is called **stealing**. It isn't a trick. It's a normal, honest part of the game, and $3 an orbit is a good share of a winning player's profit.
+Taking the blinds this way is called **stealing**. It isn't a trick. It's a normal, honest part of the game. At a loose $1/$2 table somebody has usually limped before it's your turn, so you won't get this chance often. Take it when you do.
 
 ```hand
 ask: On the button with 9♣ 8♦. Everyone has folded.

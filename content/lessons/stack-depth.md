@@ -61,7 +61,7 @@ Here's a simple tool that good players use on every flop. Divide the effective s
 | 3 to 7 | A strong overpair or two pair |
 | Over 7 | A set or better, on most boards |
 
-In a normal raised pot at $1/$2, the pot is about $18 and you have $190 behind. That's an SPR of about 10. So one pair isn't a hand to go broke with, just as you learned three days ago. This is the reason why.
+In a normal raised pot at $1/$2, the pot is about $18 and you have $190 behind. That's an SPR of about 10. So one pair isn't a hand to go broke with, just as you learned two days ago. This is the reason why.
 
 In a **re-raised** pot, everything changes. The pot might be $55, with $170 behind. That's an SPR of 3. Now an overpair is happy to get it all in.
 
@@ -135,7 +135,7 @@ title: Aces in a re-raised pot
 you: BTN
 hole: Ac As
 board: Jd 8c 3s 5h 2d
-shows: {CO: Kh Kd}
+shows: {CO: Qh Qd}
 level: 3
 stacks: {CO: 150}
 steps:
@@ -161,9 +161,9 @@ steps:
     ask: And now?
     choices: ["Bet $94, all they have", "Bet $20", "Check"]
     answer: "Bet $94, all they have"
-    why: "Less than one pot is left. Any jack and any pair of nines, tens, queens or kings has to decide right now."
+    why: "Less than one pot is left. Any jack and any pair of nines, tens or queens has to decide right now."
   - play: c
-    say: "They call and show two kings. The river is the 2♦ and you win $303. In a normal raised pot, you couldn't have played for this much with one pair. The re-raise before the flop made it possible."
+    say: "They call and show two queens. The river is the 2♦ and you win $303. In a normal raised pot, you couldn't have played for this much with one pair. The re-raise before the flop made it possible."
 ```
 
 ```remember

@@ -124,6 +124,8 @@ Don't take today too far. Folding too much is a leak as well. Keep calling when:
 
 And with a set, a straight or a flush, don't look for reasons to fold. If someone has you beaten once in a while, pay them. You'll win far more from the times they don't.
 
+The exception is a board that has turned against you: four to a flush, four to a straight, or a pair when you have a small flush. If a quiet player raises there, even these hands can be folds.
+
 ```hand
 ask: You have a set of sevens. The turn is the 10♠ and they go all in for $168 into $43.
 hole: 7s 7d

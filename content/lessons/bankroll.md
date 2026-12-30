@@ -83,7 +83,7 @@ verify: chart open LJ
 What to do:
 
 1. **Notice it.** Name it to yourself: "I'm on tilt."
-2. **Stand up.** Skip a few hands or take a walk. Drink some water.
+2. **Stand up.** Skip a few hands or take a walk. Drink some water. If the blinds pass while you're gone, just wait for the big blind before you play again.
 3. **Set a clock.** If it isn't gone in ten minutes, go home. The game will be there next week.
 
 ```hand
@@ -128,7 +128,7 @@ There's no such limit on winning. If the game is good and you're playing well, s
 
 Fifth Street says you're ready for the casino when your rating stays above 1,200 across 500 hands at level 3 or higher. It means you should be making better decisions than most of a typical $1/$2 table. It isn't a promise that you'll win on a particular night.
 
-If poker stops being fun, if you hide how much you play, or if you're playing with money you need, stop and talk to someone. In the United States, you can call or text 1-800-GAMBLER for free and confidential help.
+If poker stops being fun, if you hide how much you play, or if you're playing with money you need, stop and talk to someone. In the United States, you can call 1-800-GAMBLER or 1-800-MY-RESET for free and confidential help.
 
 ```worked
 title: The hand after the bad one

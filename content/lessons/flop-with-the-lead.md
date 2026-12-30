@@ -69,9 +69,9 @@ why: Two hearts and connected cards mean many draws and pairs will call. Charge 
 
 ## When you hit
 
-If you have top pair or better, betting isn't really a question. Bet for value. Against one opponent or five, on a wet board or a dry one, worse hands will call.
+If you have top pair with a good kicker or better, you'll usually bet for value, because worse hands will call. Bet bigger on wet boards.
 
-The only thing that changes is size. More opponents and wetter boards mean bigger bets.
+Slow down with one pair when the flop already allows a straight or a flush, or when four or more players see it. Someone may have you beaten already.
 
 ```hand
 ask: You raised and three players called. Everyone checks to you.
@@ -173,7 +173,7 @@ steps:
     ask: Your miss has turned into a hand. Is it a value bet?
     choices: ["Yes: eights and small pairs will call", "No: only kings will call"]
     answer: "Yes: eights and small pairs will call"
-    why: "Someone who called with an eight will often call again, and you beat it. A modest bet keeps those hands in. A king would beat you, but many kings would have raised."
+    why: "Someone who called with an eight will often call again, and you beat it. A modest bet keeps those hands in. A king would beat you, but eights, jacks and small pairs are more common."
   - play: c k
     say: "They call. The river is the 5♣. They check. The pot is $59."
   - you: k

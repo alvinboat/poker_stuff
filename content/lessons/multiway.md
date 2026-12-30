@@ -130,20 +130,20 @@ If you raise with aces and four people call anyway, that's fine. You still have 
 ```worked
 title: Four players and a set
 you: CO
-hole: 6c 6d
-board: Qh 6s 3h Kc 9d
-shows: {LJ: Qd 10d, SB: Ah 4h}
+hole: 5c 5d
+board: Qh 5s 3h Kc 9d
+shows: {LJ: Qd 10d, SB: Ah 8h}
 level: 2
 steps:
   - play: f f f c c
-    say: "The lojack and the hijack limp. You have a pair of sixes in the cutoff."
+    say: "The lojack and the hijack limp. You have a pair of fives in the cutoff."
   - you: c
     ask: Two limpers already, and more may follow. What's the plan?
     choices: ["Call $2 and hope for a set", "Raise to $12 to get it heads up", "Fold"]
     answer: "Call $2 and hope for a set"
-    why: "Small pairs like company, and $2 is cheap. Raising to $12 is also fine at some tables, but here three people would call."
+    why: "The smallest pairs like company, and $2 is cheap. Raising to $12 is also fine at some tables, but here three people would call."
   - play: f c k
-    say: "The small blind calls and the big blind checks. Five players see the flop: Q♥ 6♠ 3♥. You have three sixes. The pot is $10."
+    say: "The small blind calls and the big blind checks. Five players see the flop: Q♥ 5♠ 3♥. You have three fives. The pot is $10."
   - play: k k r7 f
     say: "The blinds check, the lojack bets $7 and the hijack folds. The pot is $17."
   - you: r25
@@ -168,7 +168,7 @@ steps:
     answer: "Bet $108"
     why: "If they had a flush draw, they'll fold, and you lose nothing by betting. If they have a king or two pair, they may pay."
   - play: f
-    say: "They fold, and you win $215 with three sixes. The $2 call before the flop, the raise in a crowd and the big turn bet did all the work."
+    say: "They fold, and you win $215 with three fives. The $2 call before the flop, the raise in a crowd and the big turn bet did all the work."
 ```
 
 ```remember

@@ -20,6 +20,8 @@ In most rooms, white chips are $1, red are $5, green are $25 and black are $100.
 
 When you sit down in the middle of a round, the dealer may ask if you want to **post**, which means paying a big blind to be dealt in right away. It's fine to say "I'll wait for the big blind". You use the time to watch the others.
 
+The same question comes up if you leave the table and the blinds pass while you're away. You then owe a **missed blind**: post it, or wait for the big blind to come round.
+
 ```hand
 ask: You sit down just after the button has passed. The dealer asks if you'd like to post. What's the relaxed choice?
 choices: ["Wait for the big blind and watch the others", "Post twice", "Leave the table"]
@@ -47,7 +49,9 @@ It's the same game you've been playing here, with a few things done by people:
 
 **Raise in one motion.** Put all the chips in at once, or say the amount first. Putting out a call and then going back for more is a **string bet**, and you'll be held to the call.
 
-**One big chip is a call.** If someone bets $10 and you throw in a single $25 chip without speaking, that's a call. To raise, say "raise" first.
+**One big chip is a call.** If someone bets $10 and you throw in a single $25 chip without speaking, that's a call. The same goes for the big blind: a single $5 chip with no words just calls the $2. To raise, say "raise" first.
+
+If nobody has bet yet, a silent $25 chip is a $25 bet. Two or more chips can count as a raise, so it's safest to always speak first.
 
 **"Raise to" or "raise"?** Say the total: "Raise to thirty." It's never misunderstood.
 
@@ -99,7 +103,7 @@ answer: Keep your cards and wait to see theirs
 why: The cards decide, not what someone says. If you throw yours away, you can't win.
 ```
 
-**Who shows first?** If there was a bet on the river, the player who made it shows first. If everyone checked, the first player left of the button does. If you have the winner, just show it. Nobody minds.
+**Who shows first?** If there was a bet on the river, the last player to bet or raise shows first. If everyone checked, the first player left of the button does. If you have the winner, just show it. Nobody minds.
 
 ## The rake and tips
 
@@ -111,7 +115,9 @@ In the United States, players usually tip the dealer when they win a pot. A doll
 
 ## Things you may see that this app doesn't have
 
-- **Straddle:** a player puts out a voluntary bet, often $5, before the cards are dealt. It doubles the stakes for that hand. Treat it as a bigger big blind, and play a bit tighter. You never have to do it.
+- **Straddle:** a player puts out a voluntary bet, often $5, before the cards are dealt. It doubles the stakes for that hand, and the straddler usually acts last before the flop and can raise. Treat it as a bigger big blind, and play a bit tighter. You never have to do it.
+- **Chopping the blinds:** if everyone folds to the two blinds, they often agree to take their bets back and move to the next hand. You can say yes or no, but do the same every time, whatever your cards are. If you're not sure, chop.
+- **Bomb pots and other side games:** everyone puts in a set amount, say $10, and the hand starts on the flop. You can say no and sit that hand out.
 - **Running it twice:** two players who are all in agree to deal the remaining cards twice and split the pot. Say "once, please" if you'd rather not.
 - **High hand jackpots:** the room pays a bonus for the best hand of the hour. Nice if it happens. Don't change how you play for it.
 - **Must-move tables:** you start at a second table and get moved to the main game when a seat opens.
@@ -132,7 +138,7 @@ why: The big blind is effectively $5, so everyone's stack is worth fewer big bli
 - Put your phone away during a hand. Some rooms require it.
 - Don't touch anyone else's chips or cards.
 - Don't splash chips into the middle. Put them in a neat stack in front of you, so the dealer can count.
-- You can leave whenever you want, even right after winning a big pot. "Good game, everyone" is enough.
+- You can leave whenever you want, even right after winning a big pot. "Good game, everyone" is enough. Do it between hands: ask for a **rack**, fill it with your chips and take it to the **cage**, the window where they turn chips into cash.
 
 If anything goes wrong, say "Floor, please." The [[floor]] manager settles disputes. Every room has its own rules, so ask if you're unsure.
 
@@ -152,7 +158,7 @@ steps:
     ask: You want to raise to $8. You have a $5 chip and some $1 chips in your hand. What do you do?
     choices: ['Say "raise to eight", then put out the chips', "Put out $2, then reach back for $6", "Throw in the $5 chip without speaking"]
     answer: 'Say "raise to eight", then put out the chips'
-    why: "Say it first. The second option is a string bet, and the third counts as a call or a small raise, depending on the room."
+    why: "Say it first. The second option is a string bet, and the third is just a call."
   - play: f f c
     say: "The big blind calls. The dealer pulls in the bets. $8 and $8 and the small blind's $1: you count $17. The flop is K♦ 7♠ 2♣."
   - play: k

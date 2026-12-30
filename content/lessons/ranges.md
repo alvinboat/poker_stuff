@@ -149,7 +149,7 @@ steps:
     answer: "Jacks, nines, tens, queens, and heart draws"
     why: "Plenty of hands that you beat. Of the ones that beat you, only three jacks and three eights fit. That's a clear value bet."
   - play: c k
-    say: "They call. Take out the hands that missed: AK and AQ without hearts. Left: AJ, KJ, QJ suited, tens, nines, queens, and some flush draws. The turn is the 2♠. The pot is $111 and they check."
+    say: "They call. Take out the hands that missed: AK and AQ without hearts. Left: AJ, tens, nines, queens, and some flush draws. The turn is the 2♠. The pot is $111 and they check."
   - you: r65
     ask: Does the 2♠ add anything to the list?
     choices: ["No. Bet $65", "Yes, someone could have twos. Check"]
@@ -161,7 +161,7 @@ steps:
     ask: What's left, and how does your hand do?
     choices: ["Mostly jacks and missed draws. Bet the last $81", "Mostly straights. Check"]
     answer: "Mostly jacks and missed draws. Bet the last $81"
-    why: "AJ alone is 8 combinations. Straights would need 10 7 or Q 10, and those folded long ago or were never there."
+    why: "AJ alone is 12 combinations: four aces with three jacks. Straights would need 10 7 or Q 10, and those folded long ago or were never there."
   - play: c
     say: "They call and show A♥ J♦. You win $403. You never knew what they had. You only knew the list, and that was enough."
 ```

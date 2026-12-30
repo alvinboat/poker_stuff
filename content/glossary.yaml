@@ -47,7 +47,7 @@ Cards and hands:
 - {term: River, def: "The fifth and last shared card, and the betting round that follows.", say: "I got lucky on the river.", in: how-a-hand-works}
 - {term: Royal flush, def: "Ace to ten, all in one suit. The best hand there is.", say: "In twenty years I've seen one royal flush.", in: hand-rankings}
 - {term: Scare card, also: [scare cards, scary card], def: "A new card that could have given someone a strong hand.", say: "The ace was a great scare card to bluff.", in: turn-play}
-- {term: Set, def: "Three of a kind made with a pocket pair.", say: "I flopped a set.", in: expected-value}
+- {term: Set, def: "Three of a kind made with a pocket pair.", say: "I flopped a set.", in: hand-rankings}
 - {term: Straight, also: [straights], def: "Five cards in a row, of any suits.", say: "I made my straight.", in: hand-rankings}
 - {term: Straight flush, def: "Five cards in a row, all of one suit.", say: "Straight flush, nine high.", in: hand-rankings}
 - {term: Suit, also: [suits], quiet: true, def: "Hearts, diamonds, clubs or spades. No suit is worth more than another.", say: "What suit did you need?", in: hand-rankings}
@@ -136,7 +136,7 @@ Seats and position:
 - {term: Relative position, def: "Where you sit compared with the player who's betting. Acting right after them is worst, because others can still raise.", say: "My relative position was terrible.", in: multiway}
 - {term: Short-handed, def: "A game with six players or fewer. You play more hands.", say: "We're short-handed till the next seat opens.", in: position}
 - {term: Small blind, def: "The smaller forced bet, posted by the player left of the button.", say: "I folded my small blind.", in: how-a-hand-works}
-- {term: Steal, also: [stealing], def: "Raise in late position mainly to win the blinds.", say: "That was a steal, wasn't it?", in: position}
+- {term: Steal, also: [stealing], def: "Raise in late position mainly to win the blinds.", say: "That was a steal, wasn't it?", in: starting-hands}
 - {term: Under the gun, also: [UTG], def: "The first player to act before the flop.", say: "Under the gun raises to eight.", in: position}
 
 Draws and odds:
@@ -147,7 +147,7 @@ Draws and odds:
 - {term: Combo, also: [combos, combinations], def: "One specific pair of cards. There are 6 combos of any pair and 16 of any unpaired hand.", say: "There are only three combos of kings left.", in: ranges}
 - {term: Combo draw, also: [combo draws], def: "A flush draw and a straight draw at the same time.", say: "I had a combo draw, so I was happy to get it in.", in: outs-and-equity}
 - {term: Dirty outs, def: "Cards that complete your draw but may give someone else a better hand.", say: "The ten of hearts was a dirty out.", in: outs-and-equity}
-- {term: Dominated, also: [domination], def: "Sharing a card with a better hand, such as AJ against AK.", say: "I was dominated the whole way.", in: starting-hands}
+- {term: Dominated, also: [domination], def: "Sharing a card with a better hand, such as AJ against AK.", say: "I was dominated the whole way.", in: facing-raises}
 - {term: Double gutshot, also: [double belly buster], def: "Two inside straight draws at once. It has eight outs, like an open-ended draw, but is harder to see.", say: "I had a double gutshot, not nothing!", in: outs-and-equity}
 - {term: Draw, also: [draws, drawing], def: "A hand that isn't good yet but could be with the right card.", say: "I was on a draw.", in: outs-and-equity}
 - {term: Drawing dead, def: "Having no card left that can win.", say: "You were drawing dead on the turn.", in: outs-and-equity}
@@ -257,7 +257,9 @@ The poker room:
 - {term: Bad beat jackpot, def: "A prize some rooms pay when a very strong hand loses to a stronger one.", say: "The bad beat jackpot is up to sixty thousand.", in: customs}
 - {term: Bankroll, def: "Money set aside only for poker.", say: "My bankroll can't handle that game.", in: bankroll}
 - {term: Betting line, def: "A line on the table. In some rooms, chips that cross it count as a bet.", say: "Does the betting line count here?", in: customs}
+- {term: Bomb pot, also: [bomb pots], def: "A hand where everyone puts in a set amount and play starts on the flop. You can sit it out.", say: "Ten-dollar bomb pot, everyone in?", in: customs}
 - {term: Burn card, also: [burn, burns a card], def: "The top card, thrown away face down before the flop, turn and river to prevent cheating.", say: "Burn and turn.", in: customs}
+- {term: Button straddle, def: "A straddle put out by the player on the button.", say: "Button straddle is on, five dollars.", in: customs}
 - {term: Buy-in, also: [buy-ins], def: "The chips you start with, or the amount allowed at a table.", say: "What's the max buy-in here?", in: customs}
 - {term: Cage, quiet: true, def: "The window where you change chips for cash.", say: "Take your chips to the cage.", in: customs}
 - {term: Cap, def: "The most the house will take from one pot, or the most you may buy in for.", say: "Ten percent, five-dollar cap.", in: customs}
@@ -269,14 +271,17 @@ The poker room:
 - {term: Color up, quiet: true, def: "Swap small chips for bigger ones.", say: "Let me color you up.", in: customs}
 - {term: Comp, also: [comps], def: "Something free from the casino, such as a meal, for the hours you play.", say: "You get two dollars an hour in comps.", in: customs}
 - {term: Cut card, def: "The plastic card at the bottom of the deck that hides the last card.", say: "Wait, the cut card fell.", in: customs}
-- {term: Dealer, also: [dealers], def: "The casino employee who deals. In home games, the player on the button.", say: "Dealer, how much is that bet?", in: customs}
-- {term: Dealer's choice, def: "A home game where each dealer picks the kind of poker.", say: "It's dealer's choice, so know your Omaha.", in: customs}
 - {term: Dead button, def: "When the button stays at an empty seat for a hand because someone left.", say: "Dead button this hand.", in: customs}
 - {term: Dead hand, def: "A hand that can't win any more because of a rule, such as being mixed with the discards.", say: "Your cards touched the muck. It's a dead hand.", in: customs}
+- {term: Dealer, also: [dealers], def: "The casino employee who deals. In home games, the player on the button.", say: "Dealer, how much is that bet?", in: customs}
+- {term: Dealer's choice, def: "A home game where each dealer picks the kind of poker.", say: "It's dealer's choice, so know your Omaha.", in: customs}
+- {term: Drop, quiet: true, def: "The rake or promotion money the dealer puts in a slot in the table.", say: "What's the drop here?", in: customs}
 - {term: Exposed card, def: "A card seen by mistake. The dealer has a set way to replace it.", say: "Exposed card. That'll be the burn.", in: customs}
 - {term: Floor, def: "The manager who settles disputes in a poker room.", say: "Floor, please!", in: customs}
+- {term: Going south, also: [ratholing, rathole], def: "Taking chips off the table and playing on. Not allowed.", say: "Hey, no going south.", in: customs}
 - {term: High hand, def: "A bonus some rooms pay for the best hand in a set time.", say: "Quads tens is the high hand right now.", in: customs}
 - {term: House rules, also: [house rule], def: "The rules of a particular room. They differ in small ways.", say: "House rule: one player to a hand.", in: customs}
+- {term: Kill pot, also: [kill], quiet: true, def: "A hand played for bigger blinds because someone won the last pot or two. Mostly in limit games.", say: "It's a kill pot, blinds are doubled.", in: customs}
 - {term: List, quiet: true, def: "The waiting list for a seat.", say: "Put me on the list for one-two.", in: customs}
 - {term: Lock up, quiet: true, def: "Reserve a seat, usually by putting a chip there.", say: "Lock up seat five for me.", in: customs}
 - {term: Marker, quiet: true, def: "Credit from the casino. Not something you need.", say: "He signed another marker.", in: customs}
@@ -284,9 +289,11 @@ The poker room:
 - {term: Missed blind, def: "A blind you owe because you were away from the table.", say: "You have a missed blind. Post or wait?", in: customs}
 - {term: Muck, also: [mucks, mucked], def: "Throw your cards away without showing. Also the pile of discarded cards.", say: "I'll muck.", in: customs}
 - {term: Must-move, def: "A second table whose players move to the main game when seats open.", say: "You're starting at the must-move.", in: customs}
+- {term: No flop no drop, also: ["no flop, no drop"], def: "The rule that the house takes nothing if the hand ends before the flop.", say: "It's no flop, no drop, so stealing is free.", in: customs}
 - {term: One player to a hand, def: "The rule that nobody may help you with a decision during a hand.", say: "One player to a hand, please.", in: customs}
 - {term: Out of turn, def: "Acting before it's your turn.", say: "That was out of turn. It's on seat three.", in: customs}
 - {term: Protect your hand, also: [card protector, protecting your hand], def: "Keep a chip on your cards so the dealer can't take them by mistake.", say: "Always protect your hand.", in: customs}
+- {term: Rabbit hunt, also: [rabbit hunting], def: "Asking to see the cards that would have come. Many rooms don't do it.", say: "Can we rabbit hunt that?", in: customs}
 - {term: Rack, quiet: true, def: "A tray that holds 100 chips. Use one to carry them to the cage.", say: "Can I get a rack?", in: customs}
 - {term: Rail, quiet: true, def: "The edge of the table, or the place where people stand and watch.", say: "He's been on the rail since he busted.", in: customs}
 - {term: Rake, def: "The part of each pot the casino keeps.", say: "The rake here is ten percent up to five.", in: customs}
@@ -299,6 +306,7 @@ The poker room:
 - {term: Splash the pot, def: "Throw chips into the middle so nobody can count them. Bad manners.", say: "Please don't splash the pot.", in: customs}
 - {term: Spread, quiet: true, def: "Offer a kind of game in a poker room.", say: "What games do you spread?", in: customs}
 - {term: Stakes, quiet: true, def: "How big the game is, usually given as the two blinds.", say: "What stakes do you play?", in: customs}
+- {term: Stand-up game, def: "A side game: everyone stands until they win a pot, and the last one standing pays the others. You can say no.", say: "Stand-up game, five dollars each?", in: customs}
 - {term: Straddle, also: [straddles, straddling], def: "A voluntary bet before the cards are dealt, usually twice the big blind. It makes the game bigger for one hand.", say: "I'll straddle. Five.", in: customs}
 - {term: String bet, also: [string bets], def: "Putting chips in with more than one motion without announcing the amount. Not allowed.", say: "String bet. That's just a call.", in: customs}
 - {term: Table change, def: "Moving to another table with the same game.", say: "Can I get on the list for a table change?", in: adjusting}
@@ -327,7 +335,7 @@ Table talk:
 - {term: Heater, def: "A long run of winning.", say: "She's been on a heater all week.", in: bankroll}
 - {term: Hooks, def: "A pair of jacks.", say: "Hooks. I never know how to play them.", in: starting-hands}
 - {term: Ladies, def: "A pair of queens.", say: "Ladies for me. Raise.", in: starting-hands}
-- {term: Nice hand, quiet: true, def: "What people say after losing a pot. Say it back.", say: "Nice hand.", in: customs}
+- {term: Nice hand, quiet: true, def: "What people say to the player who won the pot. If it's you, say thank you.", say: "Nice hand.", in: customs}
 - {term: On the come, def: "Betting or calling with a draw.", say: "He was on the come and missed.", in: outs-and-equity}
 - {term: Pay off, also: [paid off, pay me off], quiet: true, def: "Call a bet with a worse hand.", say: "Thanks for paying me off.", in: facing-big-bets}
 - {term: Put you on, also: [put him on, put them on], quiet: true, def: "Guess what someone has.", say: "I put you on a flush draw.", in: ranges}

@@ -126,7 +126,7 @@ This is the worst seat. You pay half a blind, and you act first on every street 
 
 - **Someone raised:** re-raise your best hands, call with a few strong ones, and fold the rest.
 - **Only limpers:** it costs $1 to see a flop. Call with anything that has potential. Fold real junk, even for a dollar.
-- **Everyone folded:** raise a good hand and fold the rest.
+- **Everyone folded:** raise a good hand and fold the rest. In a casino, the big blind may ask if you want to "chop", which means you both take your blinds back. Day 28 covers it.
 
 ```hand
 ask: The hijack raises to $8 and you're in the small blind.
