@@ -151,8 +151,9 @@ export function moneyQuiz(rng: Rng): Quiz {
       view: still(viewOf(s, names, HERO)),
       question: {
         text: `${who === "You" ? "You are" : `${who} is`} all in and put in ${usd(c)} during the whole hand. The pot is ${usd(pot)}. What's the most ${who === "You" ? "you" : who} can win?`,
+        lines: [`Paid in during the whole hand: ${s.players.flatMap((p, i) => (p.committed ? [`${names[i]} ${usd(p.committed)}${p.folded ? " (folded)" : ""}`] : [])).join(", ")}.`],
         ...choicesFrom(rng, main, [pot, c * 2, Math.round(main * 0.7), Math.round((pot + main) / 2), c * live.length], usd),
-        explain: `An all-in player can win only what they matched from each opponent. Taking up to ${usd(c)} from everyone, including players who folded, makes a main pot of ${usd(main)}. The other ${usd(pot - main)} is a side pot for the rest.`,
+        explain: `An all-in player can win only what they matched from each opponent. Count up to ${usd(c)} from everyone, including players who folded. That makes a main pot of ${usd(main)}. The other ${usd(pot - main)} is a side pot for the rest.`,
       },
     };
   }, stacks);

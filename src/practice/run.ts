@@ -7,7 +7,7 @@ import { HERO } from "@/game/session";
 import { doing } from "@/grading/explain";
 import { gradeDecision, type Decision } from "@/grading/grade";
 import { decide } from "@/opponents/decide";
-import { STYLE_NAMES, styleTraits } from "@/opponents/profile";
+import { STYLE_NAMES, styleTraits, type Opponent } from "@/opponents/profile";
 import { apply, findSpot, type Spot } from "./finder";
 import { recipeFor, type QuizRecipe, type SpotRecipe } from "./recipes";
 
@@ -48,6 +48,12 @@ export function judge(recipe: SpotRecipe, spot: Spot, action: Action, key: boole
   return { decision, good: fine, note: decision.why };
 }
 
+/** Seated on purpose as a clear example of a type, rather than dealt in with everyone else. */
+const isClearExample = (o: Opponent) => {
+  const t = styleTraits(o.style);
+  return o.traits.skill === t.skill && o.traits.looseness === t.looseness && o.traits.bluff === t.bluff;
+};
+
 export class PracticeRun {
   readonly recipe: SpotRecipe | QuizRecipe;
   private readonly rng: Rng;
@@ -87,7 +93,7 @@ export class PracticeRun {
     // Known players carry a label. Everyone else is a stranger.
     v.seats.forEach((s, i) => {
       const o = opponents[i];
-      if (o && o.traits.skill === styleTraits(o.style).skill) s.note = STYLE_NAMES[o.style];
+      if (o && isClearExample(o)) s.note = STYLE_NAMES[o.style];
     });
     return v;
   }
