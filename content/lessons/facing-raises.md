@@ -1,0 +1,267 @@
+---
+intro: When someone has already raised, you need a better hand than you would raise with yourself. Today covers folding, calling, re-raising, and what to do when it happens to you.
+---
+## Why you need a better hand to call than to raise
+
+If you're first in, you can win two ways: everyone folds, or you have the best hand. If someone has already raised, they've told you their hand is good. You can no longer win the blinds with a normal bet, and you're starting behind.
+
+So ask two questions, in this order:
+
+1. **Who raised, and from where?** A raise from under the gun means a strong hand. A raise from the button could be nearly anything.
+2. **What does my hand do well against that?**
+
+```hand
+ask: Which raise should worry you most?
+choices: [A tight player under the gun, A loose player on the button, The small blind when everyone folded]
+answer: A tight player under the gun
+why: They chose to raise with eight players still to act, and they don't play many hands. Their range is mostly big pairs and AK.
+```
+
+## Domination
+
+The biggest danger in calling a raise is being **dominated**: sharing a card with a better hand.
+
+Take AJ against AQ. If an ace comes, you both have a pair of aces, and you lose to the kicker. If a queen comes, you lose. You're really playing for a jack. AJ offsuit against AQ offsuit wins only {{equity AhJd v AcQs}} of the time.
+
+Compare that with 8♥ 7♥ against AQ offsuit: {{equity 8h7h v AcQs}}. The cards are much lower, but they're all different, so any of them can help you.
+
+That's why hands like AJ offsuit, KJ offsuit and A9 are folds against an early raise, even though they look good. They run into better versions of themselves.
+
+```hand
+ask: A tight player under the gun raises to $8. You're in the hijack.
+hole: Ac Jd
+facts: {Your seat: Hijack, Raise from: Under the gun}
+choices: [Fold, Call $8, Raise to $24]
+answer: Fold
+why: Most hands that raise from under the gun either beat AJ or share an ace with a better kicker.
+verify: chart raised HJ UTG
+```
+
+```hand
+ask: The cutoff raises to $8 and you have the same hand on the button.
+hole: Ac Jd
+facts: {Your seat: Button, Raise from: Cutoff}
+choices: [Fold, Call $8, Raise to $24]
+answer: Call $8
+why: The cutoff raises more than twice as many hands as under the gun does. Now AJ is ahead of plenty of them, and you have position.
+verify: chart raised BTN CO
+```
+
+## Calling: hands that can make something big
+
+The best calling hands are good but not great, and they improve in ways that win big pots:
+
+- **Pairs.** You're hoping for a set.
+- **Strong suited cards,** like AQ, KQ and JTs.
+
+You'll flop a set about {{hit 2 50 3}} of the time, or once in {{oneIn 2 50 3}} tries. So you miss most of the time. It's worth it only if you can win a lot when you hit. A good guideline: both you and the raiser should have at least **15 times the call** still in front of you.
+
+With $200 stacks and an $8 raise, that's 25 times. Fine. If the raise is $25, it's only 8 times. Fold small pairs.
+
+```hand
+ask: Under the gun raises to $8. Everyone has $200.
+hole: 7c 7d
+facts: {Your seat: Hijack, Raise from: Under the gun}
+choices: [Fold, Call $8, Raise to $24]
+answer: Call $8
+why: You're hoping for a third seven. When it comes, a raiser with a big pair will often pay you a whole stack.
+verify: chart raised HJ UTG
+```
+
+```hand
+ask: The hijack raises to $8 and has only $50 more. You're in the cutoff with a pair of fours. Why is this a worse call than usual?
+hole: 4c 4d
+choices: [There isn't enough money left to win when you hit, Fours are too low to win, You're out of position]
+answer: There isn't enough money left to win when you hit
+why: You need to win about eight times your call when you flop a set, on average more. Here the most you can win is about six times.
+```
+
+Suited connectors need even deeper stacks, about 20 times, because a flush or straight comes less neatly than a set.
+
+## Re-raising: your very best hands
+
+A re-raise before the flop is called a **3-bet**. The big blind is counted as the first bet, the raise as the second, and the re-raise as the third.
+
+Do it with your strongest hands. Against an early raise that's queens or better and AK. Against a late raise you can add jacks, tens, AQ and AJ suited.
+
+Why not just call with aces to trap people? Because at low stakes, they call. A re-raise builds a big pot with the best hand, and gets rid of players who might get lucky cheaply.
+
+**How much?** About **3 times their raise** if you'll be in position, and **4 times** if you won't. Add one more raise-size for each player who has already called.
+
+```hand
+ask: The cutoff raises to $8. You're on the button with two kings. How much do you raise to?
+hole: Ks Kd
+facts: {Your seat: Button, Raise from: Cutoff}
+choices: ["Raise to $24", "Raise to $16", "Call $8"]
+answer: "Raise to $24"
+why: Three times their raise is standard when you have position. The smallest allowed raise gives them a cheap look, and calling wins you a small pot with a big hand.
+```
+
+```hand
+ask: You're in the big blind with A♠ K♦. The hijack raises to $8 and the button calls.
+hole: As Kd
+facts: {Your seat: Big blind, Raise from: Hijack}
+choices: [Fold, Call $6, Raise to $40]
+answer: Raise to $40
+why: "AK wants fewer opponents and more money in. You're out of position, so use four times the raise, $32, plus $8 for the caller."
+```
+
+## When someone re-raises you
+
+You raised to $8. A quiet player makes it $25. This feels personal. It almost never is.
+
+At $1/$2, a 3-bet usually means exactly what it says: a big pair or AK. So:
+
+- **Raise again** with aces and kings, and usually queens and AK if you raised from late position.
+- **Call** with jacks, tens and AQ suited, if there's enough money behind and you're not facing a rock.
+- **Fold** the rest. That includes hands you were happy to raise with, like KQ, AJ and A10 suited.
+
+Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.
+
+```hand
+ask: You raised K♥ Q♥ to $8 from under the gun. A tight player makes it $26.
+hole: Kh Qh
+facts: {Your seat: Under the gun, To call: $18}
+choices: [Fold, Call $18, Raise to $70]
+answer: Fold
+why: It's a pretty hand, and you're behind nearly everything they'd do this with. Aces, kings, queens and AK all crush it.
+```
+
+```hand
+ask: You raised K♣ K♠ to $8 and someone makes it $26. What now?
+hole: Kc Ks
+facts: {Your seat: Cutoff, To call: $18}
+choices: [Fold, Call $18, Raise to $65]
+answer: Raise to $65
+why: Only one hand beats you. Get more money in while you're ahead.
+```
+
+If there have been **four** bets or more, at low stakes someone nearly always has aces or kings. Continue with aces, kings, and little else.
+
+## Bigger raises than normal
+
+Live games are full of raises to $12, $15 and $20. The bigger the raise, the better the hand it represents, and the less room there is to win it back later.
+
+- Up to about $10: play as above.
+- $12 to $15: play as if the raise came from an earlier seat.
+- $20 or more: only your re-raising hands, plus jacks, tens and AQ suited.
+
+```hand
+ask: A player who has been quiet raises to $20 from the lojack. You're on the button with J♥ 10♥.
+hole: Jh 10h
+facts: {Your seat: Button, Raise from: Lojack, To call: $20}
+choices: [Fold, Call $20, Raise to $60]
+answer: Fold
+why: Against $8 this would be a fine call. At $20 you'd need to win a huge pot to make up for all the times you miss.
+```
+
+> **Common mistake.** Calling a raise because "it's only $6 more" or because your hand is suited. The $6 is the cheap part. The expensive part is the $50 you lose afterwards with the second-best hand.
+
+```worked
+title: Folding a pretty hand, then using a good one
+you: CO
+hole: Qd Qc
+board: 9h 6c 2d Kd 4s
+shows: {UTG+1: Jh Js}
+level: 3
+steps:
+  - play: f r8 f f f
+    say: "Second to act, UTG+1, raises to $8. The next three fold. You're in the cutoff with two queens."
+  - you: r26
+    ask: Queens against a raise from an early seat.
+    choices: [Fold, Call $8, Raise to $26]
+    answer: Raise to $26
+    why: You're ahead of everything except aces and kings. A bit over three times their raise builds the pot and drives out the players behind you.
+  - play: f f f c
+    say: "Everyone behind you folds, and the raiser calls. That tells you something: with aces or kings, most people would have raised again. The pot is $55 and the flop is 9♥ 6♣ 2♦."
+  - play: k
+    say: They check. Your pair is higher than every card on the board.
+  - you: r30
+    ask: What's your plan?
+    choices: [Check, Bet $30]
+    answer: Bet $30
+    why: Smaller pairs like jacks, tens and eights will call. So will AK now and then. You're ahead of all of them.
+  - play: c k
+    say: "They call. The turn is the K♦, and they check. The pot is $115."
+  - you: k
+    ask: "A king is the card you didn't want. What does it change?"
+    choices: ["Some of their hands, like AK, now beat you", "Nothing at all", "You must fold"]
+    answer: "Some of their hands, like AK, now beat you"
+    why: "You're still ahead of jacks and tens, but a pair of kings is now possible, and jacks won't enjoy calling again. Check to keep the pot reasonable. You'll learn this play, pot control, in week three."
+  - play: k
+    say: "The river is the 4♠. They check a third time."
+  - you: r45
+    ask: They've shown no interest in the king. Would a smaller pair call a modest bet?
+    choices: [Check, Bet $45]
+    answer: Bet $45
+    why: Someone with AK would have bet by now. A pair like jacks may call once, hoping you were bluffing.
+  - play: c
+    say: "They call and show J♥ J♠. You win $205. Before the flop you got $26 in with the best hand instead of $8. That made every bet after it bigger too."
+```
+
+```remember
+- "Someone raised? Ask who and from where before you look at your cards again."
+- "Fold hands that will be **dominated**: AJ, KJ and A10 against an early raise."
+- "Call with pairs if there's 15 times the call behind, and with suited connectors at 20 times."
+- "Re-raise queens or better and AK. Three times their raise in position, four times out of it."
+- "If you're re-raised at low stakes, believe it."
+```
+
+```check
+- ask: Why is KJ offsuit risky against an early raise?
+  choices: [Better kings and jacks are common in the raiser's hands, It can't make a straight, It's too strong to call with]
+  answer: Better kings and jacks are common in the raiser's hands
+  why: When you make a pair, you're often up against the same pair with a better kicker.
+- ask: You raised A♠ K♠ from the cutoff and someone re-raised. What's reasonable?
+  choices: [Raise again or call, Always fold]
+  answer: Raise again or call
+  why: AK suited is one of the best starting hands and does fine even against most re-raises.
+- ask: What is a 3-bet?
+  choices: [The first re-raise before the flop, A bet of three big blinds, The third raise in a hand]
+  answer: The first re-raise before the flop
+  why: The big blind counts as the first bet and the raise as the second.
+- ask: Someone raises to $10. You're on the button with two aces. About how much do you raise to?
+  choices: ["$30", "$20", "$100"]
+  answer: "$30"
+  why: Three times their raise is standard when you have position.
+- ask: You have 5♠ 5♥. The raise is $10 and the raiser has $60 left after it. What do you do?
+  choices: [Fold, Call $10, Raise]
+  answer: Fold
+  why: You'll hit about one time in {{oneIn 2 50 3}}, and can only win about six times your call.
+- ask: You have 5♠ 5♥. The raise is $8 and you both have $200. What do you do from the button?
+  choices: [Fold, Call $8, Raise to $24]
+  answer: Call $8
+  why: There's nearly 25 times the call behind, which is enough to play for a set.
+- ask: What does it mean to be dominated?
+  choices: [You share a card with a better hand, You have fewer chips, You're out of position]
+  answer: You share a card with a better hand
+  why: AJ against AQ is the classic example. You're mostly playing for one card.
+- ask: A player who hasn't raised all night re-raises you to $30. You have A♦ J♦. What do you do?
+  choices: [Fold, Call, Raise again]
+  answer: Fold
+  why: Their hand is almost certainly a big pair or AK. You're behind all of it.
+- ask: Under the gun raises. Which of these is the best hand to call with?
+  choices: ["8♠ 8♥", "A♠ 10♦", "K♠ J♦"]
+  answer: "8♠ 8♥"
+  why: The other two are often dominated. The pair is either already good or can become three eights.
+- ask: Someone raises to $8 and two players call. You're in the big blind with A♠ A♦. About how much do you raise to?
+  choices: ["$48", "$16", "$24"]
+  answer: "$48"
+  why: Four times the raise from out of position is $32, plus $8 for each caller.
+- ask: Why re-raise with aces instead of just calling?
+  choices: [Weaker hands will pay more and fewer players see the flop, To scare everyone away, Because calling isn't allowed]
+  answer: Weaker hands will pay more and fewer players see the flop
+  why: Aces beat one opponent most of the time and five opponents only about half the time.
+- ask: There's a raise to $8, a re-raise to $25, and it's your turn with 10♠ 10♣. You haven't put money in. What do you do?
+  choices: [Fold, Call $25, Raise to $80]
+  answer: Fold
+  why: Two players say they have something special. Tens are behind most of what they could hold.
+- ask: The button raises to $8. You're in the big blind with 9♦ 8♦. What do you do?
+  choices: [Fold, Call $6, Raise to $32]
+  answer: Call $6
+  why: The button raises many weak hands, you get a discount, and your hand can make big things.
+- ask: The raise is $22 from a tight player in early position. You have A♣ Q♦. What do you do?
+  choices: [Fold, Call $22, Raise to $66]
+  answer: Fold
+  why: A big raise from a tight player in an early seat is mostly big pairs and AK, and every one of those beats you.
+```

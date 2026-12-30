@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { RatingChart } from "@/components/RatingChart";
-import { CHAPTERS } from "@/content/titles";
+import { CHAPTERS, dayOf } from "@/content/titles";
 import { dueDrills, openDrills } from "@/drills/mix";
 import { MIN_HANDS, READY_HANDS, ratingOf, readiness } from "@/grading/rating";
 import { emptyProgress, parseProgress } from "@/storage/progress";
@@ -21,17 +21,17 @@ export function HomeView() {
       <div className="page welcome">
         <h1>Learn poker well enough to beat a casino table.</h1>
         <p className="lead">
-          Fifth Street teaches one game, No-Limit Texas Hold'em, from the very first deal. A few months at 30 to 60 minutes a day
-          should have you making better decisions than most people at a $1/$2 table.
+          Fifth Street teaches one game, No-Limit Texas Hold'em, from the very first deal. It's a 30-day course at 40 to 60 minutes a day,
+          followed by as many practice games as you like.
         </p>
         <ol className="how">
-          <li><h2>Read the guide</h2><p>Sixteen short chapters. Each one explains an idea, then has you use it.</p></li>
-          <li><h2>Do the drills</h2><p>Quick questions that make the math and the starting hands automatic.</p></li>
-          <li><h2>Play mock games</h2><p>Sit with eight computer players, from beginners to tough regulars. Afterwards, see which of your decisions were good.</p></li>
+          <li><h2>Learn one idea a day</h2><p>A lesson you take part in, with full hands explained street by street.</p></li>
+          <li><h2>Practice it at the table</h2><p>Every day has its own practice table, which deals you hands about that day's idea and tells you how you did.</p></li>
+          <li><h2>Play full games</h2><p>Sit with eight computer players, from beginners to tough regulars. Afterwards, see which of your decisions were good.</p></li>
         </ol>
         <p>Everything is open from the start. If you're new, go in order.</p>
         <div className="row">
-          <Link className="button primary" href="/guide/how-a-hand-works" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Start the first lesson</Link>
+          <Link className="button primary" href="/guide/how-a-hand-works" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Start day 1</Link>
           <button type="button" onClick={() => updateProgress((x) => ({ ...x, welcomed: true }))}>Go to the home page</button>
         </div>
         <ProgressFile message={message} setMessage={setMessage} />
@@ -48,18 +48,27 @@ export function HomeView() {
   return (
     <div className="page home">
       <section className="next-lesson">
-        <p className="muted">{finished === 0 ? "Your first lesson" : next ? "Your next lesson" : "Guide finished"}</p>
-        <h1>{next ? next.title : "You've read all sixteen chapters."}</h1>
+        <p className="muted">{next ? `Day ${dayOf(next.slug)} of ${CHAPTERS.length}, about ${next.minutes} minutes` : "Course finished"}</p>
+        <h1>{next ? next.title : "You've finished all thirty days."}</h1>
+        {next && <p className="next-about">{next.about}.</p>}
+        {next && (
+          <ol className="steps">
+            {dayOf(next.slug) > 1 && <li><Link href={`/guide/${next.slug}`}>Warm up</Link></li>}
+            <li><Link href={`/guide/${next.slug}`}>Lesson</Link></li>
+            <li className={p.practice[next.slug]?.best != null ? "done" : ""}><Link href={`/practice/${next.slug}`}>{next.slug.endsWith("-game") || next.slug === "your-first-session" ? "Course game" : "Practice table"}</Link></li>
+            <li><Link href={`/guide/${next.slug}#check`}>Quick check</Link></li>
+          </ol>
+        )}
         <div className="row">
-          {next ? <Link className="button primary" href={`/guide/${next.slug}`}>Open the lesson</Link> : <Link className="button primary" href="/play">Play a mock game</Link>}
-          <span className="muted">{finished} of {CHAPTERS.length} chapters done</span>
+          {next ? <Link className="button primary" href={`/guide/${next.slug}`}>Open day {dayOf(next.slug)}</Link> : <Link className="button primary" href="/play">Play a mock game</Link>}
+          <span className="muted">{finished} of {CHAPTERS.length} days done</span>
         </div>
       </section>
       <div className="two">
         <section>
-          <h2>Today's drills</h2>
+          <h2>Extra practice</h2>
           {openDrills(p).length === 0
-            ? <p>Your daily mix starts once you finish a chapter. You can open any drill now.</p>
+            ? <p>Your daily mix starts once you finish a day. You can open any drill now.</p>
             : <p>{due > 0 ? `${due} ${due === 1 ? "skill is" : "skills are"} due for practice.` : "Nothing is due. A short set still helps."}</p>}
           <Link className="button" href={openDrills(p).length ? "/drills/daily" : "/drills"}>{openDrills(p).length ? "Start the daily mix" : "See the drills"}</Link>
         </section>

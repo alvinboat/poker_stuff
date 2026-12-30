@@ -16,6 +16,8 @@ export interface SeatView {
   /** The latest thing this player did on this street. */
   last: string | null;
   won: number;
+  /** A label under the name, such as the kind of player on a practice table. */
+  note?: string;
 }
 
 /** What the screen is allowed to show. Hidden cards never leave the worker during a hand. */
@@ -35,6 +37,8 @@ export interface TableView {
   bigBlind: number;
   /** The hand so far in plain words. */
   log: string[];
+  /** Leave out the seat names, when finding your seat is the exercise. */
+  hideSeats?: boolean;
 }
 
 export function viewOf(s: HandState, names: readonly string[], hero: number, reveal: "hero" | "showdown" | "all" = "showdown"): TableView {
@@ -67,7 +71,7 @@ export function viewOf(s: HandState, names: readonly string[], hero: number, rev
     street: s.street,
     pot: potOf(s),
     toAct: s.toAct,
-    legal: s.toAct === hero ? legalActions(s) : null,
+    legal: hero >= 0 && s.toAct === hero ? legalActions(s) : null,
     done: s.done,
     showdown: s.showdown,
     rake: s.rakeTaken,

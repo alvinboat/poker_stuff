@@ -21,6 +21,15 @@ export interface SkillProgress {
   misses: number;
 }
 
+/** Results at one practice table. */
+export interface PracticeProgress {
+  /** Best share of good decisions, 0 to 1. Null until one is finished. */
+  best: number | null;
+  rounds: number;
+  /** A course game that isn't finished yet, so it can be continued another time. */
+  partial?: { hands: number; good: number; total: number };
+}
+
 export interface SavedGame {
   id: string;
   at: number;
@@ -36,12 +45,13 @@ export interface Progress {
   /** One entry per rated hand, oldest first. */
   rated: (RatedHand & { at: number })[];
   games: SavedGame[];
+  practice: Record<string, PracticeProgress>;
   /** Quick-check questions answered wrong, as "chapter:question". They return in the daily mix. */
   missed: string[];
   welcomed: boolean;
 }
 
-export const emptyProgress = (): Progress => ({ version: 1, lessons: {}, skills: {}, rated: [], games: [], missed: [], welcomed: false });
+export const emptyProgress = (): Progress => ({ version: 1, lessons: {}, skills: {}, rated: [], games: [], practice: {}, missed: [], welcomed: false });
 
 /** Where progress lives. Swap this for a server-backed version to add accounts. */
 export interface ProgressStore {
@@ -90,9 +100,12 @@ export function parseProgress(text: string): Progress {
       Array.isArray(g.hands) && g.hands.every((h) => isObject(h) && Array.isArray(h.names) && h.names.every((n) => typeof n === "string") && isObject(h.record) && isObject(h.record.setup) && Array.isArray(h.record.actions)));
   if (!ok) throw fail();
   const missed = Array.isArray(raw.missed) ? raw.missed.filter((m) => typeof m === "string") : [];
+  const practice = Object.fromEntries(Object.entries(isObject(raw.practice) ? raw.practice : {}).filter(([, x]) =>
+    isObject(x) && (x.best === null || isNumber(x.best)) && isNumber(x.rounds) &&
+    (x.partial === undefined || (isObject(x.partial) && [x.partial.hands, x.partial.good, x.partial.total].every(isNumber)))));
   // One damaged hand shouldn't cost the rest: leave out only what can't be played back.
   const sound = games.map((g) => ({ ...g, hands: g.hands.filter(plays) })).filter((g) => g.hands.length);
-  return { version: 1, lessons, skills, rated, games: sound, missed, welcomed: raw.welcomed === true } as unknown as Progress;
+  return { version: 1, lessons, skills, rated, games: sound, practice, missed, welcomed: raw.welcomed === true } as unknown as Progress;
 }
 
 export const browserStore: ProgressStore = {

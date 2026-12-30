@@ -1,110 +1,285 @@
 ---
-intro: Folding before the flop is the most profitable skill in low-stakes poker. This chapter gives you a chart to follow while you build judgment.
+intro: Folding before the flop is the most profitable skill in low-stakes poker. Today you learn which hands to raise when nobody has raised yet, from every seat.
 ---
 ## Most hands are folds
 
-At a $1/$2 table, many players see the flop with half their hands. A solid player plays about one in five. The difference is where much of your profit comes from: you arrive with better cards, so you make better pairs with better kickers.
+At a $1/$2 table, many players see the flop with half their hands. A solid player plays about one in five.
 
-## Raise or fold when you're first in
+That single difference is worth more than any clever play. If you arrive at the flop with better cards, you make better pairs, with better kickers, and you're the one getting paid instead of the one paying.
 
-If everyone has folded to you, either raise or fold. Just calling the big blind is called **limping**. It can't win the blinds right away, and it invites everyone in against you.
+It also takes patience. You'll fold for twenty minutes at a time. Today's practice table lets you see 20 decisions in ten minutes, but remember what the real thing feels like.
 
-A standard raise is about 3 times the big blind. Many live games run bigger, so $8 or $10 is common at $1/$2. Use the same size with every hand you raise. If aces get $15 and small pairs get $6, people notice.
+## Two words you need
 
-Here is what to raise from under the gun, {{range UTG}} of hands:
+- **[[Suited]]** means both cards have the same suit, like A♠ 7♠. It's written with an s: A7s.
+- **[[Offsuit]]** means different suits, like A♠ 7♦. It's written with an o: A7o.
+
+Suited hands are better because they can make flushes. The gain is smaller than most people think, about three extra wins in a hundred. But they also win big pots when they hit, so it adds up. A suited hand is often playable where the offsuit version isn't.
+
+A "T" stands for ten in these short names, so JTs is a jack and a ten of the same suit. A pair is just its two cards: 77.
+
+```hand
+ask: How would you write the queen of hearts and the nine of clubs?
+hole: Qh 9c
+choices: ["Q9o", "Q9s", "99"]
+answer: "Q9o"
+why: The suits are different, so it's offsuit.
+```
+
+## What makes a starting hand good
+
+Four things, roughly in this order:
+
+1. **High cards.** They make high pairs, and high kickers when someone else has the same pair.
+2. **Being a pair.** You already have something, and you can make three of a kind.
+3. **Being suited.** Flushes.
+4. **Being close together.** Straights. Cards like 9 and 8 are called **connectors**.
+
+A hand with several of these is strong. AK suited has three. A hand with none, like Q♠ 4♦, is a fold from everywhere but the button's far edge, and usually there too.
+
+```hand
+ask: Which of these has the most going for it?
+choices: ["K♥ Q♥", "A♠ 6♦", "9♣ 4♣"]
+answer: "K♥ Q♥"
+why: High, suited and connected. A6 has one high card and a poor kicker. The nine and four are suited, but low and far apart.
+```
+
+## First in: raise or fold
+
+If everyone before you has folded, you have two good options: raise or fold. Just calling the big blind is called **limping**, and you should almost never do it when you're first in.
+
+Three reasons:
+
+- **A raise can win right away.** If everyone folds, you win the $3 in blinds. A limp never does.
+- **A raise narrows the field.** You want one or two opponents, not five. Even aces lose to somebody about half the time against five callers.
+- **A raise takes the lead.** On the flop, people expect the raiser to have something. You'll use that a lot in week two.
+
+A normal raise is **3 to 4 times the big blind**, so $6 to $8. Many live games run bigger, and $10 or $12 is common. Watch what others do and raise about that much.
+
+Use the same size every time, whatever your hand. If you raise $15 with aces and $6 with sixes, people will notice, even at low stakes.
+
+```hand
+ask: Everyone has folded to you on the button with A♠ A♣. What's the best play?
+hole: As Ac
+facts: {Your seat: Button}
+choices: [Raise to $8, Call $2 to hide your strength, Raise to $60]
+answer: Raise to $8
+why: Limping lets the blinds in cheaply, and a giant raise chases them away. A normal raise gets called by worse hands, and it looks like any other raise you make.
+```
+
+## From under the gun
+
+Eight players are still to act, so you need a hand that does well when someone wakes up with something. That's about {{range UTG}} of hands:
 
 ```diagram
 kind: range
 seat: UTG
 ```
 
-And from the button, {{range BTN}} of hands:
+How to read the grid: pairs run down the diagonal from the top left. Everything above the diagonal is suited, and everything below is offsuit.
+
+In words: pairs of sixes and up, strong suited cards, and offsuit only AJ or better and KQ.
+
+Look at what isn't there. A10 offsuit, K10 offsuit, any small pair. They look fine and they lose money from here, because the hands that call you are better versions of the same thing.
+
+```hand
+ask: Under the gun with K♦ J♣.
+hole: Kd Jc
+facts: {Your seat: Under the gun}
+choices: [Fold, Raise]
+answer: Fold
+why: Two big cards, but when you make a pair of kings or jacks, the players who stay in will often have a better kicker.
+verify: chart open UTG
+```
+
+```hand
+ask: Under the gun with 8♠ 8♥.
+hole: 8s 8h
+facts: {Your seat: Under the gun}
+choices: [Fold, Raise]
+answer: Raise
+why: A medium pair is a clear raise from any seat. It's often the best hand already, and three eights will win a big pot.
+verify: chart open UTG
+```
+
+## From the middle
+
+From the lojack ({{range LJ}} of hands) and hijack ({{range HJ}}), you add:
+
+- smaller pairs, down to 33 and then 22
+- more suited aces
+- suited connectors such as 87 and 76
+- A10 offsuit, KJ offsuit, and from the hijack QJ offsuit
+
+```diagram
+kind: range
+seat: HJ
+```
+
+```hand
+ask: The hijack with A♦ 5♦. Everyone has folded.
+hole: Ad 5d
+facts: {Your seat: Hijack}
+choices: [Fold, Raise]
+answer: Raise
+why: "The ace is high, and the suited five can make a straight or the best possible flush. A5 offsuit would be a fold."
+verify: chart open HJ
+```
+
+## From late position
+
+This is where you play. The cutoff raises {{range CO}} of hands and the button {{range BTN}}.
 
 ```diagram
 kind: range
 seat: BTN
 ```
 
-Pairs run along the diagonal. Suited hands are above it and offsuit hands below. You don't need to memorize every square. Learn the tightest seat and the loosest one, then fill in between.
+On the button that means any pair, any ace, any suited king, and most hands with two cards close together. Only two players are left, both will act before you for the rest of the hand, and often both just fold.
+
+Taking the blinds this way is called **stealing**. It isn't a trick. It's a normal, honest part of the game, and $3 an orbit is a good share of a winning player's profit.
 
 ```hand
-ask: Everyone folds to you in the cutoff.
-hole: 9h 8h
-facts: {Your seat: Cutoff}
-choices: [Fold, Call, Raise]
+ask: On the button with 9♣ 8♦. Everyone has folded.
+hole: 9c 8d
+facts: {Your seat: Button}
+choices: [Fold, Raise]
 answer: Raise
-why: Suited connectors make straights and flushes, and only three players are left to act.
-verify: chart open CO
+why: You'd fold this from every earlier seat. From here you'll often win the blinds, and when you're called you have position.
+verify: chart open BTN
 ```
 
-## When someone has limped
-
-Weak players limp often. With a good hand, raise to play against them alone: about 4 big blinds plus one for each limper. Two limpers at $1/$2 means about $12. With small pairs and suited connectors, you can call behind and hope for a cheap flop.
-
 ```hand
-ask: Two players limp for $2. You're on the button.
-hole: Ad Qs
-facts: {Your seat: Button, In the pot: $7}
-choices: [Fold, Call $2, Raise to $12]
-answer: Raise to $12
-why: AQ is well ahead of the hands people limp with. Raise to thin the field and build a pot while you have position.
-verify: chart limped BTN
-```
-
-## When someone has raised
-
-Now you need a better hand than you'd raise with yourself, because the raiser has already said theirs is good.
-
-- **Re-raise** (called a **3-bet**) with your best hands: queens or better and AK against an early raise, a little wider against a late one. Make it about 3 times their raise in position, or 4 times from the blinds.
-- **Call** with hands that can make something big, such as pairs and strong suited cards, mostly in position.
-- **Fold** the rest, including hands like AJ offsuit against an early raise. When you both make a pair of aces, you're often the one with the smaller kicker. That's called being **dominated**.
-
-Here's why domination hurts. AJ offsuit against AQ offsuit wins only {{equity AhJd v AcQs}}.
-
-```hand
-ask: A tight player under the gun raises to $8. You're in the hijack.
-hole: Ac Jd
-facts: {Your seat: Hijack, Raise from: Under the gun}
-choices: [Fold, Call $8, Raise to $24]
+ask: On the button with J♠ 4♦. Everyone has folded.
+hole: Js 4d
+facts: {Your seat: Button}
+choices: [Fold, Raise]
 answer: Fold
-why: Most hands that raise from under the gun either beat AJ or share an ace with a better kicker.
-verify: chart raised HJ UTG
+why: "Late position widens your range, but not to everything. This hand can't make much: a weak pair or nothing."
+verify: chart open BTN
 ```
 
-```hand
-ask: Same raise, same seat.
-hole: 7c 7d
-facts: {Your seat: Hijack, Raise from: Under the gun}
-choices: [Fold, Call $8, Raise to $24]
-answer: Call $8
-why: "You'll flop three sevens about {{hit 2 50 3}} of the time. That's rare, but when it happens you can win a whole stack."
-verify: chart raised HJ UTG
+## The small blind
+
+If everyone folds to you in the small blind, only the big blind is left. That sounds like the button. The difference is that you'll act **first** for the rest of the hand.
+
+So raise a good range, {{range SB}} of hands, but a tighter one than on the button. Fold the rest. Losing $1 is fine.
+
+## Don't memorize 169 hands
+
+Learn it in this order, and the grid fills itself in:
+
+1. Under the gun: 66+, suited A10 and up, suited broadway cards, AJ offsuit and KQ offsuit. ("Broadway" means ten and up.)
+2. Button: any pair, any ace, any suited king, and hands that look connected.
+3. Everything between is a slide from the first to the second.
+
+If a hand is right on the edge, it doesn't matter much which way you go. Being wrong about K♣ 9♦ from the hijack costs pennies. Being wrong about J♠ 4♦ every time costs a lot.
+
+> **Common mistake.** Playing a hand because you've folded ten in a row. The cards don't know. Your eleventh hand is no better for the wait.
+
+```worked
+title: A hand you should win
+you: CO
+hole: Ac Jc
+board: Jd 9s 4c 2h 6d
+shows: {BTN: Js 10s}
+level: 2
+steps:
+  - play: f f f f f
+    say: Five players fold. You're in the cutoff with the ace and jack of clubs.
+  - you: r8
+    ask: What do you do?
+    choices: [Fold, Call $2, Raise to $8]
+    answer: Raise to $8
+    why: AJ suited is a raise from every seat. First in, so raise and don't limp.
+  - play: c f f
+    say: "The button calls and the blinds fold. The flop is J♦ 9♠ 4♣. The pot is $19. This time you're out of position, so you act first."
+  - you: r13
+    ask: You have the top pair on the board with the best kicker.
+    choices: [Check, Bet $13]
+    answer: Bet $13
+    why: You raised with a good hand and hit a good flop. Weaker jacks, nines and straight draws will all call.
+  - play: c
+    say: They call. The turn is the 2♥. The pot is $45.
+  - you: r30
+    ask: The 2♥ changes nothing.
+    choices: [Check, Bet $30]
+    answer: Bet $30
+    why: The same hands that called the flop will call again, and you beat nearly all of them.
+  - play: c
+    say: They call. The river is the 6♦. The pot is $105.
+  - you: r60
+    ask: The straight draws missed. What about the jacks?
+    choices: [Check, Bet $60]
+    answer: Bet $60
+    why: A worse jack will pay one more time. This is the bet beginners forget.
+  - play: c
+    say: "They call and show J♠ 10♠. Same pair, but your ace plays. You win $225. They played a decent hand, and lost because yours was the better version of it. That's what good starting hands do for you."
 ```
 
-## The big blind is special
-
-You already have $2 in, and you close the action. That lets you call a raise with more hands, especially against late seats. If nobody raises, never fold: checking is free.
+```remember
+- "First in: raise or fold. Don't limp."
+- "Raise 3 to 4 big blinds, or what's normal at your table. Same size with every hand."
+- "Early seats: about one hand in nine. Button: nearly one in two."
+- "High cards, pairs, suited, connected. The more of these, the better."
+- "The worst habit in poker is playing a hand because you're bored."
+```
 
 ```check
 - ask: Everyone has folded to you and you want to play. What should you nearly always do?
   choices: [Raise, Limp, Go all in]
   answer: Raise
   why: Raising can win the blinds at once, and it thins the field when it doesn't.
-- ask: Three players limp at $1/$2. You have a strong hand in late position. About how much do you raise to?
-  choices: ["$14", "$6", "$40"]
-  answer: "$14"
-  why: About 4 big blinds plus one per limper is 7 big blinds, or $14.
-- ask: Why is KJ offsuit risky against an early raise?
-  choices: [Better kings and jacks are common in the raiser's hands, It can't make a straight, It's too strong to call with]
-  answer: Better kings and jacks are common in the raiser's hands
-  why: When you make a pair, you're often up against the same pair with a better kicker.
 - ask: Which hand do you raise from any seat?
-  hole: Js Jd
-  choices: [This one, "No hand is good from every seat"]
-  answer: This one
-  why: Jacks are in the top few percent of hands. Raise them from anywhere.
-- ask: You raised A♠ K♠ and someone re-raised. What's reasonable?
-  choices: [Raise again or call, Always fold]
-  answer: Raise again or call
-  why: AK suited is one of the best starting hands and does fine even against most re-raises.
+  choices: ["J♠ J♦", "J♠ 9♦", "A♠ 4♦"]
+  answer: "J♠ J♦"
+  why: Jacks are in the top few percent of hands. The other two are for late position only.
+- ask: Why use the same raise size with every hand?
+  choices: [So your size doesn't tell people what you have, It's a casino rule, It wins more blinds]
+  answer: So your size doesn't tell people what you have
+  why: Big raises with big hands are easy to read, even at low stakes.
+- ask: What does A9s mean?
+  choices: [An ace and a nine of the same suit, An ace and a nine of spades, Nine-high with an ace]
+  answer: An ace and a nine of the same suit
+  why: The small s stands for suited, any suit.
+- ask: You're under the gun with A♠ 10♦. What do you do?
+  choices: [Fold, Limp, Raise]
+  answer: Fold
+  why: Eight players are left. The hands that play back at you often have a better ace.
+- ask: You're on the button with A♠ 4♦ and everyone has folded. What do you do?
+  choices: [Fold, Limp, Raise]
+  answer: Raise
+  why: Any ace is a raise from the button when it's folded to you.
+- ask: You're in the lojack with 7♥ 6♥. Everyone has folded. What do you do?
+  choices: [Fold, Limp, Raise]
+  answer: Raise
+  why: Suited connectors this size join your range from the lojack onward.
+- ask: You're in the hijack with K♠ 8♦. Everyone has folded. What do you do?
+  choices: [Fold, Limp, Raise]
+  answer: Fold
+  why: An offsuit king with a weak kicker makes second-best pairs. It only becomes a raise on the button.
+- ask: Everyone folds to you in the small blind. Why play tighter than on the button?
+  choices: [You'll act first after the flop, You've already paid $1, There are more players left]
+  answer: You'll act first after the flop
+  why: Only one opponent is left, but you're out of position against them on every street.
+- ask: About how many hands does a solid player play at a nine-player table?
+  choices: [One in five, One in two, One in twenty]
+  answer: One in five
+  why: It feels very tight if you're used to home games. It's the right amount.
+- ask: What's wrong with limping when you're first in?
+  choices: [It can't win the blinds and it invites everyone in, It's against the rules, It costs more than a raise]
+  answer: It can't win the blinds and it invites everyone in
+  why: You end up in a pot with several players and no idea what they have.
+- ask: Which hand plays best from late position but not from early?
+  choices: ["10♠ 8♠", "A♠ K♦", "Q♠ Q♦"]
+  answer: "10♠ 8♠"
+  why: The other two are strong anywhere. A suited hand with a gap needs few opponents and good position.
+- ask: You've folded for half an hour. You're UTG+1 with Q♠ 7♠. What do you do?
+  choices: [Fold, Limp, Raise]
+  answer: Fold
+  why: How long you've waited has nothing to do with it.
+- ask: In your game, most players raise to $10. You've been raising to $6 and getting five callers. What should you change?
+  choices: [Raise to about $10 too, Stop raising, Raise to $6 only with weak hands]
+  answer: Raise to about $10 too
+  why: The aim is one or two callers. If your raise doesn't thin the field, it's too small for that table.
 ```

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { QuestionSet } from "@/components/QuestionSet";
 import { CHAPTERS, drillTitle, type DrillId } from "@/content/titles";
+import { loadChecks } from "@/drills/checks";
 import { makeQuestion } from "@/drills/generate";
 import { dailyMix } from "@/drills/mix";
 import type { Question } from "@/drills/question";
@@ -13,22 +14,26 @@ import { updateProgress } from "@/storage/useProgress";
 
 const LENGTH = 10;
 
-export function DrillRun({ id, checks }: { id: string; checks: Question[] }) {
+export function DrillRun({ id }: { id: string }) {
   const daily = id === "daily";
   const [round, setRound] = useState(0);
   const [set, setSet] = useState<Question[] | null>(null);
   // Questions are random, so they're made in the browser and not on the server.
   useEffect(() => {
+    let live = true;
     const rng = seededRng(Date.now());
-    setSet(daily ? dailyMix(browserStore.load().progress, Date.now(), rng, checks) : Array.from({ length: LENGTH }, () => makeQuestion(id as DrillId, rng)));
-  }, [daily, id, round, checks]);
+    if (!daily) setSet(Array.from({ length: LENGTH }, () => makeQuestion(id as DrillId, rng)));
+    // The mix also brings back quick-check questions that were missed. It works without them if they can't be loaded.
+    else void loadChecks().catch(() => []).then((checks) => live && setSet(dailyMix(browserStore.load().progress, Date.now(), rng, checks)));
+    return () => { live = false; };
+  }, [daily, id, round]);
   const chapter = CHAPTERS.find((c) => c.drills.includes(id));
 
   return (
     <div className="page drill">
       <h1><Link href="/drills" className="crumb">Drills</Link> {daily ? "Daily mix" : drillTitle(id)}</h1>
       
-      {set?.length === 0 && <p>Your mix is empty until you finish a chapter. <Link href="/guide">Open the guide</Link> or <Link href="/drills">pick a drill</Link>.</p>}
+      {set?.length === 0 && <p>Your mix is empty until you finish a day of the guide. <Link href="/guide">Open the guide</Link> or <Link href="/drills">pick a drill</Link>.</p>}
       {set && set.length > 0 && (
         <QuestionSet
           key={round} questions={set}
@@ -37,7 +42,7 @@ export function DrillRun({ id, checks }: { id: string; checks: Question[] }) {
             <>
               <p className="score"><strong>{right} of {set.length}</strong></p>
               <p>{right === set.length ? "All correct." : right / set.length >= 0.7 ? "Good. The ones you missed will come back in your daily mix." : "This one needs more practice. It will come up more often in your daily mix."}</p>
-              {!daily && chapter && right / set.length < 0.7 && <p>The chapter <Link href={`/guide/${chapter.slug}`}>{chapter.title}</Link> explains it.</p>}
+              {!daily && chapter && right / set.length < 0.7 && <p>The lesson <Link href={`/guide/${chapter.slug}`}>{chapter.title}</Link> explains it.</p>}
               <div className="row">
                 <button type="button" className="primary" onClick={() => { setSet(null); setRound(round + 1); }}>Go again</button>
                 <Link className="button" href="/drills">Back to drills</Link>

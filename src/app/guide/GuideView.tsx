@@ -1,32 +1,34 @@
 "use client";
 import Link from "next/link";
-import { CHAPTERS, PARTS } from "@/content/titles";
+import { CHAPTERS, dayOf, PARTS } from "@/content/titles";
 import { useProgress } from "@/storage/useProgress";
 
 export function GuideView() {
   const p = useProgress();
   const next = p && CHAPTERS.find((c) => !p.lessons[c.slug]?.done);
-  let n = 0;
   return (
     <div className="page guide">
       <h1>Guide</h1>
-      <p className="lead">Sixteen chapters, best read in order. All of them are open.</p>
-      {PARTS.map((part, i) => (
-        <section key={part.title}>
-          <h2><span className="part-number">Part {i + 1}</span> {part.title}</h2>
-          <p className="muted">By the end you can: {part.goal[0].toLowerCase() + part.goal.slice(1)}</p>
-          <ol className="chapters" start={n + 1}>
-            {part.chapters.map((c) => {
-              n++;
-              const done = p?.lessons[c.slug];
+      <p className="lead">A 30-day course. Each day has a lesson, a practice table and a quick check, and takes 40 to 60 minutes. Go in order if you're new. Nothing is locked.</p>
+      <p><Link href="/guide/notes">Everything worth remembering, on one page</Link></p>
+      {PARTS.map((week, i) => (
+        <section key={week.title}>
+          <h2><span className="part-number">Week {i + 1}</span> {week.title}</h2>
+          <p className="muted">By the end you can: {week.goal[0].toLowerCase() + week.goal.slice(1)}</p>
+          <ol className="chapters">
+            {week.chapters.map((c) => {
+              const lesson = p?.lessons[c.slug];
+              const practice = p?.practice[c.slug];
+              const state = [
+                practice?.partial ? "Game under way" : practice?.best != null ? "Practiced" : "",
+                lesson?.done ? (lesson.check !== null ? `Check ${Math.round(lesson.check * 100)}%` : "Done") : next?.slug === c.slug ? "Up next" : "",
+              ].filter(Boolean).join(", ");
               return (
                 <li key={c.slug} className={next?.slug === c.slug ? "next" : ""}>
                   <Link href={`/guide/${c.slug}`}>
-                    <span className="chapter-number">{n}</span>
-                    <span className="chapter-title">{c.title}</span>
-                    <span className="chapter-state">
-                      {done?.done ? `Done${done.check !== null ? `, ${Math.round(done.check * 100)}% on the check` : ""}` : next?.slug === c.slug ? "Up next" : ""}
-                    </span>
+                    <span className="chapter-number">{dayOf(c.slug)}</span>
+                    <span className="chapter-title">{c.title}<small>{c.about}</small></span>
+                    <span className="chapter-state">{state || `${c.minutes} min`}</span>
                   </Link>
                 </li>
               );

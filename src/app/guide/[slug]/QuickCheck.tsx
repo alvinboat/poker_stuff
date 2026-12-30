@@ -2,39 +2,46 @@
 import Link from "next/link";
 import { useState } from "react";
 import { QuestionSet } from "@/components/QuestionSet";
-import { drillTitle, type Chapter, type DrillId } from "@/content/titles";
+import { dayOf, drillTitle, type Chapter, type DrillId } from "@/content/titles";
 import { makeQuestion } from "@/drills/generate";
 import type { Question } from "@/drills/question";
 import { recordQuestion } from "@/drills/schedule";
 import { pick, seededRng, shuffle } from "@/engine/rng";
+import { browserStore } from "@/storage/progress";
 import { updateProgress } from "@/storage/useProgress";
 
 const LENGTH = 10;
+/** Freshly dealt questions among the ten, when the day has a drill. */
+const FRESH = 2;
 const PASS = 0.7;
 
-/** The chapter's own questions plus freshly dealt ones from its drills. */
+/** Ten questions: some of the day's own, drawn afresh each time, plus a couple dealt by its drills. */
 export function QuickCheck({ chapter, questions, next }: { chapter: Chapter; questions: Question[]; next: Chapter | null }) {
   const [set, setSet] = useState<Question[] | null>(null);
   const start = () => {
     const rng = seededRng(Date.now());
-    const extra = !chapter.drills.length ? [] : Array.from({ length: Math.max(0, LENGTH - questions.length) }, () => makeQuestion(pick(rng, chapter.drills) as DrillId, rng));
-    setSet([...shuffle(rng, [...questions]), ...extra]);
+    const missed = new Set(browserStore.load().progress.missed);
+    const fresh = chapter.drills.length ? Array.from({ length: FRESH }, () => makeQuestion(pick(rng, chapter.drills) as DrillId, rng)) : [];
+    // Anything missed last time comes first, so a retake covers it.
+    const own = shuffle(rng, [...questions]).sort((a, b) => Number(missed.has(b.id!)) - Number(missed.has(a.id!))).slice(0, LENGTH - fresh.length);
+    setSet([...shuffle(rng, own), ...fresh]);
   };
   const finish = (score: number | null) =>
     updateProgress((p) => {
       const best = Math.max(p.lessons[chapter.slug]?.check ?? -1, score ?? -1);
       return { ...p, welcomed: true, lessons: { ...p.lessons, [chapter.slug]: { done: true, check: best < 0 ? null : best } } };
     });
+  const onward = next ? { href: `/guide/${next.slug}`, name: `Day ${dayOf(next.slug)}: ${next.title}` } : { href: "/play", name: "Play a mock game" };
 
   return (
-    <section className="check">
+    <section className="check" id="check">
       <h2>Quick check</h2>
       {!set ? (
         <>
-          <p>Ten questions. Whatever you score, the next chapter stays open.</p>
+          <p>Ten questions, different each time. Whatever you score, the next day stays open.</p>
           <div className="row">
             <button type="button" className="primary" onClick={start}>Start the check</button>
-            <Link href={next ? `/guide/${next.slug}` : "/play"} onClick={() => finish(null)}>{next ? `Skip it and go to ${next.title}` : "Skip it and play a mock game"}</Link>
+            <Link href={onward.href} onClick={() => finish(null)}>Skip it and go to {onward.name}</Link>
           </div>
         </>
       ) : (
@@ -46,10 +53,10 @@ export function QuickCheck({ chapter, questions, next }: { chapter: Chapter; que
             <>
               <p className="score"><strong>{right} of {set.length}</strong></p>
               {right / set.length < PASS
-                ? <p>A little practice would help here. {chapter.drills.length ? <>Try the <Link href={`/drills/${chapter.drills[0]}`}>{drillTitle(chapter.drills[0])}</Link> drill, or take the check again.</> : "Read the chapter once more, then take the check again."} What you missed will come back in your daily mix.</p>
-                : <p>That's a solid result.</p>}
+                ? <p>A little more work would help here. {chapter.drills.length ? <>Try the <Link href={`/drills/${chapter.drills[0]}`}>{drillTitle(chapter.drills[0])}</Link> drill, or take the check again.</> : "Read the lesson once more, then take the check again."} What you missed will come back in your warm-ups.</p>
+                : <p>That's a solid result.{right < set.length && " What you missed will come back in your warm-ups."}</p>}
               <div className="row">
-                {next ? <Link className="button primary" href={`/guide/${next.slug}`}>Next: {next.title}</Link> : <Link className="button primary" href="/play">Play a mock game</Link>}
+                <Link className="button primary" href={onward.href}>{next ? `Next, ${onward.name}` : onward.name}</Link>
                 <button type="button" onClick={start}>Take it again</button>
               </div>
             </>

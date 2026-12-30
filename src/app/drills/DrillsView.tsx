@@ -18,8 +18,8 @@ export function DrillsView() {
           <h2>Daily mix</h2>
           <p>
             {open.length === 0
-              ? "Finish a chapter and its drills join the mix. Until then, pick any drill below."
-              : `${MIX_SIZE} questions from chapters you've finished and skills you've missed, leaning toward what needs work.`}
+              ? "Finish a day of the guide and its drills join the mix. Until then, pick any drill below."
+              : `${MIX_SIZE} questions from days you've finished and skills you've missed, leaning toward what needs work.`}
           </p>
         </div>
         {open.length > 0 && <Link className="button primary" href="/drills/daily">Start</Link>}

@@ -20,29 +20,50 @@ The app teaches one game: No-Limit Texas Hold'em cash games at low casino stakes
 
 The app has five places, all reachable from one top menu. Nothing is locked.
 
-- **Home:** on the first visit, a short intro to what the app is and how to use it. After that, it shows your next lesson, today's drills, a way into a game, and your skill rating over time.
-- **Guide:** the main path, read in order. The app always suggests the next step.
+- **Home:** on the first visit, a short intro to what the app is and how to use it. After that, it shows today's steps, your drills, a way into a game, and your skill rating over time.
+- **Guide:** the main path, one day at a time, with a practice table for each day.
 - **Drills:** short practice sets on one skill at a time.
 - **Play:** mock games against computer opponents, with reflection afterwards.
 - **Glossary:** the words people use at the table.
 
-A typical day is 30–60 minutes: one lesson or half of one, a 5–10 minute drill set, and a mock game of 20–50 hands.
+A typical day is 30–60 minutes: one day of the guide, including its practice table. Drills and mock games are there for extra practice, and for after the course.
 
 ## Guide
 
-The guide is 16 chapters in five parts. At one or two chapters a week, it takes roughly two to four months.
+The guide is a 30-day course at 30 to 60 minutes a day. One day covers one idea in depth. The app always suggests the next day, but nothing is locked and you can go faster or slower.
 
-| Part | Chapters | By the end you can |
+### A day
+
+| Step | Time | What you do |
 | --- | --- | --- |
-| 1. Basics | How a hand works; Hand rankings; Position; Starting hands | Play a full hand correctly and fold the right hands before the flop |
-| 2. Math | Outs and equity; Pot odds; Expected value and implied odds | Decide whether a call makes money, in your head |
-| 3. Betting | Why you bet; Bet sizing; Reading the board; Turn and river play; Bluffing | Bet for a reason and choose a sensible size |
-| 4. People | Putting opponents on a range; Player types and how to beat them | Change your play based on who you're up against |
-| 5. The casino | Customs and etiquette; Bankroll, tilt and luck | Sit down at a real table without surprises |
+| Warm up | 5 min | Answer five questions on earlier days, mostly ones you missed |
+| Lesson | 10–15 min | Read the idea in short sections, each followed by a hand where you decide |
+| Worked hand | 5 min | Follow a full hand on the table, street by street, with the thinking explained |
+| Practice table | 15–20 min | Play hands chosen for that day's idea |
+| Quick check | 5 min | Answer ten questions, drawn from a larger set so a retake isn't the same |
 
-Each lesson alternates a short explanation with a small hand where you make the decision. Chapters end with a quick check of about 10 questions. A weak result suggests a drill but never blocks you.
+Each lesson ends with a few lines to remember. All of them are collected on one page for quick review.
 
-The customs chapter covers buying in, acting in turn, why spoken bets are binding, string bets, protecting your cards, tipping, and the rake (the casino's cut of each pot). It can be read at any time before a first casino visit.
+### The month
+
+| Week | Days | By the end you can |
+| --- | --- | --- |
+| 1. Rules and starting hands | How a hand works; Hand rankings; Betting rules and side pots; Position; Raising first in; Facing raises; Limped pots and the blinds; Week 1 game | Follow any hand without help, and play the right hands before the flop |
+| 2. Math and the flop | Outs and equity; Pot odds; Expected value and implied odds; Reading the board; Why you bet; The flop when you raised; The flop when you called; Week 2 game | Decide whether a call makes money, and play the flop with a reason |
+| 3. Turn, river and bet sizes | Bet sizing; The turn; The river; Facing big bets; Bluffing; Stack sizes; Week 3 game | Plan a whole hand, get paid, and fold when you're beaten |
+| 4. People and the casino | Putting opponents on a range; Player types; Beating each type; Pots with several players; Customs and etiquette; Bankroll, tilt and luck; Your first session | Change your play to suit the table, and sit down at a real one without surprises |
+
+A weak check or practice result suggests more work on that day. It never blocks you. The customs day can be read at any time before a first casino visit.
+
+### Practice tables
+
+A practice table is a game built around one idea. It uses the same table, opponents and grading as a mock game, but it skips the hands that don't teach anything.
+
+- **Hands that matter.** The app plays real hands against the computer opponents until one reaches the kind of decision the day is about, then hands you the seat. On pot odds day, you're always on a draw and facing a bet.
+- **Feedback straight away.** You see the verdict after each decision, in terms of that day's idea. You can play the hand on or go to the next one.
+- **A goal,** such as 12 good decisions out of 15. Falling short suggests another round.
+- **Not rated.** The hands are hand-picked, so they don't count toward the skill rating. Mistakes do feed the daily mix.
+- **Different formats.** Some days ask a question about a live hand, such as who won, how much is in the pot, or what the best possible hand is. Each week ends with a normal game of 25 to 40 hands, and the course ends with 100 hands at level 3.
 
 ## Drills
 
@@ -59,7 +80,7 @@ Each drill trains one skill with quick questions and an immediate explanation. H
 | Bluff or give up | Is this a good spot to bluff? |
 | Read the player | Given how they've played, what kind of player is this? |
 
-The **daily mix** is a short set drawn from chapters you've finished. It favors questions you've missed and mistakes from your mock games. Missed skills come back after a day, then at longer gaps as you get them right. Any drill can also be opened directly.
+The **daily mix** is a short set drawn from days you've finished. It favors questions you've missed and mistakes from your mock games. Missed skills come back after a day, then at longer gaps as you get them right. Any drill can also be opened directly.
 
 ## Mock games
 
@@ -119,9 +140,9 @@ Its answers are based on the app's calculated numbers, not its own arithmetic. D
 
 ## Glossary
 
-The glossary holds about 100 terms. A term qualifies if you'd hear it at a \$1/\$2 table or need it to follow a lesson; anything more obscure is left out.
+The glossary holds about 250 terms: everything used in the lessons, everything you're likely to hear at a \$1/\$2 table, and what you'll see on the signs and lists in a poker room.
 
-Each entry has a plain one- or two-sentence definition, an example of someone saying it, and a link to the lesson that covers it. The page is searchable. In lessons and reviews, hovering over a term shows its definition.
+Each entry has a plain one- or two-sentence definition, an example of someone saying it, and a link to the lesson that covers it. The page is searchable and can be narrowed by topic. In lessons and reviews, hovering over a term shows its definition.
 
 ## Look and feel
 
@@ -139,7 +160,7 @@ The app is one TypeScript project built with Next.js. It runs on your own comput
 
 - **Poker engine:** rules, dealing, betting, side pots and hand comparison live in their own module with no interface code. Games, drills and lessons all use it.
 - **Opponents and grading:** separate modules on top of the engine. They run in the browser, in the background, so the table stays responsive.
-- **Lessons and glossary:** stored as content files, so text can be edited without touching code.
+- **Lessons and glossary:** stored as content files, so text can be edited without touching code. Practice tables are described by short recipes: which hands to look for, and what counts as good.
 - **Progress:** saved in the browser behind a single storage layer. You can export it to a file and import it again, since clearing browser data would erase it.
 - **Chatbot:** requests go through the app's own server code, which keeps the API key out of the browser. Without a key, the chatbot is hidden.
 - **Replay:** every hand is recorded in full, so reviews can step through it exactly.
@@ -153,6 +174,7 @@ Wrong advice is the biggest risk, because a beginner can't spot it.
 - Rules and hand comparison are covered by automated tests, including split pots, side pots and minimum raises.
 - Odds in lessons and drills are calculated by the engine, not typed in by hand.
 - Starting-hand charts and strategy advice are checked against at least two respected published sources, listed in the project.
+- Worked hands are played through the engine, and the plays they recommend must pass the app's own grading.
 - Opponents play thousands of hands against each other to confirm that higher levels really do beat lower ones.
 
 ## Build order

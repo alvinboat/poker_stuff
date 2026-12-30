@@ -19,4 +19,6 @@ export interface Question {
   choices: string[];
   answer: number;
   explain: string;
+  /** How the tests check the answer. See src/content/verify.ts. */
+  verify?: string;
 }

@@ -166,6 +166,56 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .types div { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1.1rem; }
 .types strong { display: block; }
 
+/* Days of the guide */
+.chapter-title small { display: block; color: var(--soft); font-size: 0.88rem; font-weight: 400; margin-top: 0.1rem; }
+.prose h3 { margin: 1.8rem 0 0.4rem; font-size: 1.12rem; }
+.prose blockquote { margin: 1.4rem 0; padding: 0.9rem 1.2rem; background: var(--green-pale); border-radius: 10px; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.warmup { margin: 0 0 1rem !important; padding: 1.3rem 1.6rem; border: 1px solid var(--line); border-radius: 12px; }
+.warmup p:last-child { margin-bottom: 0; }
+.remember { background: var(--green-pale); border-radius: 12px; padding: 1.4rem 1.6rem; }
+.remember ul { margin: 0; padding-left: 1.2rem; }
+.remember li { margin-bottom: 0.4rem; }
+.practice-link { border-top: 1px solid var(--line); padding-top: 2.2rem; }
+.worked { margin: 2.2rem -7rem !important; padding: 1.3rem 1.6rem 1.5rem; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; }
+.worked h3 { font-size: 1.2rem; }
+.worked .table { height: 440px; }
+.worked-text { max-width: 700px; margin: 1rem auto 0; min-height: 11rem; }
+.worked-street { display: flex; justify-content: space-between; font: 600 0.95rem var(--sans); margin-bottom: 0.6rem; }
+.worked-street .muted { font-weight: 400; }
+.worked .row { margin-top: 1.1rem; }
+.notes h3 { font-size: 1.05rem; margin: 1.4rem 0 0.4rem; }
+.notes ul { margin: 0; padding-left: 1.2rem; }
+.steps { list-style: none; display: flex; gap: 0.5rem 1.6rem; flex-wrap: wrap; margin: 0 0 1.4rem; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; font-size: 1rem; }
+.steps li::before { content: counter(step) ". "; color: var(--soft); }
+.steps li.done::before { content: "✓ "; color: var(--green); }
+.next-lesson .next-about { margin: -0.7rem 0 1.2rem; font-size: 1.1rem; color: var(--soft); }
+
+/* Practice tables */
+.tips { padding-left: 1.2rem; margin: 0 0 1.4rem; }
+.tips li { margin-bottom: 0.35rem; }
+.practice .table { height: clamp(380px, calc(100dvh - 380px), 620px); }
+.practice-panel { max-width: 860px; margin: 0.8rem auto 0; min-height: 11rem; }
+.practice-panel > .actions { justify-content: center; }
+.practice-panel .question-text { margin-bottom: 0.7rem; }
+.practice-panel .question-lines { columns: 2; }
+.practice-panel > button.primary { margin-top: 1rem; }
+.practice-panel > .row { justify-content: center; }
+.practice-feedback { max-width: 760px; margin: 0 auto; }
+.practice-feedback .yes { color: var(--green-dark); }
+.practice-feedback .no { color: var(--red); }
+.practice-brief { max-width: 760px; margin: 0.6rem auto 0; color: var(--soft); font-size: 0.95rem; }
+.practice .play-bar a { margin-left: auto; }
+.dealing { text-align: center; padding: 8rem 0; color: var(--soft); }
+.guided { max-width: 760px; margin: 0.4rem auto 0; padding: 0.7rem 1.1rem; background: var(--green-pale); border-radius: 10px; text-align: center; }
+.misses { list-style: none; padding: 0; margin: 0; }
+.misses li { border-top: 1px solid var(--line); padding: 1rem 0; }
+.misses p { margin: 0.6rem 0 0; }
+.seat-note { grid-column: 1 / -1; color: var(--green-dark); font-weight: 600; font-size: 0.74rem; }
+@media (max-width: 1120px) { .worked { margin-inline: 0 !important; } }
+@media print { .nav, .play-bar { display: none; } }
+
 /* Drills and glossary */
 .mix { display: flex; align-items: center; justify-content: space-between; gap: 2rem; background: var(--green-pale); border-radius: 12px; padding: 1.4rem 1.6rem; margin-top: 1.6rem !important; }
 .mix p { margin: 0; }

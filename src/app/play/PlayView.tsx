@@ -2,28 +2,31 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { ActionBar } from "@/components/ActionBar";
 import { ChipKey } from "@/components/Chips";
 import { Coach, useCoach } from "@/components/Coach";
 import { PokerTable } from "@/components/PokerTable";
 import { DecisionNote } from "@/components/Verdict";
 import { describeHand } from "@/engine/evaluate";
-import type { Action, LegalActions } from "@/engine/table";
-import type { SeatView, TableView } from "@/game/protocol";
+import { resultText } from "@/game/result";
+import { guideText } from "@/practice/guided";
 import { ratingOf } from "@/grading/rating";
 import { LEVELS, levelById, type LevelId } from "@/opponents/levels";
+import { chapterTitle } from "@/content/titles";
 import { useProgress } from "@/storage/useProgress";
 import { useGame } from "./useGame";
 
 export function PlayView() {
   const g = useGame();
   const router = useRouter();
-  if (!g.game) return <Lobby onPick={g.start} error={g.error} />;
-  const { id, handsPlayed } = g.game;
+  if (!g.game) return <Lobby onPick={(l) => g.start(l)} error={g.error} />;
+  const { id, handsPlayed, course } = g.game;
   return (
     <GameView
       g={g} game={g.game}
       onLeave={() => {
-        if (handsPlayed) router.push(`/review/${id}`);
+        if (course?.guided) router.push(`/guide/${course.slug}#check`);
+        else if (handsPlayed) router.push(`/review/${id}`);
         g.stop();
       }}
     />
@@ -93,6 +96,9 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   const shown = showFeedback ? finished.all : view;
   const hero = view.seats[0];
   const yourTurn = view.legal !== null;
+  const { course } = game;
+  const guided = course?.guided ?? false;
+  const courseDone = course !== null && view.done && game.courseHands >= course.hands;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -135,11 +141,11 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
   return (
     <div className="play">
       <div className="play-bar">
-        <span>Level {level.id}: {level.name}</span>
-        <span className="muted">Hand {game.handsPlayed + (view.done ? 0 : 1)}</span>
+        <span>{course ? chapterTitle(course.slug) : `Level ${level.id}: ${level.name}`}</span>
+        <span className="muted">Hand {(course ? game.courseHands : game.handsPlayed) + (view.done ? 0 : 1)}{course && ` of ${course.hands}`}</span>
         <span className="muted">{game.net === 0 ? "Even" : `${game.net > 0 ? "Up" : "Down"} $${Math.abs(game.net)}`}</span>
         {!level.help.bets && <ChipKey />}
-        <button type="button" className="link" onClick={onLeave}>{game.handsPlayed ? "Leave and review" : "Leave"}</button>
+        <button type="button" className="link" onClick={onLeave}>{game.handsPlayed && !guided ? "Leave and review" : "Leave"}</button>
       </div>
       <p className={g.error ? "news error" : "news"} role={g.error ? "alert" : "status"}>{g.error || game.notice || "\u00a0"}</p>
       <PokerTable
@@ -148,14 +154,18 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
         center={view.done ? <span className="result">{resultText(view)}</span> : null}
       />
       <p className="sr-only" role="status">{view.done ? resultText(view) : yourTurn ? `${latest}. Your turn. ${view.legal!.canCheck ? "You can check." : `$${view.legal!.callAmount} to call.`}` : latest}</p>
+      {guided && <p className="guided" role="status">{guideText(view)}</p>}
       <p className="hand-help">{level.help.hand && !view.done && !hero.folded && hero.cards ? `You have ${describeHand([...hero.cards, ...view.board])}.` : "\u00a0"}</p>
       <div className="controls" ref={controls} tabIndex={-1}>
         {view.legal ? (
           <ActionBar key={decisionKey} legal={view.legal} view={view} help={level.help} onAct={g.act} />
         ) : view.done ? (
           <div className="row">
-            <button type="button" className="primary" onClick={g.deal}>Next hand <kbd>N</kbd></button>
-            <button type="button" aria-expanded={showFeedback} onClick={() => setRevealed(showFeedback ? -1 : game.handsPlayed)}>{showFeedback ? "Hide feedback" : "How did I play it?"}</button>
+            {courseDone
+              ? <button type="button" className="primary" onClick={onLeave}>{guided ? "On to the quick check" : "Finish and review"}</button>
+              : <button type="button" className="primary" onClick={g.deal}>Next hand <kbd>N</kbd></button>}
+            {courseDone && <button type="button" onClick={g.deal}>Keep playing</button>}
+            {!guided && <button type="button" aria-expanded={showFeedback} onClick={() => setRevealed(showFeedback ? -1 : game.handsPlayed)}>{showFeedback ? "Hide feedback" : "How did I play it?"}</button>}
           </div>
         ) : hero.folded ? (
           <div className="row">
@@ -165,7 +175,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
           </div>
         ) : <span className="muted">{view.toAct >= 0 ? `${view.seats[view.toAct].name} is thinking.` : "\u00a0"}</span>}
       </div>
-      {coach && level.hints && view.legal && (
+      {coach && level.hints && !guided && view.legal && (
         hint === decisionKey
           ? <Coach key={decisionKey} mode="hint" getFacts={g.facts} onAnswer={g.markHinted} opener="Can I have a hint?" placeholder="Ask again for the answer" />
           : <p className="hint-offer"><button type="button" className="link" onClick={() => setHint(decisionKey)}>Ask for a hint</button> <span className="muted">Using a hint keeps this hand out of your rating.</span></p>
@@ -177,71 +187,6 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
             : finished.decisions.map((d) => <DecisionNote key={d.step} d={d} />)}
         </section>
       )}
-    </div>
-  );
-}
-
-function resultText(v: TableView): string {
-  const winners = v.seats.filter((s) => s.won > 0);
-  const rake = v.rake ? ` The house took $${v.rake}.` : "";
-  const name = (s: SeatView) => (s === v.seats[0] ? "You" : s.name);
-  const hand = (s: SeatView) => (v.showdown && s.cards ? ` with ${describeHand([...s.cards, ...v.board])}` : "");
-  const wins = (s: SeatView) => `${name(s)} ${s === v.seats[0] ? "win" : "wins"} $${s.won}${hand(s)}`;
-  if (winners.length === 1) return `${wins(winners[0])}.${rake}`;
-  // Odd dollars aside, equal shares mean one pot was split.
-  const even = Math.max(...winners.map((w) => w.won)) - Math.min(...winners.map((w) => w.won)) <= 1;
-  if (even) {
-    const names = winners.map(name);
-    return `${names.slice(0, -1).join(", ")} and ${names.at(-1)} split $${winners.reduce((a, w) => a + w.won, 0)}${hand(winners[0])}.${rake}`;
-  }
-  return `${winners.map(wins).join(". ")}.${rake}`;
-}
-
-function ActionBar({ legal, view, help, onAct }: { legal: LegalActions; view: TableView; help: { pot: boolean; bets: boolean }; onAct: (a: Action) => boolean }) {
-  const base = Math.max(...view.seats.map((s) => s.bet));
-  const clamp = (x: number) => Math.max(legal.minTo, Math.min(legal.maxTo, Math.round(x)));
-  const potAfterCall = view.pot + legal.callAmount;
-  // A starting amount based on the pot would give the pot away, so it goes when that help does.
-  const start = view.street === 0 ? (base <= view.bigBlind ? view.bigBlind * 3 : base * 3) : help.pot ? base + potAfterCall * 0.5 : legal.minTo;
-  const [amount, setAmount] = useState(String(clamp(start)));
-  const [sent, setSent] = useState(false);
-  const value = Number(amount);
-  const valid = amount.trim() !== "" && Number.isInteger(value) && value >= legal.minTo && value <= legal.maxTo;
-  const send = (a: Action) => {
-    if (!sent && onAct(a)) setSent(true);
-  };
-  const betting = base === 0;
-  const presets: [string, number][] = help.pot && view.street > 0
-    ? [["⅓ pot", base + potAfterCall / 3], ["½ pot", base + potAfterCall / 2], ["¾ pot", base + potAfterCall * 0.75], ["Pot", base + potAfterCall]]
-    : [];
-  const all = view.seats[0].stack;
-  return (
-    <div className="actions">
-      <span className="slot">{!legal.canCheck && <button type="button" disabled={sent} onClick={() => send({ type: "fold" })}>Fold <kbd>F</kbd></button>}</span>
-      <span className="slot">
-        <button type="button" disabled={sent} onClick={() => send({ type: legal.canCheck ? "check" : "call" })}>
-          {legal.canCheck ? "Check" : legal.callAmount === all ? `Call all in${help.bets ? ` $${all}` : ""}` : help.bets ? `Call $${legal.callAmount}` : "Call"} <kbd>C</kbd>
-        </button>
-      </span>
-      <form className="raise" onSubmit={(e) => { e.preventDefault(); if (valid) send({ type: "raise", to: value }); }}>
-        {legal.canRaise && (
-          <>
-            <button type="submit" className="primary" disabled={sent || !valid}>
-              {valid && value === legal.maxTo ? "All in" : betting ? "Bet" : "Raise to"}{valid ? ` $${value}` : ""}
-            </button>
-            <label>$<input type="number" inputMode="numeric" step={1} min={legal.minTo} max={legal.maxTo} value={amount} onChange={(e) => setAmount(e.target.value)} onWheel={(e) => e.currentTarget.blur()} aria-invalid={!valid} aria-label={betting ? "Bet amount" : "Raise to amount"} /></label>
-            <input type="range" min={legal.minTo} max={legal.maxTo} value={valid ? value : legal.minTo} onChange={(e) => setAmount(e.target.value)} aria-label="Amount slider" />
-            <span className="presets">
-              {valid ? (
-                <>
-                  {presets.map(([name, x]) => <button key={name} type="button" className="link" onClick={() => setAmount(String(clamp(x)))}>{name}</button>)}
-                  <button type="button" className="link" onClick={() => setAmount(String(legal.maxTo))}>All in</button>
-                </>
-              ) : <span className="error" role="alert">Enter a whole number from ${legal.minTo} to ${legal.maxTo}.</span>}
-            </span>
-          </>
-        )}
-      </form>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { parseCards } from "@/engine/cards";
 import { seededRng, shuffle } from "@/engine/rng";
 import type { Question } from "@/drills/question";
 import { fillFigures } from "./figures";
+import { buildWorked, type RawWorked, type Worked } from "./worked";
 
 const DIR = path.join(process.cwd(), "content");
 
@@ -18,13 +19,17 @@ export type Diagram =
 
 export type Block =
   | { type: "text"; html: string }
-  | { type: "hand"; question: Question; verify?: string }
-  | { type: "diagram"; diagram: Diagram };
+  | { type: "hand"; question: Question }
+  | { type: "diagram"; diagram: Diagram }
+  | { type: "worked"; worked: Worked };
 
 export interface LessonText {
   slug: string;
   intro: string;
   blocks: Block[];
+  /** The few lines worth keeping. */
+  remember: string[];
+  /** Questions for the quick check, which draws a different set each time. */
   check: Question[];
 }
 
@@ -73,6 +78,7 @@ function toQuestion(raw: RawQuestion, where: string): Question {
     ...(raw.hands && { hands: Object.entries(raw.hands).map(([label, h]) => ({ label, cards: cards(h) })) }),
     ...(raw.facts && { facts: Object.entries(raw.facts).map(([k, v]): [string, string] => [k, String(v)]) }),
     choices, answer, explain: fillFigures(raw.why),
+    ...(raw.verify && { verify: raw.verify }),
   };
 }
 
@@ -83,18 +89,21 @@ export function readLesson(slug: string): LessonText {
   const { intro } = load(front) as { intro: string };
   const blocks: Block[] = [];
   let check: Question[] = [];
+  let remember: string[] = [];
   // Odd pieces are the fenced blocks.
-  const pieces = body.split(/^```(hand|diagram|check)\n([\s\S]*?)^```$/m);
+  const pieces = body.split(/^```(hand|diagram|worked|remember|check)\n([\s\S]*?)^```$/m);
   for (let i = 0; i < pieces.length; i += 3) {
     if (pieces[i].trim()) blocks.push({ type: "text", html: marked.parse(fillFigures(pieces[i]), { async: false }) });
     const kind = pieces[i + 1];
     if (!kind) continue;
     const data = load(pieces[i + 2]);
-    if (kind === "hand") blocks.push({ type: "hand", question: toQuestion(data as RawQuestion, slug), verify: (data as RawQuestion).verify });
+    if (kind === "hand") blocks.push({ type: "hand", question: toQuestion(data as RawQuestion, slug) });
     else if (kind === "diagram") blocks.push({ type: "diagram", diagram: data as Diagram });
+    else if (kind === "worked") blocks.push({ type: "worked", worked: buildWorked(data as RawWorked, slug) });
+    else if (kind === "remember") remember = (data as string[]).map((t) => marked.parseInline(fillFigures(t), { async: false }));
     else check = (data as RawQuestion[]).map((q) => ({ ...toQuestion(q, slug), id: `${slug}:${q.ask}` }));
   }
-  return { slug, intro, blocks, check };
+  return { slug, intro, blocks, remember, check };
 }
 
 export interface Term {

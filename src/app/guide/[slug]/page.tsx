@@ -3,10 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Diagram } from "@/components/Diagram";
 import { QuestionCard } from "@/components/QuestionCard";
+import { WorkedHand } from "@/components/WorkedHand";
 import { annotateHtml, makeMatcher } from "@/content/annotate";
 import { readGlossary, readLesson } from "@/content/lessons";
 import { CHAPTERS, PARTS } from "@/content/titles";
+import { recipeFor } from "@/practice/recipes";
+import { PracticeLink } from "./PracticeLink";
 import { QuickCheck } from "./QuickCheck";
+import { WarmUp } from "./WarmUp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,16 +30,30 @@ export default async function Page({ params }: Props) {
   const lesson = readLesson(slug);
   const matcher = makeMatcher(readGlossary());
   const seen = new Set<string>();
-  const part = PARTS.findIndex((p) => p.chapters.includes(chapter));
+  const week = PARTS.findIndex((p) => p.chapters.includes(chapter));
+  const practice = recipeFor(slug);
   return (
     <article className="page lesson">
-      <p className="muted"><Link href="/guide">Guide</Link>, part {part + 1}: {PARTS[part].title}</p>
+      <p className="muted"><Link href="/guide">Guide</Link>, week {week + 1}, day {index + 1}. About {chapter.minutes} minutes.</p>
       <h1>{chapter.title}</h1>
       <p className="lead">{lesson.intro}</p>
-      {lesson.blocks.map((b, i) =>
-        b.type === "text" ? <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: annotateHtml(b.html, matcher, seen) }} />
-        : b.type === "diagram" ? <Diagram key={i} spec={b.diagram} />
-        : <section key={i} className="try" aria-label="Your turn"><QuestionCard q={b.question} /></section>,
+      {index > 0 && <WarmUp slug={slug} />}
+      {lesson.blocks.map((b, i) => {
+        switch (b.type) {
+          case "text": return <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: annotateHtml(b.html, matcher, seen) }} />;
+          case "diagram": return <Diagram key={i} spec={b.diagram} />;
+          case "worked": return <WorkedHand key={i} title={b.worked.title} steps={b.worked.steps} />;
+          case "hand": return <section key={i} className="try" aria-label="Your turn"><QuestionCard q={b.question} /></section>;
+        }
+      })}
+      {lesson.remember.length > 0 && (
+        <section className="remember">
+          <h2>Remember</h2>
+          <ul>{lesson.remember.map((x) => <li key={x} dangerouslySetInnerHTML={{ __html: x }} />)}</ul>
+        </section>
+      )}
+      {practice && (
+        <PracticeLink slug={slug} kind={practice.kind} brief={practice.brief} count={practice.count} goal={practice.goal} guided={practice.kind === "game" && Boolean(practice.guided)} />
       )}
       <QuickCheck chapter={chapter} questions={lesson.check} next={CHAPTERS[index + 1] ?? null} />
     </article>

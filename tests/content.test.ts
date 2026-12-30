@@ -4,53 +4,24 @@ import { annotateHtml, makeMatcher } from "@/content/annotate";
 import { fillFigures } from "@/content/figures";
 import { readGlossary, readLesson } from "@/content/lessons";
 import { CHAPTERS, DRILLS } from "@/content/titles";
-import { makeSpot } from "@/drills/generate";
-import { parseCards } from "@/engine/cards";
-import { equityOf, requiredEquity } from "@/engine/equity";
-import { evaluate } from "@/engine/evaluate";
-import { handClass } from "@/engine/ranges";
-import type { Position } from "@/engine/table";
-import { soundPlay } from "@/strategy/preflop";
-import { drawOuts } from "@/strategy/board";
+import { verifyLesson } from "@/content/verify";
+import { RECIPES } from "@/practice/recipes";
 
 describe("lessons", () => {
   it("has a file for each chapter and no extras", () => {
     expect(readdirSync("content/lessons").sort()).toEqual(CHAPTERS.map((c) => `${c.slug}.md`).sort());
-    expect(CHAPTERS).toHaveLength(16);
+    expect(CHAPTERS).toHaveLength(30);
     for (const c of CHAPTERS) for (const d of c.drills) expect(DRILLS.map((x) => x.id)).toContain(d);
   });
 
   for (const { slug } of CHAPTERS) {
-    it(`${slug}: reads cleanly and its answers check out`, () => {
+    it(`${slug}: is complete and its answers check out`, () => {
       const l = readLesson(slug);
-      const hands = l.blocks.filter((b) => b.type === "hand");
-      expect(hands.length).toBeGreaterThanOrEqual(3);
-      expect(l.check.length).toBeGreaterThanOrEqual(5);
-      expect(JSON.stringify(l)).not.toMatch(/\{\{|NaN|undefined/);
-      for (const { question: q } of [...hands, ...l.check.map((question) => ({ question }))]) {
-        const cards = [...(q.hole ?? []), ...(q.board ?? []), ...(q.hands ?? []).flatMap((h) => h.cards)];
-        expect(new Set(cards).size, q.text).toBe(cards.length);
-        expect(new Set(q.choices).size, q.text).toBe(q.choices.length);
-      }
-      for (const b of hands) {
-        const q = b.question;
-        const said = q.choices[q.answer];
-        const [kind, ...args] = (b.verify ?? "").split(" ");
-        if (kind === "winner") {
-          const [a, c] = q.hands!.map((h) => evaluate([...h.cards, ...q.board!]));
-          expect(said, q.text).toBe(a > c ? "You" : a < c ? "Them" : "Split pot");
-        } else if (kind === "outs") {
-          expect(Number(said), q.text).toBe(drawOuts(q.hole!, q.board!));
-        } else if (kind === "price") {
-          const [pot, bet] = args.slice(0, 2).map(Number);
-          const equity = equityOf([q.hole!, parseCards(args[2])], q.board!)[0];
-          expect(said, q.text).toBe(equity > requiredEquity(pot + bet, bet) ? "Call" : "Fold");
-        } else if (kind === "chart") {
-          const [type, seat, raiser] = args as ["open" | "raised" | "limped", Position, Position?];
-          const answer = soundPlay(handClass(q.hole![0], q.hole![1]), makeSpot(type, seat, raiser ?? null, 2));
-          expect(said.split(" ")[0].toLowerCase(), q.text).toBe(answer);
-        } else expect(b.verify, q.text).toBeUndefined();
-      }
+      expect(l.blocks.filter((b) => b.type === "hand").length).toBeGreaterThanOrEqual(4);
+      expect(l.remember.length).toBeGreaterThanOrEqual(3);
+      expect(l.check.length).toBeGreaterThanOrEqual(12);
+      expect(RECIPES[slug], "practice table").toBeDefined();
+      expect(verifyLesson(l)).toEqual([]);
     });
   }
 

@@ -41,9 +41,9 @@ const TERMS: Record<string, string> = {
   BTN: "button", SB: "small-blind", BB: "big-blind", UTG: "under-the-gun", "UTG+1": "under-the-gun", "UTG+2": "under-the-gun", LJ: "lojack", HJ: "hijack", CO: "cutoff",
 };
 
-function seatLabel(s: SeatView, active: boolean): string {
+function seatLabel(s: SeatView, active: boolean, hidden = false): string {
   const state = s.folded ? "folded" : s.won ? `wins $${s.won}` : s.allIn ? "all in" : s.last ? s.last.toLowerCase() : "waiting";
-  return `${s.name}, ${POSITION_NAMES[s.position]}, ${state}${s.bet ? `, $${s.bet} in front` : ""}${active ? ", to act" : ""}`;
+  return `${s.name}${s.note ? `, ${s.note.toLowerCase()}` : ""}, ${hidden ? "" : `${POSITION_NAMES[s.position]}, `}${state}${s.bet ? `, $${s.bet} in front` : ""}${active ? ", to act" : ""}`;
 }
 
 /** Bets that were on the felt a moment ago, so they can be shown sliding to the pot. */
@@ -87,17 +87,18 @@ export function PokerTable({ view, help, center, handKey = 0 }: { view: TableVie
       {view.seats.map((s, i) => {
         const showBacks = !s.cards && !s.folded;
         return (
-          <div key={i} role="group" aria-label={seatLabel(s, view.toAct === i)}>
+          <div key={i} role="group" aria-label={seatLabel(s, view.toAct === i, view.hideSeats)}>
             <div className={`seat${s.folded ? " folded" : ""}${view.toAct === i ? " active" : ""}${s.won ? " winner" : ""}${i === 0 ? " hero" : ""}`} style={at(spots[i].seat)}>
               <div className="seat-cards" key={handKey}>
                 {s.cards?.map((c) => <PlayingCard key={c} card={c} size={i === 0 ? "md" : "sm"} dim={s.folded} />)}
                 {showBacks && <><PlayingCard card={null} size="xs" /><PlayingCard card={null} size="xs" /></>}
               </div>
               <div className="seat-plate">
-                <span className="seat-name">{s.name}<small data-term={TERMS[s.position]}>{s.position}</small></span>
+                <span className="seat-name">{s.name}{!view.hideSeats && <small data-term={TERMS[s.position]}>{s.position}</small>}</span>
                 <span className="seat-stack">
                   {i === 0 || help.stacks ? `$${s.stack}` : s.stack === 0 ? (view.done ? "$0" : "All in") : <span title="About how many chips they have">~${Math.max(5, Math.round(s.stack / 25) * 25)}</span>}
                 </span>
+                {s.note && <span className="seat-note">{s.note}</span>}
                 <span className="seat-last">{s.won ? `Wins $${s.won}` : s.last ?? "\u00a0"}</span>
               </div>
             </div>

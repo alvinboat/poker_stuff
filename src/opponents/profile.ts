@@ -41,6 +41,21 @@ const NAMES = [
 export const skillFromRating = (rating: number) => Math.max(0, Math.min(1, (rating - 400) / 1400));
 const unit = (x: number) => Math.max(0.02, Math.min(0.98, x));
 
+/** How well each kind of player usually plays when met on a practice table, 0 to 1. */
+const STYLE_SKILL: Record<Style, number> = { rookie: 0.08, station: 0.22, nit: 0.42, maniac: 0.25, solid: 0.7, loose: 0.75 };
+
+/** Typical habits of one kind of player. */
+export const styleTraits = (style: Style): Traits => ({ skill: STYLE_SKILL[style], ...STYLE_TRAITS[style] });
+
+/** A clear example of one kind of player. */
+export function createStyled(rng: Rng, style: Style, taken: readonly string[] = []): Opponent {
+  return {
+    name: pick(rng, NAMES.filter((n) => !taken.includes(n))),
+    rating: Math.round(400 + STYLE_SKILL[style] * 1400),
+    style, traits: styleTraits(style), temper: 0, tilt: 0,
+  };
+}
+
 /** Whether someone is one of the level's few decent players. */
 export const isDecent = (o: Opponent) => o.style === "solid" || o.style === "loose";
 

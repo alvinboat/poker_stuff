@@ -32,7 +32,7 @@ function numberChoices(rng: Rng, right: number, wrong: number[], show: (n: numbe
 }
 
 /** Says which card settles a contest between two hands of the same kind. */
-function tieBreak(scores: number[]): string {
+export function tieBreak(scores: number[]): string {
   const [best, next] = [...scores].sort((a, b) => b - a);
   for (let shift = 16; shift >= 0; shift -= 4) {
     const [a, b] = [(best >> shift) & 15, (next >> shift) & 15];

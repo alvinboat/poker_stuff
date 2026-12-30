@@ -6,12 +6,22 @@ import type { FromWorker, LiveFacts, SavedHand, TableView, ToWorker } from "@/ga
 import type { Decision } from "@/grading/grade";
 import { LOSS_CAP } from "@/grading/rating";
 import type { LevelId } from "@/opponents/levels";
+import { browserStore, type Progress } from "@/storage/progress";
 import { updateProgress } from "@/storage/useProgress";
 
 export interface FinishedHand {
   hand: SavedHand;
   decisions: Decision[];
   all: TableView;
+}
+
+/** A game that belongs to a day of the guide. */
+export interface CourseGame {
+  slug: string;
+  /** Hands to play. */
+  hands: number;
+  /** Explains each step, and isn't graded, rated or saved. */
+  guided: boolean;
 }
 
 export interface Game {
@@ -25,6 +35,9 @@ export interface Game {
   net: number;
   /** What changed at the table before this hand. */
   notice: string;
+  course: CourseGame | null;
+  /** Hands of a course game played so far, counting earlier sittings. */
+  courseHands: number;
 }
 
 /** How long an opponent "thinks", in milliseconds. */
@@ -34,9 +47,27 @@ const PAUSE = { action: 750, card: 900 };
 /** Clicks and keys this soon after the choices change were meant for the previous ones. */
 const SETTLE = 300;
 
-function saveHand(id: string, level: LevelId, f: FinishedHand, net: number) {
+/** Adds a hand to a course game, and records the result once all its hands are played. */
+function countForCourse(p: Progress, course: CourseGame, decisions: readonly Decision[]): Progress {
+  const old = p.practice[course.slug] ?? { best: null, rounds: 0 };
+  const before = old.partial ?? { hands: 0, good: 0, total: 0 };
+  const partial = {
+    hands: before.hands + 1,
+    good: before.good + decisions.filter((d) => d.verdict === "good" || d.verdict === "close").length,
+    total: before.total + decisions.length,
+  };
+  const share = course.guided || !partial.total ? 1 : partial.good / partial.total;
+  const next = partial.hands < course.hands
+    ? { ...old, partial }
+    : { best: Math.max(old.best ?? 0, share), rounds: old.rounds + 1 };
+  return { ...p, practice: { ...p.practice, [course.slug]: next } };
+}
+
+function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, course: CourseGame | null) {
   const now = Date.now();
-  updateProgress((p) => {
+  updateProgress((saved) => {
+    const p = course ? countForCourse(saved, course, f.decisions) : saved;
+    if (course?.guided) return { ...p, welcomed: true };
     const old = p.games.find((g) => g.id === id);
     const game = { id, level, at: old?.at ?? now, net, hands: [...(old?.hands ?? []), f.hand] };
     let next = { ...p, welcomed: true, games: [...p.games.filter((g) => g.id !== id), game] };
@@ -105,19 +136,20 @@ class LiveGame {
     this.timer = setTimeout(() => this.post({ type: "step" }), view.seats[0].folded ? PACE.folded : PACE.playing);
   }
 
-  readonly start = (level: LevelId) => {
+  readonly start = (level: LevelId, course: CourseGame | null = null) => {
     this.stop();
     const w = new Worker(new URL("../../game/worker.ts", import.meta.url), { type: "module" });
     this.worker = w;
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const already = course ? browserStore.load().progress.practice[course.slug]?.partial?.hands ?? 0 : 0;
     this.hinted = false;
     this.dealNext = false;
     w.onerror = (e) => this.set({ error: e.message || "The game stopped unexpectedly. Your finished hands are saved." });
-    w.onmessage = ({ data }: MessageEvent<FromWorker>) => this.receive(id, level, data);
+    w.onmessage = ({ data }: MessageEvent<FromWorker>) => this.receive(id, level, course, already, data);
     this.post({ type: "start", level, seed: (Math.random() * 2 ** 32) >>> 0 });
   };
 
-  private receive(id: string, level: LevelId, data: FromWorker) {
+  private receive(id: string, level: LevelId, course: CourseGame | null, already: number, data: FromWorker) {
     if (data.type === "error") return this.set({ error: data.message });
     if (data.type === "facts") {
       this.factsWaiting?.(data.facts);
@@ -131,11 +163,12 @@ class LiveGame {
       net = data.stack - data.boughtIn;
       finished = { hand: { ...data.hand, hinted: this.hinted }, decisions: data.decisions, all: data.all };
       this.hinted = false;
-      saveHand(id, level, finished, net);
+      saveHand(id, level, finished, net, course);
     }
     const settled: Game = {
       id, level, view: data.view, finished, net,
       handsPlayed: (before?.handsPlayed ?? 0) + (finished ? 1 : 0),
+      course, courseHands: (before?.courseHands ?? already) + (finished ? 1 : 0),
       notice: data.type === "view" ? data.notice : "",
     };
     this.show(before && !this.dealNext ? data.frames : [], settled);
