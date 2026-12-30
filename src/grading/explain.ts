@@ -133,6 +133,15 @@ export function explainPostflop(x: {
 
   let lesson = lessonFor(s, { facing, strong, drawing: !river && a.draw > 0.15, opponents: a.opponents, required: a.required });
 
+  /** Why betting or raising earns money. Folds are only the reason when there are enough of them. */
+  const pressure = (act: Action): string => {
+    const f = foldFor(act);
+    const called = calledFor(act);
+    if (f >= 0.25) return `because ${folds(f)}${a.draw >= 0.1 ? ", and you can still improve when called" : ""}`;
+    if (a.draw >= 0.1) return `because you win about ${pct(called)} of the time when called, counting the cards that improve you, and some hands fold`;
+    return `because hands you beat will call, and you still win about ${pct(called)} of the time when they do`;
+  };
+
   /** The case for what they did. */
   const reason = (): string => {
     switch (action.type) {
@@ -149,11 +158,9 @@ export function explainPostflop(x: {
           : a.made > 0.6 ? `${win}. Your hand has some value, so a cheap showdown is a good result.`
           : `${win}. A bet wouldn't make enough better hands fold, so checking is right.`;
       case "raise": {
-        const f = foldFor(action);
         const called = calledFor(action);
         if (called > (alone ? 0.5 : 0.4)) return `Even when called, you win about ${pct(called)} of the time, so ${facing ? "raising" : "betting"} gets paid by weaker hands.`;
-        if (a.draw >= 0.1) return `This works because ${folds(f)}, and you can still improve when called.`;
-        return `This works as a bluff because ${folds(f)}.`;
+        return `This works ${a.draw < 0.1 && a.made < 0.5 ? "as a bluff " : ""}${pressure(action)}.`;
       }
     }
   };
@@ -178,9 +185,9 @@ export function explainPostflop(x: {
       : `${win}, but ${needs}. Over time this call loses money.`;
   } else if (action.type === "call") {
     why = strong ? `${win}, which is strong enough to raise. Calling misses the chance to win more. ${better} is better.`
-      : `${better} does better because ${folds(foldFor(best))}.`;
+      : `${better} does better ${pressure(best)}.`;
   } else if (action.type === "check") {
-    why = !strong ? `A bet would take this pot often enough: ${folds(foldFor(best))}.`
+    why = !strong ? `${better} is better ${pressure(best)}.`
       : river ? `${win}, and this is your last chance to get paid. ${better} is better.`
       : `${win}. Checking ${wet ? "lets them see the next card for free" : "misses a chance to be paid by weaker hands"}. ${better} is better.`;
   } else if (best.type === "raise") {
