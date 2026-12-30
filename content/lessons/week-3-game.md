@@ -92,7 +92,7 @@ why: "You need {{need 190 90}}. A quiet player who bets three times, bigger each
 
 ## Today's game
 
-Today's table is the card room regulars. They're tighter than before and make fewer silly calls. You'll notice:
+Today's table is the casino table: still plenty of weak players, and one or two decent ones. Compared with the home game, you'll notice:
 
 - your raises before the flop win the blinds more often
 - your bluffs work a bit more, and your thin value bets a bit less

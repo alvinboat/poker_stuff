@@ -1,0 +1,254 @@
+---
+intro: So far you've learned one good way to play. Today you bend it, a little, to take the most from each kind of player.
+---
+## The idea behind every adjustment
+
+Everyone who loses at poker does something **too much**. Calls too much, folds too much, or bets too much. Your job is to let them, and to be on the right side when they do.
+
+| They do too much | So you do |
+| --- | --- |
+| **Calling** | More value bets, bigger. No bluffs |
+| **Folding** | More small bluffs. Believe their big bets |
+| **Betting** | More calls with decent hands. Let them bet |
+
+If you remember this table, the rest of the day is examples.
+
+One warning: adjust **a little**. Your basic game is already good. If you change everything for one player, you'll make new mistakes against the other seven.
+
+```hand
+ask: You notice a player who folds to almost every flop bet. What should you do more often against them?
+choices: [Bet the flop, Call with weak hands, Slow play your sets]
+answer: Bet the flop
+why: They fold too much, so bet more. It works even with nothing.
+```
+
+## Against calling stations
+
+**Before the flop:** raise bigger with your good hands. If they call $15 as easily as $8, make it $15. Isolate their limps whenever you can. Don't try to steal their blind with junk, because they won't fold it.
+
+**After the flop:**
+- Bet every hand you think is best, on all three streets, two thirds of the pot or more.
+- Go thinner. Second pair with a good kicker is a value bet against someone who calls with anything.
+- Don't bluff. Not even the good ones from the bluffing day. C-bet less when you miss.
+- If they raise, let one pair go.
+
+```hand
+ask: A calling station checks to you on the river after calling twice.
+hole: Kd Qs
+board: Kh 8c 5s 5d 3h
+facts: {Pot: $64}
+choices: [Bet $50, Bet $15, Check]
+answer: Bet $50
+why: They'll call $50 with almost everything that would call $15, including eights and small pairs.
+```
+
+```hand
+ask: You raised, a calling station called, and you missed the flop. They check.
+hole: Ac Jd
+board: 9h 8h 4c
+facts: {Pot: $25, Opponent: Calling station}
+choices: [Check, Bet $15]
+answer: Check
+why: They'll call with any pair or draw, and you don't have one. Take the free card and wait for a hand.
+```
+
+The hardest part is emotional. They'll call you with nothing and hit a miracle card, and it will feel like they're being rewarded for it. They are, tonight. Over a hundred nights, those calls are where your profit comes from.
+
+## Against tight, careful players
+
+**Before the flop:** raise their blinds with a wider range. They fold, and you win $3. It sounds small, but it adds up. When they raise, fold everything but your best hands.
+
+**After the flop:**
+- Bet the flop once with nearly anything when it's just the two of you. They fold unless they've hit.
+- If they call, stop. They have something.
+- If they bet big, fold one pair without a second thought.
+- Don't expect three streets of value. One or two.
+
+```hand
+ask: Someone who has played three hands in two hours raises to $12 from early position. What now?
+hole: Ad Js
+facts: {Your seat: Cutoff}
+choices: [Fold, Call $12, Raise to $36]
+answer: Fold
+why: Their range is mostly big pairs and AK. You'd be behind nearly all of it.
+```
+
+```hand
+ask: You raised on the button and only a very tight player called from the big blind. They check the flop.
+hole: 7s 6s
+board: Kd 8c 2h
+facts: {Pot: $17, Opponent: Very tight}
+choices: [Bet $6, Check and give up]
+answer: Bet $6
+why: Unless they have a king or a pair in their hand, they fold. A small bet only has to work {{folds 6 17}} of the time. If they call, you're done.
+```
+
+## Against maniacs
+
+**Before the flop:** wait for a decent hand, but not a perfect one. A10, KQ and pairs like eights are strong against someone who raises half their hands. Then re-raise, or call if they'll keep betting for you.
+
+**After the flop:**
+- Call with top pair, and often with second pair. Don't fold decent hands to them.
+- Don't raise with medium hands. You'd make them stop bluffing.
+- Don't bluff them. They don't like folding either.
+- With a big hand, let them do the betting until the river. Then raise.
+
+**At the table:** try to sit on their left, so you act after them. If a seat opens up there, ask for it.
+
+```hand
+ask: A maniac has bet every street and now bets $60 into $80.
+hole: Ks Jc
+board: Kd 9h 6c 4s 2d
+facts: {Pot before the bet: $80, Bet to you: $60}
+choices: [Call, Fold, Raise all in]
+answer: Call
+why: "You need to win {{need 140 60}} of the time. Against someone who bluffs this much, top pair wins far more than that. Raising would only make the bluffs fold."
+```
+
+It takes nerves. You'll sometimes be wrong and pay for it. Then remember the question from the pot-odds day: do I win **often enough**? Against a maniac, top pair does.
+
+```hand
+ask: A maniac raises to $15 for the fourth time this round. Everyone else folds to you on the button.
+hole: As Qd
+facts: {Your seat: Button}
+choices: [Raise to $45, Fold]
+answer: Raise to $45
+why: AQ is far ahead of a range this wide, and you'd like to play this pot alone against them, in position. Calling isn't terrible, but it lets others in.
+```
+
+## Against solid regulars
+
+They make few mistakes, so there's little to win and plenty to lose.
+
+- Play your basic game against them.
+- Avoid big pots without a big hand.
+- Don't try to outplay them. That's pride, not profit.
+- Steal their blinds sometimes. Good players fold when they should.
+
+And most of all: **play pots with the others.** At a table with two good players and six weak ones, your money comes from the six.
+
+```hand
+ask: You can choose who to play pots with tonight. Who do you want most?
+choices: [The one who calls three bets with any pair, The one who folds everything but aces, The one who plays like you]
+answer: The one who calls three bets with any pair
+why: Your profit comes from other people's mistakes, and calling too much is the biggest and most common one.
+```
+
+## Adjusting to the whole table
+
+Sometimes it's not one player but the whole table.
+
+- **Five people in every pot:** raise bigger, play more suited hands and pairs, bluff almost never.
+- **Everyone folds:** raise more in late position, c-bet more, expect less when you hit.
+- **Someone raises every hand:** play tighter before the flop, and then don't fold decent hands.
+
+> **When not to adjust.** If you haven't seen enough to know, play your normal game. It's good against everyone. An adjustment based on one hand is a guess.
+
+```worked
+title: Letting a maniac bet
+you: BTN
+hole: Ah 10h
+board: 10c 7d 2s 5c Kh
+shows: {HJ: Qd 8d}
+level: 3
+steps:
+  - play: f f f f r12 f
+    say: "The hijack raises to $12. They've raised about every other hand for an hour, and shown down 9 5 and J 4. You have A♥ 10♥ on the button."
+  - you: c
+    ask: Against a normal raise from here, this is a close call. What about now?
+    choices: ["An easy continue: their range is full of worse hands", "Fold, a raise means strength"]
+    answer: "An easy continue: their range is full of worse hands"
+    why: "Calling keeps them betting with all of it, and you have position. Re-raising is good too."
+  - play: f f
+    say: "The blinds fold. The flop is 10♣ 7♦ 2♠. The pot is $27. You have top pair with the best kicker."
+  - play: r22
+    say: "They bet $22, nearly the whole pot, as they do every time."
+  - you: c
+    ask: You're very likely ahead. Raise or call?
+    choices: ["Call, and let them keep bluffing", "Raise, to find out where you stand"]
+    answer: "Call, and let them keep bluffing"
+    why: "If you raise, their worst hands fold and only the good ones stay. You want the opposite. There aren't many draws here to worry about."
+  - play: r50
+    say: "The turn is the 5♣. The pot was $71 and they bet $50."
+  - you: c
+    ask: Two big bets. From a quiet player you'd think about folding. And here?
+    choices: ["Call $50", "Fold"]
+    answer: "Call $50"
+    why: "You've seen what they bet with. Two bets from them mean about as much as none."
+  - play: k
+    say: "The river is the K♥. The pot is $171. This time they check. Even maniacs give up sometimes."
+  - you: k
+    ask: Bet your pair of tens for value?
+    choices: ["Check. They call a bet mainly with a king", "Bet $116 all in"]
+    answer: "Check. They call a bet mainly with a king"
+    why: "They were betting, not calling. Most of what they have is nothing, and nothing won't call. A small bet would be all right too."
+  - play: ""
+    say: "They show Q♦ 8♦, nothing at all. You win $171, and nearly all of it was money they bet into you. All you did was not fold, and not scare them."
+```
+
+```remember
+- "They call too much: value bet more, never bluff."
+- "They fold too much: small bluffs, and believe their big bets."
+- "They bet too much: call with decent hands, and don't raise them off their bluffs."
+- "They play well: stay out of the way and play the others."
+- "Adjust a little. No information? Play your normal game."
+```
+
+```check
+- ask: What's the best way to beat a calling station?
+  choices: [Bet good hands big and don't bluff, Bluff often, Avoid them]
+  answer: Bet good hands big and don't bluff
+  why: They make the mistake of calling too much. Let them.
+- ask: A nit who hasn't played in an hour re-raises you. You have a pair of tens. What's usually right?
+  choices: [Fold, Go all in, Raise again]
+  answer: Fold
+  why: Their re-raising range is mostly bigger pairs.
+- ask: Where do you want a maniac to sit?
+  choices: [On your right, On your left]
+  answer: On your right
+  why: Then they act first, and you can decide after seeing their raise.
+- ask: You have top pair against a maniac who bets the flop. Why not raise?
+  choices: [Their bluffs would fold and you'd lose the bets they were going to make, It's against etiquette, Top pair is too weak to continue]
+  answer: Their bluffs would fold and you'd lose the bets they were going to make
+  why: Let them keep putting money in with nothing.
+- ask: You miss the flop against a very tight player who checks. What's a good adjustment?
+  choices: [Bet small. They usually fold, Always check, Go all in]
+  answer: Bet small. They usually fold
+  why: They fold too much, so a small bluff wins often.
+- ask: The tight player calls that small bet. Now what?
+  choices: [Give up unless you improve, Bet again bigger, Go all in on the river]
+  answer: Give up unless you improve
+  why: They call only with something real, so the bluff is over.
+- ask: You have second pair with a good kicker on the river. A calling station checks. What's different from usual?
+  choices: [A value bet can be right, You should bluff, You should fold]
+  answer: A value bet can be right
+  why: They call with third pair and ace high, so your second pair is often ahead when called.
+- ask: Your table has two strong players and six weak ones. Where does your money come from?
+  choices: [The weak players, The strong players, Everyone equally]
+  answer: The weak players
+  why: You win from mistakes. Play fewer pots against the people who don't make them.
+- ask: You just sat down and know nothing about anyone. How should you play?
+  choices: ["Your normal, solid game", "Very loose, to test them", "Only aces and kings"]
+  answer: "Your normal, solid game"
+  why: It works against everyone. Adjust once you've seen something.
+- ask: Every raise to $10 gets five callers at this table. What's the best adjustment with good hands?
+  choices: ["Raise bigger, like $15 to $20", "Stop raising", "Raise to $6"]
+  answer: "Raise bigger, like $15 to $20"
+  why: You want one or two opponents and more money from worse hands.
+- ask: A calling station has just hit a miracle card and won your stack's worth of chips. What should you change?
+  choices: [Nothing, Start bluffing them, Stop value betting]
+  answer: Nothing
+  why: Their calls are bad for them over time. You want them to keep doing it.
+- ask: A tight player suddenly bets the full pot on the river. You have top pair. What do you do?
+  choices: [Fold, Call, Raise]
+  answer: Fold
+  why: Someone who avoids risk doesn't put in a bet like that with a hand you beat.
+- ask: Which hand gains most in value against a maniac?
+  choices: [Top pair, A missed draw, A small bluff]
+  answer: Top pair
+  why: They put in big bets with worse hands, so a decent pair wins much more than usual.
+- ask: Someone made one strange bluff an hour ago. How much should you change against them?
+  choices: [A little at most, Call every bet from now on, Avoid them completely]
+  answer: A little at most
+  why: One hand is thin evidence. Look for a pattern.
+```

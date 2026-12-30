@@ -235,11 +235,11 @@ steps:
   answer: "Then a raise means something different and stronger"
   why: People have habits. A change in the strong direction is the clearest signal you'll get.
 - ask: You have an overpair and there's a raise and a call in front of you on the flop. What's your hand worth now?
-  choices: [Much less than usual, The same, More, because the pot is bigger]
+  choices: [Much less than usual, The same, "More, because the pot is bigger"]
   answer: Much less than usual
   why: Two players like this flop. One pair is rarely best against both.
 - ask: How many normal bets is top pair with a top kicker usually worth?
-  choices: [Three, but not a raise, Any amount, None]
-  answer: Three, but not a raise
+  choices: ["Three, but not a raise", Any amount, None]
+  answer: "Three, but not a raise"
   why: "Bet it on all three streets when they only call. Slow down when they raise."
 ```

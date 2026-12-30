@@ -1,61 +1,178 @@
 ---
-intro: You can't know someone's exact cards. You can work out which hands they'd play this way, and narrow the list as they act.
+intro: You can't know someone's exact cards. You can work out which hands they'd play this way, and shorten the list each time they act.
 ---
 ## Think in lists, not guesses
 
-New players try to guess one hand: "He has ace-king." Good players think of every hand that fits, called a **range**. Then they ask how their own hand does against the whole list.
+New players try to guess one hand: "He has ace-king." Then the cards come over, it's a pair of sixes, and they feel tricked.
 
-Start with what the player does before the flop. A tight player who raises under the gun might have about {{range UTG}} of hands. Someone who limps on the button could have half the deck.
+Good players think of **every hand that fits**. That list is called a **range**. Then they ask how their own hand does against the whole list, not against the scariest hand on it.
+
+You've been doing this already. "What worse hands will call?" is a question about a range. Today you do it on purpose, from the first action.
+
+```hand
+ask: You have top pair and someone bets. Which question is the most useful?
+choices: ["Which hands would they bet here, and how many do I beat?", "Do they have two pair?", "Are they lying?"]
+answer: "Which hands would they bet here, and how many do I beat?"
+why: The other two ask for a single yes or no that you can't know. A list you can estimate.
+```
+
+## Step 1: start before the flop
+
+The first action tells you the most, because it removes the most hands. Here's a rough guide for low-stakes players:
+
+| They did this | Their range |
+| --- | --- |
+| Tight player raises under the gun | About {{range UTG}} of hands: big pairs, AK, AQ, a few suited hands |
+| Average player raises on the button | About a third to a half of all hands |
+| Someone limps | Medium and weak hands: small pairs, suited cards, K9, Q10. Rarely a big pair |
+| Someone calls a raise | Pairs up to tens, suited connectors, AJ, KQ. With QQ or better they'd usually re-raise |
+| Someone re-raises | QQ, KK, AA, AK. From loose players, a bit more |
+
+These are starting points. Once you've watched a player for an hour, use what you've seen.
 
 ```hand
 ask: A tight player raises under the gun. Which hand is least likely?
-choices: [8♠ 5♠, A♥ K♣, J♦ J♣]
-answer: 8♠ 5♠
+choices: ["8♠ 5♠", "A♥ K♣", "J♦ J♣"]
+answer: "8♠ 5♠"
 why: Tight players fold 85 suited from there. The other two are standard raises.
 ```
 
-## Count the combinations
+```hand
+ask: A typical low-stakes player just calls your raise. Which hand can you nearly rule out?
+choices: ["K♠ K♥", "9♦ 9♣", "Q♥ J♥"]
+answer: "K♠ K♥"
+why: Nearly everyone re-raises with kings. So when a scary board comes, you don't need to fear them.
+```
 
-Some hands are more common than others simply because there are more ways to be dealt them.
+## Step 2: count the combinations
 
-- A specific pair, such as QQ: **6** ways
-- A specific unpaired hand, such as AK: **16** ways (4 suited, 12 offsuit)
+Some hands are more common than others, because there are more ways to be dealt them:
 
-So if someone would play QQ, KK, AA and AK the same way, that's 18 combinations of pairs and 16 of AK. Nearly half the time, they have AK.
+- A particular **pair**, such as QQ: **6** ways
+- A particular **unpaired** hand, such as AK: **16** ways (4 suited and 12 offsuit)
 
-Cards you can see reduce the count. If there's an ace on the board, only 3 ways to have AA are left, not 6.
+Say someone plays QQ, KK, AA and AK the same way. That's 18 combinations of pairs and 16 of AK. Nearly half the time they have AK, which has nothing until it hits.
+
+**Cards you can see reduce the count.** If one ace is on the board, only 3 ways to have AA are left instead of 6. If you hold one too, just 1.
 
 ```hand
 ask: You think they have either AK or a pair of queens. The board is 9♠ 6♦ 2♣. Which is more likely?
-choices: [AK, Queens, Equally likely]
+choices: [AK, Queens, They're equally likely]
 answer: AK
 why: There are 16 ways to hold AK and only 6 to hold queens.
 ```
 
-## Narrow it street by street
+```hand
+ask: The board is K♠ 8♦ 3♣ and you hold K♥ Q♥. How many ways are left for them to have a pair of kings in their hand?
+choices: ["1", "3", "6"]
+answer: "1"
+why: Two kings are left, and two cards make just one pair. A set of kings is very unlikely here.
+```
+
+You don't have to do this exactly at the table. The habit that matters is: unpaired hands are more common than pairs, and anything using a card you can see is rarer than you think.
+
+## Step 3: narrow it street by street
 
 Every action removes some hands:
 
-- **They call the flop.** Take out the hands with nothing. Pairs and draws remain.
-- **They call the turn too.** Weak pairs start to drop out, unless they call everything.
-- **They raise.** Mostly two pair or better, and a few strong draws.
+- **They call the flop.** Take out the hands with nothing. Pairs and draws remain. The very strongest hands often raise, so there are fewer of those too.
+- **They call the turn too.** Weak pairs drop out, unless they call everything.
+- **They raise.** Two pair or better, and a few strong draws.
 - **They check twice.** They probably don't have much.
+- **They suddenly bet big when a draw arrives.** The draw is now most of the list.
 
-Never add a hand back in. If they'd have folded it before the flop, they don't have it on the river.
+One rule keeps you honest: **never add a hand back in.** If they'd have folded it before the flop, they don't have it on the river, however scary the board looks.
 
 ```hand
 ask: A sensible player calls your raise, calls a big bet on the flop, and calls again on the turn. The river completes no draws, and they check. What do they mostly have?
 board: Qs 8d 3c 5h 2d
-choices: ["One pair, usually a queen", A bluff, A straight]
-answer: One pair, usually a queen
+choices: ["One pair, usually a queen", "A bluff", "A straight"]
+answer: "One pair, usually a queen"
 why: They liked their hand enough to call twice, but never raised. That's how most people play top pair.
 ```
 
-## Play against the whole range
+```hand
+ask: A tight player raised under the gun. The board runs out with four cards that make a straight for anyone with a six. Should you be worried about a six?
+board: 9c 8d 7s 5h Kd
+choices: ["Not much. They'd have folded nearly every six before the flop", "Yes, any six beats me"]
+answer: "Not much. They'd have folded nearly every six before the flop"
+why: "Only a pair of sixes, or something like A6 suited, fits. That's a few combinations out of a long list of big cards."
+```
 
-Once you have a list, compare your hand with it. AJ on an ace-high flop is ahead of someone who would call with any ace. It's behind someone who would only raise with two pair or better.
+## Step 4: play against the whole list
 
-Against the top hands, QQ or better and AK, a pair of jacks wins about {{vsrange JsJd QQ+,AK}} of the time. Against a loose player's range of any pair, any ace and any two high cards, it wins about {{vsrange JsJd 22+,A2s+,A2o+,KTs+,KTo+,QTs+,QTo+,JTs,JTo}}. Your cards are the same. The range changes everything.
+Now compare your hand with everything that's left. Take a pair of jacks before the flop:
+
+- Against QQ or better and AK, it wins about {{vsrange JsJd QQ+,AK}} of the time.
+- Against a loose player's any pair, any ace and any two high cards, about {{vsrange JsJd 22+,A2s+,A2o+,KTs+,KTo+,QTs+,QTo+,JTs,JTo}}.
+
+The cards are the same. Against one list you should fold to a big re-raise, and against the other you should be delighted. That's why "what should I do with jacks?" has no answer until you say who's raising.
+
+```hand
+ask: You have jacks before the flop. A tight player and a loose player each go all in for $80. Against which one is calling better?
+hole: Js Jd
+choices: [The loose player, The tight player, It's the same]
+answer: The loose player
+why: Jacks are well ahead of a wide range and well behind a range of big pairs and AK.
+```
+
+## Don't forget your own range
+
+They can do this to you, too. Most players at $1/$2 won't. But when someone does pay attention, ask what your actions look like from their side.
+
+If you raise under the gun and the flop is A K 5, they'll expect you to have it. If you call from the big blind and the flop is 7 6 5, they'll expect you to have that. Your bets are most believable on boards that suit the hands you'd really play.
+
+> **How to practice at a table.** Pick one player per round, even when you've folded. Say their range to yourself after each action. When the cards come over, check whether the hand was on your list. After a few evenings, it will be.
+
+```worked
+title: A list that shrinks
+you: BTN
+hole: Kd Kc
+board: Jh 8h 3c 2s 9d
+shows: {HJ: Ah Jd}
+level: 3
+steps:
+  - play: f f f f r8 f
+    say: "The hijack raises to $8. They're a fairly average player, so their range is about a fifth of all hands: pairs, aces, and high cards. You have two kings on the button."
+  - you: r24
+    ask: How does your hand do against that list?
+    choices: ["Very well. Raise to $24", "Badly, they may have aces. Call $8"]
+    answer: "Very well. Raise to $24"
+    why: "Aces are 6 combinations out of about 250. Play against the list, not against the worst hand on it."
+  - play: f f c
+    say: "They call. What drops out? Weak hands fold to a re-raise, and most people raise again with aces. Left: pairs from sevens to queens, AK, AQ, AJ suited or not, KQ suited. The flop is J♥ 8♥ 3♣ and the pot is $51."
+  - play: k
+    say: "They check. That tells you little. Most people check to the raiser."
+  - you: r30
+    ask: Which hands on that list can call a bet?
+    choices: ["Jacks, nines, tens, queens, and heart draws", "Only sets", "None of them"]
+    answer: "Jacks, nines, tens, queens, and heart draws"
+    why: "Plenty of hands that you beat. Of the ones that beat you, only three jacks and three eights fit. That's a clear value bet."
+  - play: c k
+    say: "They call. Take out the hands that missed: AK and AQ without hearts. Left: AJ, KJ, QJ suited, tens, nines, queens, and some flush draws. The turn is the 2♠. The pot is $111 and they check."
+  - you: r65
+    ask: Does the 2♠ add anything to the list?
+    choices: ["No. Bet $65", "Yes, someone could have twos. Check"]
+    answer: "No. Bet $65"
+    why: "Never add a hand back in. Nobody called a re-raise and a flop bet with a pair of twos. You're ahead of nearly everything left."
+  - play: c k
+    say: "They call. The river is the 9♦. It completes 10 7 for a straight and gives nines a set. Few of those are on the list. The pot is $241 and they check with $81 left."
+  - you: r81
+    ask: What's left, and how does your hand do?
+    choices: ["Mostly jacks and missed draws. Bet the last $81", "Mostly straights. Check"]
+    answer: "Mostly jacks and missed draws. Bet the last $81"
+    why: "AJ alone is 8 combinations. Straights would need 10 7 or Q 10, and those folded long ago or were never there."
+  - play: c
+    say: "They call and show A♥ J♦. You win $403. You never knew what they had. You only knew the list, and that was enough."
+```
+
+```remember
+- "A range is every hand that fits. Compare your hand with the list, not with its worst part."
+- "A pair can be dealt 6 ways, an unpaired hand 16 ways."
+- "Each action removes hands. Never add one back in."
+- "Callers have medium hands. Raisers have strong ones. Limpers are weak."
+- "The same hand can be a call against one player and a fold against another."
+```
 
 ```check
 - ask: What is a range?
@@ -90,12 +207,28 @@ Against the top hands, QQ or better and AK, a pair of jacks wins about {{vsrange
   choices: [Big cards and big pairs, Straights, Small connected cards]
   answer: Big cards and big pairs
   why: Tight players fold hands like 98 and 43 from that seat, so this flop rarely helps them.
-- ask: You hold a king and there's a king on the board. How does that change their chance of having a pair of kings?
-  choices: [It's less likely, It's more likely, It doesn't change]
-  answer: It's less likely
-  why: Only two kings are left for them to hold.
+- ask: You hold a king and there's a king on the board. How does that change their chance of having a pair of kings in hand?
+  choices: ["It's much less likely", "It's more likely", "It doesn't change"]
+  answer: "It's much less likely"
+  why: Only two kings are left, so there's one way instead of six.
 - ask: Someone checks the flop, the turn and the river. What does their range look like?
   choices: [Mostly weak hands, Mostly very strong hands, Only draws]
   answer: Mostly weak hands
   why: People bet their good hands at some point. Checking three times usually means there wasn't one.
+- ask: A player calls your raise before the flop. The flop is A♠ 9♦ 4♣, you bet, and they call again. Which hand fits both calls best?
+  choices: ["A♣ 10♣", "A♥ A♦", "Q♣ 7♦"]
+  answer: "A♣ 10♣"
+  why: Aces would have re-raised before the flop. Q7 has nothing to call with. A medium ace fits perfectly.
+- ask: What does "never add a hand back in" mean?
+  choices: ["If they'd have folded it earlier, they can't have it now", "Don't play the same hand twice", "Don't change your mind"]
+  answer: "If they'd have folded it earlier, they can't have it now"
+  why: The list only gets shorter. A scary river card doesn't put new hands on it.
+- ask: You have Q♠ Q♥ and a tight player has re-raised twice before the flop. What's their range?
+  choices: ["KK, AA, and sometimes AK", "Any pair", "Half of all hands"]
+  answer: "KK, AA, and sometimes AK"
+  why: Against that list, even queens are usually behind.
+- ask: Why is it a mistake to think "they always have it"?
+  choices: ["You're playing against the scariest hand and not the whole list", "Nobody ever has it", "It's bad luck to say it"]
+  answer: "You're playing against the scariest hand and not the whole list"
+  why: You'd fold too much. Count how much of the list you beat, then compare it with the price.
 ```

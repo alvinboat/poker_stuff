@@ -12,6 +12,14 @@ const nums = (args: string[], n: number) => {
   return out;
 };
 
+/** Share of a normal distribution below z (Abramowitz and Stegun 26.2.17). */
+function normalBelow(z: number): number {
+  if (z < 0) return 1 - normalBelow(-z);
+  const t = 1 / (1 + 0.2316419 * z);
+  const tail = t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return 1 - (Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI)) * tail;
+}
+
 /**
  * Numbers in lessons are written as {{name arguments}} and worked out here, so
  * none are typed in by hand.
@@ -25,6 +33,8 @@ const FIGURES: Record<string, (args: string[]) => string> = {
   need: (a) => pct(requiredEquity(...(nums(a, 2) as [number, number]))),
   /** bet, pot before the bet */
   folds: (a) => { const [bet, pot] = nums(a, 2); return pct(bet / (bet + pot)); },
+  /** How often someone is ahead after a number of hours: average per hour, typical swing per hour, hours. */
+  ahead: (a) => { const [rate, swing, hours] = nums(a, 3); return pct(normalBelow((rate * Math.sqrt(hours)) / swing)); },
   power: (a) => { const [x, n] = nums(a, 2); return pct(x ** n); },
   /** Share of hands to open from a seat. */
   range: ([seat]) => pct(rangeShare(OPEN[seat as Position])),

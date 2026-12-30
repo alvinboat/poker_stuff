@@ -1,13 +1,45 @@
 ---
-intro: Casino poker has its own customs. None of them are hard, and knowing them lets you relax and think about the cards. You can read this chapter any time before your first visit.
+intro: Casino poker has its own customs. None of them are hard, and knowing them lets you relax and think about the cards. You can read this day any time before your first visit.
 ---
+## Before you go
+
+- **Bring photo ID.** Many casinos check it, and in the United States you usually have to be 21. In some places it's 18.
+- **Bring only the money you've decided to risk.** Leave the bank card at home if that helps.
+- **Go at a good time.** Friday and Saturday evenings have the most tables and the most casual players. Weekday mornings are mostly regulars.
+- **Look for the poker room.** It's usually a separate area, away from the slot machines. The games there are against other players, not the casino.
+
+Don't sit down at "Three Card Poker" or "Ultimate Texas Hold'em" by mistake. Those tables are in the main hall, and you play against the house at bad odds. They have nothing to do with this course.
+
 ## Getting a seat
 
-Go to the desk in the poker room and ask for the game you want: "One-two no-limit, please." If there's no open seat, they'll put your name on a list. Then someone will take you to a table.
+Go to the desk in the poker room and ask for the game you want: "One-two no-limit, please." If there's no open seat, they'll put your name on a list and call you. Then someone will take you to a table.
 
-You'll buy chips at the desk or the table. In most rooms, white chips are $1, red are $5, green are $25 and black are $100. This app uses the same colors. Each room sets a minimum and maximum. For a $1/$2 game, 100 big blinds is $200, which is what this app teaches you to play with.
+You'll buy chips at the desk or the table. If it's at the table, put your cash down in front of you and say how much. Don't hand it to the dealer directly.
+
+In most rooms, white chips are $1, red are $5, green are $25 and black are $100. This app uses the same colors. Each room sets a minimum and maximum. For a $1/$2 game, 100 big blinds is $200, which is what this app teaches you to play with.
+
+When you sit down in the middle of a round, the dealer may ask if you want to **post**, which means paying a big blind to be dealt in right away. It's fine to say "I'll wait for the big blind". You use the time to watch the others.
+
+```hand
+ask: You sit down just after the button has passed. The dealer asks if you'd like to post. What's the relaxed choice?
+choices: ["Wait for the big blind and watch the others", "Post twice", "Leave the table"]
+answer: "Wait for the big blind and watch the others"
+why: You'll pay the big blind anyway when it reaches you. Ten minutes of watching is worth more than a few extra hands.
+```
 
 You can only bet what's on the table when the hand starts. This rule is called **table stakes**. You can add chips between hands, but you can't take some off and keep playing.
+
+## What happens in a hand
+
+It's the same game you've been playing here, with a few things done by people:
+
+1. The dealer shuffles, or a machine does, and deals.
+2. The blinds put their chips out themselves. The dealer will remind you.
+3. When it's your turn, everyone looks at you. This is the part that feels strange the first time.
+4. The dealer collects the bets into the pot after each round.
+5. The dealer reads the hands at the end and pushes the pot to the winner.
+
+**Nobody tells you the size of the pot.** In a no-limit game the dealer won't say, so count it yourself. They will tell you how much a bet is if you ask: "How much is it?"
 
 ## Betting so everyone understands
 
@@ -16,6 +48,12 @@ You can only bet what's on the table when the hand starts. This rule is called *
 **Raise in one motion.** Put all the chips in at once, or say the amount first. Putting out a call and then going back for more is a **string bet**, and you'll be held to the call.
 
 **One big chip is a call.** If someone bets $10 and you throw in a single $25 chip without speaking, that's a call. To raise, say "raise" first.
+
+**"Raise to" or "raise"?** Say the total: "Raise to thirty." It's never misunderstood.
+
+**To check,** say "check" or tap the table. **To fold,** slide your cards face down towards the dealer.
+
+One habit covers all of this: **say it before you do it.**
 
 ```hand
 ask: Someone bets $10. Without saying anything, you put in one $100 chip. What have you done?
@@ -31,14 +69,24 @@ answer: It's only a call
 why: That's a string bet. Say "raise to sixty" first, then you can move the chips however you like.
 ```
 
+```hand
+ask: You want to raise from $10 to $35. What's the clearest thing to say?
+choices: ['"Raise to thirty-five"', '"I see your ten, and..."', '"Thirty-five more"']
+answer: '"Raise to thirty-five"'
+why: One number, the total. The line from the films, "I see your ten and raise you...", is a string bet in real life.
+```
+
 ## Acting in turn
 
 Wait for the players before you, even if you know you'll fold. Acting early gives information to people who shouldn't have it yet, and your action may be binding.
 
 If you lose track, look at the dealer. Asking "Is it on me?" is completely normal.
 
+If you need a moment for a big decision, say "time, please". People will wait. A minute is fine on a hard river call. If you take a minute on every hand, they won't be so kind.
+
 ## Looking after your cards
 
+- Look at your cards by lifting the corners, with your hands around them. Then leave them alone.
 - Keep your cards on the table and in sight.
 - Put a chip on top of them. This is called **protecting your hand**. Without it, the dealer could sweep them up by mistake, and then they're gone.
 - Don't talk about your hand while others are still playing, even if you've folded.
@@ -51,13 +99,30 @@ answer: Keep your cards and wait to see theirs
 why: The cards decide, not what someone says. If you throw yours away, you can't win.
 ```
 
+**Who shows first?** If there was a bet on the river, the player who made it shows first. If everyone checked, the first player left of the button does. If you have the winner, just show it. Nobody minds.
+
 ## The rake and tips
 
 The casino takes a small part of each pot, called the **rake**. At these stakes it's often about 10% up to a few dollars, sometimes with another dollar or two for promotions. Many rooms take nothing if there's no flop. This app uses 10% up to $5.
 
 The rake matters. It makes small pots less worthwhile, which is another reason to fold weak hands.
 
-In the United States, players usually tip the dealer when they win a pot. A dollar is common for an ordinary one. Customs differ, so watch what others do.
+In the United States, players usually tip the dealer when they win a pot. A dollar is common for an ordinary one. Drinks servers get a dollar or two as well. Customs differ, so watch what others do.
+
+## Things you may see that this app doesn't have
+
+- **Straddle:** a player puts out a voluntary bet, often $5, before the cards are dealt. It doubles the stakes for that hand. Treat it as a bigger big blind, and play a bit tighter. You never have to do it.
+- **Running it twice:** two players who are all in agree to deal the remaining cards twice and split the pot. Say "once, please" if you'd rather not.
+- **High hand jackpots:** the room pays a bonus for the best hand of the hour. Nice if it happens. Don't change how you play for it.
+- **Must-move tables:** you start at a second table and get moved to the main game when a seat opens.
+- **Misdeals and exposed cards:** the dealer sorts them out. You don't have to do anything.
+
+```hand
+ask: Someone puts out $5 before the cards are dealt, "straddling". You're next to act before the flop with K♣ 9♦. What's changed?
+choices: ["It costs $5 to call now, so play tighter", "Nothing", "You must straddle too"]
+answer: "It costs $5 to call now, so play tighter"
+why: The big blind is effectively $5, so everyone's stack is worth fewer big blinds and marginal hands get worse.
+```
 
 ## Good manners
 
@@ -66,8 +131,62 @@ In the United States, players usually tip the dealer when they win a pot. A doll
 - Don't criticize how others play. You want them comfortable and making the same mistakes.
 - Put your phone away during a hand. Some rooms require it.
 - Don't touch anyone else's chips or cards.
+- Don't splash chips into the middle. Put them in a neat stack in front of you, so the dealer can count.
+- You can leave whenever you want, even right after winning a big pot. "Good game, everyone" is enough.
 
-If anything goes wrong, say "Floor, please." The [[floor]] manager settles disputes. Every room has its own rules, so ask if you're unsure. Telling the dealer it's your first time is fine, and they'll help.
+If anything goes wrong, say "Floor, please." The [[floor]] manager settles disputes. Every room has its own rules, so ask if you're unsure.
+
+And telling the dealer it's your first time is a good idea. They'll help you with the blinds and the betting, and nobody will think less of you. Some players will even be nicer to you.
+
+```worked
+title: A whole hand, said out loud
+you: CO
+hole: Ah Kc
+board: Kd 7s 2c 9h 4d
+shows: {BB: Ks 10s}
+level: 3
+steps:
+  - play: f f f f f
+    say: "Five players slide their cards to the dealer. You've waited, although you knew you'd play. You look at your cards by lifting the corners: A♥ K♣. You put a chip on top."
+  - you: r8
+    ask: You want to raise to $8. You have a $5 chip and some $1 chips in your hand. What do you do?
+    choices: ['Say "raise to eight", then put out the chips', "Put out $2, then reach back for $6", "Throw in the $5 chip without speaking"]
+    answer: 'Say "raise to eight", then put out the chips'
+    why: "Say it first. The second option is a string bet, and the third counts as a call or a small raise, depending on the room."
+  - play: f f c
+    say: "The big blind calls. The dealer pulls in the bets. $8 and $8 and the small blind's $1: you count $17. The flop is K♦ 7♠ 2♣."
+  - play: k
+    say: "They tap the table. That's a check. It's on you."
+  - you: r8
+    ask: You want to bet about half the pot.
+    choices: ['Say "eight" and put out $8', "Hold the chips over the line and watch their face"]
+    answer: 'Say "eight" and put out $8'
+    why: "Clear and quick. Pretending to bet to see a reaction is called an angle, and it's bad manners at best."
+  - play: c k
+    say: "They call. The dealer burns a card and deals the 9♥. They tap the table again. The pot is $33."
+  - you: r22
+    ask: "You lose track for a second. Is it your turn?"
+    choices: ['Ask "Is it on me?" Then say "twenty-two"', "Bet quickly and hope"]
+    answer: 'Ask "Is it on me?" Then say "twenty-two"'
+    why: "Everyone asks that, regulars too. Top pair, top kicker, and they've called once. Bet again."
+  - play: c k
+    say: "They call. The river is the 4♦. They tap the table. The pot is $77."
+  - you: r50
+    ask: One more value bet.
+    choices: ['Say "fifty"', 'Say "I''ll make it fifty more on top of that"']
+    answer: 'Say "fifty"'
+    why: One number is enough.
+  - play: c
+    say: "They call. You made the last bet, so you show first: turn both cards face up on the table and say nothing. The dealer reads \"pair of kings, ace kicker\". They look, and show K♠ 10♠. The dealer pushes you $177, minus the rake. You slide one $1 chip to the dealer. \"Thank you.\" That's all there is to it."
+```
+
+```remember
+- "Say it before you do it. One number, the total: \"raise to thirty\"."
+- "One big chip without words is a call."
+- "Wait your turn. Put a chip on your cards. Show both cards at the end."
+- "Never let go of your hand until the pot is pushed."
+- "Any problem: \"Floor, please.\" First time? Tell the dealer."
+```
 
 ```check
 - ask: It's your turn and you say "raise", then regret it. What happens?
@@ -94,4 +213,36 @@ If anything goes wrong, say "Floor, please." The [[floor]] manager settles dispu
   choices: [Ask for the floor, Argue with the player, Leave]
   answer: Ask for the floor
   why: The floor manager makes the ruling.
+- ask: A bet of $15 is in front of you. You throw in one $25 chip without speaking. What is it?
+  choices: [A call, A raise to $25, A fold]
+  answer: A call
+  why: One larger chip without words is a call. You get $10 back.
+- ask: Can the dealer tell you how big the pot is in a no-limit game?
+  choices: ["No, you count it yourself", "Yes, any time", "Only on the river"]
+  answer: "No, you count it yourself"
+  why: They'll tell you the size of a bet, but not the pot.
+- ask: Which table is the game you've been learning?
+  choices: ['"$1/$2 No-Limit Hold''em" in the poker room', '"Ultimate Texas Hold''em" in the main hall', '"Three Card Poker"']
+  answer: '"$1/$2 No-Limit Hold''em" in the poker room'
+  why: The other two are played against the casino, at bad odds.
+- ask: You know you're going to fold, but two players act before you. What do you do?
+  choices: [Wait for your turn, Fold now to save time, Tell them you're folding]
+  answer: Wait for your turn
+  why: Folding early tells the others something they shouldn't know yet.
+- ask: You bet the river and got called. Who shows first?
+  choices: [You, The caller, The player nearest the dealer]
+  answer: You
+  why: The player who made the last bet shows first.
+- ask: What is a straddle?
+  choices: [A voluntary bet before the cards are dealt, A seat between two players, A kind of string bet]
+  answer: A voluntary bet before the cards are dealt
+  why: It makes the game bigger for one hand. You never have to do it.
+- ask: You folded early in the hand. Your neighbor asks what you had, and two players are still betting. What do you do?
+  choices: [Tell them after the hand, Whisper it, Show it to the table]
+  answer: Tell them after the hand
+  why: It could change what the others do, so it isn't allowed while the hand is going on.
+- ask: You've just won a big pot and you're tired. Can you leave?
+  choices: ["Yes, any time", "No, you have to stay an hour", "Only if you ask the others"]
+  answer: "Yes, any time"
+  why: It's your money and your evening. Say good night and go.
 ```

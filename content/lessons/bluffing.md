@@ -224,8 +224,8 @@ steps:
   answer: You've already put in two bets
   why: That money's gone. The third bet has to make sense on its own.
 - ask: You got caught bluffing. What will probably happen over the next hour?
-  choices: [They'll call you more, so bet your good hands, They'll fold more, so bluff again, Nothing]
-  answer: They'll call you more, so bet your good hands
+  choices: ["They'll call you more, so bet your good hands", "They'll fold more, so bluff again", Nothing]
+  answer: "They'll call you more, so bet your good hands"
   why: Being seen to bluff gets your value bets paid.
 - ask: Which river spot is best for a bluff?
   choices: ["One tight opponent, and a scary card you could have", "Two callers, and a blank", "One player who never folds, and a big pot"]

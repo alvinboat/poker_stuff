@@ -1,103 +1,245 @@
 ---
-intro: Most low-stakes players fall into one of four types. Spot the type early and change how you play.
+intro: Most low-stakes players fall into one of four types. If you can spot the type early, you know which half of your lessons to use against them.
 ---
 ## Two questions
 
-Watch each player for a few rounds and ask:
+Watch a player for a few rounds and ask:
 
 1. **How many hands do they play?** Few is **tight**. Many is **loose**.
-2. **Do they bet and raise, or check and call?** Betting is **aggressive**. Calling is **passive**.
+2. **When they play, do they bet and raise, or check and call?** Betting is **aggressive**. Calling is **passive**.
 
-You can learn most of this from hands you've folded, so keep watching.
+Two questions with two answers each make four types:
 
 ```diagram
 kind: types
 ```
 
+You can learn most of this from hands you've folded. You'll fold four out of five, so there's plenty of time. That's your job when you're not in a hand.
+
+## What normal looks like
+
+To know what's unusual, you need to know what's usual. In a typical $1/$2 game:
+
+| | Tight | Typical | Loose |
+| --- | --- | --- | --- |
+| Plays this many hands in ten | 1 or 2 | 3 or 4 | 5 or more |
+| Raises before the flop, in ten | 1 | 1 | 3 or more if aggressive |
+
+So in one round of nine hands, a solid player is in about two. If someone has played five, that's loose. If they raised in four of those five, that's a maniac.
+
+```hand
+ask: In the last 20 hands, a player saw the flop 11 times and raised before the flop once. What are they?
+choices: ["Loose and passive", "Tight and passive", "Loose and aggressive"]
+answer: "Loose and passive"
+why: More than half the hands is loose, and one raise in twenty is passive.
+```
+
+```hand
+ask: Another player played 3 of 20 hands. They raised with all three. What are they?
+choices: ["Tight and aggressive", "Loose and aggressive", "Tight and passive"]
+answer: "Tight and aggressive"
+why: Few hands, and when they play, they raise. This is what a good player usually looks like.
+```
+
 ## The calling station (loose and passive)
 
-This is the most common type at $1/$2, and your best customer. They see lots of flops and call with any pair.
+The most common type at $1/$2, and your best customer. They came to play, so they see lots of flops, and they call with any pair because folding is boring.
 
-- Bet good hands bigger, on every street.
-- Don't bluff.
-- If they raise, believe them.
+**How to spot them:**
+- limps often, and calls raises after limping
+- calls on the flop and turn, and seldom raises
+- shows down third pair and says "I had to see it"
 
-```hand
-ask: A calling station checks to you on the river after calling twice.
-hole: Kd Qs
-board: Kh 8c 5s 5d 3h
-facts: {Pot: $64}
-choices: [Bet $50, Bet $15, Check]
-answer: Bet $50
-why: They'll call $50 with almost everything that would call $15, including eights and small pairs.
-```
+**What it means:** their calls tell you little. Their raises tell you everything.
 
-## The tight, cautious player (often called a nit)
+## The nit (tight and passive)
 
-They wait for great hands and play them carefully.
+A **nit** is a tight, cautious player. They wait for great hands and play them carefully. They hate losing a pot more than they like winning one.
 
-- Raise their blinds and take small pots.
-- When they bet big, fold everything but your best hands.
+**How to spot them:**
+- folds hand after hand, sometimes for an hour
+- bets only with something strong, and often small
+- shows a good hand every time there's a showdown
 
-```hand
-ask: Someone who has played three hands in two hours raises to $12 from early position. What now?
-hole: Ad Js
-facts: {Your seat: Cutoff}
-choices: [Fold, Call $12, Raise to $36]
-answer: Fold
-why: Their range is mostly big pairs and AK. You'd be behind nearly all of it.
-```
+**What it means:** their chips going in is a warning. Their checks are an invitation.
 
 ## The maniac (loose and aggressive)
 
 They raise constantly, often with nothing. It's stressful, and it's profitable if you stay calm.
 
-- Wait for a decent hand, then call them down.
-- Let them do the betting. Don't scare them off.
-- Try to sit on their left, so you act after them.
+**How to spot them:**
+- raises before the flop more than one hand in four
+- bets whenever someone checks
+- makes bets much larger than the pot
+- shows down hands that make you blink
 
-```hand
-ask: A maniac has bet every street and now bets $60 into $80.
-hole: Ks Jc
-board: Kd 9h 6c 4s 2d
-facts: {Pot before the bet: $80, Bet to you: $60}
-choices: [Call, Fold, Raise all in]
-answer: Call
-why: "You need to win {{need 140 60}} of the time. Against someone who bluffs this much, top pair wins far more than that. Raising would only make the bluffs fold."
-```
+**What it means:** a bet from them is just a bet. Your medium hands are worth much more.
 
 ## The solid regular (tight and aggressive)
 
-They play few hands and play them well. You want to be this player.
+They play few hands, and play them well. They bet good hands, fold bad ones and pay attention. You want to be this player.
 
-- Avoid big pots against them without a strong hand.
-- Look for easier opponents. There are usually several at the table.
+**How to spot them:**
+- folds a lot, raises when they enter
+- seldom limps
+- watches the table when they aren't in the hand
+
+**What it means:** everything they do is reasonable, so there isn't an easy mistake to use. Stay out of their way.
+
+```hand
+ask: Two players have shown you a hand each. Ada called three bets with a pair of fives. Ben bet three times with a pair of fives. Who's the station and who's the maniac?
+choices: ["Ada is the station, Ben is the maniac", "Ben is the station, Ada is the maniac", "Both are stations"]
+answer: "Ada is the station, Ben is the maniac"
+why: The same weak hand, played in opposite ways. Calling too much and betting too much are different mistakes, and you beat them differently.
+```
+
+## Showdowns are worth more than statistics
+
+One showdown can tell you more than twenty folded hands. When cards come over, run the hand backwards:
+
+- What did they do before the flop with **that**?
+- Which bets did they call with **that**?
+- When they bet, did they have it?
+
+Say a player shows K♠ 4♠ and a pair of kings. They called a raise with K4 suited, and called three bets with top pair and a bad kicker. Now you know two things to use against them all night.
+
+```hand
+ask: At the showdown, a player who called a raise under the gun turns over 9♣ 4♣. What have you learned?
+choices: [They call raises with nearly anything, They're a great player, Nothing useful]
+answer: They call raises with nearly anything
+why: Nobody with a sensible range has that hand there. Their range is much wider than normal.
+```
+
+## Quick clues from the first ten minutes
+
+You won't have numbers when you sit down. These are weaker clues, but they lean in the right direction:
+
+- **Chips in a messy pile, playing every hand:** loose.
+- **Chips in perfect towers, waiting patiently:** tight.
+- **Less than half a normal stack:** often a casual or loose player.
+- **Knows the dealer's name and folds a lot:** a regular.
+- **Is chatting, drinking, watching the football:** calls too much, rarely bluffs.
+
+Treat them as a first guess only. Actions beat appearances every time.
 
 ## Change your mind when you see new evidence
 
 One strange hand doesn't make a maniac. Someone who raised three times in a row may just have had cards. Hold a loose first opinion and update it.
 
-People also change during a night. A careful player who just lost a big pot may start playing like a maniac. That's called being on **tilt**.
+People also change during a night. A careful player who just lost a big pot may start playing like a maniac. That's called being on **tilt**, and it's the best time to have a good hand against them.
+
+```hand
+ask: A player raises three hands in a row. You just sat down. What do you think?
+choices: ["Maybe loose, maybe good cards. Keep watching", "Definitely a maniac", "Definitely a solid player"]
+answer: "Maybe loose, maybe good cards. Keep watching"
+why: Three hands is a tiny sample. Lean a little towards loose, and look at what they show down.
+```
+
+> **In this app.** After each hand you can open a player's notes to see what they've shown you. The app never tells you their type at the table. In the practice below and in the review, you can check whether you read them right.
+
+```worked
+title: Using what you've seen
+you: CO
+hole: Qh Jh
+board: Jd 9c 4s 6h 3s
+shows: {BB: 9h 5h}
+level: 1
+steps:
+  - play: f f f f f
+    say: "You've watched the big blind for an hour. They've seen most flops, never raised, and once called three bets with a pair of fours. Everyone folds to you in the cutoff with Q♥ J♥."
+  - you: r8
+    ask: What type is the player in the big blind?
+    choices: ["A calling station. Raise your good hands", "A nit. Steal their blind with anything", "A maniac. Be careful"]
+    answer: "A calling station. Raise your good hands"
+    why: "They'll call, so your raise is for value. With a weak hand you'd rather fold than try to push them out."
+  - play: f f c k
+    say: "They call, of course. The flop is J♦ 9♣ 4♠. The pot is $17. They check."
+  - you: r13
+    ask: You have top pair with a queen kicker. How does their type change your size?
+    choices: ["Bet bigger: $13", "Bet small: $4", "Check, to hide your hand"]
+    answer: "Bet bigger: $13"
+    why: "They call $13 with the same hands as $6. And there's no point in hiding anything from someone who doesn't look."
+  - play: c k
+    say: "They call. The turn is the 6♥. The pot is $43. They check."
+  - you: r32
+    ask: Would you be worried by that call if it were a nit?
+    choices: ["Yes. But from a station it means any pair. Bet $32", "No, a call is always weak. Go all in"]
+    answer: "Yes. But from a station it means any pair. Bet $32"
+    why: "The same action means different things from different people. That's the point of today."
+  - play: c k
+    say: "They call. The river is the 3♠. The pot is $107 and they check."
+  - you: r70
+    ask: Against an average player, a third bet here would be close. What about this one?
+    choices: ["Bet $70", "Check"]
+    answer: "Bet $70"
+    why: "You've seen them call three bets with a pair of fours. Any nine will pay you."
+  - play: c
+    say: "They shrug, call, and show 9♥ 5♥. You win $247. You had a decent hand. What made it worth three big bets was knowing who you were playing."
+```
+
+```remember
+- "Two questions: how many hands, and do they bet or call?"
+- "Station: loose, calls. Nit: tight, careful. Maniac: loose, raises. Regular: tight, raises."
+- "A showdown teaches more than twenty folds. Run the hand backwards."
+- "First impressions are guesses. Update them."
+- "The same action means different things from different players."
+```
 
 ```check
 - ask: Someone plays 55% of hands and almost never raises. What type are they?
   choices: [Calling station, Maniac, Tight player]
   answer: Calling station
   why: Many hands, little raising.
-- ask: What's the best way to beat a calling station?
-  choices: [Bet good hands big and don't bluff, Bluff often, Avoid them]
-  answer: Bet good hands big and don't bluff
-  why: They make the mistake of calling too much. Let them.
-- ask: A nit who hasn't played in an hour re-raises you. You have a pair of tens. What's usually right?
-  choices: [Fold, Go all in, Raise again]
-  answer: Fold
-  why: Their re-raising range is mostly bigger pairs.
-- ask: Where do you want a maniac to sit?
-  choices: [On your right, On your left]
-  answer: On your right
-  why: Then they act first, and you can decide after seeing their raise.
+- ask: Which two questions sort players into types?
+  choices: ["How many hands do they play, and do they bet or call?", "How old are they, and how much do they have?", "Do they win, and do they talk?"]
+  answer: "How many hands do they play, and do they bet or call?"
+  why: Tight or loose, passive or aggressive. Those two cover most of what you need.
 - ask: A careful regular just lost a huge pot and is now raising every hand. What's likely?
   choices: [They're on tilt, They're getting great cards, They've always played this way]
   answer: They're on tilt
   why: A sudden change right after a loss is a strong sign.
+- ask: In a round of nine hands, about how many does a solid player play?
+  choices: ["2", "5", "8"]
+  answer: "2"
+  why: About one hand in five.
+- ask: Which player's raise should you respect the most?
+  choices: [One who hasn't raised all night, One who raises every second hand, One who raised three of the last five]
+  answer: One who hasn't raised all night
+  why: The rarer the action, the more it means.
+- ask: A player shows down A♣ 2♦ after calling a raise and three bets with a pair of aces. What do you write down?
+  choices: ["Calls raises with weak aces, and never folds top pair", "Plays only strong hands", "Bluffs a lot"]
+  answer: "Calls raises with weak aces, and never folds top pair"
+  why: That's two habits you can use from one hand.
+- ask: Someone has played 2 of 30 hands, both times calling a raise and folding the flop. What are they?
+  choices: ["Tight and passive", "Loose and passive", "Loose and aggressive"]
+  answer: "Tight and passive"
+  why: Few hands, and no betting. Often called a nit.
+- ask: When is the best time to study the other players?
+  choices: [After you've folded, While you're deciding, At the end of the night]
+  answer: After you've folded
+  why: You're out of four hands in five, with nothing else to think about.
+- ask: A player bets every time someone checks to them. What does a bet from them mean?
+  choices: [Very little, A strong hand, A draw]
+  answer: Very little
+  why: If they bet with everything, the bet doesn't separate good hands from bad.
+- ask: Which type is the most common at $1/$2?
+  choices: [Calling stations, Maniacs, Solid regulars]
+  answer: Calling stations
+  why: Most people come to play hands, not to fold them.
+- ask: You've seen a player for five hands. They've raised twice. How sure can you be about their type?
+  choices: [Not very, Completely]
+  answer: Not very
+  why: Five hands is mostly luck of the cards. Keep the guess loose.
+- ask: Which type should you try to become?
+  choices: ["Tight and aggressive", "Loose and passive", "Tight and passive"]
+  answer: "Tight and aggressive"
+  why: Few hands, played with bets and raises. Everything in this course points there.
+- ask: A calling station raises your bet on the turn. How does that compare with a maniac doing the same?
+  choices: [It means far more from the station, It means the same, It means more from the maniac]
+  answer: It means far more from the station
+  why: One never raises without a hand. The other raises for fun.
+- ask: What can you read from messy chips and lots of chatting?
+  choices: ["A first guess that they're loose", "Proof that they're bad", "Nothing at all"]
+  answer: "A first guess that they're loose"
+  why: It leans that way often enough to start with. Replace it as soon as you see how they play.
 ```
