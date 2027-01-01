@@ -172,9 +172,9 @@ You called from the big blind, you checked the flop, and the raiser checked too.
 
 | Flop | The raiser checks | Then you bet the turn |
 | --- | --- | --- |
-| K 7 2, no draws | About half the time | 1 time in 4 |
-| J 8 3, flush draw | 2 in 3 | 1 in 3 |
-| 9 8 6, flush draw | 4 in 5 | 2 in 5 |
+| K 7 2, no draws | {{solved Kh7d2c checks}} | {{solved Kh7d2c turn}} |
+| J 8 3, flush draw | {{solved Jh8h3c checks}} | {{solved Jh8h3c turn}} |
+| 9 8 6, straight draws | {{solved 9c8d6s checks}} | {{solved 9c8d6s turn}} |
 
 You bet more on low boards because they hit your calling hands. If the turn is an ace or a king, you bet less. Those help the raiser.
 
@@ -280,7 +280,7 @@ steps:
 - ask: A balanced player raised before the flop, and then checks a flop of K♦ 7♠ 2♣ behind you. What does that tell you?
   choices: ["Not much. They check decent hands there too", They have nothing, They have a set]
   answer: Not much. They check decent hands there too
-  why: They check about half their hands on that flop. Many weaker players check only when they've missed, and then it tells you a lot.
+  why: They check about one hand in three on that flop, and not only the bad ones. Many weaker players check only when they've missed, and then it tells you a lot.
 - ask: You flopped a set, called the flop, and they bet again on the turn. What's best?
   choices: [Raise, Call again, Fold]
   answer: Raise

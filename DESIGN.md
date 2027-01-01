@@ -66,11 +66,12 @@ Each idea arrives on the day it's needed:
 | Bet small and often, or big and seldom | The flop when you raised |
 | How much to defend, so bluffing you isn't free | The flop when you called |
 | The size of a bet sets how many bluffs belong with it | Bet sizing |
-| Fewer bluffs on each street | The turn |
+| Fewer bluffs on each street. A checked flop isn't proof of weakness | The turn |
 | One bluff for every two pot-sized value bets | The river |
 | Bluff catchers, and which ones to call with | Facing big bets |
 | Choosing bluffs by what they block | Bluffing |
-| When to leave the baseline, how far, and when to come back | Beating each type |
+| After a re-raise, bet small and often | Stack sizes |
+| When to leave the baseline, how far, and when to come back | Leaving the baseline |
 | Everyone shares the job of defending | Pots with several players |
 
 Solver output is long and hard to use, so the lessons turn it into rules a person can remember. Where a lesson says what balanced play does on a board, the figure comes from the app's own solver.
@@ -81,8 +82,8 @@ Solver output is long and hard to use, so the lessons turn it into rules a perso
 | --- | --- | --- |
 | 1. Rules and starting hands | How a hand works; Hand rankings; Betting rules and side pots; Position; Raising first in; Facing raises; Limped pots and the blinds; Week 1 game | Follow any hand without help, and play the right hands before the flop |
 | 2. Math and the flop | Outs and equity; Pot odds; Expected value and implied odds; Reading the board; Why you bet; The flop when you raised; The flop when you called; Week 2 game | Decide whether a call makes money, and play the flop with a reason |
-| 3. Ranges, bets and bluffs | Ranges; Bet sizing; The turn; The river; Facing big bets; Bluffing; Week 3 game | Plan a whole hand, bet and bluff in balance, and fold when you're beaten |
-| 4. Opponents and the long run | Stack sizes; Player types; Beating each type; Pots with several players; Live games and etiquette; Bankroll, tilt and luck; A full session | Leave the baseline when it pays, and keep your head over thousands of hands |
+| 3. Ranges, bets and bluffs | Thinking in ranges; Bet sizing; The turn; The river; Facing big bets; Bluffing; Week 3 game | Plan a whole hand, bet and bluff in balance, and fold when you're beaten |
+| 4. Opponents and the long run | Stack sizes; Player types; Leaving the baseline; Pots with several players; Live games and etiquette; Bankroll, tilt and luck; A full session | Leave the baseline when it pays, and keep your head over thousands of hands |
 
 A weak check or practice result suggests more work on that day. It never blocks you. The day on live games can be read at any time.
 

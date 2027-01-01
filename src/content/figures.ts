@@ -28,7 +28,7 @@ function flopRanges(seat: string, flop: string): { board: number[]; raiser: Weig
   const from = seat as Position;
   return { board, raiser: weightsFrom(OPEN[from], board), caller: weightsFrom(VS_RAISE.BB[groupOf(from)].call, board) };
 }
-interface SolvedFlop { check: number; small: number; big: number; vsSmall: number[]; vsBig: number[]; groups: Record<string, number[]> }
+interface SolvedFlop { turn?: number; check: number; small: number; big: number; vsSmall: number[]; vsBig: number[]; groups: Record<string, number[]> }
 const held = (w: Weights) => [...w.keys()].filter((i) => w[i] > 0);
 
 /**
@@ -67,14 +67,15 @@ const FIGURES: Record<string, (args: string[]) => string> = {
   },
   /**
    * Balanced play on a flop after a raise from the button and a call from the big blind, from scripts/solve-flops.ts.
-   * With "first", the raiser is in the cutoff, the caller on the button. What: bets, small, big, folds (to a small bet),
-   * raises (a small bet), or a group of hands such as middle-pair for how often it bets.
+   * With "first", the raiser is in the cutoff, the caller on the button. With "re-raised", the button re-raised the cutoff.
+   * What: bets, checks, small, big, folds (to a small bet), raises (a small bet), turn (how often the caller bets
+   * the turn when both checked), or a group of hands such as middle-pair for how often it bets.
    */
-  solved: ([flop, what, first]) => {
-    const r = (solved as unknown as Record<string, SolvedFlop>)[first ? `${flop} first` : flop];
+  solved: ([flop, what, kind]) => {
+    const r = (solved as unknown as Record<string, SolvedFlop>)[kind ? `${flop} ${kind}` : flop];
     if (!r) throw new Error(`No solution for ${flop}`);
     const group = r.groups[what.replaceAll("-", " ")];
-    const x = { bets: 1 - r.check, small: r.small, big: r.big, folds: r.vsSmall[0], raises: r.vsSmall[2] }[what] ?? (group && group[1] + group[2]);
+    const x = { bets: 1 - r.check, checks: r.check, turn: r.turn, small: r.small, big: r.big, folds: r.vsSmall[0], raises: r.vsSmall[2] }[what] ?? (group && group[1] + group[2]);
     if (x === undefined) throw new Error(`Unknown figure "solved ${flop} ${what}"`);
     return pct(x);
   },

@@ -46,7 +46,7 @@ After changing a lesson, run `npx tsx scripts/check-lessons.ts <lesson>`. It nam
 
 Practice tables are described in `src/practice/recipes.ts`: which hands to look for, how many, and the goal. What each lesson says to do is in `src/practice/taught.ts`. If you change the advice in a lesson, change its rule there too. The drills at a real table use the same hands and rules. They're in `src/practice/tableDrills.ts`.
 
-Figures about balanced play on the flop, such as `{{solved Kh7d2c bets}}`, come from `content/solved.json`. To work them out again, run `npx tsx scripts/solve-flops.ts 0 1` and then `npx tsx scripts/solve-flops.ts merge`. It takes about an hour. `0 3`, `1 3` and `2 3` at the same time split the work.
+Figures about balanced play on the flop, such as `{{solved Kh7d2c bets}}`, come from `content/solved.json`. To work them out again, run `npx tsx scripts/solve-flops.ts 0 1` and then `npx tsx scripts/solve-flops.ts merge`. It takes about an hour. Running `0 3`, `1 3` and `2 3` at the same time splits the work.
 
 ## Checks
 

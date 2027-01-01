@@ -87,6 +87,31 @@ why: There's far more money to lose than to win. To get $192 in, a quiet player 
 
 Same cards, same flop. What changed is the money.
 
+## Betting the flop after you re-raised
+
+The cards behind the betting change as well. You re-raised with big pairs and big cards, and they only called, so they rarely have aces or kings. On most flops your range is the better one, and balanced play bets much more often than in a normal pot:
+
+| Flop | You raised | You re-raised |
+| --- | --- | --- |
+| K 7 2, no draws | {{solved Kh7d2c bets}} | {{solved Kh7d2c bets re-raised}} |
+| J 8 3, flush draw | {{solved Jh8h3c bets}} | {{solved Jh8h3c bets re-raised}} |
+| 9 8 6, straight draws | {{solved 9c8d6s bets}} | {{solved 9c8d6s bets re-raised}} |
+
+**A third of the pot is enough.** Many of their hands have missed, and a small bet makes them fold without risking much. You can bet bigger on the turn with your good ones. Only on low, connected flops do you stay careful. Those suit the pairs and suited cards that called you.
+
+If you're the one who called the re-raise, turn it around. Fold more on an ace or king, and fight back on low flops.
+
+```hand
+ask: The cutoff raised to $8, you re-raised to $24 on the button, and they called. They check the flop.
+hole: As Qs
+board: Kd 7c 2h
+facts: {Pot: $51, Left behind: $176}
+choices: [Check, Bet $17, Bet $50]
+answer: Bet $17
+why: "You missed, but this flop is yours: you have far more kings and aces than they do. A third of the pot risks little, and pairs like eights and nines already have a hard time."
+verify: play 4 BTN f f f f f r8 r24 f f c k
+```
+
 ## Deep stacks: hidden hands and position
 
 With $400 or more behind, the big wins come from hands nobody sees coming.
@@ -176,7 +201,7 @@ steps:
 - "Effective stack: the smaller of the two. Check it before you play."
 - "Short stacks: big cards and pairs. Deep stacks: small pairs, suited hands, position."
 - "Stack ÷ pot under 3: top pair can go all in. Over 7: one pair can't."
-- "Re-raised pots are small-ratio pots. Overpairs are strong there."
+- "Re-raised pots are small-ratio pots. Overpairs are strong there, and the re-raiser bets most flops for a third of the pot."
 - "With a monster, start building on the flop, or you'll run out of streets."
 ```
 
@@ -201,6 +226,10 @@ steps:
   choices: [The stacks are small compared with the pot, The cards are higher, Fewer players see the flop]
   answer: The stacks are small compared with the pot
   why: Only one or two bets are left, and worse hands will put them in.
+- ask: You re-raised before the flop and got one call. The flop is K♠ 8♦ 3♣ and they check. What does balanced play do most of the time?
+  choices: [Bet about a third of the pot, Check, Bet twice the pot]
+  answer: Bet about a third of the pot
+  why: You have more kings, aces and big pairs than someone who only called. A small bet with most of your hands works well.
 - ask: With $500 stacks, which hand gains the most?
   choices: ["A pair of fours", "K♠ J♦", "A♣ 9♦"]
   answer: "A pair of fours"

@@ -139,7 +139,7 @@ They're risking $25 to win the $11 that's out there. If you gave up every time w
 | Middle position | Queens or better, AK | Jacks down to eights, AQ, AJ and KQ suited |
 | Late position | Queens or better, AK | Jacks down to sixes, AQ, and suited cards that are both ten or higher |
 
-Queens and AK can go either way from any seat. From middle and late seats, A5 suited is the bluff. Everything else folds, and that's most of what you raised with.
+Raising again is called a **[[four-bet]]**. Queens and AK can go either way from any seat. From middle and late seats, A5 suited is the bluff. Everything else folds, and that's most of what you raised with.
 
 > **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest.
 
