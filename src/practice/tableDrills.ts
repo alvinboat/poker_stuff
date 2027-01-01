@@ -79,6 +79,12 @@ function raiseTo(s: HandState): number | null {
 const raiseWords = (s: HandState, to: number) =>
   to >= legalActions(s).maxTo ? `All in for $${to}` : s.street > 0 && !facing(s) ? `Bet $${to}` : `Raise to $${to}`;
 
+/** A bet with each reason for it. */
+const betWords = (s: HandState, to: number) => {
+  const words = to >= legalActions(s).maxTo ? "All in" : raiseWords(s, to);
+  return [`${words} for value`, `${words} as a bluff`];
+};
+
 /** Every play on offer. A bet comes with its reason, so the reason has to be right as well. */
 function choicesFor(spot: Spot): { choices: Choice[]; answer: number } | null {
   const s = spot.hand;
@@ -87,11 +93,7 @@ function choicesFor(spot: Spot): { choices: Choice[]; answer: number } | null {
   const to = raiseTo(s);
   const choices: Choice[] = legalActions(s).canCheck ? [{ kind: "check", text: "Check" }] : [{ kind: "fold", text: "Fold" }, { kind: "call", text: `Call $${owed}` }];
   const reasoned = s.street > 0 && !owed;
-  if (to !== null) {
-    const words = to >= legalActions(s).maxTo && reasoned ? "All in" : raiseWords(s, to);
-    if (reasoned) choices.push({ kind: "raise", text: `${words} for value` }, { kind: "raise", text: `${words} as a bluff` });
-    else choices.push({ kind: "raise", text: words });
-  }
+  if (to !== null) for (const text of reasoned ? betWords(s, to) : [raiseWords(s, to)]) choices.push({ kind: "raise", text });
   const first = choices.findIndex((c) => c.kind === kind);
   if (first < 0) return null;
   if (!reasoned || kind !== "raise") return { choices, answer: first };
@@ -207,8 +209,7 @@ function balanced(rng: Rng): Quiz {
       value: `Your hand beats about ${share(ahead)} of what ${name} can have, so bet for value.${size > 0.8 ? " It’s strong enough for a big bet." : size > 0 ? " A smaller bet keeps the worse hands in." : ""}`,
       bluff: `Your hand beats ${few} ${name} can have, so it can’t win by checking. That makes it one of the bluffs that go with your good hands.`,
     }[got];
-    const words = raiseWords(s, to);
-    const choices = owed ? ["Fold", `Call $${owed}`, ...(to ? [words] : [])] : ["Check", ...(to ? [`${words} for value`, `${words} as a bluff`] : [])];
+    const choices = owed ? ["Fold", `Call $${owed}`, ...(to ? [raiseWords(s, to)] : [])] : ["Check", ...(to ? betWords(s, to) : [])];
     return {
       view: still(viewOf(s, spot.names, HERO)),
       question: {
