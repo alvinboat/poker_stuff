@@ -1,22 +1,22 @@
 ---
-intro: A month ago you didn't know what beats what. Today you make a plan for a real night, and then play 100 hands to finish the course.
+intro: A month ago you didn't know what beats what. Today you make a plan for a long session, and then play 100 hands to finish the course.
 ---
 ## You already have an edge
 
-Think about who sits at a $1/$2 table on a Friday. Most of them have never studied. They limp, they call too much, and they play every hand that looks pretty. They don't count the pot. They get angry.
+Most people who play poker have never studied it. They limp, they call too much, and they play every hand that looks pretty. They don't count the pot. They get angry.
 
-You know which hands to play from which seat. You can price a call, name a reason for each bet, and tell a caller from a maniac. You don't need to be brilliant. You need to do those ordinary things for five hours in a row.
+You know which hands to play from which seat. You can price a call, name a reason for each bet, and say how often a bluff has to work. Against a strong player you have a baseline to stand on, and against a weak one you know how to leave it. You don't need to be brilliant. You need to do those ordinary things for a few hours in a row.
 
-## Your plan for the night
+## Your plan for a session
 
 **The first 30 minutes: watch.** Play only your best hands. Sort the players into types. Who limps every time? Who hasn't played a hand? Who raises?
 
-**The next few hours: play your normal game.**
+**The next few hours: start from the baseline, and adjust when you've seen a reason.**
 
 - In late position, raise your good hands and isolate the limpers.
 - With top pair or better, bet every street against callers.
 - When a quiet player raises, let one pair go.
-- Bluff rarely, against one player who can fold.
+- Bluff with your best misses, against one player who can fold.
 
 **Every hour: check in with yourself.** Am I still folding what I should? Am I tired? Is the table still good?
 
@@ -47,14 +47,22 @@ why: "Suited, connected, in position and cheap. If these two folded to raises, y
 2. What worse hands call? What better hands fold? Neither: check.
 3. Strong hands bet, medium hands check, weak ones give up or semi-bluff.
 4. Price: a third needs 20%, half needs 25%, the full pot needs 33%.
-5. Outs times 2 for one card.
-6. In a crowd, move every hand down one step.
+5. Facing a bet, keep about 3 hands in 4 against a third, 2 in 3 against half, 1 in 2 against the full pot.
+6. Outs times 2 for one card.
+7. In a crowd, move every hand down one step.
 
 **When it gets big**
 
-1. One pair is worth three bets, not a raise.
-2. Quiet players who raise have it.
+1. Top of your range bets, the middle checks, and some of the bottom bluffs. A full-pot river bet carries one bluff for every two good hands.
+2. One pair is worth three bets, not a raise.
 3. Two pair or better: get the money in.
+
+**Against a habit**
+
+1. Calls too much: bet more good hands, no bluffs.
+2. Folds too much: more bluffs.
+3. Bets too much: call with decent hands.
+4. Quiet players who raise have it.
 
 You can open these notes from the guide at any time.
 
@@ -65,9 +73,9 @@ answer: "Quiet players who raise have it"
 why: Fold, and wait for a better spot. There's always another hand in two minutes.
 ```
 
-## What will surprise you
+## If you play live
 
-A real table is slower and louder than this app. Some things to expect:
+A live table is slower and louder than this app. Some things to expect:
 
 - **It's slow.** Around 25 to 30 hands an hour. You'll play five or six of them. The rest is waiting.
 - **You'll be nervous.** Your hands may shake when you have a big hand. It's adrenaline, and it goes away after the first hour. Experienced players read it as strength, so rest your hands on the table after you bet.
@@ -86,18 +94,18 @@ why: The right size is the one that gets one or two callers. If $12 is normal he
 
 ## Your first ten decisions
 
-You'll be more nervous in the first half hour than at any time after. So make it easy on yourself:
+The first half hour at any new table is the hardest. So make it easy on yourself:
 
-1. Sit down, stack your chips, order some water.
+1. Look around before you play a hand. Who has how much?
 2. Play only clear hands at first. If you aren't sure, fold.
-3. When you play one, say the amount out loud.
-4. After the first pot you win, breathe. Tip a dollar.
+3. Name the reason for each bet before you make it.
+4. After the first pot you win, breathe, and go back to folding.
 
 If you're lost in a hand, use the simple plan from Week 1: top pair or better, bet half the pot. Smaller pair or a good draw, call one small bet. Nothing, give up. It'll do until you've collected yourself.
 
 ## After the session
 
-Don't review on the way home. Sleep first. The next day, look at your notes:
+Don't review when you're tired. Sleep first. The next day, look at your notes:
 
 - Two decisions you weren't sure about. Work them out properly: outs, price, reasons.
 - One thing about the other players that you can use next time.
@@ -106,7 +114,7 @@ Don't review on the way home. Sleep first. The next day, look at your notes:
 Then come back here. The daily practice picks up whatever you got wrong before. Ten minutes a day keeps the numbers fresh, and an hour of mock games a week keeps the habits.
 
 ```hand
-ask: You won $240 on your first night. On the way home you remember that you called a $90 river raise with one pair, and happened to win. What do you write in your notes?
+ask: You won $240 tonight. Afterwards you remember that you called a $90 river raise with one pair, and happened to win. What do you write in your notes?
 choices: ['"Paid off a river raise with one pair. Fold next time"', '"Trust my gut on rivers"', '"Won $240, all good"']
 answer: '"Paid off a river raise with one pair. Fold next time"'
 why: "It was a mistake that paid. Those are the hardest to notice and the most useful to write down."
@@ -114,11 +122,13 @@ why: "It was a mistake that paid. Those are the hardest to notice and the most u
 
 ## Where to go from here
 
-- **Reach a rating of 1,200** over 500 hands at level 3. Then you're ready.
-- **Go for the first time with $100 or $200** that you've already said goodbye to. The goal for the first night is to follow your plan. Winning isn't the goal.
-- **Stay at $1/$2 or $1/$3** for a long time. There's plenty to win there, and more to learn.
+You know the baseline now. Getting close to it is a matter of playing and reviewing:
 
-Today's game is 100 hands at the casino table, about as many as you'd play in three or four hours live. You can stop and come back. Play it as if it were the real thing: seat, action, cards.
+- **Climb one level at a time.** Move up when your rating passes the top of the level you're on. Level 5 rarely makes an obvious mistake. At level 6 your opponents play balanced poker, and your turn and river decisions are compared with it.
+- **Study the spots you keep getting wrong.** In a review, ask what you'd do with your **whole** range there, and not just with the hand you had.
+- **Keep both halves sharp.** Against strong players the baseline keeps you safe. Against everyone else, the adjustments make the money.
+
+Today's game is 100 hands at level 4, the Regulars. They fold when they should, and sometimes they bluff. You can stop and come back. Take every hand in order: seat, action, cards.
 
 ```worked
 title: One last hand
@@ -129,7 +139,7 @@ shows: {LJ: Qd 10s}
 level: 3
 steps:
   - play: f f c c f f
-    say: "Friday, 9 p.m. UTG+2 and the lojack limp. You've watched the lojack for half an hour. They've limped a lot, called a lot and never raised. You're on the button. Seat, action... now look at your cards: A♥ Q♥."
+    say: "UTG+2 and the lojack limp. You've watched the lojack for half an hour. They've limped a lot, called a lot and never raised. You're on the button. Seat, action... now look at your cards: A♥ Q♥."
   - you: r12
     ask: Two limpers.
     choices: [Call $2, Raise to $12, Raise to $6]
@@ -159,7 +169,7 @@ steps:
     answer: "Checking a good hand on the river. Bet $95"
     why: "They've never raised, so they'd have told you by now if they had you beaten. \"Ninety-five.\""
   - play: c
-    say: "They look at you, look at their cards, and call. You turn over your hand. They show Q♦ 10♠ and say \"nice hand\". You win $339. You say thank you, tip a dollar, and stack your chips. A month ago, you'd have called $2 before the flop and checked it down. Good luck out there."
+    say: "They look at you, look at their cards, and call. You turn over your hand. They show Q♦ 10♠ and say \"nice hand\". You win $339. A month ago, you'd have called $2 before the flop and checked it down."
 ```
 
 ```remember
@@ -179,7 +189,7 @@ steps:
   choices: ["25 to 30", "100", "5"]
   answer: "25 to 30"
   why: It's slow. You'll be in five or six of them.
-- ask: What's the goal for your first night?
+- ask: What's the goal for a single session?
   choices: [To follow your plan, To double your money, To bluff someone]
   answer: To follow your plan
   why: Results in one night are mostly luck. The plan is the part you control.
@@ -223,10 +233,14 @@ steps:
   choices: ["The next day, two decisions in detail", "In the car, every hand", "Never, if you won"]
   answer: "The next day, two decisions in detail"
   why: With a clear head you'll learn more from two hands than from twenty.
-- ask: What says you're ready for the casino in this app?
-  choices: ["A rating above 1,200 over 500 hands at level 3 or higher", "Winning three games in a row", "Finishing the last lesson"]
-  answer: "A rating above 1,200 over 500 hands at level 3 or higher"
-  why: It measures your decisions, over enough hands to mean something.
+- ask: You sit down with strong players you've never seen. What do you play?
+  choices: ["The baseline, until you've seen a habit", "As if they all call too much", "Only the best hands, all night"]
+  answer: "The baseline, until you've seen a habit"
+  why: It can't be attacked. Move away from it once you have a reason.
+- ask: In a review, what's the best question about a spot you got wrong?
+  choices: ["What would I do with every hand I could have there?", "What did they have?", "How much did it cost me?"]
+  answer: "What would I do with every hand I could have there?"
+  why: The answer helps you every time the spot comes up, whatever cards you hold next time.
 - ask: You're completely lost in the middle of a hand with second pair. What does the simple plan say?
   choices: ["Call one small bet, and let it go after that", "Go all in", "Raise to find out"]
   answer: "Call one small bet, and let it go after that"

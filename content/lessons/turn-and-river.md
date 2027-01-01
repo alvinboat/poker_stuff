@@ -28,7 +28,7 @@ Here it is: **checking a good hand on the river.**
 
 You've bet the flop and turn, they've called, and the river is a blank. You have top pair with a good kicker. A little voice says: "What if they have two pair? I'll just check and win what's there."
 
-Sometimes they do have two pair. But you've seen how these players call: with weaker top pairs, second pairs, pocket pairs, ace high. You beat most of what they hold, and this is the last time they can pay you.
+Sometimes they do have two pair. But look at what people call with: weaker top pairs, second pairs, pocket pairs, ace high. You beat most of what they hold, and this is the last time they can pay you.
 
 A river bet is the biggest bet of the hand. Skipping it means giving up about half of what your good hands could earn.
 
@@ -80,7 +80,7 @@ The two hands look alike. The difference is who you're up against and what they'
 
 Out of position you have to choose without knowing what they'll do.
 
-- **With a good hand, bet.** Don't check and hope they bet. At low stakes they usually check behind, and you've lost a bet.
+- **With a good hand, bet.** Don't check and hope they bet. They've been calling, so they'll usually check behind, and you've lost a bet.
 - **With a medium hand, check.** If they bet, use the price to decide.
 
 There's one exception. If they've been betting the whole way, you can check and let them bet a third time.
@@ -94,9 +94,15 @@ why: They've been calling, not betting. If you check, they'll happily check behi
 
 ## What size?
 
-Use two thirds of the pot when they've called twice and you have a strong hand. Use a third to a half when you're only slightly better than what calls. Save the full pot for a very strong hand against someone who seems strong too.
+Use two thirds of the pot when they've called twice and you have a strong hand. Use a third to a half when you're only slightly better than what calls. Save the full pot or more for your very best hands.
 
-Don't change your mind halfway. If you decide it's a value bet, make it a real one.
+This is also how the baseline splits up a river range:
+
+- the very best hands, and some of the worst as bluffs: a **big** bet
+- hands a little better than what calls: a **small** bet
+- everything in the middle: **check**
+
+The bluffs matter here. They're the reason a careful player has to call your big bet at all. Which ones to pick comes in two days.
 
 ## The river card that changes everything
 
@@ -223,6 +229,10 @@ steps:
   choices: [Usually bet again, Always check, Fold if they check]
   answer: Usually bet again
   why: Few hands contain that low card. It rarely changes who's ahead.
+- ask: In balanced play, which hands make the big river bets?
+  choices: ["The very best ones, and some of the worst as bluffs", "Everything better than a pair", "Medium hands that need protection"]
+  answer: "The very best ones, and some of the worst as bluffs"
+  why: Medium hands check, because a big bet only gets called by better ones.
 - ask: You have a busted flush draw with ten high. Which kind of river hand is it?
   choices: [One that can't win at a showdown, One that worse hands call, A medium hand]
   answer: One that can't win at a showdown

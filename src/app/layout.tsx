@@ -11,7 +11,7 @@ import { readGlossary } from "@/content/lessons";
 
 export const metadata: Metadata = {
   title: { default: "Fifth Street", template: "%s | Fifth Street" },
-  description: "Learn No-Limit Texas Hold’em, from the first deal to a casino table.",
+  description: "Learn No-Limit Texas Hold’em in 30 days, from the first deal to balanced play.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

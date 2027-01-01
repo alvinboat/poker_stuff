@@ -2,7 +2,7 @@ import type { Rake } from "@/engine/table";
 import type { Traits } from "@/strategy/preflop";
 import type { Style } from "./profile";
 
-export type LevelId = 1 | 2 | 3 | 4 | 5;
+export type LevelId = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface Level {
   id: LevelId;
@@ -38,7 +38,7 @@ export const LEVELS: Level[] = [
     typical: { skill: 0.25, looseness: 0.46, aggression: 0.38, bluff: 0.28, stickiness: 0.66 },
   },
   {
-    id: 3, name: "Casino table", blurb: "A mix of weak players and one or two decent ones.",
+    id: 3, name: "Mixed table", blurb: "A mix of weak players and one or two decent ones.",
     rating: [900, 1200], help: { pot: false, bets: true, hand: false },
     hints: true, rake: RAKE,
     styles: { station: 4, nit: 2, maniac: 1 },
@@ -59,7 +59,17 @@ export const LEVELS: Level[] = [
     styles: { solid: 3, loose: 3 },
     typical: { skill: 0.9, looseness: 0.23, aggression: 0.64, bluff: 0.36, stickiness: 0.45 },
   },
+  {
+    id: 6, name: "Experts", blurb: "Balanced play that gives almost nothing away.",
+    rating: [1800, 2100], help: { pot: false, bets: false, hand: false },
+    hints: false, rake: RAKE,
+    styles: { solid: 3, loose: 2 },
+    typical: { skill: 1, looseness: 0.23, aggression: 0.64, bluff: 0.4, stickiness: 0.48, balanced: true },
+  },
 ];
+
+/** The level whose opponents play about as well as this rating. */
+export const levelFor = (rating: number | null): Level => LEVELS.findLast((l) => rating !== null && rating >= l.rating[0]) ?? LEVELS[0];
 
 export const levelById = (id: number): Level => {
   const level = LEVELS.find((l) => l.id === id);

@@ -14,7 +14,7 @@ import { LEVELS, levelById } from "@/opponents/levels";
 import { createOpponent, skillFromRating, type Opponent } from "@/opponents/profile";
 import { TableRead } from "@/strategy/read";
 
-const ANCHORS = [450, 750, 1050, 1350, 1650];
+const ANCHORS = [450, 750, 1050, 1350, 1650, 1950];
 const dir = "node_modules/.cache/calibration";
 mkdirSync(dir, { recursive: true });
 

@@ -1,6 +1,7 @@
 import { handClass } from "@/engine/ranges";
 import { gaussian, type Rng } from "@/engine/rng";
 import { legalActions, potOf, type Action, type HandState } from "@/engine/table";
+import { balancedPlay } from "@/solver/spot";
 import { analyse } from "@/strategy/ev";
 import { preflopPolicy, preflopSpot, standardRaise, type Traits } from "@/strategy/preflop";
 import { actsBeforeRaiser, hasOnlyCalled, type TableRead } from "@/strategy/read";
@@ -41,7 +42,21 @@ function decidePreflop(s: HandState, t: Traits, rng: Rng): Action {
   return { type: "fold" };
 }
 
+/** Follows balanced play, including how often it mixes. */
+function decideBalanced(s: HandState, read: TableRead, rng: Rng): Action | null {
+  const play = balancedPlay(s, read);
+  if (!play) return null;
+  let roll = rng();
+  const { action } = play.choices.find((c) => (roll -= c.share) < 0) ?? play.choices[play.choices.length - 1];
+  if (action.type !== "raise") return action;
+  const legal = legalActions(s);
+  if (!legal.canRaise) return { type: legal.canCheck ? "check" : "call" };
+  return { type: "raise", to: Math.max(legal.minTo, Math.min(legal.maxTo, action.to)) };
+}
+
 function decidePostflop(s: HandState, t: Traits, read: TableRead, rng: Rng, samples: number): Action {
+  const balanced = t.balanced ? decideBalanced(s, read, rng) : null;
+  if (balanced) return balanced;
   const legal = legalActions(s);
   const pot = potOf(s);
   const sloppy = 1 - t.skill;

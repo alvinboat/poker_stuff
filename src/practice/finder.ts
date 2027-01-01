@@ -145,7 +145,8 @@ export function findSpot(f: SpotFilter, rng: Rng, budgetMs = 1500): Spot {
         if (!fallback && gap >= 0.03) fallback = spot;
         break;
       }
-      apply(spot, decide(s, s.toAct === HERO ? STEADY : opponents[s.toAct]!.traits, spot.read, rng, 60));
+      // Getting to the decision doesn't need the experts' slow, exact play.
+      apply(spot, decide(s, s.toAct === HERO ? STEADY : { ...opponents[s.toAct]!.traits, balanced: false }, spot.read, rng, 60));
     }
   }
 }

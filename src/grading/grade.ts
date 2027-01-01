@@ -4,11 +4,12 @@ import { ALL_CLASSES, handClass } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, boardOf, legalActions, startHand, type Action, type HandRecord, type HandState, type Street } from "@/engine/table";
 import type { Card } from "@/engine/cards";
+import { balancedPlay, canSolve } from "@/solver/spot";
 import { analyse, candidateRaises, type Analysis } from "@/strategy/ev";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { isBorderline, preflopSpot, soundPlay, standardRaise, type Play, type PreflopSpot, type Traits } from "@/strategy/preflop";
 import { TableRead } from "@/strategy/read";
-import { explainAllIn, explainPostflop, explainPreflop, type Lesson } from "./explain";
+import { explainAllIn, explainBalanced, explainPostflop, explainPreflop, type Lesson } from "./explain";
 
 export type Verdict = "good" | "close" | "mistake" | "big mistake";
 export const VERDICTS: Verdict[] = ["good", "close", "mistake", "big mistake"];
@@ -62,7 +63,7 @@ export function gradeDecision(s: HandState, action: Action, read: TableRead, ste
   };
   return s.street === 0
     ? { ...base, ...gradePreflop(s, action, read, samples) }
-    : { ...base, ...gradePostflop(s, action, read, samples) };
+    : { ...base, ...((read.traitsOf(seat).balanced && canSolve(s) && gradeBalanced(s, action, read, samples)) || gradePostflop(s, action, read, samples)) };
 }
 
 type Graded = Pick<Decision, "best" | "verdict" | "loss" | "why" | "lesson" | "numbers">;
@@ -231,6 +232,31 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
     loss: round(counted),
     numbers: { equity: a.equity, required: a.required, options: a.options.map((o) => ({ action: o.action, ev: round(o.ev) })) },
     ...explainPostflop({ s, action, best: best.action, verdict, debatable, analysis: a }),
+  };
+}
+
+/** Against experts on the turn and river, the standard is balanced play for this exact spot. */
+function gradeBalanced(s: HandState, action: Action, read: TableRead, samples: number): Graded | null {
+  const play = balancedPlay(s, read, s.street === 3 ? 100 : 60);
+  if (!play) return null;
+  const a = analyse(s, read, samples, seededRng(s.setup.runout.reduce((h, c) => h * 53 + c, s.players.length + s.events.length)), { raises: [] });
+  const scale = a.pot + a.toCall;
+  const to = (x: Action) => (x.type === "raise" ? x.to - s.currentBet + 1 : 1);
+  // An amount between two sizes is judged as the nearer one.
+  const chosen = play.choices.filter((c) => c.action.type === action.type)
+    .sort((x, y) => Math.abs(Math.log(to(x.action) / to(action))) - Math.abs(Math.log(to(y.action) / to(action))))[0];
+  if (!chosen) return null;
+  const top = play.choices.reduce((x, y) => (y.ev > x.ev ? y : x));
+  const often = (type: Action["type"]) => play.choices.reduce((sum, c) => sum + (c.action.type === type ? c.share : 0), 0);
+  const gap = Math.max(0, top.ev - chosen.ev);
+  const loss = gap / s.setup.bigBlind;
+  const share = gap / scale;
+  const mixed = often(action.type) >= 0.1;
+  const verdict: Verdict = often(action.type) >= 0.5 || (mixed && share < 0.02) ? "good" : share < 0.04 || loss < 0.5 ? "close" : loss < 12 && (share < 0.28 || loss < 3) ? "mistake" : "big mistake";
+  return {
+    best: verdict === "good" ? action : top.action, verdict, loss: verdict === "good" ? 0 : round(loss),
+    numbers: { equity: a.equity, required: a.required, options: play.choices.map((c) => ({ action: c.action, ev: round(c.ev) })) },
+    ...explainBalanced({ s, action, verdict, often, gap, analysis: a }),
   };
 }
 

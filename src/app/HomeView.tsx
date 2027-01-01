@@ -6,7 +6,8 @@ import { RatingChart } from "@/components/RatingChart";
 import { CHAPTERS, dayOf, PARTS } from "@/content/titles";
 import { dueDrills, MIX_SIZE, openDrills } from "@/drills/mix";
 import { parseCards } from "@/engine/cards";
-import { MIN_HANDS, READY_HANDS, ratingOf, readiness } from "@/grading/rating";
+import { MIN_HANDS, ratingOf } from "@/grading/rating";
+import { levelFor } from "@/opponents/levels";
 import { emptyProgress, parseProgress } from "@/storage/progress";
 import { updateProgress, useProgress } from "@/storage/useProgress";
 
@@ -22,7 +23,7 @@ export function HomeView() {
     const welcome = () => updateProgress((x) => ({ ...x, welcomed: true }));
     return (
       <div className="page welcome">
-        <h1>Texas Hold’em, from the first deal to a casino table</h1>
+        <h1>Learn Texas Hold’em from the first deal to balanced play</h1>
         <p className="lead">
           A 30-day course for complete beginners. Each day is one lesson, a practice table that deals you hands about it, and a short check.
           Plan on 40 to 60 minutes a day.
@@ -47,7 +48,6 @@ export function HomeView() {
   const mix = openDrills(p).length > 0;
   const due = dueDrills(p, now).length;
   const rating = ratingOf(p.rated);
-  const ready = readiness(p.rated);
 
   return (
     <div className="page home">
@@ -79,13 +79,13 @@ export function HomeView() {
         <li>
           <Link href={mix ? "/drills/daily" : "/drills"}>
             <strong>{mix ? "Daily mix" : "Drills"}</strong>
-            <span>{!mix ? "Ten quick questions on one skill. After day 2, a daily mix starts here." : due > 0 ? `${MIX_SIZE} questions. ${due === 1 ? "One skill is" : `${due} skills are`} due for practice.` : `${MIX_SIZE} questions. Nothing is due, but a short set still helps.`}</span>
+            <span>{!mix ? "Ten questions on one skill, or at a real table. After day 2, a daily mix starts here." : due > 0 ? `${MIX_SIZE} questions. ${due === 1 ? "One skill is" : `${due} skills are`} due for practice.` : `${MIX_SIZE} questions. Nothing is due, but a short set still helps.`}</span>
           </Link>
         </li>
         <li>
           <Link href="/play">
             <strong>Mock game</strong>
-            <span>Eight opponents and five levels of difficulty.</span>
+            <span>Eight opponents and six levels of difficulty.</span>
           </Link>
         </li>
       </ul>
@@ -94,11 +94,7 @@ export function HomeView() {
         {rating === null
           ? <p>Play {MIN_HANDS - p.rated.length} more rated {MIN_HANDS - p.rated.length === 1 ? "hand" : "hands"} to get a rating. It measures your decisions, not your winnings.</p>
           : <RatingChart hands={p.rated} rating={rating} />}
-        {rating !== null && <p className="ready">
-          {ready.ready
-            ? <><strong>Ready for the casino.</strong> Your rating is {ready.rating?.toLocaleString("en-US")} over your last {READY_HANDS} rated hands at level 3 or higher.</>
-            : <>Ready for the casino means a rating above 1,200 across {READY_HANDS} rated hands at level 3 or higher. You have {ready.hands} so far{ready.rating !== null ? `, rated ${ready.rating.toLocaleString("en-US")}` : ""}.</>}
-        </p>}
+        {rating !== null && <p className="closest">Level {levelFor(rating).id}, {levelFor(rating).name.toLowerCase()}, is the closest match for you right now.</p>}
       </section>
       <ProgressFile message={message} setMessage={setMessage} />
     </div>

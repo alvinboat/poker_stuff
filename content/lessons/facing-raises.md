@@ -79,13 +79,13 @@ why: You need to win about eight times your call when you flop a set, on average
 
 Suited connectors need even deeper stacks, about 20 times, because a flush or straight comes less neatly than a set.
 
-## Re-raising: your very best hands
+## Re-raising: your best hands, and a few bluffs
 
 A re-raise before the flop is called a **3-bet**. The big blind is counted as the first bet, the raise as the second, and the re-raise as the third.
 
-Do it with your strongest hands. Against an early raise that's queens or better and AK. Against a late raise you can add a pair of jacks or tens, AQ, and AJ suited.
+Start with your strongest hands. Against an early raise that's queens or better and AK. Against a late raise you can add a pair of jacks or tens, AQ, AJ suited and KQ suited.
 
-Why not just call with aces to trap people? Because at low stakes, they call. A re-raise builds a big pot with the best hand, and gets rid of players who might get lucky cheaply.
+Why not just call with aces to trap people? Because most of the time, they'll call you anyway. A re-raise builds a big pot with the best hand, and gets rid of players who might get lucky cheaply.
 
 **How much?** About **3 times their raise** if you'll be in position, and **4 times** if you won't. Add one more raise-size for each player who has already called.
 
@@ -98,6 +98,26 @@ answer: "Raise to $24"
 why: Three times their raise is standard when you have position. The smallest allowed raise gives them a cheap look, and calling wins you a small pot with a big hand.
 ```
 
+Now look at it from the other side. If you only ever re-raised with hands like these, everyone could fold as soon as you did it, and you'd win a small pot with aces. So the baseline adds a few bluffs:
+
+- **Against a late raise:** suited aces from A5 down to A2.
+- **Against a middle raise:** A5 and A4 suited.
+- **Against an early raise:** none. Hands that strong won't fold.
+
+Why those? You hold an ace, so there are fewer aces left for them. That halves the ways they can have a pair of aces. A card that makes their strong hands less likely is called a **blocker**. And when they do call, you can still make a straight or the best possible flush.
+
+```hand
+ask: The cutoff raises to $8 and you're on the button. Nobody has done anything unusual so far.
+hole: Ac 4c
+facts: {Your seat: Button, Raise from: Cutoff}
+choices: [Fold, Call $8, Raise to $24]
+answer: Raise to $24
+why: This is one of the few bluffs in the baseline. The cutoff folds a lot of hands to this, your ace makes their best ones less likely, and you can still make a flush if they call.
+verify: chart raised BTN CO
+```
+
+> **Adjust.** Some players never fold once they've raised. Against them, leave the bluffs out and re-raise only your good hands. You lose nothing, because they weren't going to fold anyway.
+
 ```hand
 ask: You're in the big blind with A♠ K♦. The hijack raises to $8 and the button calls.
 hole: As Kd
@@ -109,14 +129,19 @@ why: "AK wants fewer opponents and more money in. You're out of position, so use
 
 ## When someone re-raises you
 
-You raised to $8. A quiet player makes it $25. This feels personal. It almost never is.
+You raised to $8. Someone makes it $25. This feels personal. It almost never is.
 
-At $1/$2, a 3-bet usually means exactly what it says: a big pair or AK. So:
+They're risking $25 to win the $11 that's out there. If you gave up every time without a monster, they could do it with any two cards. So the baseline keeps a fair share of hands, and more of them the later you raised:
 
-- **Raise again** with aces and kings.
-- **Raise again or call** with queens and AK. Both are fine.
-- **Call** with jacks and tens, and with AQ suited if you raised from a middle or late seat. Against a very tight player, fold these too.
-- **Fold** the rest. That includes hands you were happy to raise with, like KQ, AJ and A10 suited.
+| You raised from | Raise again | Call |
+| --- | --- | --- |
+| Early position | Aces, kings, AK suited | Queens, jacks, tens, AK offsuit, AQ suited |
+| Middle position | Queens or better, AK | Jacks down to eights, AQ, AJ and KQ suited |
+| Late position | Queens or better, AK | Jacks down to sixes, AQ, and suited cards that are both ten or higher |
+
+Queens and AK can go either way from any seat. From middle and late seats, A5 suited is the bluff. Everything else folds, and that's most of what you raised with.
+
+> **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest.
 
 Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.
 
@@ -138,11 +163,20 @@ answer: Raise to $65
 why: Only one hand beats you. Get more money in while you're ahead.
 ```
 
-If there have been **four** bets or more, at low stakes someone nearly always has aces or kings. Continue with aces, kings, and little else.
+```hand
+ask: You raised K♦ Q♦ to $8 from the cutoff. The button has been re-raising often tonight, and makes it $25.
+hole: Kd Qd
+facts: {Your seat: Cutoff, To call: $17}
+choices: [Fold, Call $17, Raise to $60]
+answer: Call $17
+why: From a late seat this is a baseline call, and someone who re-raises often has plenty of hands you're doing fine against.
+```
+
+If there have been **four** bets or more, someone nearly always has aces or kings. Continue with aces, kings, and little else.
 
 ## Bigger raises than normal
 
-Live games are full of raises to $12, $15 and $20. The bigger the raise, the better the hand it represents, and the less room there is to win it back later.
+You'll also meet raises to $12, $15 and $20. The bigger the raise, the better the hand it represents, and the less room there is to win it back later.
 
 - Up to $10: play as above.
 - $11 to $19: play as if the raise came from an earlier seat.
@@ -206,7 +240,8 @@ steps:
 - "Fold hands that will be **dominated**: AJ, KJ and A10 against an early raise."
 - "Call a raise with pairs if there's 15 times the call behind, and with suited connectors at 20 times."
 - "Re-raise queens or better and AK. Three times their raise in position, four times out of it."
-- "If you're re-raised at low stakes, believe it."
+- "Against late raises, add a few bluffs: suited aces from A5 down."
+- "Re-raised? Keep more hands the later you raised. If it's a quiet player, keep only the best."
 ```
 
 ```check
@@ -250,6 +285,18 @@ steps:
   choices: ["$48", "$16", "$24"]
   answer: "$48"
   why: Four times the raise from out of position is $32, plus $8 for each caller.
+- ask: Why does the baseline re-raise a hand like A5 suited now and then?
+  choices: [So your re-raises aren't only strong hands, Because it beats most hands, Because calling is never allowed]
+  answer: So your re-raises aren't only strong hands
+  why: If you only re-raised monsters, everyone could fold. The ace also makes it less likely that they have aces or AK.
+- ask: You hold an ace. What does that do to the chance that your opponent has a pair of aces?
+  choices: [It halves it, Nothing, It doubles it]
+  answer: It halves it
+  why: Three aces are left instead of four, and they make three pairs instead of six. That's what a blocker does.
+- ask: "You raised J♠ J♦ to $8 from the cutoff and the button makes it $25. You know nothing about them. What's the baseline?"
+  choices: [Call, Fold, Raise all in]
+  answer: Call
+  why: Jacks are too good to fold to one re-raise and not good enough to want all the money in.
 - ask: Why re-raise with aces instead of just calling?
   choices: [Weaker hands will pay more and fewer players see the flop, To scare everyone away, Because calling isn't allowed]
   answer: Weaker hands will pay more and fewer players see the flop

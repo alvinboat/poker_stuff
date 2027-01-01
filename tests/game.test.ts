@@ -121,7 +121,7 @@ describe("the amount already filled in", () => {
 });
 
 describe("tables", () => {
-  it("seat one or two decent players at the casino level", () => {
+  it("seat one or two decent players at level 3", () => {
     for (let seed = 0; seed < 200; seed++) {
       const decent = createTable(seededRng(seed), levelById(3), 8).filter(isDecent).length;
       expect(decent).toBeGreaterThanOrEqual(1);
@@ -130,7 +130,7 @@ describe("tables", () => {
   });
   it("fade the help as levels rise", () => {
     expect(LEVELS.map((l) => [l.help.pot, l.help.bets, l.help.hand, l.hints])).toEqual([
-      [true, true, true, true], [true, true, false, true], [false, true, false, true], [false, false, false, false], [false, false, false, false],
+      [true, true, true, true], [true, true, false, true], [false, true, false, true], [false, false, false, false], [false, false, false, false], [false, false, false, false],
     ]);
   });
 });

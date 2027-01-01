@@ -9,7 +9,7 @@ import { ChipKey } from "@/components/Chips";
 import { PokerTable } from "@/components/PokerTable";
 import { QuestionCard } from "@/components/QuestionCard";
 import { Annotated } from "@/components/Terms";
-import { chapterTitle, CHAPTERS, dayOf } from "@/content/titles";
+import { chapterTitle, CHAPTERS, dayOf, drillTitle, TABLE_DRILLS } from "@/content/titles";
 import { POSITION_NAMES } from "@/engine/table";
 import { resultText } from "@/game/result";
 import { levelById, type LevelId } from "@/opponents/levels";
@@ -33,27 +33,35 @@ export interface PracticeInfo {
   bare: boolean;
 }
 
+/** Where a table belongs: a day of the guide, or the drills page. */
+const homeOf = (slug: string) => dayOf(slug)
+  ? { title: chapterTitle(slug), href: `/guide/${slug}`, label: `Day ${dayOf(slug)}`, drill: false }
+  : { title: drillTitle(slug), href: "/drills", label: "Drills", drill: true };
+
 export function PracticeView({ info }: { info: PracticeInfo }) {
   const p = useProgress();
-  const drill = CHAPTERS.find((c) => c.slug === info.slug)?.drills[0] ?? null;
+  const drill = homeOf(info.slug).drill ? info.slug : CHAPTERS.find((c) => c.slug === info.slug)?.drills[0] ?? null;
   const t = usePractice(info.slug, info.count, info.goal, drill);
   if (info.kind === "game") return <GameIntro info={info} />;
   if (t.state === "playing") return <Table info={info} t={t} />;
   if (t.state === "done") return <Summary info={info} t={t} />;
   const best = p?.practice[info.slug]?.best;
+  const past = p?.skills[info.slug];
   return (
     <Intro info={info} goal={`Your goal is ${info.goal} good answers out of ${info.count}.`}>
       {best !== undefined && best !== null && <p className="muted">Your best so far: {Math.round(best * info.count)} of {info.count}.</p>}
+      {past && past.seen > 0 && <p className="muted">So far: {Math.round((past.right / past.seen) * 100)}% right of {past.seen}.</p>}
       <button type="button" className="primary" onClick={t.start}>Take a seat</button>
     </Intro>
   );
 }
 
 function Intro({ info, goal, children }: { info: PracticeInfo; goal: string; children: React.ReactNode }) {
+  const home = homeOf(info.slug);
   return (
     <div className="page practice-intro">
-      <p className="margin"><Link href={`/guide/${info.slug}`}>Day {dayOf(info.slug)}</Link><br />{info.kind === "game" ? "Practice game" : "Practice table"}</p>
-      <h1>{chapterTitle(info.slug)}</h1>
+      <p className="margin"><Link href={home.href}>{home.label}</Link><br />{home.drill ? "At the table" : info.kind === "game" ? "Practice game" : "Practice table"}</p>
+      <h1>{home.title}</h1>
       <p className="lead">{info.brief}</p>
       <ul className="tips">{info.tips.map((x) => <li key={x}>{x}</li>)}</ul>
       <p>{goal}</p>
@@ -138,15 +146,16 @@ function Table({ info, t }: { info: PracticeInfo; t: Practice }) {
   const last = round.number >= info.count;
   const nextLabel = last ? "See how you did" : "Next hand";
   const { feedback } = round;
+  const home = homeOf(info.slug);
   const acting = view.legal && !round.question && !feedback;
   return (
     <div className={round.question ? "play practice quiz" : "play practice"}>
       <div className="play-bar">
-        <span>{chapterTitle(info.slug)}</span>
+        <span>{home.title}</span>
         <span className="muted">{round.number} of {info.count}</span>
         <span className="muted">{round.good} right</span>
         {info.bare && <ChipKey />}
-        <Link href={`/guide/${info.slug}`}>Back to the lesson</Link>
+        <Link href={home.href}>{home.drill ? "Back to drills" : "Back to the lesson"}</Link>
       </div>
       {t.error && <p className="error" role="alert">{t.error}</p>}
       <PokerTable
@@ -194,16 +203,19 @@ const SEAT = Object.fromEntries(Object.entries(POSITION_NAMES).map(([k, v]) => [
 
 function Summary({ info, t }: { info: PracticeInfo; t: Practice }) {
   const { good, misses } = t.round!;
+  const home = homeOf(info.slug);
+  const days = TABLE_DRILLS.find((d) => d.id === info.slug)?.days ?? [];
   return (
     <div className="page">
-      <p className="margin"><Link href={`/guide/${info.slug}`}>Day {dayOf(info.slug)}</Link><br />{chapterTitle(info.slug)}</p>
+      <p className="margin"><Link href={home.href}>{home.label}</Link><br />{home.title}</p>
       <h1>{good} of {info.count}</h1>
       <p className="lead">
-        {t.passed ? "You reached the goal." : `The goal is ${info.goal}. Another round deals new hands. If it still feels shaky, read the lesson again first.`}
+        {t.passed ? "You reached the goal." : `The goal is ${info.goal}. Another round deals new hands. If it still feels shaky, read the ${home.drill ? "lessons" : "lesson"} again first.`}
       </p>
+      {!t.passed && days.length > 0 && <p>Read again: {days.map((d, i) => <span key={d}>{i > 0 && ", "}<Link href={`/guide/${d}`}>{chapterTitle(d)}</Link></span>)}.</p>}
       <div className="row">
         {!t.passed && <button type="button" className="primary" onClick={t.start}>Play another round</button>}
-        <Link className={`button${t.passed ? " primary" : ""}`} href={`/guide/${info.slug}#check`}>On to the quick check</Link>
+        <Link className={`button${t.passed ? " primary" : ""}`} href={home.drill ? home.href : `${home.href}#check`}>{home.drill ? "Back to drills" : "On to the quick check"}</Link>
         {t.passed && <button type="button" onClick={t.start}>Play another round</button>}
       </div>
       {misses.length > 0 && (

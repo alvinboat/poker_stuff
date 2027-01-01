@@ -29,7 +29,7 @@ function publish(frames: TableView[] = []) {
     frames,
     all: viewOf(g.hand, names(), HERO, "all"),
     hand: { record: g.record, names: names(), net: g.hand.net[HERO], hinted: false },
-    decisions: withRules(g.record, gradeHand(g.record, HERO, g.level.typical)),
+    decisions: withRules(g.record, gradeHand(g.record, HERO, g.level.typical), g.level.typical),
     stack: g.hand.players[HERO].stack,
     boughtIn: g.boughtIn,
     styles: Object.fromEntries(g.seats.flatMap((s) => (s.opponent ? [[s.opponent.name, s.opponent.style]] : []))),

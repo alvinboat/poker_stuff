@@ -1,9 +1,9 @@
 ---
-intro: Folding before the flop is the most profitable skill in low-stakes poker. Today you learn which hands to raise when nobody has raised yet, from every seat.
+intro: Which hands should you raise when nobody has raised yet? Today you get a chart for every seat, and the idea the rest of the course is built on.
 ---
 ## Most hands are folds
 
-At a $1/$2 table, many players see the flop with half their hands. A solid player plays about one in five.
+Most beginners see the flop with half their hands. A strong player plays about one in five.
 
 That single difference is worth more than any clever play. If you arrive at the flop with better cards, you make better pairs, with better kickers, and you're the one getting paid instead of the one paying.
 
@@ -44,6 +44,32 @@ answer: "K♥ Q♥"
 why: High, suited and connected. A6 has one high card and a poor kicker. The nine and four are suited, but low and far apart.
 ```
 
+## Balanced play, your baseline
+
+Picture two players who know exactly how the other one plays. One bluffs too much, so the other calls more. The first bluffs less, so the second folds more. They keep adjusting until neither can gain by changing anything.
+
+What they've arrived at is called **balanced play**, or **GTO**, short for "game theory optimal". A player like that could tell you their whole strategy, and you still couldn't beat them in the long run.
+
+Computers have worked out close versions of it, and the charts in this lesson follow them. From here on you'll meet balanced play on most days, always in the same two steps:
+
+1. **Learn the baseline.** It's how to play when you know nothing special about the other person.
+2. **Leave it on purpose.** When someone keeps making the same mistake, another play wins more. Week four is about that.
+
+```hand
+ask: You've just sat down and know nothing about anyone. How should you play?
+choices: [Follow the baseline, Bluff a lot and see what happens, Wait for aces]
+answer: Follow the baseline
+why: It does well against everybody. Once you've seen someone make the same mistake a few times, you can start to change it.
+```
+
+```more
+title: is it really impossible to beat?
+text: |
+  With two players, yes. It's been proved. With three or more there's no such guarantee, because two players can hurt a third without meaning to. In practice, balanced play holds up well there too.
+
+  But not losing isn't the same as winning the most. Against someone who calls everything, a balanced player wins. A player who stops bluffing and bets bigger with good hands wins more. That's why there's a second step.
+```
+
 ## First in: raise or fold
 
 If everyone before you has folded, you have two good options: raise or fold. Just calling the big blind is called **limping**, and you should almost never do it when you're first in.
@@ -56,7 +82,7 @@ Three reasons:
 
 A normal raise is **3 to 4 times the big blind**, so $6 to $8. Many live games run bigger, and $10 or $12 is common. Watch what others do and raise about that much.
 
-Use the same size every time, whatever your hand. If you raise $15 with aces and $6 with sixes, people will notice, even at low stakes.
+Use the same size every time, whatever your hand. If you raise $15 with aces and $6 with sixes, people will notice. With one size for everything, your raise gives nothing away. That's balance at its simplest.
 
 ```hand
 ask: Everyone has folded to you on the button with A♠ A♣. What's the best play?
@@ -137,7 +163,7 @@ seat: BTN
 
 On the button that means any pair, any ace, any suited king, and most hands with two cards close together. Only two players are left, both will act before you for the rest of the hand, and often both just fold.
 
-Taking the blinds this way is called **stealing**, and everybody does it. At a loose $1/$2 table somebody has usually limped before it's your turn, so you won't get this chance often. Take it when you do.
+Taking the blinds this way is called **stealing**, and everybody does it. At a loose table somebody has usually limped before it's your turn, so you won't get this chance often. Take it when you do.
 
 ```hand
 ask: On the button with 9♣ 8♦. Everyone has folded.
@@ -163,7 +189,7 @@ verify: chart open BTN
 
 If everyone folds to you in the small blind, only the big blind is left. That sounds like the button. The difference is that you'll act **first** for the rest of the hand.
 
-So raise a good range, {{range SB}} of hands, but a tighter one than on the button. Fold the rest. Losing $1 is fine.
+So raise {{range SB}} of hands, a little tighter than on the button, and fold the rest. Losing $1 is fine.
 
 ## Don't memorize 169 hands
 
@@ -173,7 +199,7 @@ Learn it in this order, and the grid fills itself in:
 2. Button: any pair, any ace, any suited king, and hands that look connected.
 3. Everything between is a slide from the first to the second. A hand that's on one list and not on the next is close, so either choice is fine.
 
-If a hand is right on the edge, it doesn't matter much which way you go. Being wrong about K♣ 9♦ from the hijack costs pennies. Being wrong about J♠ 4♦ every time costs a lot.
+You may see computer charts that say "raise this hand 60% of the time and fold it 40%". That only happens when raising and folding earn the same. So if a hand is right on the edge, it doesn't matter much which way you go. Being wrong about K♣ 9♦ from the hijack costs pennies. Being wrong about J♠ 4♦ every time costs a lot.
 
 > **Common mistake.** Playing a hand because you've folded ten in a row. The cards don't know. Your eleventh hand is no better for the wait.
 
@@ -218,11 +244,11 @@ steps:
 ```
 
 ```remember
+- "Balanced play is the baseline: how to play when you know nothing about the others. Leave it only for a reason."
 - "First in: raise or fold. Don't limp."
 - "Raise 3 to 4 big blinds, or what's normal at your table. Same size with every hand."
 - "Early seats: about one hand in nine. Button: nearly one in two."
 - "High cards, pairs, suited, connected. The more of these, the better."
-- "The worst habit in poker is playing a hand because you're bored."
 ```
 
 ```check
@@ -237,7 +263,15 @@ steps:
 - ask: Why use the same raise size with every hand?
   choices: [So your size doesn't tell people what you have, It's a casino rule, It wins more blinds]
   answer: So your size doesn't tell people what you have
-  why: Big raises with big hands are easy to read, even at low stakes.
+  why: Big raises with big hands are easy to read. One size for everything gives nothing away.
+- ask: What is balanced play, or GTO?
+  choices: [A way of playing that nobody can beat in the long run, Betting the same amount on every street, Winning half your hands]
+  answer: A way of playing that nobody can beat in the long run
+  why: If both players keep adjusting to each other, this is where they end up. It's your baseline when you know nothing about an opponent.
+- ask: "A computer chart says: raise this hand half the time, fold it half the time. What does that tell you?"
+  choices: [Raising and folding earn about the same, You must flip a coin, The hand is very strong]
+  answer: Raising and folding earn about the same
+  why: If one of them earned more, the chart would always choose it. So with a hand like that, either is fine.
 - ask: What does A9s mean?
   choices: [An ace and a nine of the same suit, An ace and a nine of spades, Nine-high with an ace]
   answer: An ace and a nine of the same suit

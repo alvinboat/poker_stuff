@@ -22,7 +22,7 @@ Three things decide it. In order of importance:
 
 **1. How many opponents?** One player misses two times out of three. But with three players, it's likely that at least one of them hit. Against **one** opponent, c-bet often. Against **two**, be choosier. Against **three or more**, bet only when you have a real hand or a big draw.
 
-**2. Whose flop is it?** From two days ago: high cards suit you, low connected cards suit them. On K 7 2 or A 9 4, bet most of the time. On 8 7 6, slow down.
+**2. Whose flop is it?** From two days ago: high cards suit you, low connected cards suit them. On K 7 2, bet most of the time. On 8 7 6, slow down.
 
 **3. What do you have?** Even when you miss, some misses are better than others. Two overcards, or a draw, can still improve if you're called. A hand like 5♣ 5♦ on A K Q has almost nowhere to go.
 
@@ -48,12 +48,48 @@ why: This flop is great for the hands that call raises. Out of four players, som
 verify: play 3 BTN f f c c c f r12 f c c c c k k k k
 ```
 
+## How often, in balanced play
+
+Here's what a computer does when the button raised, the big blind called and then checked. It counts all the hands the button can have:
+
+| Flop | The raiser bets |
+| --- | --- |
+| K♥ 7♦ 2♣ | {{solved Kh7d2c bets}} |
+| Q♠ 7♦ 3♣ | {{solved Qs7d3c bets}} |
+| J♣ 8♠ 3♦ | {{solved Jc8s3d bets}} |
+| 9♥ 8♥ 3♣ | {{solved 9h8h3c bets}} |
+| 8♥ 7♥ 6♣ | {{solved 8h7h6c bets}} |
+
+So: **about two times in three when the flop suits you, about one in three when it suits them.**
+
+Why does it work at all? A bet of a third of the pot has to succeed {{folds 33 100}} of the time. On K 7 2, even a perfect big blind folds {{solved Kh7d2c folds}}. They simply don't have enough good hands. On 8 7 6 they fold only {{solved 8h7h6c folds}}.
+
+Now look at **which** hands it bets:
+
+| Your hand | On K♥ 7♦ 2♣ | On J♣ 8♠ 3♦ |
+| --- | --- | --- |
+| Two pair or better | {{solved Kh7d2c very-strong}} | {{solved Jc8s3d very-strong}} |
+| Top pair with a good kicker, overpairs | {{solved Kh7d2c strong}} | {{solved Jc8s3d strong}} |
+| Middle pair | {{solved Kh7d2c middle-pair}} | {{solved Jc8s3d middle-pair}} |
+| Nothing | {{solved Kh7d2c nothing}} | {{solved Jc8s3d nothing}} |
+
+The strong hands nearly always bet. Everything else does both, because betting and checking are worth about the same. So don't worry about getting each weak hand right. Get the **flop** right, and keep betting the strong ones.
+
+```hand
+ask: You raised on the button and the big blind called, then checked. On which flop do you bet least often, counting all the hands you could have?
+choices: ["8♥ 7♥ 6♣", "K♥ 7♦ 2♣", "Q♠ 7♦ 3♣"]
+answer: "8♥ 7♥ 6♣"
+why: They have more straights, sets and two pairs than you do here. Your whole range slows down, good pairs included.
+```
+
 ## How big
 
 You'll study sizing properly next week. For c-bets, two sizes cover nearly everything:
 
 - **Dry flop: about a third of the pot.** They have something or they don't. A small bet asks the question just as well as a big one, and costs less when it fails.
-- **Wet flop: about two thirds.** Now many hands want to stay. Make draws pay, and build the pot when you have it.
+- **Wet flop: about two thirds.** Now many hands want to stay. Make draws pay, and build the pot when you have it. You bet less often here, so mean it when you do.
+
+On low flops like 8 7 6, where the caller has the straights, keep even your bets small and check a lot.
 
 Use the same size with your good hands and your misses on the same kind of board. If you bet small when you miss and big when you hit, people will work it out.
 
@@ -91,7 +127,7 @@ You'll miss two times in three as well, so have a plan for it. Sort your misses:
 - **Good misses:** flush draws, straight draws, two overcards with one opponent. Bet these. You win when they fold, and when they don't, you can still get there.
 - **Poor misses:** no draw, no overcards, several opponents, or a flop that already allows a straight or a flush. Check, and fold if someone bets.
 
-Giving up is a normal part of this. A player who c-bets every flop is easy to beat: just call them. Aim to bet about half to two thirds of the time against one opponent, and much less against more.
+Giving up is a normal part of this. A player who c-bets every flop is easy to beat: just call or raise them. Against more than one opponent, give up much more.
 
 ```hand
 ask: You raised and one player called. They check.
@@ -119,17 +155,19 @@ verify: play 3 BTN f f f f f f r8 c c k k
 
 If they check to you, you have a free choice: bet, or take a free card. That's position doing its work.
 
-If you're first to act, it's harder. You have to decide before knowing anything. A useful rule: out of position, bet your good hands and your good draws, and check more of the rest. Expect to give up more often. It's the cost of the seat, and it's why you raised fewer hands from there.
+If you're first to act, it's harder. You have to decide before knowing anything. So bet your good hands and your good draws, and check more of the rest. On K 7 2, balanced play bets {{solved Kh7d2c bets first}} out of position instead of {{solved Kh7d2c bets}}. It's the cost of the seat, and it's why you raised fewer hands from there.
 
 If someone else made the last raise before the flop, check and let them act.
 
 ## When they raise your c-bet
 
-At $1/$2, a raise on the flop usually means two pair, a set or a big draw. So:
+Most people raise a flop bet only with two pair, a set or a big draw. So:
 
 - With **nothing**, fold. The bluff didn't work, and it only cost a small bet.
 - With **one pair**, slow down. Call once if the price is good, and be ready to let it go.
 - With **two pair or better**, keep building the pot.
+
+> **Adjust.** A balanced big blind raises a small bet nearly one time in five, and some of those are bluffs with draws. Against a player like that, don't fold top pair to the first raise. Against a quiet one, do.
 
 ```hand
 ask: You c-bet $8 into $19 with nothing, and a quiet player raises to $28.
@@ -194,6 +232,7 @@ steps:
 - "Wet flop with a hand or a draw: about two thirds."
 - "Three or more opponents: bet only with something real."
 - "The best misses to bet are draws and overcards. Give up the rest."
+- "Against one opponent: bet about two flops in three that suit you, one in three that suit them."
 - "One pair on a flop that already allows a straight or flush: one bet at most."
 - "If a quiet player raises your c-bet, believe it."
 ```
@@ -234,7 +273,7 @@ steps:
 - ask: You c-bet with top pair and a tight, quiet player raises big. What do they usually have?
   choices: [Two pair or better, Nothing, A small pair]
   answer: Two pair or better
-  why: At low stakes, a flop raise is a real hand most of the time.
+  why: From most players, and above all from a quiet one, a flop raise is a real hand.
 - ask: You raised with Q♠ Q♦ and the flop is 9♥ 8♥ 4♣ against two callers. What's a good bet into $25?
   choices: ["$17", "$5", "$75"]
   answer: "$17"
@@ -243,10 +282,18 @@ steps:
   choices: ["They've shown strength, so you need something to continue", "Nothing, you still have the lead", "You must raise"]
   answer: "They've shown strength, so you need something to continue"
   why: Most players check to the raiser. When they don't, take it seriously.
-- ask: About how often should you c-bet against one opponent?
-  choices: [Between half and two thirds of the time, Every time, Almost never]
-  answer: Between half and two thirds of the time
-  why: Always is easy to beat, and never gives up free money.
+- ask: The button raised and the big blind called. About how often does balanced play c-bet on K♥ 7♦ 2♣?
+  choices: [Two times in three, Every time, One time in five]
+  answer: Two times in three
+  why: The flop suits the raiser, so most hands bet. Always would be easy to beat, and rarely would give up free money.
+- ask: And about how often on 8♥ 7♥ 6♣?
+  choices: [One time in three, Two times in three, Every time]
+  answer: One time in three
+  why: The caller has more of the very strong hands here, so the raiser checks most of the time.
+- ask: With a weak hand on a good flop, balanced play sometimes bets and sometimes checks. What does that tell you?
+  choices: [Both are worth about the same, It's guessing, The hand should be folded]
+  answer: Both are worth about the same
+  why: If one were clearly better, it would always do that. So don't agonize over these.
 - ask: You're out of position with a missed hand and no draw. What's usually right?
   choices: [Check, Bet big, Bet small three times]
   answer: Check

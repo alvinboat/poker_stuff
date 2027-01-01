@@ -61,7 +61,7 @@ Here's a simple tool that good players use on every flop. Divide the effective s
 | 3 to 7 | A strong overpair or two pair |
 | Over 7 | A set or better, on most boards |
 
-In a normal raised pot at $1/$2, the pot is about $18 and you have $190 behind. That's an SPR of about 10. So one pair isn't a hand to go broke with, just as you learned two days ago. This is the reason why.
+In a normal raised pot at $1/$2, the pot is about $18 and you have $190 behind. That's an SPR of about 10. So one pair isn't a hand to go broke with, just as you learned last week. This is the reason why.
 
 In a **re-raised** pot, everything changes. The pot might be $55, with $170 behind. That's an SPR of 3. Now an overpair is happy to get it all in.
 
@@ -116,7 +116,9 @@ text: |
   - turn: $31, and the pot is $108
   - river: $72, and the pot is $252
 
-  That's $116 in total. To get all $180 in, you need slightly bigger bets, or a raise somewhere.
+  That's $116 in total. To get all $180 in, you need bigger bets, or a raise somewhere. Betting about 83% of the pot each time does it exactly: $17, then $44, then $119.
+
+  Balanced play often picks its big bets this way: the same share of the pot on each street, so that the last one is all in.
 ```
 
 ```hand
@@ -132,7 +134,7 @@ How much should you sit down with? If you're the better player, more money in pl
 
 While you're learning, it's also fine to start with $100. Decisions are easier with less behind: fewer big rivers, fewer hard folds. Play good cards and bet them. Move up to a full buy-in when the rest feels easy.
 
-> **At a real table.** You can't always see how much people have. It's fine to ask "how much do you have behind?" You have to keep your own big chips visible in front, too.
+> **At a live table.** You can't always see how much people have. It's fine to ask "how much do you have behind?" You have to keep your own big chips visible in front, too.
 
 ```worked
 title: Aces in a re-raised pot

@@ -1,5 +1,5 @@
 ---
-intro: You can't know someone's exact cards. You can work out which hands they'd play this way, and shorten the list each time they act.
+intro: You can't know someone's exact cards. You can work out which hands they'd play this way, and shorten the list each time they act. Then you do the same for yourself.
 ---
 ## Think in lists, not guesses
 
@@ -18,7 +18,7 @@ why: The other two ask for a single yes or no that you can't know. A list you ca
 
 ## Step 1: start before the flop
 
-The first action tells you the most, because it removes the most hands. Here's a rough guide for low-stakes players:
+The first action tells you the most, because it removes the most hands. Here's a rough guide to how most people play:
 
 | They did this | Their range |
 | --- | --- |
@@ -26,7 +26,7 @@ The first action tells you the most, because it removes the most hands. Here's a
 | Average player raises on the button | About a third to a half of all hands |
 | Someone limps | Medium and weak hands: small pairs, suited cards, K9, Q10. Rarely a big pair |
 | Someone calls a raise | Pairs up to tens, suited connectors, AJ, KQ. With QQ or better they'd usually re-raise |
-| Someone re-raises | QQ, KK, AA, AK. From loose players, a bit more |
+| Someone re-raises | QQ, KK, AA, AK. From balanced players, a few bluffs like A5 suited too |
 
 These are starting points. Once you've watched a player for an hour, use what you've seen.
 
@@ -38,15 +38,17 @@ why: Tight players fold 85 suited from there. The other two are standard raises.
 ```
 
 ```hand
-ask: A typical low-stakes player just calls your raise. Which hand can you nearly rule out?
+ask: An ordinary player just calls your raise. Which hand can you nearly rule out?
 choices: ["K♠ K♥", "9♦ 9♣", "Q♥ J♥"]
 answer: "K♠ K♥"
 why: Nearly everyone re-raises with kings. So when a scary board comes, you don't need to fear them.
 ```
 
-## Step 2: remember that pairs are rare
+## Step 2: count the ways
 
-There are more ways to be dealt two different cards than a pair. Any of the four aces can come with any of the four kings, which makes 16 ways to hold AK. Two queens out of four can only be picked in 6 ways. So if someone would play both the same way, they usually have AK.
+There are more ways to be dealt two different cards than a pair. Any of the four aces can come with any of the four kings, which makes 16 ways to hold AK: 4 suited and 12 offsuit. Two queens out of four can only be picked in 6 ways. So if someone would play both the same way, they usually have AK.
+
+Each of those ways is called a [[combo]], short for combination.
 
 ```hand
 ask: You think they have either AK or a pair of queens. The board is 9♠ 6♦ 2♣. Which is more likely?
@@ -55,14 +57,18 @@ answer: AK
 why: There are 16 ways to hold AK and only 6 to hold queens.
 ```
 
-Cards you can see also make hands rarer. If you have a king and there's one on the board, it's very unlikely that they have a pair of kings.
+Cards you can see make hands rarer. If you have a king and there's one on the board, it's very unlikely that they have a pair of kings.
+
+```hand
+ask: There's a king on the board, and you don't have one. How many ways can someone hold AK?
+choices: ["12", "16", "6"]
+answer: "12"
+why: Four aces, and the three kings that are left. 4 × 3 = 12.
+```
 
 ```more
-title: counting the ways
+title: pairs and AK together
 text: |
-  - A **pair**, such as QQ: 6 ways.
-  - An **unpaired** hand, such as AK: 16 ways, 4 suited and 12 offsuit.
-
   Say someone plays QQ, KK, AA and AK the same way. That's 18 ways to have a pair and 16 to have AK. Nearly half the time they have AK, which has nothing until it hits.
 
   Cards you can see lower the count. With one ace on the board, only 3 ways to hold AA are left instead of 6. If you hold one too, just 1.
@@ -113,11 +119,31 @@ answer: The loose player
 why: Jacks are well ahead of a wide range and well behind a range of big pairs and AK.
 ```
 
-## Don't forget your own range
+## Your own range
 
-They can do this to you, too. Most players at $1/$2 won't. But when someone does pay attention, ask what your actions look like from their side.
+All of this works on you, too. An opponent doesn't see your two cards. They see every hand you'd play this way.
 
-If you raise under the gun and the flop is A K 5, they'll expect you to have it. If you call from the big blind and the flop is 7 6 5, they'll expect you to have that. Your bets are most believable on boards that suit the hands you'd really play.
+That's the main idea of balanced play. Don't only ask "what do I do with this hand?" Ask **"what would I do with every hand I could have here?"** Then find the place of the one you hold.
+
+Say you raised under the gun, the big blind called, and you've bet the flop and the turn. The board is K♠ 8♦ 3♣ 5♥ 2♦. Here are your strong hands:
+
+| Your hand | Ways |
+| --- | --- |
+| AK | 12 |
+| AA | 6 |
+| KK or 88 | 3 each |
+| KQ suited | 3 |
+
+That's 27. Suppose those are the only hands you bet on the river. Then a careful player folds every time, and your best hands win nothing extra. But if you also bet some hands that missed, like Q♥ J♥, they can't tell which kind you have. Now they have to call some of the time.
+
+How many misses should you add? That depends on how much you bet, and it's tomorrow's subject.
+
+```hand
+ask: A careful opponent has noticed that you bet the river only with very strong hands. What should they do when you bet?
+choices: [Fold nearly everything, Call with any pair, Raise as a bluff]
+answer: Fold nearly everything
+why: Your bet tells them what you have. Adding some bluffs hides it, and that's what gets your strong hands paid.
+```
 
 > **How to practice at a table.** Pick one player per round, even when you've folded. Say their range to yourself after each action. When the cards come over, check whether the hand was on your list. After a few evenings, it will be.
 
@@ -169,6 +195,7 @@ steps:
 - "Each action removes hands. Never add one back in."
 - "Callers have medium hands. Raisers have strong ones. Limpers are weak."
 - "The same hand can be a call against one player and a fold against another."
+- "You have a range too. Ask what you'd do with every hand you could hold here."
 ```
 
 ```check
@@ -216,6 +243,14 @@ steps:
   choices: ["KK, AA, and sometimes AK", "Any pair", "Half of all hands"]
   answer: "KK, AA, and sometimes AK"
   why: Against that list, even queens are usually behind.
+- ask: The board is K♠ 8♦ 3♣ and you don't have an eight. How many ways can someone hold a pair of eights?
+  choices: ["3", "6", "1"]
+  answer: "3"
+  why: Three eights are left, and there are three ways to pick two of them.
+- ask: What does it mean to think about your own range?
+  choices: ["Asking what you'd do with every hand you could have here", "Remembering the hands you've folded tonight", "Playing only the best hands"]
+  answer: "Asking what you'd do with every hand you could have here"
+  why: That's what your opponent is up against. Your bets should make sense for the whole range, not just for today's two cards.
 - ask: Why is it a mistake to think "they always have it"?
   choices: ["You're playing against the scariest hand and not the whole list", "Nobody ever has it", "It's bad luck to say it"]
   answer: "You're playing against the scariest hand and not the whole list"

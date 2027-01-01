@@ -24,13 +24,13 @@ why: "Hearts complete the flush, and tens and jacks complete straights and two p
 
 ## How many streets?
 
-It's the same guide you saw in Day 20, now for your own bets:
+It's the same guide you saw in Day 21, now for your own bets:
 
 - **Two pair or better:** three streets, and raise if you can.
 - **Top pair with a top kicker, or an overpair:** three normal bets.
 - **Top pair with a weak kicker:** two.
 - **Second pair:** one.
-- **Nothing:** none. Bluff or check.
+- **Nothing:** none for value. Bluff with the best of these, and give up with the rest.
 
 Notice how the player changes the number. Against someone who calls everything, add a street. Against someone who only calls with strong hands, take one away.
 
@@ -41,6 +41,24 @@ board: Ks 9c 4h
 choices: ["Two", "Three big ones", "None"]
 answer: "Two"
 why: Bet two of the three streets. Which one you skip depends on the cards. Checking the turn is common.
+```
+
+## Where does it sit in your range?
+
+One more question makes the plan balanced: **of all the hands I could have here, is this one near the top, in the middle or at the bottom?**
+
+- **Top:** keep betting. Call a big bet.
+- **Middle:** keep the pot small. Call a small bet.
+- **Bottom:** bluff with the ones that have outs or block their calls. Let the rest go.
+
+The same hand moves around. A pair of nines is near the bottom of your range on A K 9 after you raised under the gun. It's much higher on 9 5 2.
+
+```hand
+ask: You raised under the gun and the big blind called. On which flop is a pair of tens nearer the top of your range?
+hole: 10c 10d
+choices: ["8♠ 5♦ 2♣", "A♠ K♦ 4♣"]
+answer: "8♠ 5♦ 2♣"
+why: There you beat all your ace-king and ace-queen hands. On the other flop, those have all passed you.
 ```
 
 ## When the plan breaks
@@ -92,7 +110,7 @@ why: "You need {{need 190 90}}. A quiet player who bets three times, bigger each
 
 ## Today's game
 
-Today's table is the casino table: still plenty of weak players, and one or two decent ones. Compared with the home game, you'll notice:
+Today's table is the mixed table: still plenty of weak players, and one or two decent ones. Compared with the home game, you'll notice:
 
 - your raises before the flop win the blinds more often
 - your bluffs work a bit more, and your thin value bets a bit less
@@ -148,6 +166,7 @@ steps:
 ```remember
 - "Before you bet the flop: how many streets, which cards change my mind, what if they raise?"
 - "New information changes a plan. Feelings don't."
+- "Top, middle or bottom of my range? Bet the top, check the middle, bluff some of the bottom."
 - "River: the nuts, my kind of hand, what calls, what this player does."
 - "Review two hands properly instead of twenty in a hurry."
 ```
@@ -177,10 +196,14 @@ steps:
   choices: ["{{folds 40 80}}", "50%", "25%"]
   answer: "{{folds 40 80}}"
   why: 40 ÷ (80 + 40) is one third.
-- ask: A re-raised pot is $60 with $160 behind. You have an overpair on a dry flop. How do you feel?
-  choices: [Happy to get all the money in, Ready to fold to a second bet, "Worried, so check every street"]
-  answer: Happy to get all the money in
-  why: The stack is under three times the pot. Overpairs are strong there.
+- ask: You bet the full pot on the river with your strong hands. How many bluffs keep that in balance?
+  choices: ["About 1 for every 2 good hands", "About 2 for every good hand", "None"]
+  answer: "About 1 for every 2 good hands"
+  why: They need to win one time in three to call, so one bet in three can be a bluff.
+- ask: Your hand is in the middle of your range on the turn. What does the baseline usually do with it?
+  choices: [Check and keep the pot small, Bet the full pot, Fold to any bet]
+  answer: Check and keep the pot small
+  why: The top bets for value and some of the bottom bluffs. The middle wants a cheap showdown.
 - ask: You have a draw and one careful opponent who checks. Which play has two ways to win?
   choices: [Betting, Checking, Folding]
   answer: Betting

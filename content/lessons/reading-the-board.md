@@ -137,13 +137,31 @@ why: You'd often have an ace after raising, and they usually wouldn't. The eight
 
 The player who raised before the flop has more big cards: aces, kings and high pairs. The caller has more small pairs and connected middle cards. So some flops belong to one side:
 
-| Flop | Better for |
-| --- | --- |
-| A K 5, K 7 2, Q J 4 | The raiser |
-| 8 7 6, 7 6 5, 9 8 6 | The caller |
-| J 8 3, 10 6 2 | Close to even |
+Here's what that does after a raise from under the gun and a call from the big blind. The middle column is how often the raiser's hands win on average if the cards just run out. The last one counts very strong hands: two pair with both cards, or better.
+
+| Flop | Raiser wins | Very strong: raiser, caller |
+| --- | --- | --- |
+| A♦ K♠ 5♣ | {{edge UTG AdKs5c}} | {{strong UTG AdKs5c raiser}}, {{strong UTG AdKs5c caller}} |
+| K♥ 7♦ 2♣ | {{edge UTG Kh7d2c}} | {{strong UTG Kh7d2c raiser}}, {{strong UTG Kh7d2c caller}} |
+| J♣ 8♠ 3♦ | {{edge UTG Jc8s3d}} | {{strong UTG Jc8s3d raiser}}, {{strong UTG Jc8s3d caller}} |
+| 7♠ 6♦ 5♣ | {{edge UTG 7s6d5c}} | {{strong UTG 7s6d5c raiser}}, {{strong UTG 7s6d5c caller}} |
+
+Having better hands on average is called a **range advantage**. Having more of the very best hands is a **nut advantage**. They tell you what balanced play does next:
+
+- **Better on average:** you can bet often.
+- **More of the very best:** you can bet big.
+- **Neither:** check more, even with a good pair.
+
+The later the raise came from, the smaller these gaps are, because a button raiser has plenty of weak hands too.
 
 You'll use this in two days, when you decide whether to bet a flop you missed.
+
+```hand
+ask: You raised from under the gun and the big blind called. On which flop should you be most careful, whatever you hold?
+choices: ["7♠ 6♦ 5♣", "A♦ K♠ 5♣", "K♥ 7♦ 2♣"]
+answer: "7♠ 6♦ 5♣"
+why: They have the small pairs and connected cards that made sets, straights and two pair here. You mostly have big cards that missed.
+```
 
 > **Common mistake.** Looking only at your own two cards. When a new card comes, most beginners check whether it helped them. Ask first who else it helped.
 
@@ -197,7 +215,7 @@ steps:
 - "Dry board: your good hand is safe. Wet board: charge the draws now."
 - "Each bet they call makes the rest of their hands stronger."
 - "New card? Ask who it helps before you ask whether it helped you."
-- "High flops suit the raiser. Low, connected flops suit the caller."
+- "High flops suit the raiser, who can bet often. Low, connected flops suit the caller, so check more."
 ```
 
 ```check
@@ -217,6 +235,14 @@ steps:
   choices: [You, The caller, Neither]
   answer: You
   why: Raisers hold more aces and kings than callers do.
+- ask: What is a range advantage?
+  choices: [Holding better hands on average than the other player, Having more chips, Acting last]
+  answer: Holding better hands on average than the other player
+  why: It lets you bet often. The flop can give it to either side, whatever two cards you happen to hold.
+- ask: One player has more of the very best hands on this board. What does that allow?
+  choices: [Big bets, Only checks, Seeing the next card free]
+  answer: Big bets
+  why: The other side can't raise comfortably, because you're the one who could have it. That's a nut advantage.
 - ask: You hold two pair on 9♠ 8♠ 7♠ 6♦. How strong is it?
   choices: [Fragile, Nearly unbeatable]
   answer: Fragile

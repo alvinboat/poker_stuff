@@ -1,5 +1,5 @@
 /**
- * Clear spots with answers an experienced low-stakes coach would give. They were
+ * Clear spots with answers an experienced coach would give. They were
  * chosen to probe weak points, so they're harder on the grader than normal play.
  *
  * Nine players, button in seat 0, $1/$2, $200 stacks unless given. `line` lists

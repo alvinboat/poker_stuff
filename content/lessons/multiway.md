@@ -1,5 +1,5 @@
 ---
-intro: Books usually talk about two players. In a real $1/$2 game, four or five people see the flop. That changes nearly everything you've learned about betting.
+intro: So far most of your hands have been against one player. When four or five people see the flop, nearly everything you've learned about betting changes.
 ---
 ## Somebody has something
 
@@ -29,7 +29,7 @@ verify: play 2 BTN f c c c c c r10 f f c c c c c k k k k k
 
 Every opponent has to fold, not just one. Semi-bluffs are still possible with your best draws, because you don't rely only on folds. Everything else, check.
 
-A c-bet with nothing into three or more players is the most common mistake of people who've read one poker book. You've read more than that now.
+A c-bet with nothing into three or more players is a very common mistake. People learn that they should bet when they raised, and forget to count who's left.
 
 ## Rule 2: your hands go down in value
 
@@ -44,6 +44,8 @@ Against one opponent, top pair is a strong hand. Against four, it's a decent one
 | Set | Great | Great |
 
 So shift everything down one step. The hand that would call against one player folds against four. The one that would raise, calls.
+
+Balanced play does the same, because you aren't the only one guarding the pot. Alone against a full-pot bet, you keep about half your hands. If three of you face it, the bettor has to get past all three, so each of you needs to keep only about **one hand in five**.
 
 ```hand
 ask: Four players see the flop. The first bets $20 into $32 and the second calls. You have top pair with a weak kicker.
@@ -188,6 +190,10 @@ steps:
   choices: [More hands could beat it, The pot is smaller, It becomes harder to see]
   answer: More hands could beat it
   why: Each extra player is another chance that someone has two pair, a set or a better kicker.
+- ask: Three of you face a full-pot bet. Why can each of you fold more than if you were alone?
+  choices: ["The bettor has to get past all three of you", "The pot is smaller", "Big bets are always strong"]
+  answer: "The bettor has to get past all three of you"
+  why: Together you call often enough to stop a bluff, even if each of you keeps only one hand in five.
 - ask: You have a set in a five-way pot. How do you play it?
   choices: [Bet big right away, Check to trap, Bet very small]
   answer: Bet big right away

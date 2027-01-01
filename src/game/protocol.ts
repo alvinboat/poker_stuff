@@ -86,6 +86,9 @@ export function viewOf(s: HandState, names: readonly string[], hero: number, rev
   };
 }
 
+/** The table without the buttons, for when there's a question to answer instead. */
+export const still = (v: TableView): TableView => ({ ...v, legal: null, done: false, showdown: false, seats: v.seats.map((s) => ({ ...s, won: 0 })) });
+
 /**
  * The moments between one action and what follows it: the action itself, with
  * the bets still out, then each new board card. Without these, the last call of

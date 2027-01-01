@@ -2,7 +2,7 @@ import type { RatedHand } from "@/grading/rating";
 import { replay } from "@/engine/table";
 import type { SavedHand } from "@/game/protocol";
 import { READS, type ReadId } from "@/game/seen";
-import type { LevelId } from "@/opponents/levels";
+import { LEVELS, type LevelId } from "@/opponents/levels";
 import { STYLE_NAMES, type Style } from "@/opponents/profile";
 
 export interface LessonProgress {
@@ -75,6 +75,7 @@ const MAX_GAMES = 30;
 const MAX_RATED = 5000;
 
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
+const isLevel = (x: unknown) => LEVELS.some((l) => l.id === x);
 const isNumber = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 
 /** True when a saved hand can be played back from start to finish. */
@@ -103,8 +104,8 @@ export function parseProgress(text: string): Progress {
   const ok =
     Object.values(lessons).every((l) => isObject(l) && typeof l.done === "boolean" && (l.check === null || isNumber(l.check))) &&
     Object.values(skills).every((s) => isObject(s) && [s.seen, s.right, s.stage, s.due, s.misses].every(isNumber)) &&
-    rated.every((r) => isObject(r) && isNumber(r.loss) && isNumber(r.at) && [1, 2, 3, 4, 5].includes(r.level as number)) &&
-    games.every((g) => isObject(g) && typeof g.id === "string" && isNumber(g.at) && isNumber(g.net) && [1, 2, 3, 4, 5].includes(g.level as number) &&
+    rated.every((r) => isObject(r) && isNumber(r.loss) && isNumber(r.at) && isLevel(r.level)) &&
+    games.every((g) => isObject(g) && typeof g.id === "string" && isNumber(g.at) && isNumber(g.net) && isLevel(g.level) &&
       Array.isArray(g.hands) && g.hands.every((h) => isObject(h) && Array.isArray(h.names) && h.names.every((n) => typeof n === "string") && isObject(h.record) && isObject(h.record.setup) && Array.isArray(h.record.actions)));
   if (!ok) throw fail();
   const missed = Array.isArray(raw.missed) ? raw.missed.filter((m) => typeof m === "string") : [];

@@ -1,9 +1,9 @@
 ---
-intro: Low-stakes tables are full of players who just call the big blind. Today you learn to make them pay for it, and to lose less from the two worst seats at the table.
+intro: Plenty of players just call the big blind. Today you learn to make them pay for it, and how to defend the two seats that cost you money every round.
 ---
 ## What a limp tells you
 
-A player who just calls the big blind is **limping**. At $1/$2 you'll see two or three limpers in many hands.
+A player who just calls the big blind is **limping**. At a relaxed table you'll see two or three limpers in many hands.
 
 What do they have? Usually something like K♦ 7♦, Q♣ 9♠, A♣ 4♥ or a small pair. Good enough that they didn't want to fold, not good enough to raise. When they have a great hand, most of them raise.
 
@@ -81,7 +81,9 @@ You already have $2 in, and you act last before the flop. That changes two thing
 
 **If nobody raises, never fold.** Checking is free. Raise your strong hands: pairs of nines or better, AJ, KQ and strong suited cards. That's a bit tighter than from the button, because you'll be first to act. Check everything else.
 
-**If someone raises, you can call with more hands** than from other seats. It costs you less, and nobody can raise behind you. How many more depends on where the raise came from:
+**If someone raises, you can call with more hands** than from other seats. It costs you less, and nobody can raise behind you.
+
+You also have to, or the raiser gets your $2 for nothing. A raise to $8 risks $8 to win the $3 in blinds. If both blinds fold more than about three times in four, it makes money with any two cards. So the baseline fights back, and more against the seats that raise the most:
 
 | Raise from | Call or re-raise with |
 | --- | --- |
@@ -126,7 +128,7 @@ This is the worst seat. You pay half a blind, and you act first on every street 
 
 - **Someone raised:** re-raise your best hands, call with a few strong ones, and fold the rest.
 - **Only limpers:** it costs $1 to see a flop. Call with any pair, any two suited cards that are high or close together, and offsuit cards like Q10 or 98. Fold real junk, even for a dollar.
-- **Everyone folded:** raise a good hand and fold the rest. In a casino, the big blind may ask if you want to "chop", which means you both take your blinds back. Day 28 covers it.
+- **Everyone folded:** raise a good hand and fold the rest. Live, the big blind may ask if you want to "chop", which means you both take your blinds back. Day 28 covers it.
 
 ```hand
 ask: The hijack raises to $8 and you're in the small blind.
@@ -191,7 +193,7 @@ steps:
 ```remember
 - "Limpers are weak. Good hand: raise to 4 big blinds plus one for each of them."
 - "Small pairs and suited connectors can call behind other limpers. Junk can't, even for $2."
-- "Big blind: never fold when it's free. Defend more against late raises than early ones."
+- "Big blind: never fold when it's free. Defend more against late raises than early ones, or they'll raise you with anything."
 - "Small blind: the worst seat. Re-raise or fold more than you call."
 - "Money you've already put in isn't yours any more."
 ```
@@ -229,6 +231,10 @@ steps:
   choices: [A raise from the button, A raise from under the gun, A raise from the lojack]
   answer: A raise from the button
   why: The button raises the widest range, so more of your hands do well against it.
+- ask: What happens if the blinds fold nearly every time the button raises?
+  choices: [The button can raise any two cards and make money, Nothing because folding is free, The button stops raising]
+  answer: The button can raise any two cards and make money
+  why: A raise to $8 wins $3 whenever everyone folds. If that works more than about three times in four, the cards don't matter.
 - ask: You raise to $6 over two limpers and get four callers. What went wrong?
   choices: [The raise was too small, The raise was too big, Nothing]
   answer: The raise was too small

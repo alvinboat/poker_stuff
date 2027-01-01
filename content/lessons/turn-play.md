@@ -80,14 +80,27 @@ why: "You're ahead of nines and jacks, and behind every better king. One more mo
 verify: play 3 BTN f f f f f f r8 f c k r8 c k
 ```
 
-## When you picked up a draw
+## Which misses to bet again
 
-You bet the flop with a miss, someone called, and the turn gives you a flush draw or an open-ended straight draw. That's a good card to bet again:
+You bet the flop with a miss and someone called. Some of those bluffs should keep going and some should stop. As a rough balance for normal bets:
 
-- They may fold now.
-- If they don't, you still have eight or nine outs.
+| Street | Bluffs to good hands |
+| --- | --- |
+| Flop | About 2 to 1 |
+| Turn | About 1 to 1 |
+| River | About 1 to 2 |
 
-Without the draw, give up more often. One bluff on the flop is cheap. A second one, into someone who already called, needs a reason.
+So on the turn you drop about half of them. Keep the ones with the most to gain: hands that have or just picked up a **flush draw or an open-ended straight draw**. They may fold now, and if they don't, you still have eight or nine outs.
+
+Without a draw, give up more often. The exception is a card that clearly helps your range, like an ace after you raised. You'd often have it, so a bet makes sense even when you don't.
+
+```more
+title: why there are more bluffs early on
+text: |
+  A flop bet isn't the end. You can bet again on the turn and the river. So when they call, they aren't only paying this bet. They're also risking the next two.
+
+  That threat does part of the work, so you need fewer strong hands behind it. On the river no threat is left. They see the whole price, and the balance is the one from yesterday's table.
+```
 
 ```hand
 ask: You bet the flop with ace high and one careful player called. The turn is another spade. They check. What do you have, and what do you do?
@@ -127,7 +140,7 @@ board: Kh 9h 4s 6h
 facts: {Pot before the bet: $41, Bet to you: $30}
 choices: [Fold, Call $30, Raise to $90]
 answer: Fold
-why: "They called with a flush draw and it arrived, or they want you to think so. At $1/$2 it's nearly always the first. Your outs are gone too: you have no heart."
+why: "They called with a flush draw and it arrived, or they want you to think so. With most people it's nearly always the first. Your outs are gone too: you have no heart."
 verify: play 1 BTN f f f f f f r8 f c k r12 c r30
 ```
 
@@ -152,6 +165,33 @@ answer: Fold
 why: "One bet can be a c-bet with nothing. Two bets are mostly a queen or better. The price needs {{need 67 28}}, and there may be a third bet coming."
 verify: play 3 BTN f f f r8 f f c f f r10 c r28
 ```
+
+## When nobody bet the flop
+
+You called from the big blind, you checked the flop, and the raiser checked too. It's tempting to think they have nothing. In balanced play that check says less than you'd expect, because they check plenty of decent hands. Here's how often, and how often you should then bet the turn:
+
+| Flop | The raiser checks | Then you bet the turn |
+| --- | --- | --- |
+| K 7 2, no draws | About half the time | 1 time in 4 |
+| J 8 3, flush draw | 2 in 3 | 1 in 3 |
+| 9 8 6, flush draw | 4 in 5 | 2 in 5 |
+
+You bet more on low boards because they hit your calling hands. If the turn is an ace or a king, you bet less. Those help the raiser.
+
+So use the hands you'd expect. **Top pair or better and good draws** bet, about two thirds of the pot. **Medium hands** check, and call one normal bet. **The rest** mostly checks.
+
+```hand
+ask: The button raised and you called from the big blind. You both checked the flop, and the turn gives you top pair. You're first to act.
+hole: Jd 10d
+board: 9h 6d 2c Js
+facts: {Pot: $17}
+choices: [Check, Bet $11]
+answer: Bet $11
+why: "Nines, sixes and straight draws will pay. One chance to bet is already gone, so don't check and hope they do it for you."
+verify: play 3 BB f f f f f f r8 f c k k
+```
+
+> **Adjust.** Many players bet every flop they like, so their check really does mean they missed. When you're alone against one of them, bet the turn with almost anything. That's called a [[probe]].
 
 > **Common mistake.** Using "times 4" on the turn. Only one card is coming now, so a flush draw is about 20%, not 36%.
 
@@ -198,7 +238,8 @@ steps:
 ```remember
 - "Still ahead of the hands that called? Bet again. This is where the money is."
 - "Medium hands: one or two streets, not three. Check the turn to control the pot."
-- "Bet again as a bluff when you've picked up a draw. Otherwise give up more."
+- "Drop about half your bluffs on the turn. Keep the draws, and the cards that clearly help your range."
+- "Flop checked through? Bet top pair and good draws on the turn. Their check isn't proof that they missed."
 - "One card to come: outs times 2."
 - "A quiet player who suddenly bets when the draw comes in has it."
 ```
@@ -228,10 +269,18 @@ steps:
   choices: [Give up, Bet bigger, Go all in]
   answer: Give up
   why: They've shown they have something. Without a draw, a second bluff needs a special reason.
+- ask: Why can you have more bluffs on the flop than on the river?
+  choices: ["They also have to fear the next two bets", "Flop bets are free", "Nobody has anything on the flop"]
+  answer: "They also have to fear the next two bets"
+  why: Calling the flop doesn't get them to the showdown. On the river no more bets are coming, so the balance needs more good hands.
 - ask: They called your flop bet. The turn completes a flush and they bet for the first time. You have one pair. What do you do?
   choices: [Usually fold, Raise to find out, Always call]
   answer: Usually fold
   why: Calling and then betting when the draw arrives is what a flush looks like.
+- ask: A balanced player raised before the flop, and then checks a flop of K♦ 7♠ 2♣ behind you. What does that tell you?
+  choices: ["Not much. They check decent hands there too", They have nothing, They have a set]
+  answer: Not much. They check decent hands there too
+  why: They check about half their hands on that flop. Many weaker players check only when they've missed, and then it tells you a lot.
 - ask: You flopped a set, called the flop, and they bet again on the turn. What's best?
   choices: [Raise, Call again, Fold]
   answer: Raise

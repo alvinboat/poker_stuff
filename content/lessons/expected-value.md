@@ -41,6 +41,27 @@ answer: "No, the price was wrong"
 why: You'd have hit about one time in five and needed one in three. One card doesn't change that.
 ```
 
+## When two plays are worth the same
+
+Folding is always worth $0 from here on. You lose nothing more and win nothing. So a call worth +$10 beats folding by $10. And a call worth exactly $0? Then it makes no difference. You're **indifferent**.
+
+A balanced opponent puts you there on purpose. They bet $50 into $50, with just enough bluffs that your middling hand wins one time in three. That's exactly the price, so calling and folding are both worth $0.
+
+Two things follow, and they take a lot of worry out of the game:
+
+- **Close decisions are cheap.** If you can't tell which play is better, the difference is probably small. Pick one and move on.
+- **Mixing is normal.** When a computer says "call 40% of the time and fold 60%", it's because both earn the same. You don't need to copy the percentages.
+
+It stops being equal when someone bluffs too much or too little. Then one play is clearly better, and that's where you win money.
+
+```hand
+ask: They bet $40 into a $40 pot on the river. You think you win exactly one time in three. What's calling worth, compared with folding?
+facts: {Pot before the bet: $40, Bet to you: $40}
+choices: [The same, $40 more, $40 less]
+answer: The same
+why: One time in three you win $80, and two times in three you lose $40. That adds up to $0, which is also what folding is worth.
+```
+
 ## Implied odds: the money still to come
 
 Pot odds count only what's in the pot now. But if you hit your draw, you'll often win more on later streets. That extra money is your **implied odds**.
@@ -197,6 +218,7 @@ steps:
 ```remember
 - "EV is the average result. Positive means do it again, whatever happened this time."
 - "Judge decisions, not results."
+- "When two plays are worth the same, either is fine. That's why balanced play mixes them."
 - "Implied odds: how much more can I win if I hit? Look at the smaller stack."
 - "Small pairs need about 15 times the call behind."
 - "Weak aces, low flushes and low straights win small pots and lose big ones."
@@ -211,6 +233,14 @@ steps:
   choices: ["No", "Yes", "Only if it was a big pot"]
   answer: "No"
   why: The decision was profitable on average. One result doesn't change that.
+- ask: A computer calls with a certain hand 40% of the time and folds it 60%. Why not always one or the other?
+  choices: [Calling and folding are worth the same with that hand, It can't make up its mind, The hand is too strong to fold]
+  answer: Calling and folding are worth the same with that hand
+  why: If one were worth more, it would do that every time.
+- ask: What is folding worth, from this moment on?
+  choices: ["$0", "Minus what you've already put in", "It depends on the pot"]
+  answer: "$0"
+  why: What you've put in is gone either way. So any call worth more than $0 beats folding.
 - ask: Which draw has the best implied odds?
   choices: [An inside straight that's hard to see, A flush draw when everyone can see three of the suit on the board, A draw against someone who's nearly out of chips]
   answer: An inside straight that's hard to see

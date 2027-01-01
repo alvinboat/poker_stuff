@@ -139,7 +139,7 @@ export function soundPlay(hand: HandClass, spot: PreflopSpot, shift = 0): Play {
   if (spot.kind !== "raised") {
     if (chart.raise.has(hand)) return "raise";
     if (!chart.call.has(hand)) return passive;
-    return spot.kind === "threeBet" && isPair(hand) && isSpeculative(hand) && spot.behind < 15 * spot.toCall ? "fold" : "call";
+    return spot.kind === "threeBet" && isPair(hand) && isSpeculative(hand) && spot.behind < 8 * spot.toCall ? "fold" : "call";
   }
 
   const size = spot.currentBet;
@@ -178,10 +178,10 @@ export const isBorderline = (hand: HandClass, spot: PreflopSpot, played: Play) =
     const [low, high] = index < SHOWN[1] ? [SHOWN[0], SHOWN[1]] : [SHOWN[1], SHOWN[2]];
     if (played !== "call" && ladder[low].raise.has(hand) !== ladder[high].raise.has(hand)) return true;
   }
-  // After a re-raise, queens and AK can call or raise again. The looser calls are for players who know their opponent.
+  // After a re-raise, queens and AK can call or raise again. Against someone who only re-raises monsters, folding the looser hands is right.
   if (spot.kind === "threeBet") {
     if (/^(QQ|AK)/.test(hand)) return played !== "fold";
-    if (played === "fold" && !/^(KK|AA|JJ|TT|AQs)/.test(hand)) return true;
+    if (played === "fold" && !/^(KK|AA|JJ|TT)/.test(hand)) return true;
   }
   return [-1, 1].some((d) => ladder[index + d] && soundPlay(hand, spot, d) === played);
 };
@@ -209,6 +209,8 @@ export interface Traits {
   bluff: number;
   /** Reluctance to fold. */
   stickiness: number;
+  /** Works out balanced play on the turn and river instead of trusting a feel for it. */
+  balanced?: boolean;
 }
 
 export interface Policy {

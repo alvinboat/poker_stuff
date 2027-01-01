@@ -9,7 +9,7 @@ import {
 } from "@/engine/table";
 import { tieBreak } from "@/drills/generate";
 import type { Question } from "@/drills/question";
-import { viewOf, type TableView } from "@/game/protocol";
+import { still, viewOf, type TableView } from "@/game/protocol";
 import { HERO } from "@/game/session";
 import { BIG_BLIND, BUY_IN, SMALL_BLIND } from "@/game/stakes";
 import { decide } from "@/opponents/decide";
@@ -51,9 +51,6 @@ function playAlong(rng: Rng, level: LevelId, visit: (s: HandState, names: string
   }
   throw new Error("Couldn’t find a suitable hand");
 }
-
-/** The table without the buttons, since there's a question to answer instead. */
-const still = (v: TableView): TableView => ({ ...v, legal: null, done: false, showdown: false, seats: v.seats.map((s) => ({ ...s, won: 0 })) });
 
 function choicesFrom(rng: Rng, right: number, wrong: number[], show: (n: number) => string) {
   const others = [...new Set(wrong.filter((x) => x > 0).map(Math.round))].filter((x) => show(x) !== show(right));
@@ -369,7 +366,7 @@ export function reasonQuiz(rng: Rng): Quiz {
   };
 }
 
-// ---------------------------------------------------------------- day 24: ranges
+// ---------------------------------------------------------------- day 17: ranges
 
 export function rangeQuiz(rng: Rng): Quiz {
   const street = pick(rng, [1, 2, 2, 3] as const);

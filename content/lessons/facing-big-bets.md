@@ -1,5 +1,5 @@
 ---
-intro: You have a good hand and someone puts in a big bet or a raise. Knowing when to let go is what separates players who win a little from players who lose a lot.
+intro: You have a decent hand and someone puts in a big bet. First you learn how often to call so nobody can push you around. Then you learn when to call far less.
 ---
 ## The size of the problem
 
@@ -9,9 +9,47 @@ You can't avoid it completely. If you have a set and they have a bigger set, you
 
 Today you learn to hear the warning.
 
-## What a big bet means at low stakes
+## The baseline: keep enough hands
 
-At $1/$2, most players are **passive**. They call a lot and seldom raise. So when one of them does something aggressive, it means more:
+Suppose they bet the full pot on the river. They're risking one pot to win one pot, so a bluff with nothing makes money if you fold more than half the time. To stop that, call with about half of the hands you got here with:
+
+| Their bet | Call or raise with |
+| --- | --- |
+| Half the pot | The best 2 in 3 |
+| The full pot | The best 1 in 2 |
+| Twice the pot | The best 1 in 3 |
+
+This is the [[minimum defense frequency]] from day 15. On the river it fits best, because no more bets are coming.
+
+So the question isn't "is my hand good?" It's **"is it in the better half of the hands I could have here?"** If you've called twice and top pair is near the top of what you hold, folding it means folding almost everything.
+
+```hand
+ask: They bet the full pot on the river. You've called twice, mostly with pairs. You have one of your better pairs. Against a balanced player, what now?
+choices: [Call, Fold, It depends how lucky you feel]
+answer: Call
+why: Half of your hands should continue, and this is in the better half. If you fold it, they can bluff you every time.
+```
+
+## Bluff catchers
+
+A hand that beats only a bluff is called a **[[bluff catcher]]**. Top pair is often one, by the time a third big bet arrives. So is second pair, and sometimes even aces.
+
+Against a balanced player, a bluff catcher is worth about the same whether you call or fold. So which ones should call? Look at the cards in your hand:
+
+- **Good to call with:** a card their strong hands need. If a third heart arrived and you hold the A♥, they can't have the best flush. That's a **[[blocker]]**.
+- **Bad to call with:** a card from the draws that missed. If the spades missed and you hold two of them, they're less likely to be bluffing with spades.
+
+```hand
+ask: Flop and turn had two spades, and the river missed them. They bet the full pot. Which hand is the better call?
+board: Kh 9s 4s 7d 2c
+choices: ["K♦ J♦", "K♠ J♠"]
+answer: "K♦ J♦"
+why: Both are a pair of kings. With the two spades in your hand, they have fewer missed spade draws to bluff with.
+```
+
+## Adjust: most people don't bluff enough
+
+Now the part that wins money. The baseline assumes they bluff as often as they should. Most people don't. They're **passive**: they call a lot and seldom raise. So when one of them does something aggressive, it means more:
 
 | They do this | It usually means |
 | --- | --- |
@@ -20,7 +58,7 @@ At $1/$2, most players are **passive**. They call a lot and seldom raise. So whe
 | Raise on the river | A very strong hand, nearly every time |
 | Call, call, then suddenly bet big | The draw arrived, or they were hiding something strong |
 
-These are the most reliable reads in the game. People at this level love to call with weak hands. They very rarely **raise** with them.
+These are the most reliable reads in the game. Most people love to call with weak hands. They very rarely **raise** with them. Against them, fold your bluff catchers, and never mind the table above.
 
 ```hand
 ask: A quiet player has called your bets on the flop and turn. On the river you bet, and they raise. What do they have?
@@ -60,7 +98,7 @@ verify: play 1 BTN f f f f f f r8 f c k r12 c k r30 r110
 
 Pot odds still apply. If they bet two thirds of the pot on the river, you need to win {{need 167 67}} of the time. So the question is: **does this player bluff, or bet worse, that often?**
 
-Be honest. It's easy to talk yourself into "they could be bluffing". They could. The question is how often. For most low-stakes players making a big river bet, the answer is one time in ten, or less.
+A balanced player does, on purpose. For most others making a big river bet, the answer is one time in ten, or less. Be honest about it. It's easy to talk yourself into "they could be bluffing".
 
 ```hand
 ask: A passive player who called twice now bets $120 into $85 on the river.
@@ -74,6 +112,19 @@ verify: play 1 BTN f f f f f f r8 f c k r10 c k r24 c r120
 ```
 
 ```hand
+ask: The same hand and the same bet, but from a strong player who bluffs as often as they should.
+hole: As Kd
+board: Kc 8h 4d 6s 2c
+facts: {Pot before the bet: $85, Bet to you: $120}
+choices: [Fold, Call $120]
+answer: Call $120
+why: "Top pair with the best kicker is near the top of everything you could have here. If you fold this, you fold nearly always, and they can take every pot from you."
+verify: play 6 BTN f f f f f f r8 f c k r10 c k r24 c r120
+```
+
+Nothing changed except the player. That's the whole idea of this course in two questions: **know the baseline, then move away from it for a reason.**
+
+```hand
 ask: The river. They checked the turn, and now bet $8 into $33. You have second pair.
 hole: 10c 9c
 board: Ks 10d 5h 7c 2d
@@ -84,17 +135,9 @@ why: "The price needs only {{need 41 8}}. A small bet after a check is often a w
 verify: play 3 BTN f f f f f f r8 f c k r8 c k k r8
 ```
 
-Same question, opposite answers. A **small** bet at a good price: call with anything decent. A **big** bet from a passive player: fold everything but strong hands.
+A **small** bet at a good price: call with anything decent. A **big** bet from a passive player: fold everything but strong hands.
 
-## Bluff catchers
-
-A hand that beats only a bluff is called a **bluff catcher**. Top pair is often one, by the time a third big bet arrives. So is second pair, and sometimes even aces.
-
-What matters then isn't your cards. Second pair and top pair both beat a bluff and both lose to two pair. What matters is **the player**:
-
-- Do they bluff? A loose, aggressive player does. A quiet one doesn't.
-- Did a draw miss? If so, there are more hands they could be bluffing with.
-- Does their story make sense? If they'd have played a strong hand differently, a bluff is more likely.
+If you don't know the player, ask two more things. Did a draw miss? Then there are more hands they could be bluffing with. Does their story make sense? If they'd have played a strong hand differently, a bluff is more likely.
 
 ```hand
 ask: Two different players make the same big river bet. You have top pair. Against which one is a call better?
@@ -107,9 +150,9 @@ why: The first has many weak hands in this spot. The second has almost none.
 
 It feels terrible to fold a good hand and never find out. Three thoughts that help:
 
-1. **You'll be shown a bluff now and then.** It means your fold was wrong once. If you're folding to people who bluff one time in ten, it's right the other nine.
+1. **You'll be shown a bluff now and then.** If you're folding to people who bluff one time in ten, it's right the other nine.
 2. **The money in the pot was already gone.** You're not losing $60. You're saving $80.
-3. **You don't have to be right every time.** You have to be right often enough for the price.
+3. **You're supposed to fold some winners.** Against a pot-sized bet, even the baseline folds half its hands.
 
 What you must not do is call "to see". Curiosity is the most expensive habit at the table. If you want to know what they had, watch the next ten hands instead.
 
@@ -182,10 +225,11 @@ steps:
 ```
 
 ```remember
+- "Baseline on the river: call with the better half of your hands against a full-pot bet, two in three against half the pot."
 - "Passive players who raise the turn or river have it. Nearly every time."
 - "One pair is worth about three normal bets. Not a raise, not a stack."
 - "Big bet, quiet player: fold one pair. Small bet, good price: call."
-- "With a bluff catcher, judge the player and not your cards."
+- "With a bluff catcher, think about how often they bluff. If that's close, prefer the one that blocks their strong hands and not their missed draws."
 - "Never call to satisfy your curiosity."
 ```
 
@@ -218,7 +262,15 @@ steps:
   choices: [Very little, You should call more from now on, They bluff every time]
   answer: Very little
   why: One bluff doesn't tell you how often they do it. If your fold was based on good reasons, it was still right.
-- ask: The biggest losses for most low-stakes players come from what?
+- ask: They bet the full pot on the river. About how many of your hands does the baseline continue with?
+  choices: [Half, A quarter, All the pairs]
+  answer: Half
+  why: They risk one pot to win one pot. If you fold more than half the time, any bluff makes money.
+- ask: You have two bluff catchers to choose from. Which should call more often?
+  choices: [The one with a card their strong hands need, The one with two cards from the missed draw, The one with the higher kicker]
+  answer: The one with a card their strong hands need
+  why: It makes their good hands a little rarer and leaves all their bluffs in.
+- ask: The biggest losses for most casual players come from what?
   choices: [Paying off strong hands with one pair, The rake, The blinds]
   answer: Paying off strong hands with one pair
   why: Two or three such hands a night cost more than everything else together.

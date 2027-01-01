@@ -124,9 +124,11 @@ There's no such limit on winning. If the game is good and you're playing well, s
 
 > **Common mistake.** "I'll leave when I'm even." It keeps people at the table at 4 a.m., tired and behind, against players who aren't. The money doesn't know what day it is. You can be even next week.
 
-## When you're ready
+## What your rating tells you
 
-This app says you're ready for the casino when your rating stays above 1,200 across 500 hands at level 3 or higher. It means you should be making better decisions than most of a typical $1/$2 table. It isn't a promise that you'll win on a particular night.
+Money takes hundreds of hours to show how well you play. Your rating in this app gets there much sooner, because it looks at every decision and ignores the luck. Give it about 500 hands. Around 1,200 means you decide better than most casual players. Above 1,800, you're close to balanced play.
+
+It isn't a promise that you'll win on a particular night. Nothing is.
 
 If poker stops being fun, if you hide how much you play, or if you're playing with money you need, stop and talk to someone. In the United States, you can call 1-800-GAMBLER or 1-800-MY-RESET for free and confidential help.
 

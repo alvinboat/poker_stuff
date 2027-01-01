@@ -1,6 +1,6 @@
 # Fifth Street
 
-Learn No-Limit Texas Hold'em from zero to a $1/$2 casino table: a 30-day course with a practice table for every day, eight drills, mock games against five levels of computer players, a glossary of about 300 terms, and a review that grades your decisions instead of your results. The design is in [DESIGN.md](DESIGN.md).
+Learn No-Limit Texas Hold'em from zero: a 30-day course built on balanced (GTO) play, with a practice table for every day, drills at a real table or on one skill, mock games against six levels of computer players, a glossary of about 340 terms, and a review that grades your decisions instead of your results. The design is in [DESIGN.md](DESIGN.md).
 
 ## Run it
 
@@ -27,11 +27,12 @@ Everything works without it. To turn it on, copy `.env.example` to `.env.local`,
 | `content/` | Lessons and glossary as plain text files |
 | `src/engine/` | Cards, hand comparison, betting rules, side pots, odds |
 | `src/strategy/` | Starting-hand charts, board reading, estimated ranges, expected value |
+| `src/solver/` | Works out balanced play for two players after the flop |
 | `src/opponents/` | Levels, personalities and decisions of the computer players |
 | `src/grading/` | Verdicts, explanations and the skill rating |
-| `src/practice/` | Practice tables: finding hands about one idea, and judging them |
+| `src/practice/` | Practice tables and the drills set at a table: finding hands about one idea, and judging them |
 | `src/content/` | Reads the lessons, fills in the numbers and checks the answers |
-| `src/drills/` | Drill questions, practice schedule and the daily mix |
+| `src/drills/` | One-skill drill questions, practice schedule and the daily mix |
 | `src/game/` | The table session, which runs in a background worker |
 | `src/storage/` | Saved progress |
 | `src/coach/` | What the coach is told, and the checks on requests to it |
@@ -43,7 +44,9 @@ Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/fi
 
 After changing a lesson, run `npx tsx scripts/check-lessons.ts <lesson>`. It names anything that doesn't add up.
 
-Practice tables are described in `src/practice/recipes.ts`: which hands to look for, how many, and the goal. What each lesson says to do is in `src/practice/taught.ts`. If you change the advice in a lesson, change its rule there too.
+Practice tables are described in `src/practice/recipes.ts`: which hands to look for, how many, and the goal. What each lesson says to do is in `src/practice/taught.ts`. If you change the advice in a lesson, change its rule there too. The drills at a real table use the same hands and rules. They're in `src/practice/tableDrills.ts`.
+
+Figures about balanced play on the flop, such as `{{solved Kh7d2c bets}}`, come from `content/solved.json`. To work them out again, run `npx tsx scripts/solve-flops.ts 0 1` and then `npx tsx scripts/solve-flops.ts merge`. It takes about an hour. `0 3`, `1 3` and `2 3` at the same time split the work.
 
 ## Checks
 
@@ -56,12 +59,13 @@ npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets c
 npx tsx scripts/check-practice.ts    # are practice hands quick to find, varied and fair?
 npx tsx scripts/check-taught.ts      # can you pass each practice table by following the lessons?
 npx tsx scripts/follow-course.ts 500 3    # does following each week's lessons earn good marks?
+npx tsx scripts/practice-samples.ts table-late 10    # read through the questions of a drill
 npx tsx scripts/learn.ts sam day 1   # take the course as plain text, without a browser
 npm run calibrate -- 3        # measure the rating scale at one level (then: -- merge)
 ```
 
 `tests/textbook-spots.ts` holds about 100 clear spots with a coach's answers. The grader has to agree with at least 9 in 10. Run `SHOW=1 npx vitest run tests/textbook.test.ts --reporter=verbose` to see where it doesn't.
 
-If you change how opponents play, run `calibrate` for levels 1 to 5 and then `merge`, or ratings will drift.
+If you change how opponents play, run `calibrate` for levels 1 to 6 and then `merge`, or ratings will drift.
 
 Sources for the strategy advice, and its known limits, are in [SOURCES.md](SOURCES.md).

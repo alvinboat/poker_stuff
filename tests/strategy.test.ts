@@ -4,7 +4,7 @@ import { handClass, rangeShare } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, startHand, type Action, type HandSetup, type HandState } from "@/engine/table";
 import { gradeDecision, gradeHand } from "@/grading/grade";
-import { ratingForLoss, ratingOf, readiness } from "@/grading/rating";
+import { ratingForLoss, ratingOf } from "@/grading/rating";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
 import { drawOuts, textureOf } from "@/strategy/board";
@@ -188,18 +188,15 @@ describe("opponents", () => {
 
 describe("rating", () => {
   it("rises as less value is given up", () => {
-    for (const level of [1, 2, 3, 4, 5] as const) {
+    for (const level of [1, 2, 3, 4, 5, 6] as const) {
       const r = [5, 3, 1.5, 0.8, 0.4, 0.2, 0.05, 0].map((l) => ratingForLoss(level, l));
       for (let i = 1; i < r.length; i++) expect(r[i]).toBeGreaterThanOrEqual(r[i - 1]);
     }
   });
-  it("needs enough hands, and 500 at level 3 for the casino", () => {
+  it("needs enough hands", () => {
     const rows = (n: number, level: LevelId, loss: number) => Array.from({ length: n }, () => ({ level, loss }));
     expect(ratingOf(rows(10, 3, 0.1))).toBeNull();
-    expect(readiness(rows(500, 2, 0.1)).ready).toBe(false);
-    expect(readiness(rows(499, 3, 0.1)).ready).toBe(false);
-    expect(readiness(rows(500, 3, 0.1)).ready).toBe(true);
-    expect(readiness(rows(500, 3, 2)).ready).toBe(false);
+    expect(ratingOf(rows(30, 3, 0.1))).toBeGreaterThan(ratingOf(rows(30, 3, 2))!);
   });
 });
 

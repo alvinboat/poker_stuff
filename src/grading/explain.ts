@@ -119,6 +119,22 @@ function raisedFirst(s: HandState): boolean {
   return last?.type === "action" && last.seat === s.toAct;
 }
 
+/** Says how often balanced play takes each action, and what that means for the choice made. */
+export function explainBalanced({ s, action, verdict, often, gap, analysis: a }: {
+  s: HandState; action: Action; verdict: Verdict; often: (type: Action["type"]) => number; gap: number; analysis: Analysis;
+}): { why: string; lesson: Lesson } {
+  const facing = a.toCall > 0;
+  const lesson = lessonFor(s, { facing, strong: a.equity > 0.6, drawing: s.street < 3 && a.draw > 0.15, opponents: 1, required: a.required });
+  const verb = { fold: "folds", check: "checks", call: "calls", raise: facing ? "raises" : "bets" };
+  const plays = (["raise", "call", "check", "fold"] as const).map((t) => ({ t, x: often(t) })).filter((p) => p.x >= 0.05).sort((p, q) => q.x - p.x);
+  const mix = plays.length === 1 ? `Balanced play nearly always ${verb[plays[0].t]} here.`
+    : `Balanced play ${plays.map((p) => `${verb[p.t]} ${pct(p.x)}`).join(", ").replace(/, ([^,]*)$/, " and $1")} of the time with this hand.`;
+  const odds = facing ? ` You win about ${pct(a.equity)} of the time against the hands they’re likely to hold, and a call needs ${pct(a.required)}.` : "";
+  if (verdict === "good") return { lesson, why: `${mix}${plays.length > 1 && often(action.type) < 0.9 ? " When it mixes, the choices earn about the same." : ""}${odds}` };
+  const cost = Math.round(gap);
+  return { lesson, why: `${mix} ${cap(doing(action, s.street, facing))} gives up ${cost < 1 ? "less than a dollar" : `about ${usd(cost)}`} on average.${odds}` };
+}
+
 export function explainPostflop(x: {
   s: HandState; action: Action; best: Action; verdict: Verdict; debatable: boolean; analysis: Analysis;
 }): { why: string; lesson: Lesson } {

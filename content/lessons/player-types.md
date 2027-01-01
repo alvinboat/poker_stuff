@@ -1,5 +1,5 @@
 ---
-intro: Most low-stakes players fall into one of four types. If you can spot the type early, you know which half of your lessons to use against them.
+intro: Nobody plays the baseline perfectly, and most people miss it in one of a few ways. If you can spot which, you'll know how to move away from it yourself.
 ---
 ## Two questions
 
@@ -18,7 +18,7 @@ You can learn most of this from hands you've folded. You'll fold four out of fiv
 
 ## What normal looks like
 
-To know what's unusual, you need to know what's usual. In a typical $1/$2 game:
+To know what's unusual, you need to know what's usual. At an ordinary table with nine players:
 
 | | Tight | Typical | Loose |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ why: Few hands, and when they play, they raise. This is what a good player usual
 
 ## The calling station (loose and passive)
 
-The most common type at $1/$2, and your best customer. They came to play, so they see lots of flops, and they call with any pair because folding is boring.
+The most common type, and your best customer. They came to play, so they see lots of flops, and they call with any pair because folding is boring.
 
 **How to spot them:**
 - limps often, and calls raises after limping
@@ -85,7 +85,7 @@ They play few hands, and play them well. They bet good hands, fold bad ones and 
 - seldom limps
 - watches the table when they aren't in the hand
 
-**What it means:** everything they do is reasonable, so there isn't an easy mistake to use. Stay out of their way.
+**What it means:** they're close to the baseline, so there isn't an easy mistake to use. Against them, stay close to it yourself.
 
 ```hand
 ask: Two players have shown you a hand each. Ada called three bets with a pair of fives. Ben bet three times with a pair of fives. Who's the station and who's the maniac?
@@ -136,7 +136,7 @@ answer: "Maybe loose, maybe good cards. Keep watching"
 why: Three hands is a tiny sample. Lean a little towards loose, and look at what they show down.
 ```
 
-> **In this app.** During a mock game, click a player's name to see what they've done so far and what they've shown. You can note what kind of player you think they are. The app won't tell you at the table, because a casino won't either. When you leave the game, the review shows who they really were.
+> **In this app.** During a mock game, click a player's name to see what they've done so far and what they've shown. You can note what kind of player you think they are. The app won't tell you at the table, because nobody would at a real one. When you leave the game, the review shows who they really were.
 
 ```worked
 title: Using what you've seen
@@ -223,7 +223,7 @@ steps:
   choices: [Very little, A strong hand, A draw]
   answer: Very little
   why: If they bet with everything, the bet doesn't separate good hands from bad.
-- ask: Which type is the most common at $1/$2?
+- ask: Which type is the most common?
   choices: [Calling stations, Maniacs, Solid regulars]
   answer: Calling stations
   why: Most people come to play hands, not to fold them.

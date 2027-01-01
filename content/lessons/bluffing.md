@@ -1,5 +1,5 @@
 ---
-intro: Bluffing is the most famous part of poker and the most overused. Today you learn when a bluff makes money, which is less often than the films suggest.
+intro: Bluffing is the most famous part of poker, and mostly people pick the wrong hands for it. Today you learn how many bluffs to have, which hands to use, and when to leave it alone.
 ---
 ## What a bluff has to do
 
@@ -25,13 +25,32 @@ answer: "{{folds 30 60}}"
 why: You risk $30 to win $60. 30 ÷ 90 is one third.
 ```
 
+## Which hands to bluff with
+
+You've already met the numbers: with a full-pot bet on the river, about one bluff for every two good hands. So you can't bluff with everything that missed. Pick the best ones:
+
+1. **Hands that can't win by checking.** Nine high never wins a showdown. A small pair or ace high sometimes does, so check those.
+2. **On the flop and turn, hands that can improve.** More on those below.
+3. **On the river, hands that block their calls.** If three hearts are out and you hold the A♥ with nothing else, they can't have the best flush. So they'll find it harder to call.
+4. **Hands that don't block their folds.** You want them to have the draw that missed. If you hold two of its cards yourself, that's less likely.
+
+The last two are small effects. Use them to choose between two possible bluffs, never as the reason to make one.
+
+```hand
+ask: You bet the flop and turn, and the river is a blank. You want one of these hands as a bluff. Which one?
+board: Ks 9h 4s 7d 2c
+choices: ["Q♥ J♥", "A♠ 9♣", "K♦ 10♦"]
+answer: "Q♥ J♥"
+why: Queen high can't win by checking. The pair of nines sometimes does, and the kings are a value bet. And you don't hold a spade, so they can have the spade draw that missed.
+```
+
 ## Who are you bluffing?
 
-This matters more than everything else today.
+The baseline bluffs everyone equally. You don't have to, and here the adjustment matters more than anywhere else.
 
-At a $1/$2 table, many players came to play, and folding isn't playing. They call with second pair, third pair, ace high. Against them the math above can't be met. If someone folds one time in five, no normal bluff makes money.
+Many people came to play, and folding isn't playing. They call with second pair, third pair, ace high. Against them the math above can't be met. If someone folds one time in five, no normal bluff makes money.
 
-So before any bluff, ask: **have I seen this person fold a decent hand?** If not, don't.
+So before any big bluff, ask: **have I seen this person fold a decent hand?** If you've seen the opposite, don't. If you don't know yet, stay near the baseline and choose your hands well.
 
 ```hand
 ask: You missed your draw. A player who has called every bet tonight, down to third pair, checks to you on the river. The pot is $50. What do you do?
@@ -91,26 +110,15 @@ answer: "A♠"
 why: You'd often have an ace after raising. The two changes nothing, and the seven helps the hands that call.
 ```
 
-```more
-title: cards in your hand that make a bluff better
-text: |
-  If you hold a card that their strong hands need, they're less likely to have one. This is called a **blocker**.
-
-  Say three hearts are on the board and you hold the A♥ with nothing else. Nobody else can have the best flush. So when you bet, they can't be sure of theirs.
-
-  It's a small effect. Use it to choose between two possible bluffs, never as the reason to make one.
-```
-
 ## River bluffs
 
-On the river, there are no outs left. A bluff has only one way to win. So be strict. All of these should be true:
+On the river, there are no outs left. A bluff has only one way to win. So be strict:
 
 1. You can't win by checking.
-2. There's one opponent, and they can fold.
-3. Your story makes sense.
-4. A draw or a scary card came in that you could have.
+2. There's one opponent, and nothing says they never fold.
+3. Your story makes sense: you could have strong hands here, and you'd bet them this way.
 
-At low stakes, if you make one or two river bluffs a night, that's plenty.
+Then bet the size you'd use with those strong hands.
 
 ```hand
 ask: You bet a flush draw on the flop and turn against one tight player, who called both. The river misses you. They check. The pot is $80. They seldom call a third bet without a strong hand. What now?
@@ -141,7 +149,7 @@ why: Both would have to fold, and one of them doesn't. Good players give up lots
 
 That last one has a use, though. If you do get caught bluffing, don't be embarrassed. Players will call you more for the next hour. Just value bet them.
 
-> **Should I bluff at all?** Yes, a little. C-bets on good flops, semi-bluffs with draws, and a river bluff now and then against the right person. If you never bluff against people who pay attention, they'll stop paying off your good hands. But if you never bluffed at a typical $1/$2 table, you'd still win.
+> **Adjust.** Against someone who folds too much, bluff more than the baseline, with weaker hands too. Against someone who calls too much, cut your bluffs to almost none and bet your good hands bigger. Only a player who does neither needs the exact balance.
 
 ```worked
 title: A semi-bluff with two ways to win
@@ -178,7 +186,8 @@ steps:
 
 ```remember
 - "A half-pot bluff has to work one time in three. A full-pot bluff, half the time."
-- "First question: can this person fold? If you haven't seen it, don't bluff."
+- "Choose bluffs that can't win by checking. Early on, draws. On the river, hands that block their calls."
+- "If they never fold, never bluff. If they fold too much, bluff more."
 - "Most bluffs should be semi-bluffs: a fold now, or a hand later."
 - "One opponent. Never into three."
 - "Would I play a real hand like this? If not, they won't believe it."
@@ -209,6 +218,14 @@ steps:
   choices: ["{{folds 20 40}}", "50%", "25%"]
   answer: "{{folds 20 40}}"
   why: 20 ÷ (40 + 20) is one third.
+- ask: The river misses everyone's draws. Which hand is the best bluff?
+  choices: [One that can't win a showdown, Second pair, Ace high]
+  answer: One that can't win a showdown
+  why: The others win some pots by checking. A bluff throws that away.
+- ask: The spade draw missed. Why is a bluff with two spades in your own hand a little worse?
+  choices: ["They're less likely to have a missed draw that folds", "Spades are unlucky", "They'll see your cards"]
+  answer: "They're less likely to have a missed draw that folds"
+  why: You want them to hold the hands that give up. Your two spades make those rarer.
 - ask: You checked the flop and turn, and nothing scary has come. Why is a big river bluff hard to believe?
   choices: [A strong hand would usually have bet earlier, The river is always called, It's against the rules]
   answer: A strong hand would usually have bet earlier

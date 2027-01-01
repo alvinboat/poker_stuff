@@ -24,11 +24,39 @@ why: No pair and no draw. There are three groups that continue, and this isn't o
 verify: play 3 BTN f f r8 f f f c f f r12
 ```
 
+## How many hands should you keep?
+
+Say they bet $10 into $20 with nothing at all. They're risking 10 to win 20, so it only has to work {{folds 10 20}} of the time. If you fold more often than that, they can bet any two cards and make money.
+
+So the baseline keeps enough hands to stop that:
+
+| Their bet | Keep about |
+| --- | --- |
+| A third of the pot | 3 hands in 4 |
+| Half | 2 in 3 |
+| The full pot | 1 in 2 |
+
+This is called the **minimum defense frequency**. It's a guide and not a rule. Out of position, balanced play folds a little more than this, because a call now doesn't mean you'll get to the showdown.
+
+You don't have to count it at the table. Take the main point: **the smaller the bet, the more you keep**. Against a third of the pot, that means any pair, any draw and two overcards. Against a big bet, only the better ones.
+
+```hand
+ask: They c-bet $5 into $17. You called from the big blind.
+hole: 6h 5h
+board: Qd 8c 6s
+facts: {Pot before the bet: $17, Bet to you: $5}
+choices: [Fold, Call $5]
+answer: Call $5
+why: It's only a small pair, but they bet small. If you fold hands like this, they can bet every flop and win.
+```
+
+> **Adjust.** Some players bet only when they've hit. Against them you can fold more than the baseline. Others bet every flop. Keep more, and let them pay you off.
+
 ## Nothing: fold without regret
 
-"They might be bluffing." They might. A c-bet is often a bluff, as you know from yesterday. But having nothing yourself, you'd have to call now, and probably again on the turn, and then win without a hand.
+"They might be bluffing." They might. A c-bet is often a bluff, as you know from yesterday. But having nothing yourself, you'd have to call now, and probably again on the turn, and then win without a hand. The hands you keep should be the ones that have something.
 
-There's one exception worth knowing. With **two overcards and position**, against a small bet from one opponent, you can call once. Six outs isn't nothing, and they'll often give up on the turn.
+Two overcards count as something against a **small** bet from **one** opponent, best when you have position. Six outs isn't nothing, and they'll often give up on the turn.
 
 ```hand
 ask: The cutoff raised, you called on the button, and they bet small, $6 into $19.
@@ -47,7 +75,7 @@ For draws, you already know how to do this. Count your outs, use times 2 for the
 The rough answer on the flop, with deep stacks:
 
 - **Flush draw or open-ended straight draw:** call a bet of up to about two thirds of the pot. The price alone is a bit short, and what you win later makes up for it.
-- **Inside straight draw:** fold, unless it's very cheap.
+- **Inside straight draw:** fold, unless the bet is small.
 - **Both at once:** you're nearly even with top pair. Raise or call, and be glad.
 
 ```hand
@@ -72,7 +100,7 @@ verify: play 3 BTN f f r8 f f f c f f r12
 
 **Middle pair** is in this group as well. That's a pair with the second-highest card on the board, or a pocket pair just below the top card. It beats bluffs and loses to top pair. Call once if the bet is up to about half the pot, then decide again on the turn. Don't raise it: worse hands fold and better ones don't.
 
-Anything lower is a **small pair**. Call at most a small bet with it, about a third of the pot.
+Anything lower is a **small pair**. Call a small bet with it, about a third of the pot, and fold to a bigger one.
 
 ```hand
 ask: They bet $9 into $19 on the flop.
@@ -112,7 +140,7 @@ With two pair or a set, raise. Beginners love to just call here, to trap people.
 - Draws get a cheap card.
 - A scary card on the turn may stop them from paying you.
 
-At low stakes, someone who bet with top pair will call your raise. Let them.
+Someone who bet with top pair will usually call your raise. Let them.
 
 **How much?** About three times their bet. If they bet $12, make it $35 to $40.
 
@@ -159,7 +187,9 @@ why: Someone bet into four opponents, so they have a king or better most of the 
 
 If you're first to act with a strong hand against the raiser, you have a nice option. **Check**, let them make their c-bet, and then **raise**. That's a **check-raise**. It wins an extra bet from all the hands they were going to c-bet with.
 
-Use it with your very strong hands and your best draws. Don't use it with one pair, and don't try it if you think they'll check too.
+Use it with your very strong hands and your best draws. The draws are the bluffs here: they can win right away, and they can still get there. Don't use it with one pair, and don't try it if you think they'll check too.
+
+From the big blind against a small bet, balanced play check-raises nearly one time in five. Most people do it far less, and only with the strong hands. That's why a raise from them means so much.
 
 ```hand
 ask: You called from the big blind. The button raised before the flop and c-bets nearly every time.
@@ -218,6 +248,7 @@ steps:
 - "Sort your hand: very strong, good, hopeful or nothing."
 - "Nothing folds. Good hands call. Very strong hands raise, to about three times the bet."
 - "Draws and middle pairs depend on the price."
+- "The smaller the bet, the more hands you keep: about 3 in 4 against a third of the pot, 1 in 2 against the full pot."
 - "A bet into several players is a real hand far more often than a bet into one."
 - "Don't call the flop if you already know you'll fold the turn."
 ```
@@ -230,7 +261,15 @@ steps:
 - ask: You flopped a set and someone bets into you. Why raise instead of trapping?
   choices: [The pot grows while they still like their hand, Sets are weak, You want them to fold]
   answer: The pot grows while they still like their hand
-  why: At low stakes they'll call with top pair, and a scary card later could stop the betting.
+  why: They'll call with top pair now, and a scary card later could stop the betting.
+- ask: They bet half the pot with nothing. How often does that have to work to make money?
+  choices: ["{{folds 10 20}}", "50%", "67%"]
+  answer: "{{folds 10 20}}"
+  why: They risk 10 to win 20, so one time in three is enough. That's why you can't fold much more than a third of your hands.
+- ask: Against which bet do you keep the most hands?
+  choices: [A third of the pot, Three quarters of the pot, The full pot]
+  answer: A third of the pot
+  why: It risks little, so it makes money unless you keep about three hands in four.
 - ask: They bet $15. About how much is a normal raise?
   choices: ["$45", "$20", "$150"]
   answer: "$45"

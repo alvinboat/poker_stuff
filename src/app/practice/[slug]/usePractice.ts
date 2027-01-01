@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Question } from "@/drills/question";
-import { recordGameMistake, withSkill } from "@/drills/schedule";
+import { recordGameMistake, recordQuestion, withSkill } from "@/drills/schedule";
 import type { Action } from "@/engine/table";
 import type { TableView } from "@/game/protocol";
 import { did } from "@/grading/explain";
@@ -35,8 +35,12 @@ const PACE = 700;
 const PAUSE = 800;
 const SETTLE = 300;
 
-/** Runs a practice round of `count` hands. `drill` is the skill that misses should bring back in the daily mix. */
+/**
+ * Runs a practice round of `count` hands. `drill` is the skill that misses should bring back in the daily mix.
+ * On a table drill it's the drill itself, and every answer is kept.
+ */
 export function usePractice(slug: string, count: number, goal: number, drill: string | null) {
+  const isDrill = drill === slug;
   const [round, setRound] = useState<Round | null>(null);
   const [state, setState] = useState<"ready" | "playing" | "done">("ready");
   const [error, setError] = useState("");
@@ -127,7 +131,7 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
     setPlayingOn(false);
     if (round.number >= count) {
       const share = round.good / count;
-      updateProgress((p) => {
+      if (!isDrill) updateProgress((p) => {
         const old = p.practice[slug];
         return { ...p, welcomed: true, practice: { ...p.practice, [slug]: { best: Math.max(old?.best ?? 0, share), rounds: (old?.rounds ?? 0) + 1 } } };
       });
@@ -152,10 +156,9 @@ export function usePractice(slug: string, count: number, goal: number, drill: st
     },
     answer: (right: boolean, picked: string) => {
       changedAt.current = performance.now();
-      if (!right && drill) {
-        const now = Date.now();
-        updateProgress((p) => withSkill(p, drill, (s) => recordGameMistake(s, now)));
-      }
+      const now = Date.now();
+      if (isDrill) updateProgress((p) => recordQuestion(p, { drill }, right, now));
+      else if (!right && drill) updateProgress((p) => withSkill(p, drill, (s) => recordGameMistake(s, now)));
       setRound((r) => r && {
         ...r, answered: true, good: r.good + (right ? 1 : 0),
         misses: right || !r.question ? r.misses : [...r.misses, {

@@ -32,7 +32,7 @@ A bigger bet does three things at once:
 
 The first two are good for a strong hand. The third isn't. So sizing is a trade: as big as possible while the hands you beat still call.
 
-How often do people fold to different sizes? At $1/$2, less than you'd think. Many players decide "I like my hand" or "I don't", and barely look at the amount. That's why your good hands should usually bet more, not less.
+Does a bigger bet make people fold much more? Less than you'd think. Many players decide "I like my hand" or "I don't", and barely look at the amount. That's why your good hands should usually bet more, not less.
 
 ```hand
 ask: You have a strong hand against someone who decides to call before looking at the size. What's best?
@@ -48,7 +48,7 @@ why: If they call $50 as often as $30, the extra $20 is free money.
 | **A third** | Dry boards, and flop bets with nothing |
 | **Half** | Boards in between |
 | **Two thirds to three quarters** | Boards with draws, and value bets against people who call |
-| **The full pot or more** | Very strong hands on the turn and river, when they're likely to have something good too |
+| **The full pot or more** | The turn and river, when you can have the very best hands and they mostly can't |
 
 If you only remember one, take **two thirds**. It's right or nearly right most of the time when you have a good hand.
 
@@ -124,16 +124,38 @@ The same thinking applies, in big blinds instead of pot fractions:
 
 In a loose game, go bigger. If $10 gets five callers, try $15. You're looking for the size that leaves you with one or two.
 
-## Don't let your size talk
+## Which hands go with which size
 
-If you bet big with good hands and small with bad ones, anyone paying attention can read you. Against such players, use the same size with everything on a given kind of board.
+If you bet big with good hands and small with bad ones, anyone paying attention can read you. So the baseline picks one size for the board and uses it with everything it bets, good hands and bluffs.
 
-At $1/$2, few people pay attention. Against the rest, go ahead and bet more when you want a call and less when you're trying something. It wins money. Just know that you're doing it.
+What changes with the size is **which** hands get bet:
+
+- **A small bet** can include medium hands. It risks little, and worse hands call. This is a **merged** range.
+- **A big bet** is for strong hands and bluffs. The medium hands check. That's the **polarized** range from last week.
+
+And the bigger the bet, the more bluffs it can carry. A big bet gives them a worse price, so they need to catch you bluffing more often before a call pays. On the river, these mixes make calling and folding worth the same to them:
+
+| Your bet | Bluffs to good hands |
+| --- | --- |
+| Half the pot | 1 for every 3 |
+| The full pot | 1 for every 2 |
+| Twice the pot | 2 for every 3 |
+
+Yesterday you had 27 strong hands on the river. If you bet the full pot with them, about 13 bluffs belong with them. You won't count this at the table. Just remember the direction: small bet, few bluffs. Big bet, more.
+
+```hand
+ask: You plan to bet the full pot on the river with 20 strong combos. About how many bluffs should go with them?
+choices: ["10", "20", "2"]
+answer: "10"
+why: One bluff for every two good hands. They need to win one time in three to call, and that's exactly how often you're bluffing.
+```
+
+> **Adjust.** Most people don't look at sizes this closely. Against them, bet more when you want a call and less when you don't. It wins money. Just do it on purpose, and stop when someone notices.
 
 Two sizes to avoid:
 
 - **The tiny bet into a big pot.** $5 into $80 gives everyone a price they can't refuse, and builds nothing.
-- **The huge bet with one pair.** Three times the pot folds every hand you beat and gets called by every hand that beats you.
+- **The huge bet with one pair.** Three times the pot folds every hand you beat and gets called by every hand that beats you. That's a medium hand in a polarized bet.
 
 ```hand
 ask: The river. The pot is $60 and you have top pair. A friend says "bet $200, make them pay!" What's wrong with that?
@@ -141,8 +163,6 @@ choices: [Only hands that beat you will call, It isn't allowed, It's too small]
 answer: Only hands that beat you will call
 why: Your worse hands were going to call $35 or $40. Nobody with a pair of eights calls $200.
 ```
-
-> **At a real table.** Say your bet out loud before you move chips: "forty". It avoids mistakes, and gives you a moment to check the size.
 
 ```worked
 title: Changing size as the board changes
@@ -190,6 +210,7 @@ steps:
 - "River: the most a worse hand will pay. Against callers, two thirds."
 - "More opponents, bigger bets."
 - "In doubt with a good hand? Two thirds of the pot."
+- "Small bets can include medium hands. Big bets are strong hands and bluffs, with more bluffs the bigger you bet."
 ```
 
 ```check
@@ -225,7 +246,7 @@ steps:
   choices: ["$30", "$10", "$5"]
   answer: "$30"
   why: Many hands will call, and many could catch up. Three quarters of the pot charges them.
-- ask: In your live game a raise to $8 always gets four callers. What do you try next time?
+- ask: At your table a raise to $8 always gets four callers. What do you try next time?
   choices: ["$12 to $15", "$6", "Limping"]
   answer: "$12 to $15"
   why: You want one or two callers. Find the size that does it.
@@ -237,6 +258,14 @@ steps:
   choices: [Two thirds of the pot, A tenth of the pot, Twice the pot]
   answer: Two thirds of the pot
   why: It's close to right in most situations.
+- ask: You bet half the pot on the river. About how many bluffs go with your good hands?
+  choices: ["1 for every 3", "1 for every 1", "3 for every 1"]
+  answer: "1 for every 3"
+  why: They need to win one time in four to call. So one bet in four should be a bluff.
+- ask: What kind of hands belong in a very big bet?
+  choices: [Strong hands and bluffs, Mostly medium hands, Only bluffs]
+  answer: Strong hands and bluffs
+  why: A medium hand gets called only by better ones when you bet that much. It should check.
 - ask: When does it matter most to use the same size with good and bad hands?
   choices: [Against players who pay attention, Against players who call everything, Never]
   answer: Against players who pay attention

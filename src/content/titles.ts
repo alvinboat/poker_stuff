@@ -42,27 +42,27 @@ export const PARTS: { title: string; goal: string; chapters: Chapter[] }[] = [
     ],
   },
   {
-    title: "Turn, river and bet sizes", goal: "Plan a whole hand, get paid, and fold when you’re beaten.",
+    title: "Ranges, bets and bluffs", goal: "Plan a whole hand, bet and bluff in balance, and fold when you’re beaten.",
     chapters: [
-      { slug: "bet-sizing", title: "Bet sizing", about: "How much, and why", minutes: 50, drills: ["bet-sizing"] },
+      { slug: "ranges", title: "Thinking in ranges", about: "All the hands they could have, and all the hands you could", minutes: 50, drills: [] },
+      { slug: "bet-sizing", title: "Bet sizing", about: "How much, and which hands go with which size", minutes: 50, drills: ["bet-sizing"] },
       { slug: "turn-play", title: "The turn", about: "Bet again, slow down or give up", minutes: 50, drills: ["bet-sizing"] },
       { slug: "turn-and-river", title: "The river", about: "Getting paid, thin value and cheap showdowns", minutes: 50, drills: ["bet-sizing"] },
-      { slug: "facing-big-bets", title: "Facing big bets", about: "When a good hand isn’t good enough", minutes: 50, drills: ["pot-odds"] },
-      { slug: "bluffing", title: "Bluffing", about: "Choosing the few good spots and leaving the rest", minutes: 50, drills: ["bluff-or-give-up"] },
-      { slug: "stack-depth", title: "Stack sizes", about: "How the money behind changes every decision", minutes: 45, drills: [] },
-      { slug: "week-3-game", title: "Week 3 game", about: "A review of the week and 30 hands at the casino table", minutes: 60, drills: ["bet-sizing", "bluff-or-give-up"] },
+      { slug: "facing-big-bets", title: "Facing big bets", about: "How often to call, with which hands, and against whom", minutes: 50, drills: ["pot-odds"] },
+      { slug: "bluffing", title: "Bluffing", about: "How many bluffs, with which hands, and when to leave it", minutes: 50, drills: ["bluff-or-give-up"] },
+      { slug: "week-3-game", title: "Week 3 game", about: "A review of the week and 30 hands at the mixed table", minutes: 60, drills: ["bet-sizing", "bluff-or-give-up"] },
     ],
   },
   {
-    title: "People and the casino", goal: "Change your play to suit the table, and sit down at a real one without surprises.",
+    title: "Opponents and the long run", goal: "Leave the baseline when it pays, and keep your head over thousands of hands.",
     chapters: [
-      { slug: "ranges", title: "Putting opponents on a range", about: "Working out what they could have from what they’ve done", minutes: 50, drills: [] },
+      { slug: "stack-depth", title: "Stack sizes", about: "How the money behind changes every decision", minutes: 45, drills: [] },
       { slug: "player-types", title: "Player types", about: "Four kinds of player and how to spot them", minutes: 45, drills: ["read-the-player"] },
-      { slug: "adjusting", title: "Beating each type", about: "What to change against callers, folders and maniacs", minutes: 50, drills: ["read-the-player", "bluff-or-give-up"] },
+      { slug: "adjusting", title: "Leaving the baseline", about: "What to change against callers, folders and maniacs, and how far to go", minutes: 50, drills: ["read-the-player", "bluff-or-give-up"] },
       { slug: "multiway", title: "Pots with several players", about: "What changes when three or more see the flop", minutes: 45, drills: ["bet-sizing"] },
-      { slug: "customs", title: "Customs and etiquette", about: "Everything that isn’t about the cards", minutes: 45, drills: ["track-the-pot"] },
+      { slug: "customs", title: "Live games and etiquette", about: "Everything that isn’t about the cards", minutes: 45, drills: ["track-the-pot"] },
       { slug: "bankroll", title: "Bankroll, tilt and luck", about: "Surviving the swings, in your wallet and your head", minutes: 45, drills: ["starting-hands"] },
-      { slug: "your-first-session", title: "Your first session", about: "A plan for the night, and 100 hands to finish the course", minutes: 120, drills: ["read-the-player", "bet-sizing", "pot-odds"] },
+      { slug: "your-first-session", title: "A full session", about: "A plan for a long game, and 100 hands to finish the course", minutes: 120, drills: ["read-the-player", "bet-sizing", "pot-odds"] },
     ],
   },
 ];
@@ -82,5 +82,15 @@ export const DRILLS = [
 ] as const;
 export type DrillId = (typeof DRILLS)[number]["id"];
 
+/** Drills that drop you into a real hand, with the days that teach enough to do them. They stay out of the daily mix. */
+export const TABLE_DRILLS = [
+  { id: "table-preflop", title: "Before the flop", asks: "Any seat, with or without a raise in front of you.", days: ["starting-hands", "facing-raises", "limps-and-blinds"] },
+  { id: "table-flop", title: "On the flop", asks: "With the lead, or facing a bet.", days: ["reading-the-board", "flop-with-the-lead", "flop-facing-a-bet"] },
+  { id: "table-late", title: "Turn and river", asks: "The bigger bets: value, bluffs and hard calls.", days: ["turn-play", "turn-and-river", "facing-big-bets", "bluffing"] },
+  { id: "table-opponent", title: "Know your opponent", asks: "One player left, and you’ve seen how they play.", days: ["player-types", "adjusting"] },
+  { id: "table-balanced", title: "Balanced play", asks: "The river, against someone who gives nothing away.", days: ["bet-sizing", "turn-and-river", "facing-big-bets", "bluffing"] },
+] as const;
+export type TableDrillId = (typeof TABLE_DRILLS)[number]["id"];
+
 export const chapterTitle = (slug: string) => CHAPTERS.find((c) => c.slug === slug)?.title ?? slug;
-export const drillTitle = (id: string) => DRILLS.find((d) => d.id === id)?.title ?? id;
+export const drillTitle = (id: string) => [...DRILLS, ...TABLE_DRILLS].find((d) => d.id === id)?.title ?? id;

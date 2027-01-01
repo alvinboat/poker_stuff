@@ -7,7 +7,7 @@ import { WorkedHand } from "@/components/WorkedHand";
 import { annotateHtml, makeMatcher } from "@/content/annotate";
 import { readGlossary, readLesson } from "@/content/lessons";
 import { CHAPTERS, PARTS } from "@/content/titles";
-import { recipeFor } from "@/practice/recipes";
+import { RECIPES } from "@/practice/recipes";
 import { PracticeLink } from "./PracticeLink";
 import { QuickCheck } from "./QuickCheck";
 import { WarmUp } from "./WarmUp";
@@ -31,7 +31,7 @@ export default async function Page({ params }: Props) {
   const matcher = makeMatcher(readGlossary());
   const seen = new Set<string>();
   const week = PARTS.findIndex((p) => p.chapters.includes(chapter));
-  const practice = recipeFor(slug);
+  const practice = RECIPES[slug];
   return (
     <article className="page lesson">
       <p className="margin"><Link href="/guide">Week {week + 1}, day {index + 1}</Link><br />About {chapter.minutes} minutes</p>

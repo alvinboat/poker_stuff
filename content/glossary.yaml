@@ -178,7 +178,8 @@ Draws and odds:
 - {term: Variance, def: "The ups and downs that come from luck.", say: "It's just variance.", in: bankroll}
 
 Strategy:
-- {term: Balance, also: [balanced], quiet: true, def: "Playing strong and weak hands the same way so nobody can tell them apart. It matters little at low stakes.", say: "I'm not worried about balance in this game.", in: bet-sizing}
+- {term: Balance, also: [balanced], quiet: true, def: "Having the right mix of strong hands and bluffs in every bet, so nobody can take advantage of you.", say: "You need a few bluffs there for balance.", in: starting-hands}
+- {term: Baseline, quiet: true, def: "Balanced play, used as a starting point. You move away from it when you have a reason.", say: "Against a stranger I play the baseline.", in: starting-hands}
 - {term: Barrel, also: [barrels, second barrel, double barrel], def: "Another bet after your last one was called. A second barrel is a bet on the turn after betting the flop.", say: "I fired a second barrel.", in: turn-play}
 - {term: Blocker, also: [blockers], def: "A card you hold that makes it less likely someone else has a certain hand.", say: "I had the ace of spades as a blocker.", in: bluffing}
 - {term: Blocking bet, also: [block bet], def: "A small bet made to avoid facing a bigger one.", say: "That looked like a blocking bet, so I raised.", in: turn-and-river}
@@ -189,32 +190,40 @@ Strategy:
 - {term: Continuation bet, also: [c-bet, continuation bets, c-bets, c-bet the flop], def: "A flop bet by the player who raised before the flop.", say: "I c-bet and everyone folded.", in: flop-with-the-lead}
 - {term: Deep, also: [deep stacks, deep-stacked], quiet: true, def: "Having a lot of chips compared with the blinds. More than 150 big blinds.", say: "We were both deep, so I called to hit a set.", in: stack-depth}
 - {term: Defend, also: [defending], quiet: true, def: "Call or re-raise from the blinds when someone raises.", say: "I defend my big blind against the button.", in: limps-and-blinds}
+- {term: Delayed c-bet, also: [delayed continuation bet], def: "Raising before the flop, checking the flop, and then betting the turn.", say: "I checked the flop and made a delayed c-bet.", in: turn-play}
 - {term: Donk bet, also: [donk bets, donk], def: "Betting into the player who raised before the flop, before they've had a chance to bet.", say: "He donk bet into me with top pair.", in: flop-facing-a-bet}
-- {term: Exploit, also: [exploiting], def: "Change your play to profit from someone's mistakes.", say: "He folds too much, so I exploit that by betting more.", in: adjusting}
+- {term: Exploit, also: [exploiting], def: "Move away from balanced play to profit from someone's mistakes.", say: "He folds too much, so I exploit that by betting more.", in: adjusting}
 - {term: Float, also: [floated], quiet: true, def: "Call a flop bet with little, planning to take the pot away later.", say: "I floated the flop and bet when she checked the turn.", in: flop-facing-a-bet}
 - {term: Free card, also: [free cards], def: "A card you see without having to call a bet.", say: "I checked and took a free card.", in: why-you-bet}
 - {term: Give up, quiet: true, def: "Stop bluffing and let the pot go.", say: "I missed the turn, so I gave up.", in: bluffing}
-- {term: GTO, also: [game theory optimal], def: "A way of playing that can't be beaten in theory. Computer programs work it out. Not what beats low-stakes tables.", say: "Forget GTO. They just call too much.", in: adjusting}
+- {term: GTO, also: [game theory optimal], def: "Another name for balanced play: a way of playing that nobody can take advantage of. Computer programs work it out.", say: "The GTO play is a small bet with everything.", in: starting-hands}
 - {term: Hand reading, also: [hand-reading], def: "Working out what someone could have from how they've played.", say: "Hand reading starts before the flop.", in: ranges}
 - {term: Hero call, also: [hero calls], def: "Calling a big bet with a modest hand because you think it's a bluff.", say: "Wow, great hero call.", in: facing-big-bets}
 - {term: Hero fold, def: "Folding a very strong hand because you think you're beaten.", say: "I made a hero fold with a set. Was I right?", in: facing-big-bets}
+- {term: Indifferent, also: [indifference], def: "When two plays are worth the same, so either is fine.", say: "With that bet size she makes me indifferent.", in: expected-value}
 - {term: Isolate, also: [isolating, isolation], def: "Raise to play against one weak player alone.", say: "I raised to isolate the limper.", in: limps-and-blinds}
 - {term: Lead, also: [the lead, initiative], quiet: true, def: "Being the last player to have bet or raised, so others expect you to bet again.", say: "I had the lead, so I bet the flop.", in: flop-with-the-lead}
 - {term: Leak, also: [leaks], quiet: true, def: "A repeated mistake that costs money.", say: "Calling the river is my biggest leak.", in: week-1-game}
 - {term: Level, also: [levels], quiet: true, def: "How far someone thinks: my cards, your cards, or what you think I have.", say: "Don't level yourself into a call.", in: facing-big-bets}
 - {term: Line, quiet: true, def: "The way a hand was played from street to street.", say: "That's a strange line with a flush.", in: ranges}
+- {term: Merged, also: [merged range], def: "Betting with medium hands as well as strong ones, usually for a small size.", say: "He bets small there with a merged range.", in: bet-sizing}
+- {term: Minimum defense frequency, also: [MDF, minimum defense], def: "How many of your hands to keep against a bet so that bluffing with anything doesn't pay. Half of them against a full-pot bet.", say: "Against a small bet the minimum defense is most of your range.", in: flop-facing-a-bet}
+- {term: Mixed strategy, also: [mixing, mixed strategies], quiet: true, def: "Playing the same hand in different ways, each some of the time, because they're worth the same.", say: "That hand mixes between calling and folding.", in: expected-value}
+- {term: Nut advantage, def: "Having more of the very best hands on a board than your opponent.", say: "You have the nut advantage, so you can bet big.", in: reading-the-board}
 - {term: Open-limp, also: [open-limping], def: "Limping when nobody has put money in yet. Raise or fold instead.", say: "Never open-limp.", in: starting-hands}
-- {term: Polarized, also: [polarised], def: "Betting with either very strong hands or bluffs, and nothing in between.", say: "A bet that big is polarized.", in: ranges}
+- {term: Polarized, also: [polarised], def: "Betting with either very strong hands or bluffs, and nothing in between.", say: "A bet that big is polarized.", in: why-you-bet}
 - {term: Pot committed, also: [pot-committed], def: "Having so little left, compared with the pot, that the price makes calling right.", say: "I was pot committed, so I called.", in: stack-depth}
 - {term: Pot control, def: "Checking a medium hand to keep the pot small.", say: "I checked back for pot control.", in: turn-play}
 - {term: Probe, also: [probe bet], quiet: true, def: "A bet into someone who had the lead but checked on the last street.", say: "He checked the flop, so I probed the turn.", in: turn-play}
 - {term: Protection, def: "Betting so that draws have to pay to see another card.", say: "I bet for protection.", in: why-you-bet}
 - {term: Range, also: [ranges], def: "All the hands someone could have, given how they've played.", say: "That's in his range.", in: ranges}
+- {term: Range advantage, def: "Having better hands on average than your opponent on this board.", say: "An ace-high flop gives the raiser a range advantage.", in: reading-the-board}
 - {term: Represent, also: [representing, rep], quiet: true, def: "Bet in a way that suggests you have a certain hand.", say: "I was representing the flush.", in: bluffing}
 - {term: Semi-bluff, also: [semi-bluffs, semi-bluffing], def: "Betting a draw that can still improve to the best hand.", say: "It was a semi-bluff with nine outs.", in: bluffing}
 - {term: Showdown value, def: "A hand good enough to win sometimes if nobody bets, but too weak to bet for value.", say: "I had showdown value, so I checked.", in: turn-and-river}
 - {term: Sizing, also: [bet sizing, bet size], def: "How big a bet is compared with the pot.", say: "Your sizing gave it away.", in: bet-sizing}
-- {term: Slow play, also: [slow-play, slow playing, slow-playing, slow played], def: "Checking or calling with a very strong hand to keep others in. Usually a mistake at low stakes.", say: "I slow played my aces and lost.", in: why-you-bet}
+- {term: Slow play, also: [slow-play, slow playing, slow-playing, slow played], def: "Checking or calling with a very strong hand to keep others in. Usually a mistake.", say: "I slow played my aces and lost.", in: why-you-bet}
+- {term: Solver, also: [solvers], def: "A program that works out balanced play for a given spot.", say: "I ran that river through a solver.", in: starting-hands}
 - {term: SPR, also: [stack-to-pot ratio], def: "The effective stack divided by the pot. Under 3, one good pair is enough to go all in.", say: "The SPR was tiny, so I shoved.", in: stack-depth}
 - {term: Squeeze, also: [squeezed], quiet: true, def: "Re-raise after someone has raised and someone else has called.", say: "I squeezed with queens.", in: facing-raises}
 - {term: Thin value, also: [thin value bet, thin value bets], def: "A value bet with a hand only a little better than the ones that call.", say: "Nice thin value bet.", in: turn-and-river}
@@ -225,7 +234,7 @@ Strategy:
 - {term: Way ahead or way behind, def: "A spot where you're either far in front or far behind, with little in between. Checking is often best.", say: "I was way ahead or way behind, so I just called.", in: facing-big-bets}
 
 Players:
-- {term: ABC poker, also: [ABC], def: "Simple, straightforward play: bet good hands, fold bad ones. It wins at low stakes.", say: "I just play ABC poker here.", in: week-3-game}
+- {term: ABC poker, also: [ABC], def: "Simple, straightforward play: bet good hands, fold bad ones. Enough to beat beginners.", say: "I just play ABC poker here.", in: week-3-game}
 - {term: Aggressive, def: "Betting and raising more than checking and calling.", say: "She's aggressive, so expect a raise.", in: player-types}
 - {term: Calling station, also: [calling stations, station, stations], def: "A player who calls far too often and rarely raises.", say: "Don't bluff him, he's a calling station.", in: player-types}
 - {term: Donkey, def: "A rude word for a bad player. Don't say it at the table.", say: "I heard someone say 'donkey' and lose a customer.", in: player-types}

@@ -47,7 +47,7 @@ verify: play 3 BTN f f f f f r9 c f f r10
 | Flop a set | 1 in {{oneIn 2 50 3}} |
 | Miss the flop with two unpaired cards | 2 in 3 |
 
-If you know these eight numbers, you know more than most people at a casino table.
+If you know these eight numbers, you know more than most people who play.
 
 ## Three habits that cost the most
 

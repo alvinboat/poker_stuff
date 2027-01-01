@@ -1,5 +1,5 @@
 /**
- * Describes how a level plays, to compare with real low-stakes tables.
+ * Describes how a level plays, to compare with real tables.
  *   npx tsx scripts/check-table.ts <level> [seconds]
  */
 import { seededRng } from "@/engine/rng";

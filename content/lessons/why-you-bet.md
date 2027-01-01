@@ -26,7 +26,7 @@ why: No worse hand calls and no better hand folds, so a bet only loses more when
 
 You want to be called. You're hoping they have a decent hand, and you're asking them to pay for it.
 
-At $1/$2, this is where the money is. People there make one big mistake: they call too much. You don't need to outsmart them. Have a better hand, and keep betting it.
+Against most people, this is where the money is. Their biggest mistake is that they call too much. You don't need to outsmart them. Have a better hand, and keep betting it.
 
 A value bet doesn't have to be a sure thing. On the river it makes money if you win more than half the time **when you're called**. Notice the last three words. It's not enough to be ahead of all their hands. You have to be ahead of the ones that call.
 
@@ -53,6 +53,8 @@ why: "With a hand this strong, the only question is the largest bet a worse hand
 You want everyone to fold. Your hand probably can't win if it's called.
 
 Bluffs work because most hands miss. Two unpaired cards make a pair or better on only {{hit 6 50 3}} of flops. So a bet often gets a fold simply because they have nothing.
+
+There's a second reason to bluff. If you only ever bet strong hands, people would fold everything else and your strong hands would win small pots. Once you bluff some of the time, they have to call some of the time, and then your good hands get paid. In balanced play the two need each other.
 
 But a bluff needs someone who can fold. That's why it works against careful players and fails against callers. All of Week 3's bluffing day is about choosing the right moments. For now, two rules:
 
@@ -114,6 +116,8 @@ Put this together and every hand falls into one of three groups:
 
 The surprise is the middle row. Beginners bet medium hands and check strong ones. It should be the other way round.
 
+Betting the top and the bottom of your range and checking the middle is called betting a **polarized** range. It's how balanced play makes its big bets. With a small bet, the middle can join in more often, because it risks so little. You'll see that tomorrow.
+
 Medium hands still win money. They win small pots at the showdown, and they catch bluffs. They just don't want the pot to grow.
 
 ```hand
@@ -127,7 +131,7 @@ why: Kings won't fold, and most hands you beat won't call. Keep the pot small an
 verify: play 3 BTN f f f f f f r8 f c k r8 c k
 ```
 
-> **Slow playing.** Checking a very strong hand to trap people is called slow playing. At low stakes it's usually a mistake. They'll call your bets anyway, so checking just costs you money. Save it for the rare time when the board is dry and you have it so well covered that nobody else can have anything.
+> **Slow playing.** Checking a very strong hand to trap people is called slow playing. It's usually a mistake. They'll call your bets anyway, so checking just costs you money. Save it for the rare time when the board is dry and you have it so well covered that nobody else can have anything.
 
 ```worked
 title: Value, value, value
@@ -174,10 +178,18 @@ steps:
 - "Strong hands bet. Medium hands check. Weak hands give up or bluff."
 - "On the river, bet for value if you win more than half the time **when called**."
 - "Never bet to see where you stand."
-- "Low-stakes players call too much. Value betting beats them. Bluffing doesn't."
+- "Bluffs get your good hands paid, and good hands make your bluffs believable. Against someone who never folds, drop the bluffs."
 ```
 
 ```check
+- ask: Why does balanced play include some bluffs?
+  choices: [So people can't fold every time you bet, Because bluffs win more than good hands, To look unpredictable]
+  answer: So people can't fold every time you bet
+  why: If you only bet strong hands, nobody would pay them off. Some bluffs mean they have to call sometimes.
+- ask: What is a polarized betting range?
+  choices: [Strong hands and bluffs with nothing between, Only medium hands, Every hand you hold]
+  answer: Strong hands and bluffs with nothing between
+  why: The middle checks, because a big bet folds out worse hands and gets called by better ones.
 - ask: What makes a bet a value bet?
   choices: [Worse hands will call, Better hands will fold, You have at least a pair]
   answer: Worse hands will call

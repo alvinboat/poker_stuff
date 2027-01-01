@@ -11,7 +11,7 @@ import { DecisionNote } from "@/components/Verdict";
 import { resultText } from "@/game/result";
 import { guideText, holdingText } from "@/practice/guided";
 import { ratingOf } from "@/grading/rating";
-import { LEVELS, levelById, type LevelId } from "@/opponents/levels";
+import { LEVELS, levelById, levelFor, type LevelId } from "@/opponents/levels";
 import { chapterTitle, CHAPTERS, dayOf, PARTS } from "@/content/titles";
 import { useProgress } from "@/storage/useProgress";
 import { useGame } from "./useGame";
@@ -37,7 +37,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
   const p = useProgress();
   const [all, setAll] = useState(false);
   const rating = p && ratingOf(p.rated);
-  const suggested = rating ? LEVELS.findLast((l) => rating >= l.rating[0])?.id ?? 1 : 1;
+  const suggested = levelFor(rating).id;
   const games = p ? [...p.games].reverse() : [];
   return (
     <div className="page lobby">
@@ -52,13 +52,13 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
               <span className="list-title"><strong>{l.name}</strong><small>{l.blurb}</small></span>
               <span className="list-end">
                 Rated {l.rating[0].toLocaleString("en-US")} to {l.rating[1].toLocaleString("en-US")}
-                {(suggested === l.id || l.id === 3) && <strong>{suggested === l.id ? (rating ? "Closest to your rating" : "Start here") : "Your target"}</strong>}
+                {suggested === l.id && <strong>{rating ? "Closest to your rating" : "Start here"}</strong>}
               </span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="after-list">Help on screen fades as you go up. Level 1 names your hand and shows the pot. From level 3 you count the pot yourself, and at levels 4 and 5 the bets too.</p>
+      <p className="after-list">Help on screen fades as you go up. Level 1 names your hand and shows the pot. From level 3 you count the pot yourself, and from level 4 the bets too.</p>
       <ChipKey />
       <section>
         <h2>Practice one idea</h2>

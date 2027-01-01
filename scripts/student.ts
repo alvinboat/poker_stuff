@@ -64,6 +64,22 @@ function week1(s: HandState): Action {
   return draw || (kind !== "nothing" && small) ? call(s) : pass(s);
 }
 
+/** Day 11 and 15: what can be won later. A good draw on the flop is worth a bet of up to two thirds of the pot, with money behind. */
+function hopes(s: HandState, outs: number): number {
+  const owed = legalActions(s).callAmount;
+  if (s.street === 3 || owed * 5 > s.players[HERO].stack) return 0;
+  return s.street === 1 && outs >= 8 ? 0.13 : 0.05;
+}
+
+/** Day 15: the smaller the bet, the more you keep. Against a third of the pot that's any pair, any draw and two overcards. */
+function keepsSmall(s: HandState): boolean {
+  const owed = legalActions(s).callAmount;
+  const hole = s.setup.holes[HERO];
+  const top = Math.max(...boardOf(s).map(rankOf));
+  return s.street === 1 && liveSeats(s).length === 2 && owed <= (potOf(s) - owed) * 0.38
+    && (kindOf(s) !== "nothing" || drawOuts(hole, boardOf(s)) >= 4 || hole.every((c) => rankOf(c) > top));
+}
+
 /** Days 9 to 16: price of a call, texture, when to bet the flop. */
 function week2(s: HandState): Action {
   const l = legalActions(s);
@@ -80,11 +96,11 @@ function week2(s: HandState): Action {
   const price = l.callAmount / (potOf(s) + l.callAmount);
   if (kind === "very strong") return raiseTo(s, s.currentBet * 3);
   if (kind === "strong" || kind === "top pair") return call(s);
-  if (outs * 0.02 + (s.street < 3 && l.callAmount < s.players[HERO].stack / 10 ? 0.05 : 0) >= price) return call(s);
-  return kind === "middle pair" && price <= 0.25 ? call(s) : pass(s);
+  if (outs * 0.02 + hopes(s, outs) >= price) return call(s);
+  return keepsSmall(s) || (kind === "middle pair" && price <= 0.25) ? call(s) : pass(s);
 }
 
-/** Days 17 to 23: sizes, the turn and river, big bets, bluffs, stack-to-pot. */
+/** Days 17 to 23: ranges, sizes, the turn and river, big bets, bluffs. */
 function week3(s: HandState): Action {
   const l = legalActions(s);
   const kind = kindOf(s);
@@ -112,9 +128,8 @@ function week3(s: HandState): Action {
     if (raisedMe && kind === "top pair" && deep > 1) return pass(s);
     return call(s);
   }
-  const later = s.street < 3 && l.callAmount * 10 < s.players[HERO].stack ? 0.05 : 0;
-  if (outs * 0.02 + later >= price) return call(s);
-  return kind === "middle pair" && price <= (s.street === 1 ? 0.25 : 0.2) ? call(s) : pass(s);
+  if (outs * 0.02 + hopes(s, outs) >= price) return call(s);
+  return keepsSmall(s) || (kind === "middle pair" && price <= (s.street === 1 ? 0.25 : 0.2)) ? call(s) : pass(s);
 }
 
 /** Days 24 to 30: with several players, every hand moves down a step. */

@@ -59,7 +59,7 @@ export function ReviewView({ id }: { id: string }) {
       const out: Decision[][] = [];
       for (const h of hands) {
         try {
-          out.push(withRules(h.record, gradeHand(h.record, HERO, typical)));
+          out.push(withRules(h.record, gradeHand(h.record, HERO, typical), typical));
         } catch (e) {
           // One hand that can't be graded shouldn't hide the rest.
           console.error("Couldn’t grade a hand", e);

@@ -9,7 +9,8 @@ import { gradeDecision, type Decision } from "@/grading/grade";
 import { decide } from "@/opponents/decide";
 import { STYLE_NAMES, styleTraits, type Opponent } from "@/opponents/profile";
 import { apply, findSpot, type Spot } from "./finder";
-import { recipeFor, type QuizRecipe, type SpotRecipe } from "./recipes";
+import { RECIPES, type QuizRecipe, type Recipe, type SpotRecipe } from "./recipes";
+import { TABLE_RECIPES } from "./tableDrills";
 
 export interface Deal {
   view: TableView;
@@ -73,7 +74,7 @@ export class PracticeRun {
 
   /** `dealt` picks up the rotation of hand types where another run left off. */
   constructor(readonly slug: string, seed: number, private dealt = 0) {
-    const recipe = recipeFor(slug);
+    const recipe: Recipe | undefined = RECIPES[slug] ?? (TABLE_RECIPES as Record<string, Recipe>)[slug];
     if (!recipe || recipe.kind === "game") throw new Error(`No practice table for "${slug}"`);
     this.recipe = recipe;
     this.rng = seededRng(seed);

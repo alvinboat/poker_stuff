@@ -10,6 +10,7 @@ import { doing } from "@/grading/explain";
 import type { Decision } from "@/grading/grade";
 import { HERO } from "@/game/session";
 import { drawOuts, textureOf, textureWord } from "@/strategy/board";
+import type { Traits } from "@/strategy/preflop";
 import { facing, facingShare, hasLead, heroActed, rivals, type Kind } from "./finder";
 
 export interface Lesson {
@@ -57,6 +58,12 @@ function scary(s: HandState): boolean {
   const ranks = [...new Set(board.map(rankOf))];
   return ranks.some((low) => ranks.filter((r) => r >= low && r < low + 5).length >= 4 && rankOf(last) >= low && rankOf(last) < low + 5);
 }
+/** The last card is an ace or king, higher than anything before it. */
+const helpsRaiser = (s: HandState) => {
+  const ranks = boardOf(s).map(rankOf);
+  const last = ranks.pop()!;
+  return last > QUEEN && last > Math.max(...ranks);
+};
 /** The flop alone already makes a straight or flush possible. */
 const dangerous = (s: HandState) => {
   const board = boardOf(s).slice(0, 3);
@@ -142,9 +149,10 @@ const flopCalled: Rule = (s) => {
   if (draw >= 12) return say("Two draws at once: you’re nearly even with top pair. Call or raise.", "call", "raise");
   if (draw >= 8) return bet <= 0.7 && behind(s) >= facing(s) * 5 ? say("A good draw, a normal bet and plenty of money behind: call.", "call") : unsettled;
   if (g === "middle pair") return bet <= 0.6 ? say("Middle pair beats every missed hand: call once.", "call") : unsettled;
-  if (draw >= 4) return bet >= 0.33 && overcards(s) === 0 ? say("An inside straight draw is only four outs: fold unless it’s very cheap.", "fold") : unsettled;
-  if (g === "small pair") return bet >= 0.6 ? say("A small pair against a big bet: fold.", "fold") : bet <= 0.4 ? say("A small pair is worth one small bet at most: call this one, or let it go.", "call", "fold") : unsettled;
-  if (overcards(s) === 2) return rivals(s) === 1 && bet <= 0.4 && lastToAct(s) ? say("Two overcards, position and a small bet: call once.", "call") : unsettled;
+  const small = bet <= 0.38;
+  if (draw >= 4) return small ? (rivals(s) === 1 ? say("An inside straight draw is enough against a small bet: call.", "call") : unsettled) : overcards(s) === 0 ? say("An inside straight draw is only four outs: fold unless the bet is small.", "fold") : unsettled;
+  if (g === "small pair") return small ? (rivals(s) === 1 ? say("The smaller the bet, the more you keep. Against this one, any pair is enough: call.", "call") : unsettled) : bet >= 0.5 ? say("A small pair is worth a small bet, and this is a bigger one: fold.", "fold") : unsettled;
+  if (overcards(s) === 2) return rivals(s) === 1 && small && lastToAct(s) ? say("Two overcards, position and a small bet: call once.", "call") : unsettled;
   return overcards(s) === 0 ? say("No pair and no real draw: fold without regret.", "fold") : unsettled;
 };
 
@@ -159,7 +167,9 @@ const turn: Rule = (s) => {
   if (g === "very strong") return say("Two pair or better: keep betting.", "raise");
   if (g === "strong") return say("You’re still ahead of the hands that called: bet again.", "raise");
   if (g !== "nothing") return say("A medium hand is worth one or two bets, not three. Check to keep the pot small.", "check");
-  if (outs(s) >= 8) return rivals(s) === 1 ? say("You’ve picked up a good draw, so a bet has two ways to win.", "raise") : unsettled;
+  if (outs(s) >= 8) return rivals(s) === 1 ? say("You have a good draw, so a bet has two ways to win.", "raise") : unsettled;
+  // A new ace or king suits the raiser's story, so some bluffs go on.
+  if (helpsRaiser(s)) return unsettled;
   return outs(s) === 0 ? say("They’ve already called once, and you have no hand and no draw: give up.", "check") : unsettled;
 };
 
@@ -170,6 +180,7 @@ const river: Rule = (s) => {
   return g === "top pair" ? unsettled : say("Only better hands would call: check and take the showdown.", "check");
 };
 
+/** Against people who don't bluff enough, which is most of them. A balanced player calls for the baseline instead. */
 const bigBets: Rule = (s) => {
   const g = group(s);
   const raised = s.players[HERO].bet > 0;
@@ -239,8 +250,11 @@ export const TAUGHT = {
   river: onPlainBoards(river), bigBets: onPlainBoards(bigBets), bluffs: onPlainBoards(bluffs), shortStacks: onPlainBoards(shortStacks), crowd: onPlainBoards(crowd),
 };
 
-/** The rule that fits a decision in an ordinary game, or null when the course doesn't settle it. */
-export function ruleOfThumb(s: HandState): Lesson | null {
+/**
+ * The rule that fits a decision in an ordinary game, or null when the course doesn't settle it.
+ * `honest` is false against players who bluff as often as they should, so folding to every big bet is wrong.
+ */
+export function ruleOfThumb(s: HandState, honest = true): Lesson | null {
   if (s.street === 0) return null;
   const several = rivals(s) >= 3;
   const rule = !facing(s)
@@ -248,6 +262,7 @@ export function ruleOfThumb(s: HandState): Lesson | null {
     : s.street === 1 ? (heroActed(s) ? null : several ? TAUGHT.crowd : TAUGHT.flopCalled)
     : facingShare(s) >= 0.5 || s.players[HERO].bet > 0 ? TAUGHT.bigBets : null;
   const lesson = rule?.(s);
+  if (!honest && rule === TAUGHT.bigBets && lesson?.plays.includes("fold")) return null;
   return lesson?.plays.length ? lesson : null;
 }
 
@@ -255,12 +270,13 @@ export function ruleOfThumb(s: HandState): Lesson | null {
  * Adds the course's own reason to graded decisions, so the feedback in a game sounds like the lessons.
  * Following a rule is never called a mistake: when the numbers disagree with it, it's a close decision.
  */
-export function withRules(record: HandRecord, decisions: Decision[]): Decision[] {
+export function withRules(record: HandRecord, decisions: Decision[], typical: Traits): Decision[] {
+  const honest = typical.skill < 0.8;
   const s = startHand(record.setup);
   const found = new Map<number, Lesson>();
   record.actions.forEach((a, step) => {
     if (s.toAct === HERO) {
-      const lesson = ruleOfThumb(s);
+      const lesson = ruleOfThumb(s, honest);
       if (lesson) found.set(step, lesson);
     }
     act(s, a);

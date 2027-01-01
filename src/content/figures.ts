@@ -1,9 +1,11 @@
 import { parseCards } from "@/engine/cards";
 import { equityOf, equityVsRanges, hitChance, requiredEquity } from "@/engine/equity";
-import { parseRange, rangeShare, weightsFrom } from "@/engine/ranges";
+import { ALL_COMBOS, parseRange, rangeShare, weightsFrom, type Weights } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import type { Position } from "@/engine/table";
-import { OPEN } from "@/strategy/charts";
+import { groupOf as handGroup } from "@/practice/taught";
+import { groupOf, OPEN, VS_RAISE } from "@/strategy/charts";
+import solved from "../../content/solved.json";
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const nums = (args: string[], n: number) => {
@@ -19,6 +21,15 @@ function normalBelow(z: number): number {
   const tail = t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
   return 1 - (Math.exp((-z * z) / 2) / Math.sqrt(2 * Math.PI)) * tail;
 }
+
+/** What a raiser from `seat` and a big blind who calls can hold on this flop. */
+function flopRanges(seat: string, flop: string): { board: number[]; raiser: Weights; caller: Weights } {
+  const board = parseCards(flop);
+  const from = seat as Position;
+  return { board, raiser: weightsFrom(OPEN[from], board), caller: weightsFrom(VS_RAISE.BB[groupOf(from)].call, board) };
+}
+interface SolvedFlop { check: number; small: number; big: number; vsSmall: number[]; vsBig: number[]; groups: Record<string, number[]> }
+const held = (w: Weights) => [...w.keys()].filter((i) => w[i] > 0);
 
 /**
  * Numbers in lessons are written as {{name arguments}} and worked out here, so
@@ -41,6 +52,32 @@ const FIGURES: Record<string, (args: string[]) => string> = {
   /** AhKd v QcQs, optionally "on" a board */
   equity: ([mine, , theirs, , board]) => pct(equityOf([parseCards(mine), parseCards(theirs)], parseCards(board ?? ""))[0]),
   vsrange: ([mine, range]) => pct(equityVsRanges(parseCards(mine), [], [weightsFrom(parseRange(range), parseCards(mine))], 40_000, seededRng(5))),
+  /** How often the raiser's hands win on average if the cards just run out, against a big blind who called. */
+  edge: ([seat, flop]) => {
+    const { board, raiser, caller } = flopRanges(seat, flop);
+    const rng = seededRng(3);
+    const hands = held(raiser);
+    return pct(hands.reduce((sum, i) => sum + equityVsRanges([...ALL_COMBOS[i]], board, [caller], 200, rng), 0) / hands.length);
+  },
+  /** Share of one side's hands that are two pair with both cards, or better. */
+  strong: ([seat, flop, side]) => {
+    const r = flopRanges(seat, flop);
+    const hands = held(side === "caller" ? r.caller : r.raiser);
+    return pct(hands.filter((i) => handGroup(ALL_COMBOS[i], r.board) === "very strong").length / hands.length);
+  },
+  /**
+   * Balanced play on a flop after a raise from the button and a call from the big blind, from scripts/solve-flops.ts.
+   * With "first", the raiser is in the cutoff, the caller on the button. What: bets, small, big, folds (to a small bet),
+   * raises (a small bet), or a group of hands such as middle-pair for how often it bets.
+   */
+  solved: ([flop, what, first]) => {
+    const r = (solved as unknown as Record<string, SolvedFlop>)[first ? `${flop} first` : flop];
+    if (!r) throw new Error(`No solution for ${flop}`);
+    const group = r.groups[what.replaceAll("-", " ")];
+    const x = { bets: 1 - r.check, small: r.small, big: r.big, folds: r.vsSmall[0], raises: r.vsSmall[2] }[what] ?? (group && group[1] + group[2]);
+    if (x === undefined) throw new Error(`Unknown figure "solved ${flop} ${what}"`);
+    return pct(x);
+  },
   /** Chance that at least one of n players holds a hand in the range. */
   anyof: ([range, n]) => pct(1 - (1 - rangeShare(parseRange(range))) ** Number(n)),
 };

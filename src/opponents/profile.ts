@@ -38,6 +38,8 @@ const NAMES = [
   "Nadia", "Omar", "Priya", "Quinn", "Rosa", "Sam", "Tess", "Umar", "Vera", "Walt", "Ximena", "Yusuf", "Zoe",
 ];
 
+/** From this rating up, players work out balanced play on the turn and river. */
+export const EXPERT = 1800;
 export const skillFromRating = (rating: number) => Math.max(0, Math.min(1, (rating - 400) / 1400));
 const unit = (x: number) => Math.max(0.02, Math.min(0.98, x));
 
@@ -88,6 +90,7 @@ export function createOpponent(rng: Rng, level: Level, taken: readonly string[] 
       aggression: vary(base.aggression, 0.07),
       bluff: vary(base.bluff, 0.06),
       stickiness: vary(base.stickiness, 0.07),
+      ...(rating >= EXPERT && { balanced: true }),
     },
     temper: unit(0.35 + gaussian(rng) * 0.25 - skillFromRating(rating) * 0.25),
     tilt: 0,

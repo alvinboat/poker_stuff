@@ -11,7 +11,7 @@ A week ago, most of these words meant nothing. Now you can:
 - find your seat and know who acts after you
 - decide what to play before the flop, first in or facing a raise
 
-That last one matters most. If you only ever learned Week 1, you'd already lose less than half of a typical $1/$2 table.
+That last one matters most. Playing too many hands is the biggest mistake beginners make, and you now have a baseline that fixes it.
 
 ## One routine for every hand
 
@@ -181,7 +181,7 @@ steps:
 - ask: You raised to $8 and got re-raised to $28 by the tightest player at the table. You have A♣ J♣. What do you do?
   choices: [Fold, Call, Raise again]
   answer: Fold
-  why: They nearly always have a big pair or AK.
+  why: Against someone unknown you could call from a middle or late seat. This player nearly always has a big pair or AK, so leave the baseline and fold.
 - ask: Which is worth more?
   choices: [A small flush, A big straight, Three aces]
   answer: A small flush

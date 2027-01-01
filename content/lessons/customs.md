@@ -1,7 +1,7 @@
 ---
-intro: Casino poker has its own customs. None of them are hard, and knowing them lets you relax and think about the cards. You can read this day any time before your first visit.
+intro: Live poker has its own customs, in card rooms and around kitchen tables. None of them are hard, and knowing them lets you relax and think about the cards.
 ---
-## Before you go
+## Going to a card room
 
 - **Bring photo ID.** Many casinos check it, and in the United States you usually have to be 21. In some places it's 18.
 - **Bring only the money you've decided to risk.** Leave the bank card at home if that helps.
@@ -16,7 +16,7 @@ Go to the desk in the poker room and ask for the game you want: "One-two no-limi
 
 You'll buy chips at the desk or the table. If it's at the table, put your cash down in front of you and say how much. Don't hand it to the dealer directly.
 
-In most rooms, white chips are $1, red are $5, green are $25 and black are $100. This app uses the same colors. Each room sets a minimum and maximum. For a $1/$2 game, 100 big blinds is $200, which is what this app teaches you to play with.
+In most rooms, white chips are $1, red are $5, green are $25 and black are $100. This app uses the same colors. Each room sets a minimum and maximum. For a $1/$2 game, 100 big blinds is $200, the stack used all through this course.
 
 When you sit down in the middle of a round, the dealer may ask if you want to **post**, which means paying a big blind to be dealt in right away. It's fine to say "I'll wait for the big blind". You use the time to watch the others.
 

@@ -113,11 +113,9 @@ kbd { font-size: 0.78rem; opacity: 0.6; margin-left: 0.4rem; }
 .rating-now strong { font-size: 2.6rem; font-weight: 500; line-height: 1; }
 .rating svg { width: 100%; height: auto; font-size: 12px; fill: var(--soft); }
 .rating .grid { stroke: var(--line); }
-.rating .ready-line { stroke: var(--green); stroke-dasharray: 5 4; }
-.rating .ready-label { fill: var(--green); }
 .rating .line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .rating .dot { fill: var(--ink); }
-.ready { margin-top: 1rem; }
+.closest { margin-top: 1rem; }
 .progress-file { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; font-family: var(--sans); font-size: 0.85rem; color: var(--soft); }
 .progress-file button { font-size: 0.85rem; }
 

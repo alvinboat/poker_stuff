@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { warmUp, WARM_UP_SIZE } from "@/drills/mix";
 import { seededRng } from "@/engine/rng";
-import { legalActions, replay } from "@/engine/table";
+import { act, dealHand, legalActions, replay, startHand } from "@/engine/table";
 import { seenOf } from "@/game/seen";
 import { HERO, Session } from "@/game/session";
 import type { SavedHand } from "@/game/protocol";
@@ -9,10 +9,11 @@ import type { Spot } from "@/practice/finder";
 import { typeQuiz } from "@/practice/quizzes";
 import { RECIPES } from "@/practice/recipes";
 import { PracticeRun } from "@/practice/run";
+import { story, TABLE_RECIPES } from "@/practice/tableDrills";
 import { withRules } from "@/practice/taught";
 import { gradeHand } from "@/grading/grade";
 import { readLesson } from "@/content/lessons";
-import { CHAPTERS, dayOf } from "@/content/titles";
+import { CHAPTERS, dayOf, TABLE_DRILLS } from "@/content/titles";
 import { emptyProgress, parseProgress } from "@/storage/progress";
 
 function playHands(count: number): SavedHand[] {
@@ -54,6 +55,42 @@ describe("practice tables", () => {
   }
 });
 
+describe("drills at the table", () => {
+  it("names days that come before or on the day it asks for", () => {
+    for (const d of TABLE_DRILLS) {
+      const days = d.days.map(dayOf);
+      expect(Math.min(...days), d.id).toBeGreaterThan(0);
+      expect(Math.max(...days), d.id).toBe(days[days.length - 1]);
+    }
+  });
+  for (const [id, r] of Object.entries(TABLE_RECIPES)) {
+    it(`${id}: shows a live table and asks for one clear play`, () => {
+      const rng = seededRng(21);
+      for (let i = 0; i < 5; i++) {
+        const { view, question: q } = r.make(rng);
+        expect(view.toAct).toBe(HERO);
+        expect(view.done).toBe(false);
+        expect(view.seats.filter((s, k) => k !== HERO && s.cards)).toEqual([]);
+        expect(q.choices.length).toBeGreaterThanOrEqual(2);
+        expect(new Set(q.choices).size).toBe(q.choices.length);
+        expect(q.choices[q.answer]).toBeTruthy();
+        expect(q.lines!.length).toBeGreaterThan(0);
+        expect(JSON.stringify(q)).not.toMatch(/NaN|undefined|null/);
+        // You can't fold for free, or check when there's a bet.
+        expect(q.choices[0]).toBe(view.seats.some((s) => s.bet > view.seats[HERO].bet) ? "Fold" : "Check");
+      }
+    }, 40_000);
+  }
+
+  it("tells the betting in short lines", () => {
+    const s = startHand(dealHand(seededRng(1), { stacks: Array<number>(6).fill(200), button: 5, smallBlind: 1, bigBlind: 2, rake: null }));
+    const names = ["You", "Ana", "Ben", "Cam", "Dee", "Eli"];
+    // Cam raises, Dee and Eli call, you call from the small blind, the big blind folds. Then the flop is checked round.
+    for (const a of [{ type: "fold" }, { type: "raise", to: 8 }, { type: "call" }, { type: "call" }, { type: "call" }, { type: "fold" }, { type: "check" }, { type: "check" }, { type: "check" }, { type: "check" }] as const) act(s, a);
+    expect(story(s, names)).toEqual(["Before the flop: Cam raised to $8 from the hijack, Dee, Eli and you called.", "Flop: everyone checked.", "Turn: you’re first to act."]);
+  });
+});
+
 describe("practice hands follow the lesson", () => {
   for (const [slug, r] of Object.entries(RECIPES)) {
     if (r.kind !== "spots" || !r.finds.some((f) => f(seededRng(1)).rule)) continue;
@@ -93,7 +130,7 @@ describe("rules in game feedback", () => {
         else g.apply(legalActions(g.hand).canCheck ? { type: "check" } : { type: "call" });
       }
       const graded = gradeHand(g.record, HERO, g.level.typical, 200);
-      const told = withRules(g.record, graded);
+      const told = withRules(g.record, graded, g.level.typical);
       told.forEach(({ rule, ...d }, i) => {
         if (rule?.startsWith("You followed the rule")) {
           expect(graded[i].verdict).toMatch(/mistake/);

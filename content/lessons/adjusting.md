@@ -1,9 +1,19 @@
 ---
-intro: So far you've learned one good way to play. Today you bend it, a little, to take the most from each kind of player.
+intro: The baseline is hard to beat, but it doesn't win the most. Today you learn to leave it on purpose, to take more from each kind of player.
 ---
-## The idea behind every adjustment
+## Why leave the baseline at all?
 
-Everyone who loses at poker does something **too much**. Calls too much, folds too much, or bets too much. Your job is to let them, and to be on the right side when they do.
+Say the pot is $60 and you bluff $60. Against a balanced player this is worth nothing, because they fold exactly half the time. Look what happens when they don't:
+
+| They fold | Your bluff is worth |
+| --- | --- |
+| Half the time | $0 |
+| 7 times in 10 | +$24 |
+| 3 times in 10 | −$24 |
+
+Same cards, same bet. A small habit of theirs turns a play worth nothing into a clearly good or a clearly bad one. That's called **[[exploiting]]** a mistake, and it's where most of the money in poker comes from.
+
+Everyone who loses does something **too much**. Calls too much, folds too much, or bets too much. Your job is to be on the right side when they do.
 
 | They do too much | So you do |
 | --- | --- |
@@ -13,7 +23,21 @@ Everyone who loses at poker does something **too much**. Calls too much, folds t
 
 If you remember this table, the rest of the day is examples.
 
-One warning: adjust **a little**. Your basic game is already good. If you change everything for one player, you'll make new mistakes against the other seven.
+## How far to go
+
+Every step away from the baseline opens a hole of your own. If you stop bluffing, a careful player can fold whenever you bet. So let two things decide how far you go:
+
+- **How sure are you?** One strange hand: hardly move. An hour of the same habit: move a lot.
+- **Will they notice?** A calling station never will, so drop your bluffs completely. A regular might, so lean a little and come back.
+
+And change only what the mistake touches. If someone calls too much on the river, that's no reason to play different hands before the flop against everyone else.
+
+```hand
+ask: You've seen someone make one wild bluff. How far should you move from the baseline against them?
+choices: [Hardly at all yet, Call every bet from now on, Bluff them back]
+answer: Hardly at all yet
+why: One hand isn't a habit. If you start calling everything and they were just lucky with the timing, the hole is yours.
+```
 
 ```hand
 ask: You notice a player who folds to almost every flop bet. What should you do more often against them?
@@ -118,12 +142,12 @@ why: AQ is far ahead of a range this wide, and you'd like to play this pot alone
 
 ## Against solid regulars
 
-They make few mistakes, so there's little to win and plenty to lose.
+They make few mistakes, so there's no single habit to attack. This is what the baseline is for:
 
-- Play your basic game against them.
-- Avoid big pots without a big hand.
+- Mix in your bluffs at the normal rate. They can fold, and they'll notice if you never bluff.
+- Call with the better half of your hands against big bets. They do bluff.
+- Use the same sizes with good hands and bluffs.
 - Don't try to outplay them. That's pride, not profit.
-- Steal their blinds sometimes. Good players fold when they should.
 
 And most of all: **play pots with the others.** At a table with two good players and six weak ones, your money comes from the six.
 
@@ -142,7 +166,7 @@ Sometimes it's not one player but the whole table.
 - **Everyone folds:** raise more in late position, c-bet more, expect less when you hit.
 - **Someone raises every hand:** play tighter before the flop, and then don't fold decent hands.
 
-> **When not to adjust.** If you haven't seen enough to know, play your normal game. It's good against everyone. An adjustment based on one hand is a guess.
+> **When not to adjust.** If you haven't seen enough to know, play the baseline. It's good against everyone.
 
 ```worked
 title: Letting a maniac bet
@@ -190,8 +214,8 @@ steps:
 - "They call too much: value bet more, never bluff."
 - "They fold too much: small bluffs, and believe their big bets."
 - "They bet too much: call with decent hands, and don't raise them off their bluffs."
-- "They play well: stay out of the way and play the others."
-- "Adjust a little. No information? Play your normal game."
+- "They play well: back to the baseline, and play more pots with the others."
+- "Move as far as you're sure, and only where the mistake is. No information? Play the baseline."
 ```
 
 ```check
@@ -228,9 +252,17 @@ steps:
   answer: The weak players
   why: You win from mistakes. Play fewer pots against the people who don't make them.
 - ask: You just sat down and know nothing about anyone. How should you play?
-  choices: ["Your normal, solid game", "Very loose, to test them", "Only aces and kings"]
-  answer: "Your normal, solid game"
+  choices: ["The baseline", "Very loose, to test them", "Only aces and kings"]
+  answer: "The baseline"
   why: It works against everyone. Adjust once you've seen something.
+- ask: You bluff $60 into $60, and this player folds 7 times in 10. What's the bluff worth?
+  choices: ["+$24", "$0", "−$24"]
+  answer: "+$24"
+  why: 70% of $60 is $42, and 30% of $60 is $18. Against a balanced player the same bluff is worth nothing.
+- ask: What's the danger in leaving the baseline?
+  choices: [You open a hole that a careful player can use, It's against the rules, You'll always win less]
+  answer: You open a hole that a careful player can use
+  why: If you never bluff, for example, they can fold every time you bet. Against people who don't notice, that doesn't matter.
 - ask: Every raise to $10 gets five callers at this table. What's the best adjustment with good hands?
   choices: ["Raise bigger, like $15 to $20", "Stop raising", "Raise to $6"]
   answer: "Raise bigger, like $15 to $20"
