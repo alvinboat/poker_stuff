@@ -385,10 +385,11 @@ export function rangeQuiz(rng: Rng): Quiz {
     // Wrong answers should look playable, not absurd.
     const unlikely = ids.filter((i) => w[i] < top * 0.03 && Math.max(ALL_COMBOS[i][0] >> 2, ALL_COMBOS[i][1] >> 2) >= 5);
     if (!likely.length || unlikely.length < 40) continue;
+    const dropReason = reasons(spot, seat);
     const kinds = new Set<string>();
     const wrong: number[] = [];
     for (const i of shuffle(rng, unlikely)) {
-      const why = dropReason(spot, seat, i, name);
+      const why = dropReason(i);
       // A raiser often bets once with two big cards that missed, so that's never a wrong answer.
       if (why?.includes("rarely bet") && HAND_PERCENTILE[handClass(...ALL_COMBOS[i])] < 0.2) continue;
       if (!why || (kinds.has(why) && kinds.size < 2 && wrong.length)) continue;
@@ -405,7 +406,7 @@ export function rangeQuiz(rng: Rng): Quiz {
       question: {
         text: `Here’s what ${name} did. Which hand fits best?`,
         lines: storyOf(s, seat), choices: options.map(label), answer: options.indexOf(right),
-        explain: `${label(right)} fits everything ${name} did. With it, ${name} has ${describeHolding(ALL_COMBOS[right], boardOf(s))}. ${wrong.map((i) => `${label(i)} ${dropReason(spot, seat, i, name)}.`).join(" ")}`,
+        explain: `${label(right)} fits everything ${name} did. With it, ${name} has ${describeHolding(ALL_COMBOS[right], boardOf(s))}. ${wrong.map((i) => `${label(i)} ${dropReason(i)}.`).join(" ")}`,
       },
     };
   }
@@ -432,40 +433,46 @@ function ordinary(s: HandState, seat: number, hole: readonly Card[]): boolean {
   });
 }
 
-/** Which of a player's actions makes a holding least likely, in words. */
-function dropReason(spot: Spot, seat: number, combo: number, _name: string): string | null {
+/** Says which of a player's actions makes a holding least likely, in words. Replays the hand once for every holding asked about. */
+function reasons(spot: Spot, seat: number): (combo: number) => string | null {
   const typical = spot.read.traitsOf(seat);
   const read = new TableRead(spot.record.setup.stacks.map(() => typical));
   const s = startHand(spot.record.setup);
-  let worst = 1;
-  let reason: string | null = null;
+  const steps: { before: Float64Array; after: Float64Array; why: (combo: number) => string }[] = [];
   for (const a of spot.record.actions) {
     if (s.toAct === seat) {
-      const before = relative(read, seat, combo);
       const street = s.street;
+      const word = STREET_NAMES[street].toLowerCase();
       const owed = s.currentBet - s.players[seat].bet;
       const board = boardOf(s);
+      const before = relative(read, seat);
       read.observe(s, a);
-      const change = relative(read, seat, combo) / Math.max(1e-9, before);
-      if (change < worst) {
-        worst = change;
-        const strong = street > 0 && boardProfile(board).made[combo] > 0.85;
-        reason = street === 0
+      steps.push({
+        before, after: relative(read, seat),
+        why: (combo) => street === 0
           ? a.type === "raise" ? "would rarely raise before the flop" : strongHand(combo) ? "would usually have raised before the flop" : "would usually have folded before the flop"
-          : a.type === "raise" ? `would rarely ${owed > 0 ? "raise" : "bet"} the ${STREET_NAMES[street].toLowerCase()}`
-          : owed > 0 ? strong ? `would usually have raised the ${STREET_NAMES[street].toLowerCase()}` : `would usually have folded to the ${STREET_NAMES[street].toLowerCase()} bet`
-          : `would usually have bet the ${STREET_NAMES[street].toLowerCase()}`;
-      }
+          : a.type === "raise" ? `would rarely ${owed > 0 ? "raise" : "bet"} the ${word}`
+          : owed > 0 ? boardProfile(board).made[combo] > 0.85 ? `would usually have raised the ${word}` : `would usually have folded to the ${word} bet`
+          : `would usually have bet the ${word}`,
+      });
     } else read.observe(s, a);
     act(s, a);
   }
-  return worst < 0.35 ? reason : null;
+  return (combo) => {
+    let worst = 0.35;
+    let reason: string | null = null;
+    for (const { before, after, why } of steps) {
+      const change = after[combo] / Math.max(1e-9, before[combo]);
+      if (change < worst) [worst, reason] = [change, why(combo)];
+    }
+    return reason;
+  };
 }
-function relative(read: TableRead, seat: number, combo: number): number {
+/** How likely each holding is, next to the likeliest one. */
+function relative(read: TableRead, seat: number): Float64Array {
   const w = read.ranges[seat];
-  let top = 0;
-  for (let i = 0; i < 1326; i++) if (w[i] > top) top = w[i];
-  return w[combo] / Math.max(1e-12, top);
+  const top = Math.max(1e-12, ...w);
+  return Float64Array.from(w, (x) => x / top);
 }
 const strongHand = (combo: number) => {
   const [a, b] = ALL_COMBOS[combo].map((c) => c >> 2);

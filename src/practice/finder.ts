@@ -141,6 +141,8 @@ export function findSpot(f: SpotFilter, rng: Rng, budgetMs = 1500): Spot {
       if (s.toAct === HERO && s.street === f.street && f.at(s) && (typed < 0 || onlyRival(s) === typed)) {
         const lesson = (spot.lesson = f.rule?.(s) ?? null);
         if (lesson && (wanted ? !lesson.plays.includes(wanted) : !lesson.plays.length)) break;
+        // Quizzes about what someone has don't need the best play worked out.
+        if (f.clear === -1 && f.street > 0) return spot;
         const { kind, gap } = (spot.best = bestKind(s, spot.read, rng));
         if (lesson && !lesson.plays.includes(kind)) break;
         if (f.want && !f.want.includes(kind)) break;
