@@ -11,7 +11,7 @@ import { boardProfile } from "@/strategy/board";
 import { continueChance, hasOnlyCalled, standingOf, TableRead } from "@/strategy/read";
 const level = levelById(Number(process.argv[2])), until = Date.now() + Number(process.argv[3]) * 1000, out: string[] = [];
 const learner = levelById(5).typical;
-const SIZES = [0.25, 0.33, 0.5, 0.67, 0.9, 1.3];
+const SIZES = [0.25, 0.33, 0.5, 0.67, 0.9, 1.3, 0.3, 0.4, 0.6, 0.75, 2, 3.5];
 for (let h = Number(process.argv[5] ?? 1) * 1e6; Date.now() < until; h++) {
   const rng = seededRng(h + 77);
   const table = createTable(rng, level, 9).map((p) => ({ ...p.traits, balanced: false }));
