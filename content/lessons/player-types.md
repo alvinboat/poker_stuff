@@ -136,7 +136,7 @@ A **[[tell]]** is a habit that gives away how someone feels about their hand. At
 
 - **A very quick call** is usually a medium hand or a draw. With a strong hand, people stop to think about raising.
 - **Acting weak means strong.** A sigh, a shrug, "I guess I'll bet", and then a big bet: that's usually a good hand.
-- **Acting strong often means weak.** Staring at you or slapping the chips down is meant to make you fold.
+- **Acting strong often means weak.** Slapping the chips down or talking big is meant to make you fold.
 - **A glance at their own chips** right after the flop: they liked it, and they're thinking about betting.
 - **Any change.** Someone who has been chatting all night goes quiet and sits still. Something happened.
 
@@ -298,5 +298,5 @@ steps:
 - ask: The betting says they're strong, but they look nervous. What should you trust?
   choices: [The betting, Their face, Neither]
   answer: The betting
-  why: Shaking hands and nerves often come with a big hand. A tell is only for decisions that were close already.
+  why: People get nervous with big hands as well as with bluffs. A tell is only for decisions that were close already.
 ```

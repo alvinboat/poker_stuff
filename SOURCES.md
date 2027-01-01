@@ -50,6 +50,7 @@ What the solver assumes: two players, 100 big blinds, this app's own charts as t
 - **Spoken bets, string bets, single large chips:** [Robert's Rules of Poker](https://www.pagat.com/docs/RobsPkrRulesHome.pdf), [Mohegan Sun rulebook](https://mohegansun.com/content/dam/mohegansun/PDF/poker/poker-rule-book.pdf).
 - **Rake of about 10% up to $5 or $6:** [PokerListings](https://www.pokerlistings.com/poker-guides/poker-rake-explained-the-complete-cash-game-guide), [Two Plus Two forum](https://forumserver.twoplustwo.com/170/live-no-limit-holdem-cash/1-3-open-size-1839275/).
 - **20 to 40 buy-ins:** [PokerNews](https://www.pokernews.com/strategy/how-to-manage-your-poker-bankroll-tips-and-recommendations-23914.htm), [Deuces Cracked](https://www.deucescracked.com/blog/cash-game-bankroll-management-2026-rules-traffic-light-system).
+- **Tells:** quick calls, [PokerListings](https://www.pokerlistings.com/blog/pokerlisted/top-5-soft-tells) and [PokerNews](https://www.pokernews.com/news/2025/11/breaking-down-poker-live-reads-and-tells-49735.htm). Acting weak, [888poker](https://www.888poker.com/magazine/strategy/verbal-poker-tells) and [Rare Pike](https://rarepike.com/poker/tells/). Going quiet, [WPT Global](https://wptglobal.com/poker/blog/poker-guides/intermediate/poker-patterns). Read as search summaries, not in full. Experts disagree about staring, so the lesson leaves it out.
 - **Tipping a dollar per pot:** common knowledge. No source was found.
 
 ## Known limits
