@@ -178,7 +178,7 @@ You called from the big blind, you checked the flop, and the raiser checked too.
 
 You bet more on low boards because they hit your calling hands. If the turn is an ace or a king, you bet less. Those help the raiser.
 
-So use the hands you'd expect. **Top pair or better and good draws** bet, about two thirds of the pot. **Medium hands** check, and call one normal bet. **The rest** mostly checks.
+**Top pair or better and good draws** do most of the betting, for about two thirds of the pot. **Medium hands** check, and call one normal bet. **The rest** mostly checks.
 
 ```hand
 ask: The button raised and you called from the big blind. You both checked the flop, and the turn gives you top pair. You're first to act.
@@ -187,7 +187,7 @@ board: 9h 6d 2c Js
 facts: {Pot: $17}
 choices: [Check, Bet $11]
 answer: Bet $11
-why: "Nines, sixes and straight draws will pay. One chance to bet is already gone, so don't check and hope they do it for you."
+why: "In balanced play, betting and checking are worth about the same here. Against most people betting is better: nines, sixes and straight draws will call, and one chance to bet is already gone."
 verify: play 3 BB f f f f f f r8 f c k k
 ```
 

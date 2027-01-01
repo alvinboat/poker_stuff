@@ -54,6 +54,8 @@ if (process.argv[2] === "merge") {
         const home = LEVELS[anchor];
         const o = createOpponent(rng, home, [], rng() < 0.2);
         o.traits.skill = skillFromRating(ANCHORS[anchor]);
+        // Against weaker players the best play is to use their habits, not to stay balanced.
+        if (!level.typical.balanced) o.traits.balanced = false;
         return { o, anchor };
       });
     }

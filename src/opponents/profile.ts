@@ -83,7 +83,8 @@ export function createOpponent(rng: Rng, level: Level, taken: readonly string[] 
   return {
     name: pick(rng, NAMES.filter((n) => !taken.includes(n))),
     rating,
-    style,
+    // An expert who plays more hands than most is still a solid player, not a wild one.
+    style: rating >= EXPERT ? "solid" : style,
     traits: {
       skill: skillFromRating(rating),
       looseness: vary(base.looseness, 0.05),

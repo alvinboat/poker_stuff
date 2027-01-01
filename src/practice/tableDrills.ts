@@ -88,7 +88,7 @@ function choicesFor(spot: Spot): { choices: Choice[]; answer: number } | null {
   const choices: Choice[] = legalActions(s).canCheck ? [{ kind: "check", text: "Check" }] : [{ kind: "fold", text: "Fold" }, { kind: "call", text: `Call $${owed}` }];
   const reasoned = s.street > 0 && !owed;
   if (to !== null) {
-    const words = raiseWords(s, to);
+    const words = to >= legalActions(s).maxTo && reasoned ? "All in" : raiseWords(s, to);
     if (reasoned) choices.push({ kind: "raise", text: `${words} for value` }, { kind: "raise", text: `${words} as a bluff` });
     else choices.push({ kind: "raise", text: words });
   }
