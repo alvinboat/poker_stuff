@@ -10,11 +10,11 @@ import { DecisionNote, VerdictTag } from "@/components/Verdict";
 import { cardsLabel } from "@/engine/cards";
 import { replay, STREET_NAMES } from "@/engine/table";
 import { historyLines } from "@/game/history";
-import { framesBetween, viewOf, type SavedHand, type TableView } from "@/game/protocol";
+import { remember, remembered } from "@/game/graded";
+import { framesBetween, viewOf, type FromWorker, type SavedHand, type TableView, type ToWorker } from "@/game/protocol";
 import { READS, readFits, seenOf, typeWords } from "@/game/seen";
 import { actionWords } from "@/grading/explain";
-import { gradeHand, VERDICTS, type Decision, type Verdict } from "@/grading/grade";
-import { withRules } from "@/practice/taught";
+import { VERDICTS, type Decision, type Verdict } from "@/grading/grade";
 import { LOSS_CAP, MIN_HANDS, ratingOf } from "@/grading/rating";
 import { levelById } from "@/opponents/levels";
 import type { SavedGame } from "@/storage/progress";
@@ -28,7 +28,7 @@ const worst = (ds: Decision[]): Verdict | null => (ds.length ? VERDICTS[Math.max
 export function ReviewView({ id }: { id: string }) {
   const p = useProgress();
   const game = p?.games.find((g) => g.id === id);
-  const [graded, setGraded] = useState<Decision[][]>([]);
+  const [graded, setGraded] = useState<(Decision[] | null)[]>([]);
   // The open hand is part of the address, so the browser's Back button returns to the review.
   const router = useRouter();
   const query = useSearchParams();
@@ -50,29 +50,25 @@ export function ReviewView({ id }: { id: string }) {
   const hands = game?.hands;
   const level = game?.level;
 
-  // Grading is repeatable, so only the hands are stored. Work in small pieces to keep the page responsive.
+  // Grading is repeatable, so only the hands are stored. It runs in the background to keep the page responsive.
   useEffect(() => {
     if (!hands || !level) return;
-    let live = true;
-    const typical = levelById(level).typical;
-    void (async () => {
-      const out: Decision[][] = [];
-      for (const h of hands) {
-        try {
-          out.push(withRules(h.record, gradeHand(h.record, HERO, typical), typical));
-        } catch (e) {
-          // One hand that can't be graded shouldn't hide the rest.
-          console.error("Couldn’t grade a hand", e);
-          out.push([]);
-        }
-        await new Promise((r) => setTimeout(r));
-        if (!live) return;
-        if (out.length % 5 === 0) setGraded([...out]);
-      }
-      setGraded(out);
-    })();
-    return () => { live = false; };
-  }, [hands, level]);
+    const out = hands.map((_, i) => remembered(id, i) ?? null);
+    setGraded([...out]);
+    const missing = out.flatMap((ds, i) => (ds ? [] : [i]));
+    if (!missing.length) return;
+    const w = new Worker(new URL("../../../game/worker.ts", import.meta.url), { type: "module" });
+    w.onmessage = ({ data }: MessageEvent<FromWorker>) => {
+      if (data.type !== "reviewed") return;
+      const i = missing[data.hand];
+      remember(id, i, data.decisions);
+      out[i] = data.decisions;
+      setGraded([...out]);
+    };
+    w.onerror = () => setGraded(out.map((ds) => ds ?? []));
+    w.postMessage({ type: "review", level, records: missing.map((i) => hands[i].record) } satisfies ToWorker);
+    return () => w.terminate();
+  }, [hands, level, id]);
 
   if (!p) return <div className="page" aria-busy="true" />;
   if (!game) return <div className="page"><h1>Game not found</h1><p>Only your 30 most recent games are kept. <Link href="/play">Play a new one</Link>.</p></div>;
@@ -82,17 +78,18 @@ export function ReviewView({ id }: { id: string }) {
       onClose={() => show(null)} onGo={(n) => show({ hand: n - 1, step: 0 })} />;
   }
 
-  const ready = graded.length === game.hands.length;
-  const all = graded.flatMap((ds, hand) => ds.map((d) => ({ d, hand })));
+  const finished = graded.filter((ds) => ds !== null);
+  const ready = finished.length === game.hands.length;
+  const all = graded.flatMap((ds, hand) => (ds ?? []).map((d) => ({ d, hand })));
   const costly = all.filter(({ d }) => d.verdict === "mistake" || d.verdict === "big mistake").sort((a, b) => b.d.loss - a.d.loss);
-  const counted = graded.flatMap((ds, i) => (ds.length && !game.hands[i].hinted ? [{ level: game.level, loss: ds.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0) }] : []));
+  const counted = graded.flatMap((ds, i) => (ds?.length && !game.hands[i].hinted ? [{ level: game.level, loss: ds.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0) }] : []));
   const rating = ratingOf(counted);
   return (
     <div className="page review">
       <p className="margin"><Link href="/play">Mock game</Link></p>
       <h1>Game review</h1>
       <p className="lead">{game.hands.length} {game.hands.length === 1 ? "hand" : "hands"} at level {game.level}, {levelById(game.level).name.toLowerCase()}. You finished {game.net === 0 ? "even" : `${game.net > 0 ? "up" : "down"} $${Math.abs(game.net)}`}.</p>
-      {!ready ? <p role="status">Going over your hands: {graded.length} of {game.hands.length}.</p> : (
+      {!ready ? <p role="status">Going over your hands: {finished.length} of {game.hands.length}.</p> : (
         <>
           <p className="tally">
             {all.length} {all.length === 1 ? "decision" : "decisions"}:{" "}
@@ -122,7 +119,7 @@ export function ReviewView({ id }: { id: string }) {
             <h2>All hands</h2>
             <ol className="list hand-list">
               {game.hands.map((h, i) => {
-                const w = worst(graded[i]);
+                const w = worst(graded[i] ?? []);
                 return (
                   <li key={i}><button type="button" onClick={() => show({ hand: i, step: 0 })}>
                     <span className="muted">{i + 1}</span>

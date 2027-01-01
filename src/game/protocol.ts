@@ -171,11 +171,14 @@ export type ToWorker =
   | { type: "step" }
   | { type: "skip" }
   | { type: "act"; action: Action }
-  | { type: "facts" };
+  | { type: "facts" }
+  /** Grades finished hands again, for the review. Needs no game. */
+  | { type: "review"; level: LevelId; records: HandRecord[] };
 
 export type FromWorker =
   /** `frames` are shown briefly, in order, before `view`. `notice` is news from between hands. */
   | { type: "view"; view: TableView; frames: TableView[]; notice: string }
   | { type: "finished"; view: TableView; frames: TableView[]; all: TableView; hand: SavedHand; decisions: Decision[]; stack: number; boughtIn: number; styles: Record<string, Style> }
   | { type: "facts"; facts: LiveFacts }
+  | { type: "reviewed"; hand: number; decisions: Decision[] }
   | { type: "error"; message: string };

@@ -17,8 +17,12 @@ export interface Balanced {
 /** True when balanced play can be worked out here: one opponent left, and at most one card to come. */
 export const canSolve = (s: HandState) => !s.done && s.street >= 2 && s.players.filter((p) => !p.folded).length === 2;
 
+/** How hard to look: rounds of learning on the turn and on the river, and how many river cards to try from the turn. */
+export const FAST = { turn: 30, river: 80, cards: 13 };
+export const CAREFUL = { turn: 60, river: 100, cards: 24 };
+
 /** Balanced play for the hand due to act, or for `hole` if given. Null when the spot can't be solved. */
-export function balancedPlay(s: HandState, read: TableRead, rounds = s.street === 3 ? 80 : 30, hole = s.setup.holes[s.toAct]): Balanced | null {
+export function balancedPlay(s: HandState, read: TableRead, effort = FAST, hole = s.setup.holes[s.toAct]): Balanced | null {
   if (!canSolve(s)) return null;
   const me = s.toAct;
   const n = s.players.length;
@@ -41,7 +45,7 @@ export function balancedPlay(s: HandState, read: TableRead, rounds = s.street ==
   const raises = s.events.filter((e) => e.type === "action" && e.street === s.street && (e.action === "bet" || e.action === "raise")).length;
   const facing = { toAct: side, bets, raises };
   const turn = s.street === 2;
-  const solution = new Solution({ board, pot, stack, ranges, menu: turn ? QUICK : MENU, facing, rake: s.setup.rake }, seededRng(board.reduce((a, c) => a * 53 + c, 1) >>> 0), turn ? 12 : Infinity).run(rounds);
+  const solution = new Solution({ board, pot, stack, ranges, menu: turn ? QUICK : MENU, facing, rake: s.setup.rake, hole }, seededRng(board.reduce((a, c) => a * 53 + c, 1) >>> 0), turn ? effort.cards : Infinity).run(turn ? effort.turn : effort.river);
   const choices = solution.choices().get(mine);
   if (!choices) return null;
   return { solution, choices: choices.map((c: Choice) => ({ action: toAction(c, s), share: c.share, ev: c.ev })) };

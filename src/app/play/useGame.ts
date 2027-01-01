@@ -6,6 +6,7 @@ import type { FromWorker, LiveFacts, SavedHand, TableView, ToWorker } from "@/ga
 import type { ReadId } from "@/game/seen";
 import type { Decision } from "@/grading/grade";
 import { LOSS_CAP } from "@/grading/rating";
+import { remember } from "@/game/graded";
 import type { LevelId } from "@/opponents/levels";
 import type { Style } from "@/opponents/profile";
 import { browserStore, type Progress } from "@/storage/progress";
@@ -164,12 +165,14 @@ class LiveGame {
       this.factsWaiting = null;
       return;
     }
+    if (data.type === "reviewed") return;
     const before = this.state.game;
     let net = before?.net ?? 0;
     let finished: FinishedHand | null = null;
     if (data.type === "finished") {
       net = data.stack - data.boughtIn;
       finished = { hand: { ...data.hand, hinted: this.hinted }, decisions: data.decisions, all: data.all };
+      remember(id, before?.past.length ?? 0, data.decisions);
       this.hinted = false;
       saveHand(id, level, finished, net, course, data.styles, before?.reads ?? {}, !course || (before?.courseHands ?? 0) < course.hands);
     }

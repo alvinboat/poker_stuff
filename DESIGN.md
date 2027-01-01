@@ -219,7 +219,7 @@ The app should feel like a well-made book: calm, light and simple, with a few ba
 The app is one TypeScript project built with Next.js. It runs on one computer and can be hosted without a rewrite.
 
 - **Poker engine:** rules, dealing, betting, side pots and hand comparison live in their own module with no interface code. Games, drills and lessons all use it.
-- **Solver:** works out balanced play for two players from any point after the flop, by letting both sides adjust to each other until neither can gain. It reports how much either side could still gain, so its answers can be trusted or thrown out. Turns and rivers are solved during play. The flop figures in the lessons are solved ahead of time and stored with the content.
+- **Solver:** works out balanced play for two players from any point after the flop, by letting both sides adjust to each other until neither can gain. It reports how much either side could still gain, so its answers can be trusted or thrown out. Turns and rivers are solved during play, in the background. Each decision is graded while the opponents act, so nobody waits for it when the hand ends. The flop figures in the lessons are solved ahead of time and stored with the content.
 - **Opponents and grading:** separate modules on top of the engine. They run in the browser, in the background, so the table stays responsive.
 - **Lessons and glossary:** stored as content files, so text can be edited without touching code. Practice tables are described by short recipes: which hands to look for, and what counts as good.
 - **Progress:** saved in the browser behind a single storage layer. You can export it to a file and import it again, since clearing browser data would erase it.

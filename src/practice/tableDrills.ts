@@ -7,7 +7,7 @@ import type { TableDrillId } from "@/content/titles";
 import { still, viewOf } from "@/game/protocol";
 import { HERO } from "@/game/session";
 import { gradeDecision } from "@/grading/grade";
-import { balancedPlay } from "@/solver/spot";
+import { balancedPlay, type FAST } from "@/solver/spot";
 import type { Style } from "@/opponents/profile";
 import { textureOf, textureWord } from "@/strategy/board";
 import { preflopSpot, standardRaise } from "@/strategy/preflop";
@@ -184,7 +184,7 @@ function balanced(rng: Rng): Quiz {
     const pot = potOf(s);
     const owed = facing(s);
     // A rough answer rules most hands out. The rest are solved properly.
-    const solved = clearPlay(spot, 25, 0.6, 0.01) && clearPlay(spot, 120, 0.85, 0.02);
+    const solved = clearPlay(spot, ROUGH, 0.6, 0.01) && clearPlay(spot, EXACT, 0.85, 0.02);
     if (!solved) continue;
     const { kind, often, to, size } = solved;
     const name = spot.names[onlyRival(s)];
@@ -222,9 +222,12 @@ function balanced(rng: Rng): Quiz {
   }
 }
 
+const ROUGH: typeof FAST = { turn: 25, river: 25, cards: 13 };
+const EXACT: typeof FAST = { turn: 120, river: 120, cards: 24 };
+
 /** The kind of play the solver settles on, or null when it mixes or the next best is close. */
-function clearPlay({ hand: s, read }: Spot, rounds: number, atLeast: number, gap: number) {
-  const play = balancedPlay(s, read, rounds);
+function clearPlay({ hand: s, read }: Spot, effort: typeof FAST, atLeast: number, gap: number) {
+  const play = balancedPlay(s, read, effort);
   if (!play) return null;
   const kinds = new Map<Kind, { often: number; ev: number }>();
   for (const c of play.choices) {

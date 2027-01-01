@@ -36,7 +36,7 @@ Small blind charts differ because some solvers also limp there. This app raises 
 - **When to leave the baseline:** [Deuces Cracked](https://www.deucescracked.com/blog/gto-vs-exploitative-poker-2026-which-style-wins-more), [Poker Trainer](https://pokertrainer.se/should-you-play-gto-or-exploitative-poker/).
 - **Pots with several players:** [PokerNews](https://www.pokernews.com/strategy/struggling-in-multiway-pots-gto-wizard-shows-the-answer-51069.htm).
 
-What the solver assumes: two players, 100 big blinds, this app's own charts as the starting ranges, two bet sizes on the flop and one on later streets, one raise size, and a spread of 13 cards for each later street instead of all of them. On these flops, neither side could gain more than about 0.4% of the pot by playing differently. Real solvers allow more sizes, so their exact figures differ.
+What the solver assumes: two players, 100 big blinds, this app's own charts as the starting ranges, two bet sizes on the flop and one on later streets, one raise size, and a spread of 13 cards for each later street instead of all of them, weighted so that each suit and rank counts as much as in the full deck. On these flops, neither side could gain more than about 0.4% of the pot by playing differently. Real solvers allow more sizes, so their exact figures differ.
 
 ## After the flop
 
@@ -58,4 +58,5 @@ What the solver assumes: two players, 100 big blinds, this app's own charts as t
 - The course was tried out by simulated learners, not by people. They show whether the lessons, practice and grading agree with each other. They can't show how long the course takes or how much of it a person remembers.
 - Opponents and the grader share the same value model, so the rating measures play against that model. It hasn't been checked against human players. As an outside check, the grader is tested on about 100 textbook spots and agrees with the expected answer on roughly 90% after the flop and 98% before it. Those answers came from an AI review, not a professional player.
 - Level 6 opponents follow the solver only on the turn and river, with one opponent left. Before that they play like a very strong level 5. Measured on the same 49,000 deals at a level 5 table, they won about 7 big blinds per 100 hands more than level 5 players (standard error 2.5).
+- Level 6 feedback on the turn tries 24 of the 48 river cards, chosen so that the learner's hand improves as often as it really would. Compared with trying all 48, the value of each option was off by about 1.5% of the pot on average. On the river nothing is left out.
 - It never calls these mistakes, because it can't judge them firmly: calling instead of raising with one pair, checking a medium pair instead of betting, or choosing one normal bet size over another.

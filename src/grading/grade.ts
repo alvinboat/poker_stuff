@@ -4,7 +4,7 @@ import { ALL_CLASSES, handClass } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, boardOf, legalActions, startHand, type Action, type HandRecord, type HandState, type Street } from "@/engine/table";
 import type { Card } from "@/engine/cards";
-import { balancedPlay, canSolve } from "@/solver/spot";
+import { balancedPlay, canSolve, CAREFUL } from "@/solver/spot";
 import { analyse, candidateRaises, type Analysis } from "@/strategy/ev";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { isBorderline, preflopSpot, soundPlay, standardRaise, type Play, type PreflopSpot, type Traits } from "@/strategy/preflop";
@@ -37,13 +37,13 @@ export interface Decision {
 
 export const SAMPLES = 1500;
 
-/** Grades every decision one seat made in a finished hand, using only what that player could know. */
-export function gradeHand(record: HandRecord, seat: number, typical: Traits, samples = SAMPLES): Decision[] {
+/** Grades every decision one seat has made, using only what that player could know. `done` holds decisions graded earlier. */
+export function gradeHand(record: HandRecord, seat: number, typical: Traits, samples = SAMPLES, done: readonly Decision[] = []): Decision[] {
   const s = startHand(record.setup);
   const read = new TableRead(record.setup.stacks.map(() => typical));
   const out: Decision[] = [];
   record.actions.forEach((action, step) => {
-    if (s.toAct === seat) out.push(gradeDecision(s, action, read, step, samples));
+    if (s.toAct === seat) out.push(done.find((d) => d.step === step) ?? gradeDecision(s, action, read, step, samples));
     read.observe(s, action);
     act(s, action);
   });
@@ -235,9 +235,13 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   };
 }
 
+/** The last balanced answer, because help asks about the same spot twice in a row. */
+let latest: { s: HandState; events: number; play: ReturnType<typeof balancedPlay> } | null = null;
+
 /** Against experts on the turn and river, the standard is balanced play for this exact spot. */
 function gradeBalanced(s: HandState, action: Action, read: TableRead, samples: number): Graded | null {
-  const play = balancedPlay(s, read, s.street === 3 ? 100 : 60);
+  if (latest?.s !== s || latest.events !== s.events.length) latest = { s, events: s.events.length, play: balancedPlay(s, read, CAREFUL) };
+  const { play } = latest;
   if (!play) return null;
   const a = analyse(s, read, samples, seededRng(s.setup.runout.reduce((h, c) => h * 53 + c, s.players.length + s.events.length)), { raises: [] });
   const scale = a.pot + a.toCall;

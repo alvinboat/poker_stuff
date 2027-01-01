@@ -117,12 +117,12 @@ Read the board on every card, even when you think you know what you have.
 
 ```hand
 ask: Now a real draw. You bet the flop with overcards, one careful player called, and they check the turn.
-hole: Ah Qh
+hole: Qh Jh
 board: 9h 6d 3c 2h
 facts: {Pot: $29}
 choices: [Check, Bet $18]
 answer: Bet $18
-why: "You picked up nine heart outs, and an ace or queen may also win. They called with something modest. A bet can win now or on the river."
+why: "You picked up nine heart outs, and queen high won't win by checking. A bet can win now or on the river. With A♥ Q♥, balanced play mostly checks here, because ace high sometimes wins without a bet."
 verify: play 4 BTN f f f f f f r8 f c k r6 c k
 ```
 

@@ -3,8 +3,8 @@
  * Both sides keep adjusting to each other (discounted regret matching) until neither can gain by
  * changing. `gain` says how far from that the answer still is.
  */
-import { deckWithout, rankOf, type Card } from "@/engine/cards";
-import { evaluate } from "@/engine/evaluate";
+import { deckWithout, rankOf, suitOf, type Card } from "@/engine/cards";
+import { categoryOf, evaluate } from "@/engine/evaluate";
 import { ALL_COMBOS, type Weights } from "@/engine/ranges";
 import { shuffle, type Rng } from "@/engine/rng";
 
@@ -33,6 +33,8 @@ export interface Problem {
   /** Betting already under way on this street: chips each side has put in. `pot` leaves them out. */
   facing?: { toAct: Side; bets: [number, number]; raises: number };
   rake?: { percent: number; cap: number } | null;
+  /** The hand the answer is for. The cards looked at then help it as often as the whole deck would. */
+  hole?: readonly [Card, Card];
 }
 
 export interface Act {
@@ -55,7 +57,8 @@ interface Decide {
 interface Fold { kind: "fold"; side: Side; won: number; lost: number }
 /** Cards are turned up. Before the river, nobody has chips left to bet. */
 interface Show { kind: "show"; stake: number; rake: number; order?: Order }
-interface Deal { kind: "deal"; cards: Card[]; next: Node[] }
+/** `share` is how much each card counts for. Together they stand for every card still to come. */
+interface Deal { kind: "deal"; cards: Card[]; share: number[]; next: Node[] }
 type Node = Decide | Fold | Show | Deal;
 
 /** One side's hands, in a fixed order. */
@@ -65,7 +68,7 @@ export interface Choice {
   act: Act;
   /** How often balanced play takes this action with this hand. */
   share: number;
-  /** Average chips won from here on, compared with folding (0). */
+  /** Average chips won from here on when played well afterwards, compared with folding (0). */
   ev: number;
 }
 
@@ -90,6 +93,7 @@ export class Solution {
   private readonly twins: [Int16Array, Int16Array];
   private readonly orders = new Map<number, Order>();
   private readonly edge = new Map<number, Float32Array>();
+  private readonly spreads = new Map<string, { cards: Card[]; share: number[] }>();
   private readonly pool: Float64Array[] = [];
   private used = 0;
   /** Scratch space: weight held on each card. */
@@ -154,15 +158,59 @@ export class Solution {
   /** The betting on this street is over. */
   private close(board: readonly Card[], pot: number, stack: number): Node {
     if (board.length === 5 || stack <= 0) return { kind: "show", stake: pot / 2, rake: this.rakeOn(pot) };
-    const cards = this.sample(deckWithout(board));
-    return { kind: "deal", cards, next: cards.map((c) => this.decide([...board, c], pot, stack, 0, [0, 0], 0, false)) };
+    const { cards, share } = this.spread(board);
+    return { kind: "deal", cards, share, next: cards.map((c) => this.decide([...board, c], pot, stack, 0, [0, 0], 0, false)) };
   }
 
-  /** A spread of the cards to come: every rank before any rank twice. */
-  private sample(cards: Card[]): Card[] {
-    if (cards.length <= this.dealt) return cards;
-    const seen = new Array<number>(13).fill(0);
-    return shuffle(this.rng!, cards).map((c) => ({ c, turn: seen[rankOf(c)]++ })).sort((x, y) => x.turn - y.turn).slice(0, this.dealt).map((x) => x.c);
+  /**
+   * A spread of the cards to come: ranks and suits as even as possible, then weighed so that each
+   * suit and rank counts for as much as it does in the whole deck, and so does each kind of hand
+   * that `hole` can make. Every line of betting gets the same cards, so that options are compared fairly.
+   */
+  private spread(board: readonly Card[]): { cards: Card[]; share: number[] } {
+    const key = board.join(" ");
+    const known = this.spreads.get(key);
+    if (known) return known;
+    const { hole } = this.problem;
+    const all = deckWithout(board);
+    let cards = all;
+    let share = all.map(() => 1 / all.length);
+    if (all.length > this.dealt) {
+      const ranks = new Array<number>(13).fill(0);
+      const suits = new Array<number>(4).fill(0);
+      const left = shuffle(this.rng!, [...all]);
+      const makes = new Map(all.map((c) => [c, !hole || hole.includes(c) ? -1 : categoryOf(evaluate([...hole, ...board, c]))]));
+      const made = new Map<number, number>();
+      cards = [];
+      while (cards.length < this.dealt) {
+        let at = 0;
+        const cost = (c: Card) => (made.has(makes.get(c)!) ? 1000 : 0) + ranks[rankOf(c)] * 100 + suits[suitOf(c)];
+        for (let i = 1; i < left.length; i++) if (cost(left[i]) < cost(left[at])) at = i;
+        const [c] = left.splice(at, 1);
+        ranks[rankOf(c)]++;
+        suits[suitOf(c)]++;
+        made.set(makes.get(c)!, 1);
+        cards.push(c);
+      }
+      share = cards.map(() => 1 / this.dealt);
+      const level = (of: (c: Card) => number) => {
+        const real = new Map<number, number>();
+        const now = new Map<number, number>();
+        for (const c of all) real.set(of(c), (real.get(of(c)) ?? 0) + 1 / all.length);
+        cards.forEach((c, i) => now.set(of(c), (now.get(of(c)) ?? 0) + share[i]));
+        share = share.map((x, i) => (x * real.get(of(cards[i]))!) / now.get(of(cards[i]))!);
+      };
+      for (let i = 0; i < 20; i++) {
+        level(rankOf);
+        level(suitOf);
+        level((c) => makes.get(c)!);
+      }
+      const sum = share.reduce((a, x) => a + x, 0);
+      share = share.map((x) => x / sum);
+    }
+    const spread = { cards, share };
+    this.spreads.set(key, spread);
+    return spread;
   }
 
   // ---------------------------------------------------------------- showdowns
@@ -342,10 +390,10 @@ export class Solution {
         for (let i = 0; i < n; i++) m2[i] = own.a[i] === card || own.b[i] === card ? 0 : mine[i];
         for (let i = 0; i < foe.n; i++) t2[i] = foe.a[i] === card || foe.b[i] === card ? 0 : theirs[i];
         this.walk(node.next[c], me, [...board, card], m2, t2, v, mode);
-        for (let i = 0; i < n; i++) if (own.a[i] !== card && own.b[i] !== card) out[i] += v[i];
+        for (let i = 0; i < n; i++) if (own.a[i] !== card && own.b[i] !== card) out[i] += v[i] * node.share[c];
       }
       // Four cards are in the players' hands, so each remaining card comes this often.
-      const scale = (52 - board.length) / node.cards.length / (48 - board.length);
+      const scale = (52 - board.length) / (48 - board.length);
       for (let i = 0; i < n; i++) out[i] *= scale;
       this.used = mark;
       return;
@@ -477,12 +525,13 @@ export class Solution {
     const against = this.against(me, reach[1 - me]);
     const values = node.next.map((next) => {
       const out = new Float64Array(Math.max(this.hands[0].n, this.hands[1].n));
-      this.walk(next, me, board, reach[me], reach[1 - me], out, "average");
+      // "best", because a hand that never takes this option hasn't learned how to play on after it.
+      this.walk(next, me, board, reach[me], reach[1 - me], out, "best");
       return out;
     });
     const map = new Map<number, Choice[]>();
     for (let i = 0; i < n; i++) {
-      if (against[i] <= 0) continue;
+      if (against[i] < 1e-6) continue;
       map.set(ids[i], node.acts.map((act, a) => ({ act, share: plan[a][i], ev: values[a][i] / against[i] + node.sunk })));
     }
     return map;

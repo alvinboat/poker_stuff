@@ -1,10 +1,10 @@
 /**
  * Sets the rating scale: runs computer players of known ratings through the
  * same grading the learner gets, and records how much value they give up.
- *   npm run calibrate -- <level> [seconds]     measure one level
- *   npm run calibrate -- merge                 write src/grading/calibration.json
+ *   npm run calibrate -- <level> [seconds] [part]   measure one level; parts 0, 1, 2… can run at the same time
+ *   npm run calibrate -- merge                      write src/grading/calibration.json
  */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { seededRng } from "@/engine/rng";
 import { act, dealHand, startHand } from "@/engine/table";
 import { gradeDecision } from "@/grading/grade";
@@ -21,7 +21,12 @@ mkdirSync(dir, { recursive: true });
 if (process.argv[2] === "merge") {
   const curves: Record<string, [number, number][]> = {};
   for (const { id } of LEVELS) {
-    const raw = JSON.parse(readFileSync(`${dir}/${id}.json`, "utf8")) as { rating: number; loss: number; hands: number }[];
+    const parts = readdirSync(dir).filter((f) => f === `${id}.json` || f.startsWith(`${id}-`))
+      .map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as { rating: number; loss: number; hands: number }[]);
+    const raw = ANCHORS.map((rating, i) => {
+      const hands = parts.reduce((sum, p) => sum + p[i].hands, 0);
+      return { rating, hands, loss: parts.reduce((sum, p) => sum + p[i].loss * p[i].hands, 0) / hands };
+    });
     // Better players must never be rated as giving up more: average neighbours that cross.
     const blocks = raw.map((r) => ({ loss: r.loss * r.hands, hands: r.hands, ratings: [r.rating] }));
     for (let i = 0; i < blocks.length - 1; ) {
@@ -41,7 +46,8 @@ if (process.argv[2] === "merge") {
 } else {
   const level = levelById(Number(process.argv[2]));
   const until = Date.now() + Number(process.argv[3] ?? 50) * 1000;
-  const rng = seededRng(900 + level.id);
+  const part = Number(process.argv[4] ?? 0);
+  const rng = seededRng(900 + level.id + part * 100);
   const sums = ANCHORS.map(() => ({ loss: 0, sq: 0, hands: 0 }));
   let table: { o: Opponent; anchor: number }[] = [];
   let hands = 0;
@@ -79,7 +85,7 @@ if (process.argv[2] === "merge") {
     hands++;
   }
   const rows = sums.map((x, i) => ({ rating: ANCHORS[i], loss: x.loss / x.hands, hands: x.hands }));
-  writeFileSync(`${dir}/${level.id}.json`, JSON.stringify(rows));
+  writeFileSync(`${dir}/${level.id}${part ? `-${part}` : ""}.json`, JSON.stringify(rows));
   console.log(`Level ${level.id} (${hands} hands):`, sums.map((x, i) =>
     `${ANCHORS[i]}: ${(x.loss / x.hands).toFixed(3)}±${Math.sqrt((x.sq / x.hands - (x.loss / x.hands) ** 2) / x.hands).toFixed(3)}`).join("  "));
 }

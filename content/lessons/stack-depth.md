@@ -106,7 +106,7 @@ ask: The cutoff raised to $8, you re-raised to $24 on the button, and they calle
 hole: As Qs
 board: Kd 7c 2h
 facts: {Pot: $51, Left behind: $176}
-choices: [Check, Bet $17, Bet $50]
+choices: [Check, Bet $17, All in for $176]
 answer: Bet $17
 why: "You missed, but this flop is yours: you have far more kings and aces than they do. A third of the pot risks little, and pairs like eights and nines already have a hard time."
 verify: play 4 BTN f f f f f r8 r24 f f c k
