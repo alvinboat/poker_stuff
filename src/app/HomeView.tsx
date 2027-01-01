@@ -91,8 +91,9 @@ export function HomeView() {
       </ul>
       <section>
         <h2>Your skill rating</h2>
-        {rating === null
-          ? <p>Play {MIN_HANDS - p.rated.length} more rated {MIN_HANDS - p.rated.length === 1 ? "hand" : "hands"} to get a rating. It measures your decisions, not your winnings.</p>
+        {rating === null && p.rated.length >= MIN_HANDS
+          ? <p>You’ve folded nearly every hand lately, so there isn’t much to rate. Your rating will show here once you’ve played a few more.</p>
+          : rating === null ? <p>Play {MIN_HANDS - p.rated.length} more rated {MIN_HANDS - p.rated.length === 1 ? "hand" : "hands"} to get a rating. It measures your decisions, not your winnings.</p>
           : <RatingChart hands={p.rated} rating={rating} />}
         {rating !== null && <p className="closest">Level {levelFor(rating).id}, {levelFor(rating).name.toLowerCase()}, is the closest match for you right now.</p>}
       </section>

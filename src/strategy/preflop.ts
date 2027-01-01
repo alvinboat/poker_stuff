@@ -124,6 +124,20 @@ export function isSpeculative(h: HandClass): boolean {
 }
 const BIG_RAISE_CALLS = new Set(["JJ", "TT", "AQs"]);
 
+/** What it costs to call, as a share of the pot afterwards. */
+const priceOf = (spot: PreflopSpot) => spot.toCall / (spot.pot + spot.toCall);
+
+/** Whether this hand was good enough for the money its owner already put in, before someone raised again by next to nothing. */
+function wasPlaying(hand: HandClass, spot: PreflopSpot): boolean {
+  const { raise, call } = VS_RAISE[spot.position === "SB" || spot.position === "BB" ? spot.position : "seat"].late;
+  switch (spot.kind) {
+    case "threeBet": return OPEN[spot.position].has(hand);
+    case "coldThreeBet": return spot.currentBet - spot.toCall > 1 && (raise.has(hand) || call.has(hand));
+    case "fourBet": return raise.has(hand);
+    default: return false;
+  }
+}
+
 /**
  * The sound play before the flop ("call" means check when that's free): the
  * chart, adjusted for the size of the raise, how much is left to win and how
@@ -138,8 +152,9 @@ export function soundPlay(hand: HandClass, spot: PreflopSpot, shift = 0): Play {
 
   if (spot.kind !== "raised") {
     if (chart.raise.has(hand)) return "raise";
-    if (!chart.call.has(hand)) return passive;
-    return spot.kind === "threeBet" && isPair(hand) && isSpeculative(hand) && spot.behind < 8 * spot.toCall ? "fold" : "call";
+    // After a raise of the smallest size, folding would give up far too much for what a call costs.
+    if (!chart.call.has(hand)) return priceOf(spot) < 0.25 && wasPlaying(hand, spot) ? "call" : passive;
+    return spot.kind === "threeBet" && isPair(hand) && isSpeculative(hand) && spot.behind < 6 * spot.toCall ? "fold" : "call";
   }
 
   const size = spot.currentBet;
@@ -156,8 +171,8 @@ export function soundPlay(hand: HandClass, spot: PreflopSpot, shift = 0): Play {
   }
   if (strict.call.has(hand) || chart.raise.has(hand)) return "call";
   // In the big blind with a crowd in for a small raise, the price is too good to pass up.
-  const price = spot.toCall / (spot.pot + spot.toCall);
-  if (spot.position === "BB" && price < 0.13 && HAND_PERCENTILE[hand] < 0.6) return "call";
+  const price = priceOf(spot);
+  if (spot.position === "BB" && price < (size < 2.5 ? 0.25 : 0.13) && HAND_PERCENTILE[hand] < 0.6) return "call";
   return "fold";
 }
 
@@ -224,10 +239,11 @@ const logistic = (x: number) => 1 / (1 + Math.exp(-x));
 /**
  * How often a player with these habits folds, calls (or checks) and raises with
  * a hand. Opponents pick from these odds, and the app uses the same odds in
- * reverse to estimate what a player holds.
+ * reverse to estimate what a player holds. `wild` is how many more hands than usual
+ * the last raiser is known to play, as a share of all hands.
  */
-export function preflopPolicy(hand: HandClass, spot: PreflopSpot, t: Traits): Policy {
-  const solid = chartPolicy(hand, spot);
+export function preflopPolicy(hand: HandClass, spot: PreflopSpot, t: Traits, wild = 0): Policy {
+  const solid = chartPolicy(hand, spot, wild);
   const habit = habitPolicy(hand, spot, t);
   const d = t.skill;
   const mix = {
@@ -243,11 +259,11 @@ export function preflopPolicy(hand: HandClass, spot: PreflopSpot, t: Traits): Po
 }
 
 /** Sound play, mixed near the edges of the charts. */
-function chartPolicy(hand: HandClass, spot: PreflopSpot): Policy {
+function chartPolicy(hand: HandClass, spot: PreflopSpot, wild: number): Policy {
   // Against an all-in there is nothing to play for later, only the price.
-  const price = spot.toCall / (spot.pot + spot.toCall);
+  const price = priceOf(spot);
   if (!spot.canCheck && spot.kind !== "open" && spot.kind !== "limped" && spot.behind < spot.toCall * 0.3) {
-    const upTo = { raised: 0.09, threeBet: 0.05, coldThreeBet: 0.03, fourBet: 0.025 }[spot.kind] + Math.max(0, 0.4 - price) * 0.9;
+    const upTo = { raised: 0.09, threeBet: 0.05, coldThreeBet: 0.03, fourBet: 0.025 }[spot.kind] + Math.max(0, 0.4 - price) * 0.9 + 0.3 * wild;
     const plays = logistic((upTo - HAND_PERCENTILE[hand]) / 0.012);
     return { fold: 1 - plays, call: plays * 0.8, raise: plays * 0.2 };
   }
@@ -259,6 +275,9 @@ function chartPolicy(hand: HandClass, spot: PreflopSpot): Policy {
   }
   if (play === "call") return { fold: 0.08, call: 0.87, raise: 0.05 };
   if (spot.kind === "open" && isBorderline(hand, spot, "raise")) return { fold: 0.85, call: 0, raise: 0.15 };
+  // Someone who raises far too often is fought with more hands than the charts allow.
+  const fights = { open: 0, limped: 0, raised: 0.12, threeBet: 0.14, coldThreeBet: 0.03, fourBet: 0.05 }[spot.kind];
+  if (fights && wild > 0.05 && HAND_PERCENTILE[hand] < fights + 0.6 * wild) return { fold: 0.15, call: 0.55, raise: 0.3 };
   return { fold: 0.985, call: 0.01, raise: spot.kind === "open" ? 0.005 : 0.001 };
 }
 
@@ -270,7 +289,8 @@ function habitPolicy(hand: HandClass, spot: PreflopSpot, t: Traits): Policy {
   if (hand[2] === "s" && p > 0.2) p -= 0.08;
 
   const scare = { open: 1, limped: 1.05, raised: 0.62, threeBet: 0.4, coldThreeBet: 0.14, fourBet: 0.09 }[spot.kind];
-  const sizeScare = spot.kind === "raised" ? Math.min(1.15, Math.pow(4 / Math.max(2, spot.currentBet), 0.45)) : 1;
+  const sizeScare = spot.kind === "raised" ? Math.min(1.15, Math.pow(4 / Math.max(2, spot.currentBet), 0.45))
+    : spot.kind !== "open" && spot.kind !== "limped" ? Math.max(0.7, Math.min(1.8, 0.33 / Math.max(0.1, priceOf(spot)))) : 1;
   const invested = spot.position === "BB" ? 1.35 : spot.position === "SB" ? 1.1 : 1;
   const playTo = Math.min(0.97, t.looseness * scare * sizeScare * invested * (0.75 + 0.5 * t.stickiness));
   const raiseTo =

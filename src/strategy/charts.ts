@@ -66,11 +66,14 @@ export const VS_LIMP: Record<Group | "SB" | "BB", Response> = {
   BB: response("99+, ATs+, KJs+, QJs, AJo+, KQo", ""),
 };
 
-/** You raised first and someone re-raised, by where you raised from. */
+/**
+ * You raised first and someone re-raised, by where you raised from. A re-raise makes money with any
+ * two cards if it works about seven times in ten, so each seat keeps enough hands to prevent that.
+ */
 export const VS_THREE_BET: Record<Group, Response> = {
-  early: response("KK+, AKs", "QQ-TT, AQs, AKo"),
-  middle: response("QQ+, AKs, AKo, A5s", "JJ-88, AQs-AJs, KQs"),
-  late: response("QQ+, AKs, AKo, A5s-A4s", "JJ-66, AQs-ATs, KTs+, QJs, JTs, T9s, AQo"),
+  early: response("KK+, AKs, A5s", "QQ-88, AQs-AJs, KQs, AKo"),
+  middle: response("QQ+, AKs, AKo, A5s", "JJ-66, AQs-ATs, KTs+, QTs+, JTs, AQo"),
+  late: response("QQ+, AKs, AKo, A5s-A3s", "JJ-55, AQs-A9s, K9s+, Q9s+, J9s+, T9s, 98s, 87s, 76s, AQo-AJo, KQo"),
 };
 
 /** There has already been a raise and a re-raise, and you haven't raised. */

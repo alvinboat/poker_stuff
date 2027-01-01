@@ -100,7 +100,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
 function courseResult(share: number | undefined, hands: number, aim: number): string {
   if (share === undefined) return "\u00a0";
   const [got, want] = [share, aim].map((x) => Math.round(x * 100));
-  return `That’s all ${hands} hands. ${got}% of your decisions were good or close${got >= want ? `. The aim was ${want}%.` : `. The aim is ${want}%, so look at the review before you go on.`}`;
+  return `That’s all ${hands} hands. ${got}% of your decisions were good or close, not counting easy folds${got >= want ? `. The aim was ${want}%.` : `. The aim is ${want}%, so look at the review before you go on.`}`;
 }
 
 type GameApi = ReturnType<typeof useGame>;

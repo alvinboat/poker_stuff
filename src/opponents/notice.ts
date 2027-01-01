@@ -68,6 +68,15 @@ export class Notice {
     }
   }
 
+  /** Adds what was seen elsewhere, such as in one more hand. */
+  add(other: Notice): void {
+    for (const k of ["plays", "bets", "calls"] as const) {
+      this[k].seen += other[k].seen;
+      this[k].expected += other[k].expected;
+      this[k].n += other[k].n;
+    }
+  }
+
   /** The learner's habits as they look by now. Starts out as a typical player here. */
   traits(): Traits {
     const t = this.typical;

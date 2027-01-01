@@ -11,7 +11,7 @@ import { balancedPlay, type FAST } from "@/solver/spot";
 import type { Style } from "@/opponents/profile";
 import { groupOf, textureOf, textureWord } from "@/strategy/board";
 import { preflopSpot, standardRaise } from "@/strategy/preflop";
-import { facing, findSpot, onlyRival, type Kind, type Spot, type SpotFilter } from "./finder";
+import { facing, onlyRival, trySpot, type Kind, type Spot, type SpotFilter } from "./finder";
 import type { Quiz } from "./quizzes";
 import { RECIPES, type QuizRecipe } from "./recipes";
 
@@ -102,13 +102,7 @@ function choicesFor(spot: Spot): { choices: Choice[]; answer: number } | null {
 }
 
 /** Some kinds of hand are rare. Rather than keep someone waiting, look for another kind. */
-function search(f: SpotFilter, rng: Rng, budgetMs = 250): Spot | null {
-  try {
-    return findSpot(f, rng, budgetMs);
-  } catch {
-    return null;
-  }
-}
+const search = (f: SpotFilter, rng: Rng) => trySpot(f, rng, 250, 3000);
 
 /** The learner's hand in words. A pair on the board is everyone's, so it doesn't count as theirs. */
 function holding(s: HandState): string {

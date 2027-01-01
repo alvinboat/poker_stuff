@@ -98,7 +98,7 @@ A practice table is a game built around one idea. It uses the same table, oppone
 - **Hands that matter.** The app plays real hands against the computer opponents until one reaches the kind of decision the day is about, then hands you the seat. On pot odds day, you're always on a draw and facing a bet.
 - **No trick hands.** A hand is only dealt when the lesson's own rule and the calculated best play agree. If you follow the lesson, you'll be right. Hands that don't fit the rules come up in the mock games.
 - **Feedback straight away.** You see the verdict after each decision, with the lesson's reason in a sentence. You can play the hand on or go to the next one.
-- **A goal,** such as 12 good decisions out of 15. Falling short suggests another round.
+- **A goal,** such as 12 good decisions out of 15. Falling short suggests another round. In course games, folding a hand nobody would play doesn't count toward it.
 - **Not rated.** The hands are hand-picked, so they don't count toward the skill rating. Mistakes do feed the daily mix.
 - **From anywhere.** The Play page also lists every practice table, so one idea can be practiced again at any time.
 - **Different formats.** Some days ask a question about a live hand, such as who won, how much is in the pot, or what the best possible hand is. Each week ends with a normal game of 25 to 30 hands, and the course ends with 100 hands at level 4.
@@ -163,7 +163,9 @@ Opponents behave like people, not scripts. Each is generated for the game with a
 - **Lower skill means human mistakes,** such as overrating a weak pair, chasing draws at a bad price, or ignoring position. Weak players bet when they have it, call too much, and change their bet size with their hand.
 - **Good players give little away.** Their bet sizes suit the board, not their cards. They sometimes check their best hands, and they bluff about as often as their bets need.
 - **Good players know the flop.** Balanced play is worked out ahead of time for 96 flops in five common situations. With one opponent, strong players start from the closest ones and lean toward whatever earns more.
-- **Good players notice you.** From a rating of 1100 up, they watch how often you play, bet and call, and slowly adjust. Bluff all the time and they call more. Fold all the time and they bluff more.
+- **Good players notice you.** From a rating of 1100 up, they watch how often you play, bet and call, and slowly adjust. Bluff all the time and they call more. Fold all the time and they bluff more. Re-raise all the time and they fight back before the flop too.
+- **Size matters.** They weigh the price before the flop as well as after it. Nobody folds a decent hand to a re-raise of a few dollars, and a shove doesn't scare good players off a good hand.
+- **No tricks.** Crude plays that ignore your cards, such as raising every time or betting everything on each missed river, are tested against every level and should lose. The exceptions work in real games too, like raising beginners who limp.
 - **Your story counts.** The better the player, the more they weigh what you've done so far. A big bet after a passive hand gets called more often than one that fits everything you did before.
 - **Mood shifts.** Some players get reckless after losing a big pot.
 - **Experts solve the hand in front of them.** With one opponent left on the turn or river, a level 6 player works out balanced play for both ranges and follows it, bluffs and all.
@@ -189,7 +191,7 @@ These are well-founded approximations, not perfect solutions. When options are n
 
 ### Skill rating
 
-Your rating comes from how much value your decisions give up on average, and it sits on the same scale as the opponents. The scale is set by running the computer opponents through the same grading. Money won is shown but doesn't affect the rating, because luck dominates over a few hundred hands.
+Your rating comes from how much value your decisions give up on average, and it sits on the same scale as the opponents. The scale is set by running the computer opponents through the same grading. Money won is shown but doesn't affect the rating, because luck dominates over a few hundred hands. Someone who folds nearly everything gets no rating, since there's nothing to rate.
 
 The home page names the level that matches your rating, so you know when to move up.
 

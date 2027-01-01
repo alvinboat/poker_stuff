@@ -15,7 +15,7 @@ import { framesBetween, viewOf, type FromWorker, type SavedHand, type TableView,
 import { READS, readFits, seenOf, typeWords } from "@/game/seen";
 import { actionWords } from "@/grading/explain";
 import { VERDICTS, type Decision, type Verdict } from "@/grading/grade";
-import { LOSS_CAP, MIN_HANDS, ratingOf } from "@/grading/rating";
+import { MIN_HANDS, rateHand, ratingOf } from "@/grading/rating";
 import { levelById } from "@/opponents/levels";
 import type { SavedGame } from "@/storage/progress";
 import { useProgress } from "@/storage/useProgress";
@@ -82,7 +82,7 @@ export function ReviewView({ id }: { id: string }) {
   const ready = finished.length === game.hands.length;
   const all = graded.flatMap((ds, hand) => (ds ?? []).map((d) => ({ d, hand })));
   const costly = all.filter(({ d }) => d.verdict === "mistake" || d.verdict === "big mistake").sort((a, b) => b.d.loss - a.d.loss);
-  const counted = graded.flatMap((ds, i) => (ds?.length && !game.hands[i].hinted ? [{ level: game.level, loss: ds.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0) }] : []));
+  const counted = graded.flatMap((ds, i) => (ds?.length && !game.hands[i].hinted ? [rateHand(game.level, ds)] : []));
   const rating = ratingOf(counted);
   return (
     <div className="page review">
@@ -99,6 +99,7 @@ export function ReviewView({ id }: { id: string }) {
           </p>
           <p>{rating !== null
             ? <>You played this game at a rating of about <strong>{rating.toLocaleString("en-US")}</strong>.</>
+            : counted.length >= MIN_HANDS ? "You folded nearly every hand, so there’s too little here to rate."
             : `A single game needs ${MIN_HANDS} rated hands for its own rating. These still count toward your overall one.`}</p>
           <section>
             <h2>Costliest mistakes</h2>

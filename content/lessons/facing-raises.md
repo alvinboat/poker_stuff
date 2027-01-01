@@ -164,17 +164,17 @@ why: Against one raise, jacks are a fine hand. Here the re-raiser has mostly que
 
 You raised to $8. Someone makes it $25. This feels personal. It almost never is.
 
-They're risking $25 to win the $11 that's out there. If you gave up every time without a monster, they could do it with any two cards. So the baseline keeps a fair share of hands, and more of them the later you raised:
+They're risking $25 to win the $11 that's out there. If that works more than about seven times in ten, they can do it with any two cards. So the baseline keeps a good share of what you raised with: about half from most seats, and a third from the button, where you raise the most hands.
 
 | You raised from | Raise again | Call |
 | --- | --- | --- |
-| Early position | Aces, kings, AK suited | Queens, jacks, tens, AK offsuit, AQ suited |
-| Middle position | Queens or better, AK | Jacks down to eights, AQ, AJ and KQ suited |
-| Late position | Queens or better, AK | Jacks down to sixes, AQ, and suited cards that are both ten or higher |
+| Early position | Aces, kings, AK suited | Queens down to eights, AK offsuit, and AQ, AJ and KQ suited |
+| Middle position | Queens or better, AK | Jacks down to sixes, AQ, and suited cards that are both ten or higher |
+| Late position | Queens or better, AK | Jacks down to fives, AQ, AJ, KQ, suited cards that are both nine or higher, and 98, 87 and 76 suited |
 
-Raising again is called a **[[four-bet]]**. Make it about **two and a half times their raise**: $25 becomes $60 or so. Queens and AK can go either way from any seat. From middle and late seats, A5 suited is the bluff. Everything else folds, and that's most of what you raised with.
+Raising again is called a **[[four-bet]]**. Make it about **two and a half times their raise**: $25 becomes $60 or so. Queens and AK can go either way from any seat. A5 suited is the bluff. Everything else folds.
 
-> **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest.
+> **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest. The opposite kind re-raises every few hands. Against them, keep even more than the table says, and raise again with jacks, tens and AQ too.
 
 Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.
 
@@ -184,7 +184,7 @@ hole: Kh Qh
 facts: {Your seat: Under the gun, To call: $18}
 choices: [Fold, Call $18, Raise to $70]
 answer: Fold
-why: It's a pretty hand, and you're behind nearly everything they'd do this with. Aces, kings, queens and AK all crush it.
+why: Against a stranger this is a baseline call, but not against a tight player. Aces, kings, queens and AK all crush it, and they have little else.
 ```
 
 ```hand
@@ -207,13 +207,15 @@ why: From a late seat this is a baseline call, and someone who re-raises often h
 
 If there have been **four** bets or more, someone nearly always has aces or kings. Continue with aces, kings, and little else.
 
-## Bigger raises than normal
+## Bigger and smaller raises than normal
 
 You'll also meet raises to $12, $15 and $20. The bigger the raise, the better the hand it represents, and the less room there is to win it back later.
 
 - Up to $10: play as above.
 - $11 to $19: play as if the raise came from an earlier seat.
 - $20 or more: only your re-raising hands, plus jacks, tens and AQ suited.
+
+Small ones work the other way. If you raise to $8 and someone makes it only $14, you pay $6 to win the $25 in the middle. Call with everything you raised. A re-raise like that only makes money if you fold. In the big blind against a raise to $4, call with more than half of all hands.
 
 ```hand
 ask: A player who has been quiet raises to $20 from the lojack. You're on the button with J♥ 10♥.
@@ -275,7 +277,7 @@ steps:
 - "Re-raise queens or better and AK. Three times their raise in position, four times out of it."
 - "Against late raises, add a few bluffs: suited aces from A5 down."
 - "A raise and a re-raise before it's your turn: only queens or better and AK."
-- "Re-raised? Keep more hands the later you raised. If it's a quiet player, keep only the best."
+- "Re-raised? Keep about half of what you raised, and a third from the button. If it's a quiet player, keep only the best. If it's tiny, call with everything."
 ```
 
 ```check

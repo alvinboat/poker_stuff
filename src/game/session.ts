@@ -60,7 +60,7 @@ export class Session {
     this.hand = startHand(setup);
     // Everyone judges the others by how this kind of table usually plays.
     this.read = new TableRead(setup.stacks.map(() => this.level.typical));
-    this.sharp = new TableRead(setup.stacks.map((_, i) => (i === HERO ? this.habits.traits() : this.level.typical)));
+    this.sharp = new TableRead(setup.stacks.map((_, i) => (i === HERO ? this.habits.traits() : this.level.typical)), this.level.typical);
   }
 
   /** Carries results over: stacks, moods, top-ups and new faces. Notes anything the learner would wonder about. */

@@ -9,6 +9,7 @@ import { handWords } from "@/grading/explain";
 import { drawOuts, textureOf } from "@/strategy/board";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { isBorderline, isSpeculative, soundPlay, type PreflopSpot } from "@/strategy/preflop";
+import { numberChoices } from "@/content/choices";
 import type { DrillId } from "@/content/titles";
 import type { Question } from "./question";
 
@@ -22,13 +23,6 @@ function until<T>(make: () => T | null): T {
     if (x !== null) return x;
   }
   throw new Error("Couldn’t deal a suitable hand");
-}
-
-/** Builds ordered number choices around the right one. */
-function numberChoices(rng: Rng, right: number, wrong: number[], show: (n: number) => string) {
-  const options = [...new Set(wrong.filter((n) => n > 0 && show(n) !== show(right)))];
-  const values = [right, ...shuffle(rng, options).slice(0, 3)].sort((a, b) => a - b);
-  return { choices: values.map(show), answer: values.indexOf(right) };
 }
 
 /** Says which card settles a contest between two hands of the same kind. */
@@ -139,7 +133,7 @@ function countOuts(rng: Rng): Question {
   if (rng() < 0.5) {
     return {
       text: "How many cards give you a straight or a flush?", hole, board,
-      ...numberChoices(rng, outs, [4, 6, 8, 9, 12, 15, 18], String),
+      ...numberChoices(rng, outs, [2, 3, 4, 6, 8, 9, 12, 15, 17, 18, 21], String),
       explain: `You have ${name}: ${outs} outs.${outs > 9 ? " Cards that complete both are counted once." : ""}`,
     };
   }
@@ -148,7 +142,7 @@ function countOuts(rng: Rng): Question {
   return {
     text: flop ? "About how often will you make a straight or flush by the river?" : "About how often will the river give you a straight or flush?",
     hole, board,
-    ...numberChoices(rng, chance, [0.09, 0.17, 0.2, 0.26, 0.35, 0.45, 0.54, 0.65].filter((x) => Math.abs(x - chance) > 0.055), pct),
+    ...numberChoices(rng, chance, [0.02, 0.04, 0.09, 0.17, 0.2, 0.26, 0.35, 0.45, 0.54, 0.65, 0.72, 0.8].filter((x) => Math.abs(x - chance) > 0.055), pct),
     explain: `You have ${outs} outs. The shortcut is outs times ${flop ? 4 : 2}, which gives ${rule}%. The exact figure is ${pct(chance)}.${rule / 100 - chance > 0.04 ? " The shortcut runs high with this many outs." : ""}`,
   };
 }
@@ -160,7 +154,7 @@ function potOdds(rng: Rng): Question {
   if (rng() < 0.4) {
     return {
       text: "How often do you need to win for a call to break even?", facts: [["Pot before the bet", usd(pot)], ["Bet to you", usd(bet)]],
-      ...numberChoices(rng, need, [0.1, 0.15, 0.2, 0.25, 0.33, 0.4, 0.5].filter((x) => Math.abs(x - need) > 0.035), pct),
+      ...numberChoices(rng, need, [0.05, 0.1, 0.15, 0.2, 0.25, 0.33, 0.4, 0.5, 0.6].filter((x) => Math.abs(x - need) > 0.035), pct),
       explain: `You pay ${usd(bet)} to win a final pot of ${usd(pot + 2 * bet)}. ${bet} ÷ ${pot + 2 * bet} = ${pct(need)}.`,
     };
   }
@@ -234,6 +228,18 @@ function dealValue(rng: Rng, size: 3 | 5, test: (board: Card[]) => boolean) {
   });
 }
 
+/** A river where the learner has one pair, and it isn't the top one. */
+function dealMiddling(rng: Rng) {
+  return until(() => {
+    const d = shuffledDeck(rng);
+    const hole = d.slice(0, 2);
+    const board = d.slice(2, 7);
+    const ranks = [...new Set(board.map((c) => c >> 2))].sort((a, b) => b - a);
+    if (ranks.length < 5 || textureOf(board).suited > 2 || categoryOf(evaluate([...hole, ...board])) !== 1) return null;
+    return hole.some((c) => c >> 2 === ranks[1] || c >> 2 === ranks[2]) ? { hole, board } : null;
+  });
+}
+
 function betSizing(rng: Rng): Question {
   const pot = 15 + randomInt(rng, 14) * 5;
   const size = (f: number) => Math.max(2, Math.round(pot * f));
@@ -242,18 +248,25 @@ function betSizing(rng: Rng): Question {
     const f = pick(rng, [[1 / 3, "a third"], [1 / 2, "half"], [2 / 3, "two thirds"], [3 / 4, "three quarters"]] as const);
     return {
       text: `Which bet is about ${f[1]} of the pot?`, facts: [["Pot", usd(pot)]],
-      ...numberChoices(rng, size(f[0]), [0.2, 1 / 3, 0.5, 2 / 3, 1, 1.3].filter((x) => Math.abs(x - f[0]) > 0.12).map(size), usd),
+      ...numberChoices(rng, size(f[0]), [0.1, 0.2, 1 / 3, 0.5, 2 / 3, 0.85, 1, 1.3].filter((x) => Math.abs(x - f[0]) > 0.09).map(size), usd),
       explain: `${f[1][0].toUpperCase() + f[1].slice(1)} of $${pot} is about $${size(f[0])}.`,
     };
   }
-  const river = roll > 0.75;
-  const wet = !river && roll > 0.5;
+  const choices = ["Check", `Bet $${size(0.33)} (a third)`, `Bet $${size(0.75)} (three quarters)`, `Bet $${size(2.5)} (two and a half times)`];
+  if (roll < 0.43) {
+    return {
+      text: "You bet the flop and were called, and the turn was checked. On the river they check again. What’s best?", ...dealMiddling(rng),
+      facts: [["Pot", usd(pot)], ["Opponents", "One, a solid player"]], choices, answer: 0,
+      explain: "A middling pair wins often enough if you just show it down. If you bet, worse hands fold and better ones call, whatever the size.",
+    };
+  }
+  const river = roll > 0.8;
+  const wet = !river && roll > 0.62;
   const { hole, board } = dealValue(rng, river ? 5 : 3, (b) => {
     const t = textureOf(b);
     if (river) return t.suited < 3 && !t.paired && evaluate(b) >> 20 === 0 && !oneCardStraight(b);
     return wet ? t.wetness >= 0.5 && t.suited < 3 && !t.paired : t.wetness <= 0.05 && !t.paired;
   });
-  const choices = ["Check", `Bet $${size(0.33)} (a third)`, `Bet $${size(0.75)} (three quarters)`, `Bet $${size(2.5)} (two and a half times)`];
   const facts: [string, string][] = [["Pot", usd(pot)], ["Opponents", "One, who calls too much"]];
   if (river) {
     return {
@@ -278,7 +291,7 @@ function bluffOrGiveUp(rng: Rng): Question {
     return {
       text: "You bluff with a hand that can’t win if called. How often must they fold for it to break even?",
       facts: [["Pot", usd(pot)], ["Your bet", usd(bet)]],
-      ...numberChoices(rng, need, [0.15, 0.25, 0.33, 0.4, 0.5, 0.6, 0.75].filter((x) => Math.abs(x - need) > 0.05), pct),
+      ...numberChoices(rng, need, [0.1, 0.15, 0.25, 0.33, 0.4, 0.5, 0.6, 0.67, 0.75].filter((x) => Math.abs(x - need) > 0.05), pct),
       explain: `You risk $${bet} to win $${pot}. ${bet} ÷ (${bet} + ${pot}) = ${pct(need)}.`,
     };
   }
@@ -297,16 +310,8 @@ function bluffOrGiveUp(rng: Rng): Question {
     };
   }
   if (kind === "showdown") {
-    const hand = until(() => {
-      const d = shuffledDeck(rng);
-      const hole = d.slice(0, 2);
-      const board = d.slice(2, 7);
-      const ranks = [...new Set(board.map((c) => c >> 2))].sort((a, b) => b - a);
-      if (ranks.length < 5 || textureOf(board).suited > 2 || categoryOf(evaluate([...hole, ...board])) !== 1) return null;
-      return hole.some((c) => c >> 2 === ranks[1] || c >> 2 === ranks[2]) ? { hole, board } : null;
-    });
     return {
-      text: "Nobody has bet since the flop. On the river your one opponent checks. Bet big or check?", ...hand, facts: [["Pot", usd(pot)]],
+      text: "Nobody has bet since the flop. On the river your one opponent checks. Bet big or check?", ...dealMiddling(rng), facts: [["Pot", usd(pot)]],
       choices: ["Bet the pot", "Check"], answer: 1,
       explain: "Your middling pair can win if you just show it down. A big bet makes worse hands fold and better hands call, so it turns a decent hand into a poor bluff.",
     };

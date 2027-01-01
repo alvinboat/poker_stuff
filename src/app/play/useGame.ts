@@ -5,7 +5,7 @@ import type { Action } from "@/engine/table";
 import type { FromWorker, LiveFacts, SavedHand, TableView, ToWorker } from "@/game/protocol";
 import type { ReadId } from "@/game/seen";
 import type { Decision } from "@/grading/grade";
-import { LOSS_CAP } from "@/grading/rating";
+import { isEasyPass, rateHand } from "@/grading/rating";
 import { remember } from "@/game/graded";
 import type { LevelId } from "@/opponents/levels";
 import type { Style } from "@/opponents/profile";
@@ -59,12 +59,13 @@ const SETTLE = 300;
 function countForCourse(p: Progress, course: CourseGame, decisions: readonly Decision[]): Progress {
   const old = p.practice[course.slug] ?? { best: null, rounds: 0 };
   const before = old.partial ?? { hands: 0, good: 0, total: 0 };
+  const counted = decisions.filter((d) => !isEasyPass(d));
   const partial = {
     hands: before.hands + 1,
-    good: before.good + decisions.filter((d) => d.verdict === "good" || d.verdict === "close").length,
-    total: before.total + decisions.length,
+    good: before.good + counted.filter((d) => d.verdict === "good" || d.verdict === "close").length,
+    total: before.total + counted.length,
   };
-  const share = course.guided || !partial.total ? 1 : partial.good / partial.total;
+  const share = course.guided ? 1 : partial.total ? partial.good / partial.total : 0;
   const next = partial.hands < course.hands
     ? { ...old, partial }
     : { best: Math.max(old.best ?? 0, share), rounds: old.rounds + 1, last: share };
@@ -81,8 +82,7 @@ function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, cour
     const game = { id, level, at: old?.at ?? now, net, hands: [...(old?.hands ?? []), f.hand], players: { ...old?.players, ...styles }, reads };
     let next = { ...p, welcomed: true, games: [...p.games.filter((g) => g.id !== id), game] };
     if (f.decisions.length && !f.hand.hinted) {
-      const loss = f.decisions.reduce((a, d) => a + Math.min(LOSS_CAP, d.loss), 0);
-      next = { ...next, rated: [...next.rated, { level, loss, at: now }] };
+      next = { ...next, rated: [...next.rated, { ...rateHand(level, f.decisions), at: now }] };
     }
     for (const d of f.decisions) {
       if (d.verdict === "mistake" || d.verdict === "big mistake") next = withSkill(next, d.lesson.drill, (s) => recordGameMistake(s, now));

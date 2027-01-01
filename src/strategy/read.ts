@@ -132,13 +132,20 @@ export class TableRead {
   /** How strong the latest bettor looked just before betting. */
   bettor = USUAL;
 
-  constructor(private readonly traits: readonly Traits[]) {
+  /** `usual` is how people here play. With it, `wildness` can tell who stands out. */
+  constructor(private readonly traits: readonly Traits[], private readonly usual?: Traits) {
     this.ranges = traits.map(() => new Float32Array(1326).fill(1));
     this.loose = traits.map(() => new Float32Array(1326).fill(1));
   }
 
   traitsOf(seat: number): Traits {
     return this.traits[seat];
+  }
+
+  /** How many more hands than usual the last player to raise before the flop is known to play. */
+  wildness(s: HandState): number {
+    const raiser = s.events.findLast((e) => e.type === "action" && e.street === 0 && e.action === "raise");
+    return raiser?.type === "action" && this.usual ? Math.max(0, this.traits[raiser.seat].looseness - this.usual.looseness) : 0;
   }
 
   observe(s: HandState, action: { type: string; to?: number }): void {
@@ -150,11 +157,12 @@ export class TableRead {
     if (s.street === 0) {
       const spot = preflopSpot(s, seat);
       const memo = new Map<string, number>();
+      const wild = this.wildness(s);
       for (let i = 0; i < 1326; i++) {
         const h = COMBO_CLASS[i];
         let like = memo.get(h);
         if (like === undefined) {
-          const policy = preflopPolicy(h, spot, t);
+          const policy = preflopPolicy(h, spot, t, wild);
           // A small floor keeps surprising hands possible.
           like = 0.004 + (action.type === "raise" ? policy.raise : policy.call);
           const size = action.type === "raise" ? action.to! / s.setup.bigBlind : 0;

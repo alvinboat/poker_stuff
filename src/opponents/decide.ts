@@ -17,15 +17,15 @@ function humanAmount(x: number): number {
 
 /** Picks an action for the player due to act. Uses only that player's own cards and public actions. */
 export function decide(s: HandState, t: Traits, read: TableRead, rng: Rng, samples = 140): Action {
-  return s.street === 0 ? decidePreflop(s, t, rng) : decidePostflop(s, t, read, rng, samples);
+  return s.street === 0 ? decidePreflop(s, t, read, rng) : decidePostflop(s, t, read, rng, samples);
 }
 
-function decidePreflop(s: HandState, t: Traits, rng: Rng): Action {
+function decidePreflop(s: HandState, t: Traits, read: TableRead, rng: Rng): Action {
   const seat = s.toAct;
   const legal = legalActions(s);
   const spot = preflopSpot(s, seat);
   const [a, b] = s.setup.holes[seat];
-  const policy = preflopPolicy(handClass(a, b), spot, t);
+  const policy = preflopPolicy(handClass(a, b), spot, t, read.wildness(s));
   let roll = rng();
   const passive: Action = legal.canCheck ? { type: "check" } : { type: "call" };
   if ((roll -= policy.raise) < 0) {
@@ -130,8 +130,9 @@ function decidePostflop(s: HandState, t: Traits, read: TableRead, rng: Rng, samp
       if (a.made < 0.5 && a.draw < 0.1) value -= sloppy * (late ? 0.5 : 0.35);
       // But a big bet makes anyone think twice without a real hand.
       if (a.made < 0.93) value -= sloppy * 0.005 * Math.max(0, price - 8) * (1.3 - t.stickiness);
-      // And hardly anyone pays off a bet of several times the pot.
-      if (a.made < 0.93) value -= 0.22 * (1.6 - t.stickiness) * (1 - 0.6 * t.skill) * Math.max(0, a.toCall / (pot - a.toCall) - 1.2);
+      // And few people pay off a bet of several times the pot. Better ones know it's often a bluff.
+      const over = a.toCall / (pot - a.toCall) - 1.2;
+      if (a.made < 0.93) value -= 0.22 * (1.6 - t.stickiness) * (1 - 0.7 * t.skill) * Math.max(0, Math.min(2.5, over));
     }
     if (o.action.type === "raise") {
       const size = (o.action.to - s.players[s.toAct].bet) / scale;

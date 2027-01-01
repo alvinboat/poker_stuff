@@ -73,7 +73,7 @@ it("says in words what the solved flops say in numbers", () => {
   expect(raises.reduce((a, x) => a + x, 0) / raises.length).toBeCloseTo(1 / 7, 1);
   // After a re-raise: most flops, mostly small, but not the low connected ones.
   for (const f of ["Kh7d2c re-raised", "Jh8h3c re-raised"] as const) expect(flop(f).small).toBeGreaterThan(0.5);
-  expect(1 - flop("9c8d6s re-raised").check).toBeLessThan(0.25);
+  expect(flop("9c8d6s re-raised").check).toBeGreaterThan(0.5);
   // Every flop is solved closely enough to quote.
   for (const f of Object.values(solved)) expect(f.gain).toBeLessThan(0.01);
 });

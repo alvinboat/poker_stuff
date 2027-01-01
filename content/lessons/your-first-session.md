@@ -149,6 +149,17 @@ You know the baseline now. Getting close to it is a matter of playing and review
 - **Keep both halves sharp.** Against strong players the baseline keeps you safe. Against everyone else, the adjustments make the money.
 
 ```more
+title: books and tools for later
+text: |
+  When level 5 feels comfortable, these go deeper into what you've learned here:
+
+  - **The Course, by Ed Miller.** Beating live games at small stakes, one skill at a time. Closest to weeks 3 and 4.
+  - **The Grinder's Manual, by Peter Clarke.** A long, orderly course on six-player online games, which are faster and looser before the flop.
+  - **Modern Poker Theory, by Michael Acevedo.** Balanced play in full, with the charts and the reasons behind them.
+  - **A solver.** A program that works out balanced play for a hand you set up. Level 6 uses a small one. Guess the answer first, and then look for the reason, since nobody can memorize the output.
+```
+
+```more
 title: if you play a tournament
 text: |
   This course is about cash games, where a chip is worth its price and you can always buy more. In a tournament you can't, and the blinds keep going up. Most of what you know still holds, with three changes:

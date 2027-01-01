@@ -31,6 +31,21 @@ describe("drill questions", () => {
     });
   }
 
+  it("don’t give a number away by its place among the choices", () => {
+    for (const id of ["count-your-outs", "track-the-pot", "bet-sizing", "pot-odds"] as const) {
+      const rng = seededRng(4);
+      const places = [0, 0, 0, 0];
+      let n = 0;
+      for (let i = 0; i < 600; i++) {
+        const q = makeQuestion(id, rng);
+        if (q.choices.length < 4) continue;
+        places[q.answer]++;
+        n++;
+      }
+      expect(Math.max(...places) / n, id).toBeLessThan(0.5);
+    }
+  });
+
   it("who-wins agrees with the evaluator", () => {
     const rng = seededRng(2);
     for (let i = 0; i < 200; i++) {

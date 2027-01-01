@@ -108,7 +108,7 @@ The cards behind the betting change as well. You re-raised with big pairs and bi
 | J 8 3, flush draw | {{solved Jh8h3c bets}} | {{solved Jh8h3c bets re-raised}} |
 | 9 8 6, straight draws | {{solved 9c8d6s bets}} | {{solved 9c8d6s bets re-raised}} |
 
-**A third of the pot is enough.** Many of their hands have missed, and a small bet makes them fold without risking much. You can bet bigger on the turn with your good ones. Only on low, connected flops do you stay careful. Those suit the pairs and suited cards that called you.
+**A third of the pot is enough.** Many of their hands have missed, and a small bet makes them fold without risking much. You can bet bigger on the turn with your good ones. Only on low, connected flops do you stay careful, and check more often than not. Those suit the pairs and suited cards that called you.
 
 If you're the one who called the re-raise, turn it around. Fold more on an ace or king, and fight back on low flops.
 

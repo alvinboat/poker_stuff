@@ -61,6 +61,7 @@ npx tsx scripts/check-folds.ts 3    # does the grader predict their folds correc
 npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets correctly?
 npx tsx scripts/check-estimates.ts 3 # is a bet worth what it says, when both choices are played out?
 npx tsx scripts/check-variety.ts 3   # does the same hand get played in different ways?
+npx tsx scripts/check-exploits.ts 3 60 # does any blunt trick, like re-raising every hand, beat level 3?
 npx tsx scripts/check-practice.ts    # are practice hands quick to find, varied and fair?
 npx tsx scripts/check-taught.ts      # can you pass each practice table by following the lessons?
 npx tsx scripts/follow-course.ts 500 3    # does following each week's lessons earn good marks?

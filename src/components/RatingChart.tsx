@@ -4,7 +4,10 @@ import { MIN_HANDS, ratingOf, type RatedHand } from "@/grading/rating";
 export function RatingChart({ hands, rating }: { hands: readonly RatedHand[]; rating: number }) {
   const step = Math.max(5, Math.ceil(hands.length / 60));
   const points: { hand: number; rating: number }[] = [];
-  for (let n = hands.length; n >= MIN_HANDS; n -= step) points.unshift({ hand: n, rating: ratingOf(hands.slice(0, n))! });
+  for (let n = hands.length; n >= MIN_HANDS; n -= step) {
+    const then = ratingOf(hands.slice(0, n));
+    if (then !== null) points.unshift({ hand: n, rating: then });
+  }
   const W = 720, H = 220, L = 48, R = 16, T = 12, B = 26;
   // The lowest line sits at or below the lowest rating, so the curve never runs along an unmarked edge.
   const low = Math.min(600, Math.floor(Math.min(...points.map((p) => p.rating)) / 300) * 300);

@@ -8,7 +8,7 @@ import { doing } from "@/grading/explain";
 import { gradeDecision, type Decision } from "@/grading/grade";
 import { decide } from "@/opponents/decide";
 import { STYLE_NAMES, styleTraits, type Opponent } from "@/opponents/profile";
-import { apply, findSpot, type Spot } from "./finder";
+import { apply, findSpot, trySpot, type Spot } from "./finder";
 import { RECIPES, type QuizRecipe, type Recipe, type SpotRecipe } from "./recipes";
 import { raiseTo, TABLE_RECIPES } from "./tableDrills";
 
@@ -86,9 +86,16 @@ export class PracticeRun {
   /** Finds the next hand without showing it, so it can be prepared while the learner is thinking. */
   prepare(): Spot | Deal {
     const r = this.recipe;
-    const n = this.dealt++;
-    if (r.kind === "quiz") return r.make(this.rng);
-    return findSpot(r.finds[n % r.finds.length](this.rng), this.rng);
+    if (r.kind === "quiz") {
+      this.dealt++;
+      return r.make(this.rng);
+    }
+    // When one kind of hand is slow to turn up, the next kind takes its place.
+    for (let tries = 0; tries < r.finds.length; tries++) {
+      const spot = trySpot(r.finds[this.dealt++ % r.finds.length](this.rng), this.rng, 1500, 5000);
+      if (spot) return spot;
+    }
+    return findSpot(r.finds[this.dealt++ % r.finds.length](this.rng), this.rng);
   }
 
   /** Puts a prepared hand on the table. */

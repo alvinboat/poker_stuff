@@ -262,6 +262,44 @@ describe("rating", () => {
     expect(ratingOf(rows(10, 3, 0.1))).toBeNull();
     expect(ratingOf(rows(30, 3, 0.1))).toBeGreaterThan(ratingOf(rows(30, 3, 2))!);
   });
+  it("can’t be earned by folding everything", () => {
+    const rows = (played: number) => Array.from({ length: 100 }, (_, i) => ({ level: 3 as LevelId, loss: 0.3, played: i < played }));
+    expect(ratingOf(rows(1))).toBeNull();
+    expect(ratingOf(rows(12))).not.toBeNull();
+  });
+});
+
+describe("re-raises can’t be abused", () => {
+  const combos = (h: string) => (h.length === 2 ? 6 : h[2] === "s" ? 4 : 12);
+  const regular = levelById(4).typical;
+  /** The seat raises to $8, a blind makes it `again`, and it's back on the raiser. */
+  const facing = (opener: number, again: number) => {
+    const holes = Array.from({ length: 9 }, (_, i) => [i * 2, i * 2 + 1] as [Card, Card]);
+    const s = startHand({ stacks: Array<number>(9).fill(200), button: 0, smallBlind: 1, bigBlind: 2, rake: null, holes, runout: [40, 41, 42, 43, 44] as Card[] });
+    while (s.toAct !== opener) act(s, fold);
+    act(s, to(8));
+    while (s.toAct !== 2) act(s, fold);
+    act(s, to(again));
+    return preflopSpot(s, opener);
+  };
+  const keeps = (opener: number, again: number, wild = 0) => {
+    const spot = facing(opener, again);
+    let all = 0, kept = 0;
+    for (const h of OPEN[spot.position]) {
+      all += combos(h);
+      kept += combos(h) * (1 - preflopPolicy(h, spot, { ...regular, skill: 1 }, wild).fold);
+    }
+    return kept / all;
+  };
+  it("keeps enough hands that re-raising with anything doesn’t pay", () => {
+    for (const opener of [3, 6, 7, 8, 0]) expect(keeps(opener, 32)).toBeGreaterThan(0.28);
+  });
+  it("doesn’t fold to a raise of next to nothing", () => {
+    for (const opener of [3, 6, 0]) expect(keeps(opener, 14)).toBeGreaterThan(0.85);
+  });
+  it("fights back against someone known to raise far too often", () => {
+    expect(keeps(0, 32, 0.3)).toBeGreaterThan(keeps(0, 32) + 0.2);
+  });
 });
 
 it("grades a whole hand for one seat", () => {

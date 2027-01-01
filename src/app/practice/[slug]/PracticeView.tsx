@@ -81,7 +81,7 @@ function GameIntro({ info }: { info: PracticeInfo }) {
     <Intro
       info={info}
       goal={info.guided ? `There are ${info.count} hands.`
-        : `${info.count} hands at level ${level.id}, ${level.name.toLowerCase()}. Aim for good or close on ${Math.round((info.goal / info.count) * 100)}% of your decisions. These hands count toward your rating.`}
+        : `${info.count} hands at level ${level.id}, ${level.name.toLowerCase()}. Aim for good or close on ${Math.round((info.goal / info.count) * 100)}% of your decisions, not counting easy folds. These hands count toward your rating.`}
     >
       {partial && <p className="muted">You’ve played {partial.hands} of {info.count} hands.</p>}
       {best !== undefined && best !== null && !info.guided && <p className="muted">Best so far: {Math.round(best * 100)}% good or close.</p>}

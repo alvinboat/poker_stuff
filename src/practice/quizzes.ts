@@ -19,7 +19,8 @@ import { analyse } from "@/strategy/ev";
 import { boardProfile, drawOuts, groupOf, textureOf, textureWord } from "@/strategy/board";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { TableRead } from "@/strategy/read";
-import { findSpot, type Spot, type SpotFilter } from "./finder";
+import { numberChoices } from "@/content/choices";
+import { findSpot, trySpot, type Spot, type SpotFilter } from "./finder";
 
 export interface Quiz {
   view: TableView;
@@ -49,12 +50,6 @@ function playAlong(rng: Rng, level: LevelId, visit: (s: HandState, names: string
     }
   }
   throw new Error("Couldn’t find a suitable hand");
-}
-
-function choicesFrom(rng: Rng, right: number, wrong: number[], show: (n: number) => string) {
-  const others = [...new Set(wrong.filter((x) => x > 0).map(Math.round))].filter((x) => show(x) !== show(right));
-  const values = [right, ...shuffle(rng, others).slice(0, 3)].sort((a, b) => a - b);
-  return { choices: values.map(show), answer: values.indexOf(right) };
 }
 
 // ---------------------------------------------------------------- day 2: who won?
@@ -106,7 +101,7 @@ export function moneyQuiz(rng: Rng): Quiz {
         view: still(viewOf(s, names, HERO)),
         question: {
           text: "How much is in the pot altogether, counting the bets in front of players?",
-          ...choicesFrom(rng, pot, [pot - bets, pot + bets, pot + s.currentBet, pot - s.currentBet, Math.round(pot * 1.3)], usd),
+          ...numberChoices(rng, pot, [pot - bets, pot - s.currentBet, Math.round(pot * 0.7), pot + bets, pot + s.currentBet, Math.round(pot * 1.3)], usd),
           explain: `There was ${usd(pot - bets)} in the middle from earlier betting, and ${usd(bets)} is in front of players now. That makes ${usd(pot)}.`,
         },
       };
@@ -119,7 +114,7 @@ export function moneyQuiz(rng: Rng): Quiz {
         view: still(viewOf(s, names, HERO)),
         question: {
           text: `It’s ${your ? "your" : `${mover}’s`} turn. How much more does ${your ? "it cost you" : `${mover} have to pay`} to call?`,
-          ...choicesFrom(rng, legal.callAmount, [s.currentBet, s.currentBet + p.bet, legal.callAmount + 2, p.bet, legal.callAmount * 2], usd),
+          ...numberChoices(rng, legal.callAmount, [p.bet, legal.callAmount - 2, Math.round(legal.callAmount / 2), s.currentBet, s.currentBet + p.bet, legal.callAmount + 2], usd),
           explain: `The bet is ${usd(s.currentBet)}, and ${your ? "you already have" : `${mover} already has`} ${usd(p.bet)} in on this round. The difference is ${usd(legal.callAmount)}.`,
         },
       };
@@ -130,7 +125,7 @@ export function moneyQuiz(rng: Rng): Quiz {
         view: still(viewOf(s, names, HERO)),
         question: {
           text: `It’s ${your ? "your" : `${mover}’s`} turn. What’s the smallest total ${your ? "you" : mover} can raise to?`,
-          ...choicesFrom(rng, legal.minTo, [s.currentBet + 2, s.currentBet + 1, s.currentBet * 2 + 2, legal.minTo + s.currentBet, s.currentBet * 3], usd),
+          ...numberChoices(rng, legal.minTo, [s.currentBet + 1, s.currentBet + 2, s.currentBet + Math.round(s.lastRaise / 2), s.currentBet * 2 + 2, legal.minTo + s.currentBet, s.currentBet * 3], usd),
           explain: `The bet stands at ${usd(s.currentBet)}, and the last bet or raise was for ${usd(s.lastRaise)}. A raise has to be at least that much again: ${usd(s.currentBet)} + ${usd(s.lastRaise)} = ${usd(legal.minTo)}.`,
         },
       };
@@ -150,7 +145,7 @@ export function moneyQuiz(rng: Rng): Quiz {
       question: {
         text: `${who === "You" ? "You are" : `${who} is`} all in and put in ${usd(c)} during the whole hand. The pot is ${usd(pot)}. What’s the most ${who === "You" ? "you" : who} can win?`,
         lines: [`Paid in during the whole hand: ${s.players.flatMap((p, i) => (p.committed ? [`${names[i]} ${usd(p.committed)}${p.folded ? " (folded)" : ""}`] : [])).join(", ")}.`],
-        ...choicesFrom(rng, main, [pot, c * 2, Math.round(main * 0.7), Math.round((pot + main) / 2), c * live.length], usd),
+        ...numberChoices(rng, main, [c, c * 2, Math.round(main * 0.7), c * live.length, pot, Math.round((pot + main) / 2), main + c], usd),
         explain: `An all-in player can win only what they matched from each opponent. Count up to ${usd(c)} from everyone, including players who folded. That makes a main pot of ${usd(main)}. The other ${usd(pot - main)} is a side pot for the rest.`,
       },
     };
@@ -191,7 +186,7 @@ export function seatQuiz(rng: Rng): Quiz {
       return {
         view: bare,
         question: {
-          text: "Nobody has raised and it’s your turn. How many players act after you before the flop?", ...choicesFrom(rng, behind, [behind + 1, behind - 1, behind + 2, behind + 3, 8, 2], String),
+          text: "Nobody has raised and it’s your turn. How many players act after you before the flop?", ...numberChoices(rng, behind, [behind - 3, behind - 2, behind - 1, behind + 1, behind + 2, behind + 3], String),
           explain: `Everyone clockwise from you up to and including the big blind still has to act. That’s ${behind}.`,
         },
       };
@@ -244,7 +239,7 @@ export function outsQuiz(rng: Rng): Quiz {
   const what = named[outs] ?? "a draw";
   const roll = rng();
   if (roll < 0.45) {
-    return { view, question: { text: "How many cards give you a straight or a flush?", ...choicesFrom(rng, outs, [4, 6, 8, 9, 12, 15, 17], String), explain: `You have ${what}: ${outs} outs.${outs > 9 ? " Cards that complete both count once." : ""}` } };
+    return { view, question: { text: "How many cards give you a straight or a flush?", ...numberChoices(rng, outs, [2, 3, 4, 6, 8, 9, 12, 15, 17, 18, 21], String), explain: `You have ${what}: ${outs} outs.${outs > 9 ? " Cards that complete both count once." : ""}` } };
   }
   const next = roll < 0.75 || street === 2;
   const chance = hitChance(outs, 52 - 2 - board.length, next ? 1 : 2);
@@ -252,7 +247,7 @@ export function outsQuiz(rng: Rng): Quiz {
     view,
     question: {
       text: next ? `About how often will the ${street === 1 ? "turn" : "river"} complete your straight or flush?` : "If you see both the turn and the river, about how often will you make a straight or flush?",
-      ...choicesFrom(rng, Math.round(chance * 100), [9, 17, 20, 26, 32, 35, 45, 54, 65].filter((x) => Math.abs(x - chance * 100) > 5), (x) => `${x}%`),
+      ...numberChoices(rng, Math.round(chance * 100), [2, 4, 9, 17, 20, 26, 32, 35, 45, 54, 65, 72, 80].filter((x) => Math.abs(x - chance * 100) > 5), (x) => `${x}%`),
       explain: `You have ${what}: ${outs} outs. Times ${next ? 2 : 4} gives about ${outs * (next ? 2 : 4)}%. The exact figure is ${pct(chance)}.`,
     },
   };
@@ -344,10 +339,12 @@ export function reasonQuiz(rng: Rng): Quiz {
     const g = groupOf(hole, board);
     return want === "value" ? g === "strong" || g === "very strong" : want === "medium" ? g === "middle pair" || g === "small pair" : g === "nothing" && drawOuts(hole, board) === 0;
   };
-  const spot = findSpot({
-    level: 3, street: (cards - 2) as 1 | 2 | 3, styles: [style], clear: 0.05, want: [bet ? "raise" : "check"],
+  // With a medium hand, checking is right but seldom by much.
+  const spot = trySpot({
+    level: 3, street: (cards - 2) as 1 | 2 | 3, styles: [style], clear: want === "medium" ? 0.01 : 0.05, want: [bet ? "raise" : "check"],
     cards: (h, b) => fits(h, b.slice(0, cards)), at: (s) => legalActions(s).canCheck,
-  }, rng);
+  }, rng, 1000, 2500);
+  if (!spot) return reasonQuiz(rng);
   const s = spot.hand;
   const hand = describeHand([...s.setup.holes[HERO], ...boardOf(s)]);
   const villain = spot.names[s.players.findIndex((p, i) => i !== HERO && !p.folded)];
@@ -497,8 +494,7 @@ function looksLike(style: Style, played: number, raised: number, bets: number): 
     : played <= 0.28 && raised >= played * 0.6 && bets >= 0.35;
 }
 
-export function typeQuiz(rng: Rng): Quiz {
-  const style = pick(rng, TYPES);
+export function typeQuiz(rng: Rng, style = pick(rng, TYPES)): Quiz {
   const level = levelById(2);
   const table = createTable(rng, level, 8);
   const target = createStyled(rng, style, table.map((o) => o.name));
@@ -537,7 +533,7 @@ export function typeQuiz(rng: Rng): Quiz {
       moments.push(`${biggest.word} $${biggest.amount} on the ${["", "flop", "turn", "river"][biggest.street]}, and showed ${describeHand([...s.setup.holes[0], ...s.setup.runout])}`);
     }
   }
-  if (!looksLike(style, played / hands, raises / hands, chances ? bets / chances : 0)) return typeQuiz(rng);
+  if (!looksLike(style, played / hands, raises / hands, chances ? bets / chances : 0)) return typeQuiz(rng, style);
   const view = last ?? startHand(dealHand(rng, { stacks: Array<number>(9).fill(BUY_IN), button: 3, smallBlind: SMALL_BLIND, bigBlind: BIG_BLIND, rake: null }));
   const labels = TYPES.map((t) => STYLE_NAMES[t]);
   const v = still(viewOf(view, names, -1, "showdown"));
