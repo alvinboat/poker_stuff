@@ -75,8 +75,8 @@ export class Notice {
     const [plays, bets, calls] = [off(this.plays), off(this.bets), off(this.calls)];
     return {
       ...t,
-      // Someone far from the usual number of hands isn't following a chart.
-      skill: t.skill * (1 - Math.min(0.8, 3 * Math.abs(plays))),
+      // Someone far from the usual number of hands isn't following a chart. They may still play well after the flop.
+      skill: t.skill * (1 - Math.min(0.5, 2 * Math.abs(plays))),
       looseness: unit(t.looseness + 1.5 * plays),
       aggression: unit(t.aggression + 1.6 * bets),
       bluff: unit(t.bluff + 1.6 * bets),
