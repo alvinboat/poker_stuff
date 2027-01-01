@@ -53,7 +53,7 @@ export const LEVELS: Level[] = [
     typical: { skill: 0.68, looseness: 0.24, aggression: 0.55, bluff: 0.28, stickiness: 0.45 },
   },
   {
-    id: 5, name: "Tough table", blurb: "Strong, balanced and hard to read.",
+    id: 5, name: "Tough table", blurb: "Strong, aggressive and hard to read.",
     rating: [1500, 1800], help: { pot: false, bets: false, hand: false },
     hints: false, rake: RAKE,
     styles: { solid: 3, loose: 3 },

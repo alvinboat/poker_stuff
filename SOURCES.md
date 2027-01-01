@@ -36,7 +36,7 @@ Small blind charts differ because some solvers also limp there. This app raises 
 - **When to leave the baseline:** [Deuces Cracked](https://www.deucescracked.com/blog/gto-vs-exploitative-poker-2026-which-style-wins-more), [Poker Trainer](https://pokertrainer.se/should-you-play-gto-or-exploitative-poker/).
 - **Pots with several players:** [PokerNews](https://www.pokernews.com/strategy/struggling-in-multiway-pots-gto-wizard-shows-the-answer-51069.htm).
 
-What the solver assumes: two players, 100 big blinds, this app's own charts as the starting ranges, two bet sizes on each street and one raise size. On the twenty flops, neither side could gain more than about 0.4% of the pot by playing differently. Real solvers allow more sizes, so their exact figures differ.
+What the solver assumes: two players, 100 big blinds, this app's own charts as the starting ranges, one or two bet sizes on each street, one raise size, and a spread of 13 cards for each later street instead of all of them. On the twenty flops, neither side could gain more than about 0.4% of the pot by playing differently. The table for the turn after a checked flop allows one bet size and is rougher, at about 1%. Real solvers allow more sizes, so their exact figures differ.
 
 ## After the flop
 
