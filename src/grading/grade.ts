@@ -184,10 +184,11 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   const share = lossDollars / scale;
   const loss = lossDollars / bb;
 
-  // The estimate isn't precise enough to split hairs.
+  // The estimate isn't precise enough to split hairs. Calling or folding is the easiest to judge, because the price is known.
+  const priced = a.toCall > 0 && action.type !== "raise" && best.action.type !== "raise";
   let verdict: Verdict;
   if (share < 0.045 || loss < 0.3) verdict = "good";
-  else if (share < 0.1 || loss < 0.8) verdict = "close";
+  else if (share < (priced ? 0.07 : 0.1) || loss < 0.8) verdict = "close";
   else if (loss < 12 && (share < 0.28 || loss < 3)) verdict = "mistake";
   else verdict = "big mistake";
   let counted = verdict === "good" ? 0 : loss;
@@ -233,7 +234,7 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
     // Nearly equal alternatives of a different kind make this a close decision, not a clear one.
     const rivalsEv = a.options.filter((o) => o.action.type !== action.type).map((o) => o.ev);
     const gap = (chosen.ev - Math.max(...rivalsEv, -Infinity)) / scale;
-    if (gap < 0.025) verdict = "close";
+    if (gap < 0.012) verdict = "close";
     // Keep the better play on record when it's a different one, even if it's only better by a hair.
     if (best.action.type === action.type) best = chosen;
   }

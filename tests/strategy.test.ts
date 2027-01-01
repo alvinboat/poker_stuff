@@ -192,7 +192,7 @@ describe("opponents", () => {
     expect(deal("3h3d5h5d")).toEqual(a);
   });
 
-  it("bet the same amounts with strong and weak hands when skilled, and sometimes check the best ones", () => {
+  it("bet the same amounts with strong and weak hands when skilled, and check some good ones", () => {
     const t = { ...levelById(5).typical, skill: 1 };
     const play = (hero: string) => {
       const { s, read } = headsUp(hero, "Kc7h2d", 5, [check]);
@@ -205,7 +205,10 @@ describe("opponents", () => {
     expect(air.often).toBeGreaterThan(0.1);
     expect(Math.abs(set.small - air.small)).toBeLessThan(0.25);
     expect(set.often).toBeGreaterThan(0.6);
-    expect(set.often).toBeLessThan(0.95);
+    // A check can still be a good hand, so checking never gives away weakness.
+    const pair = play("KhTd");
+    expect(pair.often).toBeGreaterThan(0.2);
+    expect(pair.often).toBeLessThan(0.9);
   });
 
   it("don't pay off a bet of several times the pot with an ordinary pair, at any level", () => {
