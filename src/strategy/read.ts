@@ -186,9 +186,25 @@ export class TableRead {
     // The better the player, the more often they follow balanced play where it is known.
     const trust = t.skill ** 2;
     const book = trust > 0.2 ? bookFor(s) : null;
+    // Experts bluff as often as their bet size calls for, so that a call and a fold are worth the same.
+    let bluffs = 1;
+    if (t.balanced && s.street >= 2 && action.type === "raise") {
+      let strong = 0;
+      let weak = 0;
+      for (let i = 0; i < 1326; i++) {
+        if (!w[i]) continue;
+        const bets = w[i] * aggressionChance(power[i], draw[i], t, context);
+        if (power[i] < 0.5) weak += bets;
+        else strong += bets;
+      }
+      const owes = action.to! - s.currentBet;
+      const share = owes / (pot + action.to! - s.players[seat].bet + owes);
+      // With a card to come, some bluffs can still improve, so there are more of them.
+      bluffs = Math.max(1, (strong * share * (s.street === 2 ? 1.5 : 1)) / (1 - share) / Math.max(1e-9, weak));
+    }
     for (let i = 0; i < 1326; i++) {
       if (!w[i]) continue;
-      const bets = aggressionChance(power[i], draw[i], t, context);
+      const bets = Math.min(1, aggressionChance(power[i], draw[i], t, context) * (power[i] < 0.5 ? bluffs : 1));
       let like: number;
       if (action.type === "raise") like = bets;
       else if (owed > 0) like = continueChance(power[i], price, s.street, t, asked) * (1 - bets);
