@@ -38,6 +38,10 @@ const held = (w: Weights) => [...w.keys()].filter((i) => w[i] > 0);
 const FIGURES: Record<string, (args: string[]) => string> = {
   /** outs, unseen cards, cards to come */
   outs: (a) => pct(hitChance(...(nums(a, 3) as [number, number, number]))),
+  /** Both of the next two cards have to help: cards that help now, then cards that help after that. */
+  runner: (a) => { const [first, second] = nums(a, 2); return pct((first / 47) * (second / 46)); },
+  /** How often a bet on the turn has to win at once when `outs` cards still save it: bet, pot, outs. */
+  semi: (a) => { const [bet, pot, outs] = nums(a, 3); const hit = outs / 46; const called = hit * (pot + bet) - (1 - hit) * bet; return pct(Math.max(0, -called / (pot - called))); },
   hit: (a) => pct(hitChance(...(nums(a, 3) as [number, number, number]))),
   oneIn: (a) => String(Math.round(1 / hitChance(...(nums(a, 3) as [number, number, number])))),
   /** pot before the call (including their bet), call */
@@ -51,7 +55,8 @@ const FIGURES: Record<string, (args: string[]) => string> = {
   range: ([seat]) => pct(rangeShare(OPEN[seat as Position])),
   /** AhKd v QcQs, optionally "on" a board */
   equity: ([mine, , theirs, , board]) => pct(equityOf([parseCards(mine), parseCards(theirs)], parseCards(board ?? ""))[0]),
-  vsrange: ([mine, range]) => pct(equityVsRanges(parseCards(mine), [], [weightsFrom(parseRange(range), parseCards(mine))], 40_000, seededRng(5))),
+  /** A hand against a range, or against everything a seat raises with. */
+  vsrange: ([mine, range]) => pct(equityVsRanges(parseCards(mine), [], [weightsFrom(OPEN[range as Position] ?? parseRange(range), parseCards(mine))], 40_000, seededRng(5))),
   /** How often the raiser's hands win on average if the cards just run out, against a big blind who called. */
   edge: ([seat, flop]) => {
     const { board, raiser, caller } = flopRanges(seat, flop);

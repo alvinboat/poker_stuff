@@ -79,6 +79,23 @@ It can win two ways:
 
 That makes a big difference. A flush draw on the flop gets there {{outs 9 47 2}} of the time by the river. So even if the bluff "fails", you're often still winning the pot.
 
+What you gain from the chance that they fold is called **fold equity**. It adds to the equity you have when they call, so a semi-bluff needs far fewer folds than a pure one. Take a $30 bet into $40 on the turn:
+
+| Your hand | They must fold |
+| --- | --- |
+| Nothing | {{folds 30 40}} |
+| A flush draw, nine outs | {{semi 30 40 9}} |
+
+```more
+title: the sums behind it
+text: |
+  When they call, you win the $70 that isn't yours about {{outs 9 46 1}} of the time, and lose your $30 otherwise. That averages out to losing about $10.
+
+  When they fold, you win $40. So one fold pays for four calls, and the bet breaks even if they fold about one time in five.
+
+  But checking isn't worth nothing with a draw. You see the river for free and win $40 about one time in five, which is worth $8. To beat that, the bet needs them to fold a little more than one time in three. Against someone who never folds, take the free card.
+```
+
 ```hand
 ask: One opponent checks to you. You raised before the flop.
 hole: Ah 8h
@@ -254,4 +271,8 @@ steps:
   choices: ["{{outs 9 47 2}}", "20%", "50%"]
   answer: "{{outs 9 47 2}}"
   why: That's why a called semi-bluff isn't a disaster.
+- ask: Why does a bet with a flush draw need fewer folds than a bet with nothing?
+  choices: [You still win sometimes when they call, Draws look scarier, It doesn't]
+  answer: You still win sometimes when they call
+  why: The outs pay part of the bill. With nine outs on the turn, a three-quarter-pot bet needs about half as many folds.
 ```

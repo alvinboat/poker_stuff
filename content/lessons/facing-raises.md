@@ -116,6 +116,24 @@ why: This is one of the few bluffs in the baseline. The cutoff folds a lot of ha
 verify: chart raised BTN CO
 ```
 
+Here's the whole baseline on the button, first against a raise from under the gun:
+
+```diagram
+kind: range
+seat: BTN
+raiser: UTG
+```
+
+And against a raise from the cutoff:
+
+```diagram
+kind: range
+seat: BTN
+raiser: CO
+```
+
+Your seat is the same in both. Who raised is the whole difference. The other seats are on the [charts page](/guide/charts).
+
 > **Adjust.** Some players never fold once they've raised. Against them, leave the bluffs out and re-raise only your good hands. You lose nothing, because they weren't going to fold anyway.
 
 ```hand
@@ -125,6 +143,21 @@ facts: {Your seat: Big blind, Raise from: Hijack}
 choices: [Fold, Call $6, Raise to $40]
 answer: Raise to $40
 why: "AK wants fewer opponents and more money in. You're out of position, so use four times the raise, $32, plus $8 for the caller."
+```
+
+## When two players are already in
+
+**A raise and a call.** Small pairs and suited connectors get better, because more people can pay you. Hands like AJ and KQ offsuit get a little worse, because more people can have you dominated. Your best hands re-raise, with the larger size from above.
+
+**A raise and a re-raise.** Two people have told you they're strong, and you have nothing in the pot yet. Raise again with aces, kings and AK suited, and call with queens and AK offsuit. Fold everything else, including jacks.
+
+```hand
+ask: The lojack raises to $8 and the cutoff makes it $26. You're on the button.
+hole: Jh Jc
+facts: {Your seat: Button, Raise from: Lojack, Re-raise from: Cutoff}
+choices: [Fold, Call $26, Raise to $65]
+answer: Fold
+why: Against one raise, jacks are a fine hand. Here the re-raiser has mostly queens or better and AK, and the first raiser may have one of those too. Against that, you're usually far behind or nearly even.
 ```
 
 ## When someone re-raises you
@@ -241,6 +274,7 @@ steps:
 - "Call a raise with pairs if there's 15 times the call behind, and with suited connectors at 20 times."
 - "Re-raise queens or better and AK. Three times their raise in position, four times out of it."
 - "Against late raises, add a few bluffs: suited aces from A5 down."
+- "A raise and a re-raise before it's your turn: only queens or better and AK."
 - "Re-raised? Keep more hands the later you raised. If it's a quiet player, keep only the best."
 ```
 
@@ -313,4 +347,12 @@ steps:
   choices: [Fold, Call $22, Raise to $66]
   answer: Fold
   why: A big raise from a tight player in an early seat is mostly big pairs and AK, and every one of those beats you.
+- ask: A raise to $8 and two calls are in front of you. Everyone has $200. Which hand gains the most from the two callers?
+  choices: ["6♦ 6♣", "A♣ J♦", "K♠ Q♦"]
+  answer: "6♦ 6♣"
+  why: When you flop a set, three people can pay you instead of one. The other two make one pair, and with more players in, a better version of it is more likely.
+- ask: A tight player raises, another player re-raises to $28, and you have A♠ Q♠. You haven't put any money in. What do you do?
+  choices: [Fold, Call $28, Raise to $70]
+  answer: Fold
+  why: With a raise and a re-raise in front of you, only queens or better and AK are good enough. AQ is behind or dominated by nearly all of those.
 ```

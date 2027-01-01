@@ -151,6 +151,7 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .choices kbd { margin: 0 0.5rem 0 0; }
 .choices button:disabled { opacity: 1; }
 .choices .right { background: var(--green-pale); border-color: var(--green); color: var(--green-dark); font-weight: 650; }
+.choices [aria-pressed="true"] { background: var(--green-pale); border-color: var(--green); color: var(--green-dark); font-weight: 600; }
 .choices .wrong { border-color: var(--red); color: var(--red); }
 .choices .other { opacity: 0.5 !important; }
 .explain { margin: 1rem 0 0; }
@@ -185,13 +186,18 @@ figcaption { font-size: 0.82rem; color: var(--soft); margin-top: 0.4rem; }
 .range-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 2px; font: 500 0.78rem var(--sans); }
 .range-grid span { padding: 0.42rem 0; text-align: center; background: #eceee8; color: #6f7774; border-radius: 2px; }
 .range-grid .in { background: var(--green); color: #fff; }
+.range-grid .call { background: #b9d0be; color: var(--ink); }
 .key { display: inline-block; width: 0.8rem; height: 0.8rem; background: #d9ddd4; border-radius: 2px; vertical-align: -1px; }
 .key.in { background: var(--green); }
+.key.call { background: #b9d0be; }
 .types { display: grid; grid-template-columns: 5rem 1fr 1fr; align-items: center; font-size: 0.95rem; }
 .types b { font: 600 0.85rem var(--sans); color: var(--soft); }
 .types div { padding: 0.8rem 1.2rem; border: 0 solid var(--line); border-width: 1px 0 0 1px; }
 .types b:nth-child(-n+3) { padding: 0 1.2rem 0.4rem; }
 .types strong { display: block; }
+.pick { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 0.4rem 1rem; margin-bottom: 0.9rem; font-size: 0.95rem; }
+.pick .choices { gap: 0.4rem; }
+.pick button { padding: 0.4rem 0.7rem; }
 
 /* Days of the guide */
 .prose h3 { margin: 1.8rem 0 0.4rem; font-size: 1.12rem; }

@@ -15,7 +15,7 @@ export type Diagram =
   | { kind: "seats" }
   | { kind: "rankings" }
   | { kind: "types" }
-  | { kind: "range"; seat: string }
+  | { kind: "range"; seat: string; raiser?: string }
   | { kind: "boards"; items: { label: string; board: string }[] };
 
 export type Block =

@@ -57,6 +57,8 @@ If others have limped, you can limp too with:
 
 This isn't the same as limping first in. The pot already has money in it, and several players have shown they're not strong.
 
+If someone raises after you've called, use yesterday's guide: pairs need 15 times the extra call behind, and suited connectors 20. If it isn't there, let the $2 go.
+
 ```hand
 ask: Three players limp. You're on the button with 4♠ 4♥.
 hole: 4s 4h
@@ -92,6 +94,14 @@ You also have to, or the raiser gets your $2 for nothing. A raise to $8 risks $8
 | Late position | About a third of all hands |
 
 A raise from the small blind counts as late position. You'll act after them for the rest of the hand, so those calls are easier to play well.
+
+This is the last row, a raise from a late seat:
+
+```diagram
+kind: range
+seat: BB
+raiser: BTN
+```
 
 But remember what you're buying: a hand played out of position until the end. Don't call with hands like K6 offsuit or Q8 offsuit just because you're "already in". Money in the pot isn't yours any more.
 

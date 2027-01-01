@@ -32,6 +32,17 @@ So the hands that change are the ones that need money behind:
 - **Small pairs and suited connectors go down.** They hit seldom, and there isn't enough to win when they do.
 - **Big cards and big pairs go up.** Top pair is enough to go all in with, because it only has to beat one more bet.
 
+**If the short stack is yours,** plan before the flop. When a normal re-raise would take more than about a third of your chips, go all in instead. You couldn't fold after putting that much in, and all in gives them one more chance to fold.
+
+```hand
+ask: You're down to $50. The cutoff raises to $8 and everyone folds to you on the button.
+hole: As Kh
+facts: {Your stack: $50, Raise from: Cutoff}
+choices: [All in for $50, "Raise to $24, and fold if they go all in", Call $8]
+answer: All in for $50
+why: "A raise to $24 is half your stack, and with AK you'd never fold after that. So put it all in now. They may fold, and when they call, you see all five cards."
+```
+
 ```hand
 ask: A player with $36 left raises to $8. Everyone else has folded.
 hole: 6s 5s
@@ -266,4 +277,8 @@ steps:
   choices: [Bet enough to put them all in, Check and hope, Fold]
   answer: Bet enough to put them all in
   why: They may fold, and if they call you're close to even. There are no later bets to worry about.
+- ask: You have $45 left and a pair of queens. Someone raises to $10. What's the simplest good play?
+  choices: [Go all in, "Raise to $30 and see", Fold]
+  answer: Go all in
+  why: A normal re-raise would use two thirds of your chips, so you're playing for all of them anyway. All in also gives them a chance to fold.
 ```

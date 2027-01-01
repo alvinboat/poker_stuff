@@ -146,6 +146,37 @@ answer: One who bets and raises all the time
 why: The first has many weak hands in this spot. The second has almost none.
 ```
 
+## Count their hands
+
+When a call is close, you can do better than a feeling. Count the ways, as you did on Day 17.
+
+A player raised under the gun and you called from the big blind with K♣ J♣. The board is K♥ 9♥ 4♠ 2♦ 7♣. They've bet every street, and now they bet the full pot. Which hands would they play like this?
+
+| Hands that beat you | Ways | Hands that missed | Ways |
+| --- | --- | --- | --- |
+| AK | 8 | Two hearts, like A♥ Q♥ | 7 |
+| KQ | 8 | QJ, Q10 and J10 suited, not in hearts | 7 |
+| AA | 6 | | |
+| Sets of kings and nines | 4 | | |
+| **Together** | **26** | **Together** | **14** |
+
+You beat only the misses: 14 out of 40, or 35%. The price needs {{need 200 100}}. So if they bet **every** one of those misses, calling is right by a hair.
+
+Most people don't. Say they give up with half of them. Now it's 7 out of 33, about one in five, and calling loses a lot.
+
+See what the counting did. "Could they be bluffing?" became a question you can answer: **do they bet most of their missed draws?** A strong player does. A quiet one doesn't.
+
+Notice your own cards, too. The king in your hand takes away four ways to have AK and four to have KQ. That's a blocker at work.
+
+```hand
+ask: On the river they bet half the pot, so you need {{need 150 50}}. You count 18 hands that beat you and 9 missed draws, and you've seen them bet their misses. Call or fold?
+choices: [Call, Fold]
+answer: Call
+why: You win 9 times in 27, or one in three. The price asks for only one in four.
+```
+
+You won't do this in full at the table. Do it the next day, with a hand that bothered you. After a few times you'll feel the answer: many draws missed, call more. No draws to miss, fold more.
+
 ## Folding is not losing
 
 It feels terrible to fold a good hand and never find out. Three thoughts that help:
@@ -230,6 +261,7 @@ steps:
 - "One pair is worth about three normal bets. Not a raise, not a stack."
 - "Big bet, quiet player: fold one pair. Small bet, good price: call."
 - "With a bluff catcher, think about how often they bluff. If that's close, prefer the one that blocks their strong hands and not their missed draws."
+- "Close call? Count the hands that beat you and the draws that missed, and compare with the price."
 - "Never call to satisfy your curiosity."
 ```
 
@@ -298,4 +330,12 @@ steps:
   choices: ["Three, but not a raise", Any amount, None]
   answer: "Three, but not a raise"
   why: "Bet it on all three streets when they only call. Slow down when they raise."
+- ask: They bet the full pot on the river. You count 24 hands that beat you and 6 missed draws they'd bet. Call or fold?
+  choices: [Fold, Call]
+  answer: Fold
+  why: You win 6 times in 30, or one in five. A full-pot bet needs one in three.
+- ask: No draw was possible on any street, and a sensible player bets big three times. What does that tell you?
+  choices: [There are few hands they could be bluffing with, They must be bluffing, Nothing at all]
+  answer: There are few hands they could be bluffing with
+  why: Most natural bluffs are draws that missed. Without them, nearly everything in their range is a real hand.
 ```

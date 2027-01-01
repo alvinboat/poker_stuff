@@ -166,6 +166,27 @@ why: "One bet can be a c-bet with nothing. Two bets are mostly a queen or better
 verify: play 3 BTN f f f r8 f f c f f r10 c r28
 ```
 
+## When they bet the flop and then stop
+
+You called a flop bet in position, and now they check the turn. Their hand is usually a miss that's giving up, or a medium hand that wants a cheap showdown. Your own hand decides what to do with that:
+
+- **Top pair or better:** bet about two thirds. They aren't going to do it for you any more.
+- **Smaller pairs:** check. You may well be ahead, but few worse hands will call.
+- **Draws, and overcards you called with on the flop:** bet, if there's one opponent. This is the moment you called for. They've shown doubt, and you can still improve.
+
+```hand
+ask: You called a small flop bet on the button with two overcards. The turn is a blank, and now they check.
+hole: As Qs
+board: 9d 6c 2s 4h
+facts: {Pot: $31, Opponents: One}
+choices: [Bet $18, Check and hope for an ace]
+answer: Bet $18
+why: "They bet once and stopped. Most of what they have is high cards and small pairs that don't want to face another bet. If they do call, an ace or a queen can still win."
+verify: play 3 BTN f f f f f r8 c f f r6 c k
+```
+
+> **Adjust.** Most people stop because they have nothing. Against them, bet nearly every time. A strong player sometimes checks a good hand here as a trap, so mix in a few checks.
+
 ## When nobody bet the flop
 
 You called from the big blind, you checked the flop, and the raiser checked too. It's tempting to think they have nothing. In balanced play that check says less than you'd expect, because they check plenty of decent hands. Here's how often, and how often you should then bet the turn:
@@ -189,6 +210,19 @@ choices: [Check, Bet $11]
 answer: Bet $11
 why: "In balanced play, betting and checking are worth about the same here. Against most people betting is better: nines, sixes and straight draws will call, and one chance to bet is already gone."
 verify: play 3 BB f f f f f f r8 f c k k
+```
+
+**If you were the raiser** and you checked the flop, listen to their turn action. When they check again, that's two checks. Bet your pairs of the top card, and your better misses as well. This is a **delayed c-bet**, and it works because most people with a hand would have bet by now.
+
+```hand
+ask: You raised, the big blind called, and you both checked a flop that suited them. They check the turn too.
+hole: Ac Jd
+board: 8h 7h 5c 2s
+facts: {Pot: $17, Opponents: One}
+choices: [Bet $10, Check]
+answer: Bet $10
+why: "On this flop, anyone with a real hand would have bet the turn after you checked. You have two overcards and ace high, and one bet often ends it."
+verify: play 3 BTN f f f f f f r8 f c k k k
 ```
 
 > **Adjust.** Many players bet every flop they like, so their check really does mean they missed. When you're alone against one of them, bet the turn with almost anything. That's called a [[probe]].
@@ -240,6 +274,7 @@ steps:
 - "Medium hands: one or two streets, not three. Check the turn to control the pot."
 - "Drop about half your bluffs on the turn. Keep the draws, and the cards that clearly help your range."
 - "Flop checked through? Bet top pair and good draws on the turn. Their check isn't proof that they missed."
+- "They bet the flop, then checked the turn? Bet your top pairs, and the draws and overcards you called with. Check the smaller pairs."
 - "One card to come: outs times 2."
 - "A quiet player who suddenly bets when the draw comes in has it."
 ```
@@ -309,4 +344,12 @@ steps:
   choices: [They're bluffing or betting a worse hand, They have the nuts, Nothing changes]
   answer: They're bluffing or betting a worse hand
   why: You looked weak, so more of their hands will bet. That makes calling better than it was.
+- ask: You called the flop in position with middle pair, and they check the turn. What's your usual play?
+  choices: [Check and take the free card, Bet the full pot, Fold]
+  answer: Check and take the free card
+  why: You're often ahead, but the hands that would call a bet mostly beat you. A cheap showdown is what a medium hand wants.
+- ask: What is a delayed c-bet?
+  choices: ["Raising before the flop, checking the flop and betting the turn", "Calling the flop and raising the turn", "Betting the flop after thinking for a long time"]
+  answer: "Raising before the flop, checking the flop and betting the turn"
+  why: It works best when they've checked twice. Most people with a hand would have bet the turn themselves.
 ```

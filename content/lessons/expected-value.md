@@ -161,6 +161,29 @@ answer: "4♦ 3♦ on K♦ 10♦ 7♠"
 why: If a diamond comes and someone puts in a lot of money, they may have a bigger flush. With the ace you'd have the best one.
 ```
 
+## Why you don't always win your share
+
+Equity counts how often you'd win if everyone stayed to the end. Often you don't get to the end.
+
+Take K♦ 6♣ in the big blind, when the button raises to $8. Against all the hands they raise, you have {{vsrange Kd6c BTN}} equity. Calling $6 to win $11 needs only {{need 11 6}}. By those numbers it's an easy call, and yet the chart folds it.
+
+The reason is what happens next. You act first, you miss most flops, and then they bet and you fold, sometimes with the better hand. So you never collect the full {{vsrange Kd6c BTN}}. The part you do collect is the equity you **[[realize]]**.
+
+| You win more of your share when | You win less of it when |
+| --- | --- |
+| you act last | you act first |
+| your hand is suited or connected, so it often has a reason to go on | it makes one weak pair, or nothing |
+| little money is left, so you'll see every card | there's a lot left to bet |
+
+Now compare 8♦ 7♦ from the same seat. Its equity is lower, {{vsrange 8d7d BTN}}, and it's a call. It flops draws and hidden hands that can stay in the pot.
+
+```hand
+ask: These hands have about the same equity against a button raise. Which one wins the biggest part of its share?
+choices: ["9♠ 8♠, acting last", "Q♦ 6♣, acting first", "K♣ 5♦, acting first"]
+answer: "9♠ 8♠, acting last"
+why: It has position, and it makes draws that can keep going. The other two mostly miss, and then fold to a bet.
+```
+
 ## Thinking in averages
 
 A few habits follow from today:
@@ -222,6 +245,7 @@ steps:
 - "Implied odds: how much more can I win if I hit? Look at the smaller stack."
 - "Small pairs need about 15 times the call behind."
 - "Weak aces, low flushes and low straights win small pots and lose big ones."
+- "You win less than your share out of position, and with hands that can't stand a bet."
 ```
 
 ```check
@@ -289,4 +313,8 @@ steps:
   choices: [Nothing, A lot, It depends on your draw]
   answer: Nothing
   why: They have no more money to lose, so only the price counts.
+- ask: A call before the flop needs 35%, and your hand has 42% equity. Why might it still be a fold?
+  choices: [You'll often have to fold before the end, The pot odds are wrong, 42% is less than half]
+  answer: You'll often have to fold before the end
+  why: Equity counts the times you'd win with all the cards dealt. Acting first with a weak hand, you'll give up many of those to a bet.
 ```

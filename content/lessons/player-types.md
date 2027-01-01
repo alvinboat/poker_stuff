@@ -123,6 +123,25 @@ You won't have numbers when you sit down. These are weaker clues, but they lean 
 
 Treat them as a first guess only. Actions beat appearances every time.
 
+## Tells
+
+A **[[tell]]** is a habit that gives away how someone feels about their hand. At a live table they're real, but weaker than films suggest, and they differ from person to person. These hold up fairly well:
+
+- **A very quick call** is usually a medium hand or a draw. With a strong hand, people stop to think about raising.
+- **Acting weak means strong.** A sigh, a shrug, "I guess I'll bet", and then a big bet: that's usually a good hand.
+- **Acting strong often means weak.** Staring at you or slapping the chips down is meant to make you fold.
+- **A glance at their own chips** right after the flop: they liked it, and they're thinking about betting.
+- **Any change.** Someone who has been chatting all night goes quiet and sits still. Something happened.
+
+Use a tell to settle a close decision, never to overrule what the betting says. And give nothing away yourself: take about the same time and make the same movements with every hand.
+
+```hand
+ask: A quiet player sighs, says "oh well", and bets $70 into $80 on the river. You have one pair, and it was close before. What does this suggest?
+choices: [Strength. Fold, Weakness. Call, Nothing. Toss a coin]
+answer: Strength. Fold
+why: People who act unhappy while putting in a big bet usually aren't. From a quiet player, the bet alone was already a warning.
+```
+
 ## Change your mind when you see new evidence
 
 One strange hand doesn't make a maniac. Someone who raised three times in a row may just have had cards. Hold a loose first opinion and update it.
@@ -199,6 +218,7 @@ steps:
 - "Station: loose, calls. Nit: tight, careful. Maniac: loose, raises. Regular: tight, raises."
 - "A showdown teaches more than twenty folds. Run the hand backwards."
 - "First impressions are guesses. Update them."
+- "Tells settle close decisions. Acting weak usually means strong."
 - "The same action means different things from different players."
 - "Choose the table where the most people call."
 ```
@@ -264,4 +284,12 @@ steps:
   choices: [Ask to change tables, Stay and outplay them, Play more hands]
   answer: Ask to change tables
   why: You win from mistakes, and these players make few. Choosing the table is part of playing well.
+- ask: Which tell is the most useful?
+  choices: [A change from how that person usually behaves, Sunglasses, Shuffling chips quickly]
+  answer: A change from how that person usually behaves
+  why: Habits differ from person to person. What you can compare is this moment with the rest of their evening.
+- ask: The betting says they're strong, but they look nervous. What should you trust?
+  choices: [The betting, Their face, Neither]
+  answer: The betting
+  why: Shaking hands and nerves often come with a big hand. A tell is only for decisions that were close already.
 ```

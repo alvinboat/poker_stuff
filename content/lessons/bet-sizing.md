@@ -110,6 +110,28 @@ why: "A pair of eights that calls $20 will usually call $55 too. About two third
 verify: play 1 BTN f f f f f f r8 f c k r10 c k r22 c k
 ```
 
+## Bigger than the pot
+
+A bet larger than the pot is an **overbet**. It looks wild, but it has a precise use. Two things need to be true:
+
+1. **You can have the very best hands, and they almost can't.** If they had a set, they'd have raised before now.
+2. **They have something that's hard to fold,** like top pair.
+
+Then a normal bet leaves money behind. With your best hands, bet about one and a half pots. You lose some callers, but each one pays more than twice as much as at two thirds.
+
+```hand
+ask: The river. You've bet the flop and the turn, and a decent player called both times. All the draws missed.
+hole: 8c 8d
+board: Kh 8s 3c 5d 2h
+facts: {Pot: $80, Left behind: $160}
+choices: [Bet $120, Bet $25, Check]
+answer: Bet $120
+why: "They mostly have a king, and only a set of kings beats you. A king that calls $55 will often call $120 too. It needs to happen less than half as often to earn the same."
+verify: play 4 BTN f f f f f f r8 f c k r10 c k r22 c k
+```
+
+Keep it for your strongest hands and a few bluffs. With a hand that's merely good, an overbet folds out everything you beat.
+
 ## Several opponents: bigger
 
 With three or more opponents, there's more chance that somebody has a draw or a decent hand. Bet bigger with your good hands, closer to three quarters, even on a dry board. There are more people to pay you, and more people who could catch up.
@@ -278,4 +300,8 @@ steps:
   choices: [Bet smaller with hands that are only a little ahead, Bet bigger with medium hands, Always bet the same]
   answer: Bet smaller with hands that are only a little ahead
   why: A smaller bet keeps the slightly worse hands in and costs less when you're wrong.
+- ask: When does a bet of one and a half pots make sense on the river?
+  choices: [You can have the best hands and they mostly can't, You have top pair and want them to fold, You don't know what else to do]
+  answer: You can have the best hands and they mostly can't
+  why: Your best hands want the biggest bet that still gets called, and a few bluffs can go with it. Top pair would only be called by better.
 ```

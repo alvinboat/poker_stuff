@@ -10,7 +10,7 @@ export function GuideView() {
     <div className="page guide">
       <h1>Guide</h1>
       <p className="lead">Thirty days, each with a lesson, a practice table and a quick check. Go in order if you’re new. Nothing is locked.</p>
-      <p><Link href="/guide/notes">The key points of every day, on one page</Link></p>
+      <p className="row"><Link href="/guide/notes">The key points of every day</Link><Link href="/guide/charts">Starting-hand charts</Link></p>
       {PARTS.map((week, i) => (
         <section key={week.title}>
           <p className="margin">Week {i + 1}</p>

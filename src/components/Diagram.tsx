@@ -1,16 +1,15 @@
 import type { Diagram as Spec } from "@/content/lessons";
 import { parseCards } from "@/engine/cards";
-import { ALL_CLASSES } from "@/engine/ranges";
-import { POSITION_NAMES, type Position } from "@/engine/table";
-import { OPEN } from "@/strategy/charts";
+import type { Position } from "@/engine/table";
 import { CardRow } from "./Card";
+import { RangeGrid } from "./RangeGrid";
 
 export function Diagram({ spec }: { spec: Spec }) {
   switch (spec.kind) {
     case "seats": return <Seats />;
     case "rankings": return <Rankings />;
     case "types": return <Types />;
-    case "range": return <RangeGrid seat={spec.seat as Position} />;
+    case "range": return <RangeGrid spot={{ kind: spec.raiser ? "raised" : "open", position: spec.seat as Position, raiser: (spec.raiser as Position) ?? null }} />;
     case "boards":
       return (
         <div className="diagram boards">
@@ -69,18 +68,6 @@ function Rankings() {
         <li key={name}><CardRow cards={parseCards(cards)} size="sm" /><div><strong>{name}</strong><span>{note}</span></div></li>
       ))}
     </ol>
-  );
-}
-
-function RangeGrid({ seat }: { seat: Position }) {
-  const open = OPEN[seat];
-  return (
-    <figure className="diagram">
-      <div className="range-grid" role="img" aria-label={`Hands to raise from the ${POSITION_NAMES[seat]}: ${[...open].join(", ")}`}>
-        {ALL_CLASSES.map((h) => <span key={h} className={open.has(h) ? "in" : ""}>{h}</span>)}
-      </div>
-      <figcaption>From the {POSITION_NAMES[seat]}: <span className="key in" /> raise, <span className="key" /> fold. In the grid, s means suited, o means offsuit and T means ten.</figcaption>
-    </figure>
   );
 }
 

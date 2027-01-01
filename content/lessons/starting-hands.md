@@ -191,6 +191,8 @@ If everyone folds to you in the small blind, only the big blind is left. That so
 
 So raise {{range SB}} of hands, a little tighter than on the button, and fold the rest. Losing $1 is fine.
 
+The chart for every seat is on one page: [Starting-hand charts](/guide/charts). Keep it open while you practice, and look less often each time.
+
 ## Don't memorize 169 hands
 
 Learn it in this order, and the grid fills itself in:
@@ -200,6 +202,14 @@ Learn it in this order, and the grid fills itself in:
 3. Everything between is a slide from the first to the second. A hand that's on one list and not on the next is close, so either choice is fine.
 
 You may see computer charts that say "raise this hand 60% of the time and fold it 40%". That only happens when raising and folding earn the same. So if a hand is right on the edge, it doesn't matter much which way you go. Being wrong about K♣ 9♦ from the hijack costs pennies. Being wrong about J♠ 4♦ every time costs a lot.
+
+```more
+title: when fewer than nine people are playing
+text: |
+  Count the players behind you, and use the seat that has the same number. At a table of six, the first to act has five players behind them, just like the lojack at a full table. So start from the lojack's chart and go on from there. The button and the blinds stay the same.
+
+  With fewer players the blinds come round faster, so waiting for great hands costs more. That's why everyone plays more hands at a small table, and why you should too.
+```
 
 > **Common mistake.** Playing a hand because you've folded ten in a row. The cards don't know. Your eleventh hand is no better for the wait.
 
@@ -316,4 +326,8 @@ steps:
   choices: [Raise to about $10 too, Stop raising, Raise to $6 only with weak hands]
   answer: Raise to about $10 too
   why: The aim is one or two callers. If your raise doesn't thin the field, it's too small for that table.
+- ask: Only six people are playing tonight, and you're first to act before the flop. Which chart fits?
+  choices: [The lojack's, Under the gun's, The button's]
+  answer: The lojack's
+  why: Five players are behind you, the same as for the lojack at a full table. What counts is how many can still wake up with a good hand.
 ```

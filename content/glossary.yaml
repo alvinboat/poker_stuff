@@ -169,6 +169,7 @@ Draws and odds:
 - {term: Reverse implied odds, def: "The extra money you can lose later when you hit a hand that's second best.", say: "Small flush draws have bad reverse implied odds.", in: expected-value}
 - {term: Rule of 2 and 4, also: [times 2, times 4], quiet: true, def: "Multiply your outs by 2 for one card to come, or by 4 for two cards.", say: "Nine outs, rule of two, so about eighteen percent.", in: outs-and-equity}
 - {term: Run out, also: [runout], quiet: true, def: "The turn and river cards, or dealing them after everyone is all in.", say: "It was a terrible runout for me.", in: turn-play}
+- {term: Realize equity, also: [realized equity, realize], quiet: true, def: "To win as much of the pot as your equity says you should. Players out of position usually get less.", say: "I had 40%, but I couldn't realize it from the blinds.", in: expected-value}
 - {term: Runner-runner, def: "Hitting the turn and the river when you needed both.", say: "He went runner-runner for the flush.", in: outs-and-equity}
 - {term: Set mining, also: [set mine], def: "Calling before the flop with a small pair, hoping to flop a set.", say: "I was set mining with fours.", in: expected-value}
 - {term: Straight draw, also: [straight draws], def: "Four cards towards a straight, needing one more.", say: "I had a straight draw on the flop.", in: outs-and-equity}
@@ -193,7 +194,7 @@ Strategy:
 - {term: Delayed c-bet, also: [delayed continuation bet], def: "Raising before the flop, checking the flop, and then betting the turn.", say: "I checked the flop and made a delayed c-bet.", in: turn-play}
 - {term: Donk bet, also: [donk bets, donk], def: "Betting into the player who raised before the flop, before they've had a chance to bet.", say: "He donk bet into me with top pair.", in: flop-facing-a-bet}
 - {term: Exploit, also: [exploiting], def: "Move away from balanced play to profit from someone's mistakes.", say: "He folds too much, so I exploit that by betting more.", in: adjusting}
-- {term: Float, also: [floated], quiet: true, def: "Call a flop bet with little, planning to take the pot away later.", say: "I floated the flop and bet when she checked the turn.", in: flop-facing-a-bet}
+- {term: Float, also: [floated, floating], quiet: true, def: "Call a flop bet with little, planning to take the pot away later.", say: "I floated the flop and bet when she checked the turn.", in: flop-facing-a-bet}
 - {term: Free card, also: [free cards], def: "A card you see without having to call a bet.", say: "I checked and took a free card.", in: why-you-bet}
 - {term: Give up, quiet: true, def: "Stop bluffing and let the pot go.", say: "I missed the turn, so I gave up.", in: bluffing}
 - {term: GTO, also: [game theory optimal], def: "Another name for balanced play: a way of playing that nobody can take advantage of. Computer programs work it out.", say: "The GTO play is a small bet with everything.", in: starting-hands}

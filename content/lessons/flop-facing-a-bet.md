@@ -58,6 +58,8 @@ why: It's only a small pair, but they bet small. If you fold hands like this, th
 
 Two overcards count as something against a **small** bet from **one** opponent, best when you have position. Six outs isn't nothing, and they'll often give up on the turn.
 
+Calling like this, partly to win the pot later, is called [[floating]]. It works best when you act last and have a backdoor draw as well. The plan is simple: if they check the turn, you bet. That's part of Day 19.
+
 ```hand
 ask: The cutoff raised, you called on the button, and they bet small, $6 into $19.
 hole: As Qs

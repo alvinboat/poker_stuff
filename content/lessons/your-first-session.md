@@ -111,6 +111,23 @@ Don't review when you're tired. Sleep first. The next day, look at your notes:
 - One thing about the other players that you can use next time.
 - How long you played well before your attention went. That's your time limit from now on.
 
+Here's what "properly" looks like. Say these are your notes:
+
+> K♦ 10♦ in the cutoff. I raised to $8 and the big blind called. Flop K♠ 9♠ 5♦: I bet $10, called. Turn 2♣: I bet $25, called. River 7♠: they bet $60 into $87. I called and lost.
+
+Go through it with the same questions every time:
+
+| Question | Answer |
+| --- | --- |
+| What called the flop and the turn? | Kings, nines, spade draws, a few straight draws |
+| What did the river change? | Three spades now. 8 6 makes a straight |
+| Which of those hands would suddenly bet $60? | The flushes. A king or a nine would check |
+| What did my call need? | {{need 147 60}} |
+| What should I do with all my hands here? | Call with sets, and maybe a king with the A♠. Fold the other kings |
+| What do I do next time? | Fold K10. The flop and turn bets were fine |
+
+Five minutes, one clear sentence at the end. That's worth more than reading about ten hands you didn't play.
+
 Then come back here. The daily practice picks up whatever you got wrong before. Ten minutes a day keeps the numbers fresh, and an hour of mock games a week keeps the habits.
 
 ```hand
@@ -127,6 +144,16 @@ You know the baseline now. Getting close to it is a matter of playing and review
 - **Climb one level at a time.** Move up when your rating passes the top of the level you're on. Level 5 rarely makes an obvious mistake. At level 6 your opponents play balanced poker, and your turn and river decisions are compared with it.
 - **Study the spots you keep getting wrong.** In a review, ask what you'd do with your **whole** range there, and not just with the hand you had.
 - **Keep both halves sharp.** Against strong players the baseline keeps you safe. Against everyone else, the adjustments make the money.
+
+```more
+title: if you play a tournament
+text: |
+  This course is about cash games, where a chip is worth its price and you can always buy more. In a tournament you can't, and the blinds keep going up. Most of what you know still holds, with three changes:
+
+  - **Stacks get short.** Big cards and pairs go up in value, and far more hands end all in before the flop. Day 24 is the one to reread.
+  - **The blinds are worth more.** As they grow, raising first from late position matters more than anything else.
+  - **Being knocked out costs extra.** Close to the prizes, don't call all in when it's near even. Let someone else take that risk, and prefer to be the one who bets.
+```
 
 Today's game is 100 hands at level 4, the Regulars. They fold when they should, and sometimes they bluff. You can stop and come back. Take every hand in order: seat, action, cards.
 
@@ -245,4 +272,8 @@ steps:
   choices: ["Call one small bet, and let it go after that", "Go all in", "Raise to find out"]
   answer: "Call one small bet, and let it go after that"
   why: The simple plan is never far wrong and never expensive.
+- ask: You're reviewing a river call from last night. Which question comes first?
+  choices: [Which hands would they play this way?, Did I win?, What were they wearing?]
+  answer: Which hands would they play this way?
+  why: Start with their range on each street. Then the price tells you how often you needed to be right.
 ```

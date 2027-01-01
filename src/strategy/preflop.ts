@@ -82,7 +82,7 @@ export function preflopSpot(s: HandState, seat: number): PreflopSpot {
 const NONE: ReadonlySet<HandClass> = new Set();
 
 /** The chart for a spot. */
-export function chartFor(spot: PreflopSpot): Response {
+export function chartFor(spot: Pick<PreflopSpot, "kind" | "position" | "raiser">): Response {
   const blind = spot.position === "SB" || spot.position === "BB" ? spot.position : null;
   switch (spot.kind) {
     case "open": return { raise: OPEN[spot.position], call: NONE };

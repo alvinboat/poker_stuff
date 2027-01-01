@@ -121,6 +121,21 @@ answer: "2"
 why: The 10♥ and the 5♥ give you a straight, but also put three hearts on the board. Call it seven outs instead of eight.
 ```
 
+## Draws that need two cards
+
+You have A♠ 5♠ on K♠ 8♦ 3♣. Three spades, so you'd need another on the turn **and** another on the river. This is a **backdoor draw**, and it gets there only {{runner 10 9}} of the time. Count it as one extra out.
+
+It's worth more than that sounds, because of the turn. About one card in five is a spade, and then you have a real flush draw and a reason to go on. So a backdoor draw never makes a bad call good. It helps you choose between two hands that are otherwise alike.
+
+```hand
+ask: You have this hand on the flop. How much is the flush worth to you right now?
+hole: As 5s
+board: Ks 8d 3c
+choices: [About one extra out, Nine outs, Nothing at all]
+answer: About one extra out
+why: You need two more spades in a row. With four spades it would be nine outs, and with three it's close to one.
+```
+
 ## Equity
 
 **Equity** is your average share of the pot if no more betting happened. It counts every way you can win, not just your draw. Here are matchups worth remembering:
@@ -211,6 +226,7 @@ steps:
 - "Flush draw 9 outs, open-ended straight draw 8, inside straight draw 4, two overcards 6."
 - "Outs times 2 for the next card. Times 4 only when you're sure to see both."
 - "Count each card once. Discount the ones that might help someone else more."
+- "Three cards to a flush on the flop is worth about one out. It needs two more."
 - "Pair against two higher cards is close to even. A dominated hand is about one in four."
 ```
 
@@ -271,4 +287,8 @@ steps:
   choices: ["Nothing, it's still one in five", "You're due, so it's more likely", "You're unlucky, so it's less likely"]
   answer: "Nothing, it's still one in five"
   why: The cards don't remember. Each deal starts fresh.
+- ask: Two hands are equally weak on this flop, 9♦ 6♠ 2♣. One of them has three cards to a flush. What does that change?
+  choices: ["It's the slightly better one to go on with", "It has nine more outs", "Nothing"]
+  answer: "It's the slightly better one to go on with"
+  why: A backdoor flush draw is worth about one out. Its main use is that one turn card in five gives you a real draw.
 ```

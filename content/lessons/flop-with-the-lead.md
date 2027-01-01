@@ -105,6 +105,34 @@ answer: "$14"
 why: Two hearts and connected cards mean many draws and pairs will call. Charge them about two thirds of the pot.
 ```
 
+## Two special flops
+
+**A pair on the flop,** like K♥ K♦ 5♣ or 8♣ 8♦ 3♠. Two of the good cards are already on the table, so hardly anyone has anything. On kings, balanced play bets {{solved KhKd5c bets}} of the time, because the raiser holds more kings. On eights it bets {{solved 8c8d3s bets}}. Nearly all of those bets are small.
+
+**Three of one suit,** like K♥ 9♥ 4♥. Someone may have a flush already, and anyone with one high heart wants to stay. Here balanced play bets only {{solved Kh9h4h bets}}. Most of that is strong hands, and hands with a high heart of their own. Everything else checks, even a king with a weak kicker.
+
+```hand
+ask: You raised and the big blind called. They check.
+hole: As 10c
+board: Kh Kd 5c
+facts: {Pot: $17, Opponents: One}
+choices: [Bet $6, Check]
+answer: Bet $6
+why: They have a king or a pocket pair now and then. The rest of the time they have nothing, and a small bet is enough to make it fold.
+verify: play 4 BTN f f f f f f r8 f c k
+```
+
+```hand
+ask: Same players, and a flop with three hearts. They check.
+hole: Qs 8s
+board: Kh 9h 4h
+facts: {Pot: $17, Opponents: One}
+choices: [Check, Bet $6]
+answer: Check
+why: No pair, no heart and nothing to improve to. Anyone with a heart or a pair will call, so this isn't a flop to bluff with empty hands.
+verify: play 4 BTN f f f f f f r8 f c k
+```
+
 ## When you hit
 
 If you have top pair with a good kicker or better, you'll usually bet for value, because worse hands will call. Bet bigger on wet boards.
@@ -127,6 +155,7 @@ verify: play 2 BTN f f f c c f r12 f c c c k k k
 You'll miss two times in three as well, so have a plan for it. Sort your misses:
 
 - **Good misses:** flush draws, straight draws, two overcards with one opponent. Bet these. You win when they fold, and when they don't, you can still get there.
+- **In between:** one overcard, or nothing much on a flop that suits you. Here a backdoor draw decides it. With three cards to a flush, one turn card in five gives you a reason to bet again. Bet those, and let more of the others go.
 - **Poor misses:** no draw, no overcards, several opponents, or a flop that already allows a straight or a flush. Check, and fold if someone bets.
 
 Giving up is a normal part of this. A player who c-bets every flop is easy to beat: just call or raise them. Against more than one opponent, give up much more.
@@ -330,4 +359,12 @@ steps:
   choices: [Big cards and big pairs, Small pairs and connected cards, Flush draws]
   answer: Big cards and big pairs
   why: That's why ace-high and king-high flops favor the raiser.
+- ask: You raised on the button and the big blind called. The flop is Q♠ Q♦ 4♣. How does balanced play treat this flop?
+  choices: [It bets often and small, It bets seldom and big, It checks nearly everything]
+  answer: It bets often and small
+  why: With two queens on the table, hardly anyone has one. A small bet wins the pot from all the hands that missed.
+- ask: You raised with A♣ J♣ and missed a flop of K♦ 8♣ 3♠. Your friend missed the same flop with A♥ J♦. Why is yours the better bluff?
+  choices: [A club on the turn gives you a real draw, Clubs are higher than hearts, It isn't any different]
+  answer: A club on the turn gives you a real draw
+  why: You have a backdoor flush draw. About one turn card in five is a club, and then a second bet has two ways to win.
 ```
