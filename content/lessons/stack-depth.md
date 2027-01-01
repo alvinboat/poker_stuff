@@ -123,6 +123,17 @@ why: "You missed, but this flop is yours: you have far more kings and aces than 
 verify: play 4 BTN f f f f f r8 r24 f f c k
 ```
 
+```hand
+ask: You raised to $8 from the cutoff, the button re-raised to $25, and you called. You check, and they bet small.
+hole: 10s 10h
+board: 8c 6d 3h
+facts: {Pot before the bet: $53, Bet to you: $17, Left behind: $175}
+choices: [Call $17, Fold]
+answer: Call $17
+why: "They bet most flops this way, often with AK or AQ that missed, and you beat all of those. On A♦ K♣ 4♠ the same tens would be a fold: that's the flop their hands were waiting for."
+verify: play 4 CO f f f f f r8 r25 f f c k r17
+```
+
 ## Deep stacks: hidden hands and position
 
 With $400 or more behind, the big wins come from hands nobody sees coming.

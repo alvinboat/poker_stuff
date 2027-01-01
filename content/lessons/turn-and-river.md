@@ -83,6 +83,8 @@ Out of position you have to choose without knowing what they'll do.
 - **With a good hand, bet.** Don't check and hope they bet. They've been calling, so they'll usually check behind, and you've lost a bet.
 - **With a medium hand, check.** If they bet, use the price to decide.
 
+You may see people bet a quarter of the pot here with a medium hand. It's called a **blocking bet**: they'd rather pay a small price they chose than a big one you choose. It can work against someone who only calls. Against someone who raises bluffs, it invites trouble. When a player who usually checks makes one against you, expect a medium hand.
+
 There's one exception. If they've been betting the whole way, you can check and let them bet a third time.
 
 ```hand
