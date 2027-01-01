@@ -3,7 +3,7 @@ intro: You can't know someone's exact cards. You can work out which hands they'd
 ---
 ## Think in lists, not guesses
 
-New players try to guess one hand: "He has ace-king." Then the cards come over, it's a pair of sixes, and they feel tricked.
+New players try to guess one hand: "It's ace-king." Then the cards come over, it's a pair of sixes, and they feel tricked.
 
 Good players think of **every hand that fits**. That list is called a **range**. Then they ask how their own hand does against the whole list, not against the scariest hand on it.
 
