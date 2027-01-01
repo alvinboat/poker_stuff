@@ -122,6 +122,13 @@ Decide these while you're calm, because you won't be later:
 
 There's no such limit on winning. If the game is good and you're playing well, stay.
 
+```hand
+ask: You've lost the two buy-ins you set as your limit. The table is full of weak players, and you have more money with you. What now?
+choices: [Go home, "Buy in again, the game is good", Buy in again but only for an hour]
+answer: Go home
+why: You set the limit while you were calm, for exactly this moment. Nobody plays their best after losing two buy-ins, and there will be weak players next week too.
+```
+
 > **Common mistake.** "I'll leave when I'm even." It keeps people at the table at 4 a.m., tired and behind, against players who aren't. The money doesn't know what day it is. You can be even next week.
 
 ## What your rating tells you

@@ -31,6 +31,15 @@ Every opponent has to fold, not just one. Semi-bluffs are still possible with yo
 
 A c-bet with nothing into three or more players is a very common mistake. People learn that they should bet when they raised, and forget to count who's left.
 
+```hand
+ask: You raised and three players called. They all check. Which of these misses can still bet?
+board: Jd 8d 3c
+facts: {Pot: $40, Opponents: Three}
+choices: ["A♦ Q♦", "A♠ Q♣", "K♠ 10♣"]
+answer: "A♦ Q♦"
+why: It draws to the best flush and has two overcards, so it does well even when somebody calls. The other two need three people to fold at once.
+```
+
 ## Rule 2: your hands go down in value
 
 Against one opponent, top pair is a strong hand. Against four, it's a decent one. There are simply more hands out there that could beat it.

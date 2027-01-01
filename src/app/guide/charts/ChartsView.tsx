@@ -7,9 +7,9 @@ import { OPENING_SEATS } from "@/strategy/charts";
 
 const SEATS: Position[] = [...OPENING_SEATS, "BB"];
 const SITUATIONS: { kind: ChartSpot["kind"]; label: string; seats: Position[]; day: [string, string]; note: string }[] = [
-  { kind: "open", label: "Everyone folded", seats: OPENING_SEATS, day: ["starting-hands", "Day 5"], note: "Raise to 3 or 4 big blinds, or what’s normal at your table." },
-  { kind: "limped", label: "Someone limped", seats: SEATS.slice(1), day: ["limps-and-blinds", "Day 7"], note: "Raise to 4 big blinds plus one for each limper, and one more from the blinds." },
-  { kind: "raised", label: "Someone raised", seats: SEATS.slice(1), day: ["facing-raises", "Day 6"], note: "Re-raise to 3 times their raise if you act after them, 4 times if you don’t. To call, pairs up to tens need 15 times the call behind, and suited connectors 20. If the raise is bigger than $10, play as if it came from an earlier seat." },
+  { kind: "open", label: "Folded to me", seats: OPENING_SEATS, day: ["starting-hands", "Day 5"], note: "Raise to 3 or 4 big blinds, or what’s normal at your table." },
+  { kind: "limped", label: "A limp", seats: SEATS.slice(1), day: ["limps-and-blinds", "Day 7"], note: "Raise to 4 big blinds plus one for each limper, and one more from the blinds." },
+  { kind: "raised", label: "A raise", seats: SEATS.slice(1), day: ["facing-raises", "Day 6"], note: "Re-raise to 3 times their raise if you act after them, 4 times if you don’t. To call, pairs up to tens need 15 times the call behind, and suited connectors 20. If the raise is bigger than $10, play as if it came from an earlier seat." },
   { kind: "threeBet", label: "I was re-raised", seats: OPENING_SEATS, day: ["facing-raises", "Day 6"], note: "Raise again to about two and a half times their re-raise. If they only re-raise with big pairs and AK, keep aces, kings, queens and AK, and fold the rest." },
 ];
 

@@ -172,6 +172,12 @@ export function hasLead(s: HandState): boolean {
   for (const e of s.events) if (e.type === "action" && e.street === s.street - 1 && (e.action === "bet" || e.action === "raise")) last = e.seat;
   return last === HERO;
 }
+/** It's the turn, the learner called a flop bet, and whoever made it has checked. */
+export function calledFlop(s: HandState): boolean {
+  const did = (street: Street, action: string) => s.events.flatMap((e) => (e.type === "action" && e.street === street && e.action === action ? [e.seat] : []));
+  const bettor = did(1, "bet")[0];
+  return s.street === 2 && !did(1, "raise").length && did(1, "call").includes(HERO) && did(2, "check").includes(bettor);
+}
 export const raisesSoFar = (s: HandState, street: Street = s.street) =>
   s.events.filter((e) => e.type === "action" && e.street === street && (e.action === "raise" || e.action === "bet")).length;
 export const heroActed = (s: HandState, street: Street = s.street) =>

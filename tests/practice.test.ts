@@ -10,11 +10,31 @@ import { typeQuiz } from "@/practice/quizzes";
 import { RECIPES } from "@/practice/recipes";
 import { PracticeRun } from "@/practice/run";
 import { story, TABLE_RECIPES } from "@/practice/tableDrills";
-import { withRules } from "@/practice/taught";
+import { ruleOfThumb, withRules } from "@/practice/taught";
 import { gradeHand } from "@/grading/grade";
 import { readLesson } from "@/content/lessons";
+import { parseLine, stageHand } from "@/content/worked";
+import { levelById } from "@/opponents/levels";
 import { CHAPTERS, dayOf, TABLE_DRILLS } from "@/content/titles";
 import { emptyProgress, parseProgress } from "@/storage/progress";
+
+describe("the rules lessons teach", () => {
+  /** On the button: called the cutoff's raise and flop bet, and now they've checked the turn. */
+  const stopped = (hole: string, level: 1 | 3) => {
+    const s = startHand(stageHand({ you: "BTN", hole, board: "9d 6c 2s 4h" }));
+    for (const a of parseLine("f f f f f r8 c f f r6 c k")) act(s, a);
+    return ruleOfThumb(s, levelById(level).typical)?.plays ?? null;
+  };
+  it("bets good hands and overcards when they stop betting, and checks the middle", () => {
+    expect(stopped("Ad 9s", 3)).toEqual(["raise"]);
+    expect(stopped("As Qs", 3)).toEqual(["raise"]);
+    expect(stopped("7s 6s", 3)).toEqual(["check"]);
+  });
+  it("doesn't tell you to bluff people who never fold", () => {
+    expect(stopped("As Qs", 1)).toBeNull();
+    expect(stopped("Ad 9s", 1)).toEqual(["raise"]);
+  });
+});
 
 function playHands(count: number): SavedHand[] {
   const g = new Session(1, 7);

@@ -187,6 +187,8 @@ verify: play 3 BTN f f f f f r8 c f f r6 c k
 
 > **Adjust.** Most people stop because they have nothing. Against them, bet nearly every time. A strong player sometimes checks a good hand here as a trap, so mix in a few checks.
 
+> **When not to.** Against someone who never folds, leave the draws and overcards out. Bet your pairs, and take the free card with the rest.
+
 ## When nobody bet the flop
 
 You called from the big blind, you checked the flop, and the raiser checked too. It's tempting to think they have nothing. In balanced play that check says less than you'd expect, because they check plenty of decent hands. Here's how often, and how often you should then bet the turn:

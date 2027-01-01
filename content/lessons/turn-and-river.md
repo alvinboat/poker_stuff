@@ -104,6 +104,15 @@ This is also how the baseline splits up a river range:
 
 The bluffs matter here. They're the reason a careful player has to call your big bet at all. Which ones to pick comes in two days.
 
+```hand
+ask: The same river and three different hands. A player who has called twice checks to you. Which hand should bet small?
+board: Ks 9d 4h 6c 2s
+facts: {Pot: $80}
+choices: ["K♦ J♦", "4♦ 4♣", "9♣ 8♣"]
+answer: "K♦ J♦"
+why: A pair of kings with a fair kicker beats most of what called, but not by much, so bet a third to a half. The set of fours wants the big bet. The pair of nines only gets called by better, so it checks.
+```
+
 ## The river card that changes everything
 
 Before you bet, look at the last card once more. Ask who it helped.

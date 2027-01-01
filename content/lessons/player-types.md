@@ -76,6 +76,13 @@ They raise constantly, often with nothing. It's stressful, and it's profitable i
 
 **What it means:** a bet from them is just a bet. Your medium hands are worth much more.
 
+```hand
+ask: You bet the river and get raised. From whom is a raise most likely to be a bluff?
+choices: [The maniac, The nit, The calling station]
+answer: The maniac
+why: They raise with anything. A nit or a station who raises the river has a very strong hand, for opposite reasons. The nit waits for one, and the station calls with everything else.
+```
+
 ## The solid regular (tight and aggressive)
 
 They play few hands, and play them well. They bet good hands, fold bad ones and pay attention. You want to be this player.

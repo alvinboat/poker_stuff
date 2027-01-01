@@ -46,6 +46,8 @@ A lesson teaches one or two rules you can use at the table. Extra detail goes in
 
 Each lesson ends with a few lines to remember. All of them are collected on one page for quick review.
 
+The starting-hand charts for every seat and situation are on a page of their own, linked from the guide. They're the same charts the grading uses.
+
 ### Balanced play
 
 GTO isn't a separate part of the course. It is the way every strategy day is taught:
@@ -66,9 +68,11 @@ Each idea arrives on the day it's needed:
 | Bet small and often, or big and seldom. Check some strong hands when you act first | The flop when you raised |
 | How much to defend, so bluffing you isn't free | The flop when you called |
 | The size of a bet sets how many bluffs belong with it | Bet sizing |
+| Equity only counts if you get to the end of the hand | Expected value |
 | Fewer bluffs on each street. A checked flop isn't proof of weakness | The turn |
 | One bluff for every two pot-sized value bets | The river |
 | Bluff catchers, and which ones to call with | Facing big bets |
+| Counting the hands that beat you and the bluffs | Facing big bets |
 | Choosing bluffs by what they block | Bluffing |
 | After a re-raise, bet small and often | Stack sizes |
 | When to leave the baseline, how far, and when to come back | Leaving the baseline |

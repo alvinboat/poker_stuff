@@ -123,7 +123,7 @@ Go through it with the same questions every time:
 | What did the river change? | Three spades now. 8 6 makes a straight |
 | Which of those hands would suddenly bet $60? | The flushes. A king or a nine would check |
 | What did my call need? | {{need 147 60}} |
-| What should I do with all my hands here? | Call with sets, and maybe a king with the A♠. Fold the other kings |
+| What should I do with all my hands here? | Raise the best flushes, call with the rest and maybe a set. Fold one pair |
 | What do I do next time? | Fold K10. The flop and turn bets were fine |
 
 Five minutes, one clear sentence at the end. That's worth more than reading about ten hands you didn't play.

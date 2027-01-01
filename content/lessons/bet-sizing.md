@@ -136,6 +136,17 @@ Keep it for your strongest hands and a few bluffs. With a hand that's merely goo
 
 With three or more opponents, there's more chance that somebody has a draw or a decent hand. Bet bigger with your good hands, closer to three quarters, even on a dry board. There are more people to pay you, and more people who could catch up.
 
+```hand
+ask: Three players called your raise, and they all check to you.
+hole: As Kc
+board: Kd 8h 3s
+facts: {Pot: $49, Opponents: Three}
+choices: [Bet $35, Bet $12, Check]
+answer: Bet $35
+why: Against one opponent you'd bet a third on a board this dry. With three, somebody has a king or an eight far more often, and they'll call the bigger bet.
+verify: play 3 BTN f f f c c f r12 f c c c k k k
+```
+
 ## Before the flop
 
 The same thinking applies, in big blinds instead of pot fractions:
@@ -145,6 +156,14 @@ The same thinking applies, in big blinds instead of pot fractions:
 - Re-raises: 3 times the raise in position, 4 times out of it.
 
 In a loose game, go bigger. If $10 gets five callers, try $15. You're looking for the size that leaves you with one or two.
+
+```hand
+ask: At this table, every raise to $8 gets four callers. You have A♥ A♣ under the gun. How much do you raise to?
+hole: Ah Ac
+choices: ["$15", "$8", "$100"]
+answer: "$15"
+why: With four callers, aces win only a bit more than half the time. At $15 some of them fold, and the ones who stay pay twice as much with worse hands. At $100 nobody pays at all.
+```
 
 ## Which hands go with which size
 

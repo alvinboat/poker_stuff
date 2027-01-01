@@ -11,7 +11,7 @@ import type { Decision } from "@/grading/grade";
 import { HERO } from "@/game/session";
 import { drawOuts, groupOf, textureOf, textureWord } from "@/strategy/board";
 import type { Traits } from "@/strategy/preflop";
-import { facing, facingShare, hasLead, heroActed, rivals, type Kind } from "./finder";
+import { calledFlop, facing, facingShare, hasLead, heroActed, rivals, type Kind } from "./finder";
 
 export interface Lesson {
   /** Plays the lesson supports here. Empty when it doesn't settle the question. */
@@ -155,6 +155,16 @@ const turn: Rule = (s) => {
   return outs(s) === 0 ? say("They’ve already called once, and you have no hand and no draw: give up.", "check") : unsettled;
 };
 
+/** They bet the flop, the learner called, and now they've checked the turn. */
+const theyStopped: Rule = (s) => {
+  const g = group(s);
+  if (scary(s)) return unsettled;
+  if (g === "very strong" || g === "strong" || g === "top pair") return say("They’ve stopped betting, so bet your good hands yourself.", "raise");
+  if (outs(s) >= 8) return say("They’ve shown doubt, and your draw can still get there if they call: bet.", "raise");
+  if (g !== "nothing") return say("You may well be ahead, but few worse hands would call. Check and keep the pot small.", "check");
+  return overcards(s) === 2 ? say("They bet once and stopped. This is what you called the flop for: bet.", "raise") : unsettled;
+};
+
 const river: Rule = (s) => {
   const g = group(s);
   if (scary(s)) return g === "very strong" ? unsettled : say("The last card helped the hands that were drawing: check.", "check");
@@ -228,37 +238,39 @@ const onPlainBoards = (rule: Rule): Rule => (s) => {
 
 export const TAUGHT = {
   potOdds, impliedOdds, byType: (style: Parameters<typeof byType>[0]) => onPlainBoards(byType(style)),
-  flopLead: onPlainBoards(flopLead), flopCalled: onPlainBoards(flopCalled), sizing: onPlainBoards(sizing), turn: onPlainBoards(turn),
+  flopLead: onPlainBoards(flopLead), flopCalled: onPlainBoards(flopCalled), sizing: onPlainBoards(sizing), turn: onPlainBoards(turn), theyStopped: onPlainBoards(theyStopped),
   river: onPlainBoards(river), bigBets: onPlainBoards(bigBets), bluffs: onPlainBoards(bluffs), shortStacks: onPlainBoards(shortStacks), crowd: onPlainBoards(crowd),
 };
 
 /**
  * The rule that fits a decision in an ordinary game, or null when the course doesn't settle it.
- * `honest` is false against players who bluff as often as they should, so folding to every big bet is wrong.
+ * Two rules depend on who's at the table: strong players bluff, so folding to every big bet is wrong, and the
+ * weakest never fold, so betting with nothing is.
  */
-export function ruleOfThumb(s: HandState, honest = true): Lesson | null {
+export function ruleOfThumb(s: HandState, typical: Traits): Lesson | null {
   if (s.street === 0) return null;
   const several = rivals(s) >= 3;
+  if (calledFlop(s) && !facing(s)) return rivals(s) > 1 || (group(s) === "nothing" && typical.stickiness > 0.7) ? null : settled(TAUGHT.theyStopped(s));
   const rule = !facing(s)
     ? s.street === 3 ? (several ? null : TAUGHT.river) : !hasLead(s) ? null : s.street === 2 ? (several ? null : TAUGHT.turn) : several ? TAUGHT.crowd : TAUGHT.flopLead
     : s.street === 1 ? (heroActed(s) ? null : several ? TAUGHT.crowd : TAUGHT.flopCalled)
     : facingShare(s) >= 0.5 || s.players[HERO].bet > 0 ? TAUGHT.bigBets : null;
   const lesson = rule?.(s);
-  if (!honest && rule === TAUGHT.bigBets && lesson?.plays.includes("fold")) return null;
-  return lesson?.plays.length ? lesson : null;
+  if (typical.skill >= 0.8 && rule === TAUGHT.bigBets && lesson?.plays.includes("fold")) return null;
+  return settled(lesson);
 }
+const settled = (lesson?: Lesson) => (lesson?.plays.length ? lesson : null);
 
 /**
  * Adds the course's own reason to graded decisions, so the feedback in a game sounds like the lessons.
  * Following a rule is never called a mistake: when the numbers disagree with it, it's a close decision.
  */
 export function withRules(record: HandRecord, decisions: Decision[], typical: Traits): Decision[] {
-  const honest = typical.skill < 0.8;
   const s = startHand(record.setup);
   const found = new Map<number, Lesson>();
   record.actions.forEach((a, step) => {
     if (s.toAct === HERO) {
-      const lesson = ruleOfThumb(s, honest);
+      const lesson = ruleOfThumb(s, typical);
       if (lesson) found.set(step, lesson);
     }
     act(s, a);

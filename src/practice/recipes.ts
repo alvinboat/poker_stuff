@@ -10,7 +10,7 @@ import { drawOuts, textureOf, textureWord } from "@/strategy/board";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { preflopSpot } from "@/strategy/preflop";
 import { HERO } from "@/game/session";
-import { facing, facingShare, hasLead, heroActed, raisesSoFar, rivals, type SpotFilter } from "./finder";
+import { calledFlop, facing, facingShare, hasLead, heroActed, raisesSoFar, rivals, type SpotFilter } from "./finder";
 import { TAUGHT } from "./taught";
 import { boardQuiz, moneyQuiz, outsQuiz, rangeQuiz, reasonQuiz, seatQuiz, typeQuiz, whoWonQuiz, type Quiz } from "./quizzes";
 
@@ -239,9 +239,11 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "turn-play": {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "You bet the flop and got called. The turn is out: bet again or slow down?",
-    tips: ["Still ahead of the hands that call? Bet again.", "Decent hand that hates a raise? Check.", "Picked up a draw? Betting gives you two ways to win."],
-    finds: [() => ({ level: 3, street: 2, want: ["raise", "check"], at: (s) => hasLead(s) && canCheck(s), clear: 0.05, rule: TAUGHT.turn })],
+    brief: "The turn is out and it’s up to you. Either you bet the flop and got called, or they bet it and have now stopped. Bet or check?",
+    tips: ["Still ahead of the hands that call? Bet again.", "Decent hand that hates a raise? Check.", "Picked up a draw? Betting gives you two ways to win.", "They bet the flop and stopped? Bet your top pairs, draws and overcards."],
+    finds: [
+      () => ({ level: 3, street: 2, want: ["raise", "check"], at: (s) => hasLead(s) && canCheck(s), clear: 0.05, rule: TAUGHT.turn }),
+      () => ({ level: 3, street: 2, want: ["raise", "check"], at: (s) => calledFlop(s) && canCheck(s) && rivals(s) === 1, clear: 0.05, rule: TAUGHT.theyStopped })],
   },
   "turn-and-river": {
     kind: "spots", playOn: false, count: 15, goal: 12,

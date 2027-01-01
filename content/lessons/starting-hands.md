@@ -191,6 +191,16 @@ If everyone folds to you in the small blind, only the big blind is left. That so
 
 So raise {{range SB}} of hands, a little tighter than on the button, and fold the rest. Losing $1 is fine.
 
+```hand
+ask: Everyone folds to you in the small blind.
+hole: Kh 7h
+facts: {Your seat: Small blind, Players behind you: "1"}
+choices: [Raise, Call $1, Fold]
+answer: Raise
+why: One player is left, and a suited king is better than most of what they can have. Just calling lets them see the flop for nothing and act after you.
+verify: chart open SB
+```
+
 The chart for every seat is on one page: [Starting-hand charts](/guide/charts). Keep it open while you practice, and look less often each time.
 
 ## Don't memorize 169 hands
