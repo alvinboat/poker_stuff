@@ -1,8 +1,0 @@
-4c3h3d 5c3c2d 5c3d3c 6c4c3d 6c4d3h 6c5c3c 6d6c4h 7c4c2d 7c4d4c 7c5c3d 7c5d3h 8c3h3d
-8c5c3d 8c5d2h 8c6c5d 8c6d5h 8d8c5c 8d8c5h 9c4c2d 9c5d3h 9c6c3c 9c7c3d 9c7c5d 9c7d5h
-Ac4c2d Ac4d2h Ac5h5d Ac6c3d Ac7c3c Ac7d3h Ac8c6d Ac9c3d Ac9d5h AcJc6d AcJd7h AcKc8d
-AcKd7h AcQc3d AcQc7c AcQcJd AcQd3h AcQdTh AcTc8d AdAc9c AdAc9h Jc4d2h Jc4h4d Jc5c3d
-Jc6d4h Jc7c4d Jc7h7d Jc9c5d Jc9c7d Jc9d5h Jc9d7h JdJc3c Kc3d3c Kc5d3h Kc6c3d Kc8d4h
-Kc9c2d Kc9c6d Kc9d7h KcJc4d KcJc7c KcJc7d KcJd3h KcJd6h KcJd9h KcQc9d KdKc7c KdKc9h
-Qc4c2d Qc5c3c Qc5d3h Qc7c5d Qc7d7c Qc8c4c Qc8c4d Qc8d4h QcJc9d QcTc3d QcTd3h QcTd9h
-QdQc8h QdQc9c Tc4d4c Tc7c4d Tc7d3h Tc8c2d Tc8c7c Tc8c7d Tc8d3h Tc8d7h TdTc6h TdTc8c

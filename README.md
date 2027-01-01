@@ -55,6 +55,7 @@ Strong opponents, and the feedback from level 4 up, look up balanced flop play i
 ```
 npm test                      # rules, odds, grading, drills and every lesson answer
 npm run simulate -- 9000      # do higher levels beat lower ones?
+npx tsx scripts/duel.ts 5 4 5 300 1 # at a level 5 table, how much more does a level 5 player win than a level 4 one?
 npx tsx scripts/check-table.ts 3    # how does level 3 play: pots, hands played, betting?
 npx tsx scripts/check-folds.ts 3    # does the grader predict their folds correctly?
 npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets correctly?

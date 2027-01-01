@@ -1,4 +1,7 @@
-/** How much one seat gains by playing one way instead of another, on the same deals with the same luck. */
+/**
+ * How much more one level wins than another in the same seat, on the same deals.
+ *   npx tsx scripts/duel.ts <table level> <level a> <level b> <seconds> <part>   parts 1, 2, 3… can run at the same time
+ */
 import { seededRng } from "@/engine/rng";
 import { act, dealHand, startHand } from "@/engine/table";
 import { decide } from "@/opponents/decide";
