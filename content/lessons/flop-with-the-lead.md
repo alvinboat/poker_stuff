@@ -60,7 +60,7 @@ Here's what a computer does when the button raised, the big blind called and the
 | 9♥ 8♥ 3♣ | {{solved 9h8h3c bets}} |
 | 8♥ 7♥ 6♣ | {{solved 8h7h6c bets}} |
 
-So: **about two times in three when the flop suits you, about one in three when it suits them.**
+So: **more than half the time when the flop suits you, about one time in four when it suits them.**
 
 Why does it work at all? A bet of a third of the pot has to succeed {{folds 33 100}} of the time. On K 7 2, even a perfect big blind folds {{solved Kh7d2c folds}}. They simply don't have enough good hands. On 8 7 6 they fold only {{solved 8h7h6c folds}}.
 
@@ -73,7 +73,9 @@ Now look at **which** hands it bets:
 | Middle pair | {{solved Kh7d2c middle-pair}} | {{solved Jc8s3d middle-pair}} |
 | Nothing | {{solved Kh7d2c nothing}} | {{solved Jc8s3d nothing}} |
 
-The strong hands nearly always bet. Everything else does both, because betting and checking are worth about the same. So don't worry about getting each weak hand right. Get the **flop** right, and keep betting the strong ones.
+Two pair or better nearly always bets. On K 7 2, so do the good pairs. On J 8 3 even those check about half the time. Most other hands do both, because betting and checking are worth about the same. So don't worry about getting each weak hand right. Get the **flop** right.
+
+> **Adjust.** Against people who call too much, bet all your good pairs on both flops. Worse hands will pay.
 
 ```hand
 ask: You raised on the button and the big blind called, then checked. On which flop do you bet least often, counting all the hands you could have?
@@ -167,7 +169,7 @@ Most people raise a flop bet only with two pair, a set or a big draw. So:
 - With **one pair**, slow down. Call once if the price is good, and be ready to let it go.
 - With **two pair or better**, keep building the pot.
 
-> **Adjust.** A balanced big blind raises a small bet nearly one time in five, and some of those are bluffs with draws. Against a player like that, don't fold top pair to the first raise. Against a quiet one, do.
+> **Adjust.** A balanced big blind raises a small bet about one time in seven, and some of those are bluffs with draws. Against a player like that, don't fold top pair to the first raise. Against a quiet one, do.
 
 ```hand
 ask: You c-bet $8 into $19 with nothing, and a quiet player raises to $28.
@@ -232,7 +234,7 @@ steps:
 - "Wet flop with a hand or a draw: about two thirds."
 - "Three or more opponents: bet only with something real."
 - "The best misses to bet are draws and overcards. Give up the rest."
-- "Against one opponent: bet about two flops in three that suit you, one in three that suit them."
+- "Against one opponent: bet more than half the time on flops that suit you, one time in four on flops that suit them."
 - "One pair on a flop that already allows a straight or flush: one bet at most."
 - "If a quiet player raises your c-bet, believe it."
 ```
@@ -287,8 +289,8 @@ steps:
   answer: Two times in three
   why: The flop suits the raiser, so most hands bet. Always would be easy to beat, and rarely would give up free money.
 - ask: And about how often on 8♥ 7♥ 6♣?
-  choices: [One time in three, Two times in three, Every time]
-  answer: One time in three
+  choices: [One time in four, Two times in three, Every time]
+  answer: One time in four
   why: The caller has more of the very strong hands here, so the raiser checks most of the time.
 - ask: With a weak hand on a good flop, balanced play sometimes bets and sometimes checks. What does that tell you?
   choices: [Both are worth about the same, It's guessing, The hand should be folded]

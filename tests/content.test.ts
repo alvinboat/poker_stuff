@@ -1,3 +1,4 @@
+import solved from "../content/solved.json";
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { annotateHtml, makeMatcher } from "@/content/annotate";
@@ -59,4 +60,21 @@ describe("glossary", () => {
     const html = annotateHtml("<h2>Pot odds</h2><p>Your pot odds and pot odds again.</p>", makeMatcher(terms));
     expect(html).toBe('<h2>Pot odds</h2><p>Your <span class="term" tabindex="0" data-term="pot-odds">pot odds</span> and pot odds again.</p>');
   });
+});
+
+it("says in words what the solved flops say in numbers", () => {
+  const flop = (name: keyof typeof solved) => solved[name];
+  // "About two times in three" on K72, "more than half the time" when the flop suits the raiser.
+  expect(1 - flop("Kh7d2c").check).toBeCloseTo(2 / 3, 1);
+  expect(1 - flop("Qs7d3c").check).toBeGreaterThan(0.5);
+  // "About one time in four" when it suits the caller.
+  for (const f of ["Jc8s3d", "9h8h3c", "8h7h6c"] as const) expect(Math.abs(1 - flop(f).check - 0.25)).toBeLessThan(0.06);
+  // The big blind raises a small bet "about one time in seven".
+  const raises = (["Kh7d2c", "Qs7d3c", "Jc8s3d", "10s6d2c", "Kh8h3c", "Jh8h3c", "9h8h3c", "8h7h6c"] as const).map((f) => flop(f).vsSmall[2]);
+  expect(raises.reduce((a, x) => a + x, 0) / raises.length).toBeCloseTo(1 / 7, 1);
+  // After a re-raise: most flops, mostly small, but not the low connected ones.
+  for (const f of ["Kh7d2c re-raised", "Jh8h3c re-raised"] as const) expect(flop(f).small).toBeGreaterThan(0.5);
+  expect(1 - flop("9c8d6s re-raised").check).toBeLessThan(0.25);
+  // Every flop is solved closely enough to quote.
+  for (const f of Object.values(solved)) expect(f.gain).toBeLessThan(0.01);
 });

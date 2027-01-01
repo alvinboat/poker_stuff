@@ -189,7 +189,7 @@ If you're first to act with a strong hand against the raiser, you have a nice op
 
 Use it with your very strong hands and your best draws. The draws are the bluffs here: they can win right away, and they can still get there. Don't use it with one pair, and don't try it if you think they'll check too.
 
-From the big blind against a small bet, balanced play check-raises nearly one time in five. Most people do it far less, and only with the strong hands. That's why a raise from them means so much.
+From the big blind against a small bet, balanced play check-raises about one time in seven. Most people do it far less, and only with the strong hands. That's why a raise from them means so much.
 
 ```hand
 ask: You called from the big blind. The button raised before the flop and c-bets nearly every time.
