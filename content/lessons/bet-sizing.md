@@ -122,7 +122,7 @@ Then a normal bet leaves money behind. With your best hands, bet about one and a
 ```hand
 ask: The river. You've bet the flop and the turn, and a decent player called both times. All the draws missed.
 hole: 8c 8d
-board: Kh 8s 3c 5d 2h
+board: Kh 8s 2c 7d 3h
 facts: {Pot: $80, Left behind: $160}
 choices: [Bet $120, Bet $25, Check]
 answer: Bet $120
