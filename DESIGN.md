@@ -200,7 +200,7 @@ The home page names the level that matches your rating, so you know when to move
 The chatbot appears in two places, and everything else works without it.
 
 - **Hand reviews:** ask why a play was wrong or what would change in a different situation.
-- **Live hands:** ask for a hint. It nudges you first ("what price are you getting?") and gives an answer only if you ask again. Hands with a hint don't count toward your rating. Hints are off from level 4 up, to match a real table.
+- **Live hands:** ask for a hint. It nudges you first ("what price are you getting?") and gives an answer only if you ask again. Hands with a hint don't count toward your rating or a course game's goal. Hints are off from level 4 up, to match a real table.
 
 Its answers are based on the app's calculated numbers, not its own arithmetic. During a live hand, it is never given opponents' hidden cards.
 

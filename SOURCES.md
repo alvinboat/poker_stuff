@@ -53,6 +53,14 @@ What the solver assumes: two players, 100 big blinds, this app's own charts as t
 - **Tells:** [888poker](https://www.888poker.com/magazine/strategy/verbal-poker-tells), [Rare Pike](https://rarepike.com/poker/tells/), [WPT Global](https://wptglobal.com/poker/blog/poker-guides/intermediate/poker-patterns), [PokerNews](https://www.pokernews.com/news/2025/11/breaking-down-poker-live-reads-and-tells-49735.htm), [PokerListings](https://www.pokerlistings.com/blog/pokerlisted/top-5-soft-tells). These were seen only as search summaries, not read in full. Experts disagree about what staring means, so the lesson leaves it out.
 - **Tipping a dollar per pot:** common knowledge. No source was found.
 
+## Coverage and teaching
+
+The list of topics was compared with three well-regarded books. Only summaries and descriptions were available, not the books themselves.
+
+- **The Course, Ed Miller** ([Red Chip Poker](https://redchippoker.com/review-the-course-by-miller/)) **and The Grinder's Manual, Peter Clarke** ([Goodreads](https://www.goodreads.com/book/show/30314253-the-grinder-s-manual)): no main topic is missing here.
+- **Modern Poker Theory, Michael Acevedo** ([D&B Poker](https://dandbpoker.com/products/modern-poker-theory)): this course covers the same ideas in less depth. It leaves out tournaments, apart from a note on day 30, and how to use solver software.
+- **Practice:** a large review rates self-testing and spaced practice as the most useful study methods, and rereading and highlighting among the least ([Dunlosky and others, 2013](https://scholars.duke.edu/publication/954654)). That's why each day has questions, hands to play and a mix of earlier skills that comes back at growing gaps.
+
 ## Known limits
 
 - Verdicts after the flop are estimates. The app looks one bet ahead, assumes a typical player for the level, and approximates later betting. Treat a surprising verdict as a question, not a ruling.

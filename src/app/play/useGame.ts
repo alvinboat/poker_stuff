@@ -56,10 +56,10 @@ const PAUSE = { action: 750, card: 900 };
 const SETTLE = 300;
 
 /** Adds a hand to a course game, and records the result once all its hands are played. */
-function countForCourse(p: Progress, course: CourseGame, decisions: readonly Decision[]): Progress {
+function countForCourse(p: Progress, course: CourseGame, { decisions, hand }: FinishedHand): Progress {
   const old = p.practice[course.slug] ?? { best: null, rounds: 0 };
   const before = old.partial ?? { hands: 0, good: 0, total: 0 };
-  const counted = decisions.filter((d) => !isEasyPass(d));
+  const counted = hand.hinted ? [] : decisions.filter((d) => !isEasyPass(d));
   const partial = {
     hands: before.hands + 1,
     good: before.good + counted.filter((d) => d.verdict === "good" || d.verdict === "close").length,
@@ -76,7 +76,7 @@ function saveHand(id: string, level: LevelId, f: FinishedHand, net: number, cour
   const now = Date.now();
   updateProgress((saved) => {
     // Hands played after the last one of a course game are extra.
-    const p = course && counts ? countForCourse(saved, course, f.decisions) : saved;
+    const p = course && counts ? countForCourse(saved, course, f) : saved;
     if (course?.guided) return { ...p, welcomed: true };
     const old = p.games.find((g) => g.id === id);
     const game = { id, level, at: old?.at ?? now, net, hands: [...(old?.hands ?? []), f.hand], players: { ...old?.players, ...styles }, reads };

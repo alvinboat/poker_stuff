@@ -99,6 +99,7 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
 
 function courseResult(share: number | undefined, hands: number, aim: number): string {
   if (share === undefined) return "\u00a0";
+  if (!share) return `That’s all ${hands} hands. None of your decisions were good or close. Easy folds and hands with a hint don’t count, so look at the review and play these again.`;
   const [got, want] = [share, aim].map((x) => Math.round(x * 100));
   return `That’s all ${hands} hands. ${got}% of your decisions were good or close, not counting easy folds${got >= want ? `. The aim was ${want}%.` : `. The aim is ${want}%, so look at the review before you go on.`}`;
 }
@@ -220,7 +221,7 @@ function GameView({ g, game, onLeave }: { g: GameApi; game: NonNullable<GameApi[
       {coach && level.hints && !guided && view.legal && (
         hint === decisionKey
           ? <Coach key={decisionKey} mode="hint" getFacts={g.facts} onAnswer={g.markHinted} opener="Can I have a hint?" placeholder="Ask again for the answer" />
-          : <p className="hint-offer"><button type="button" className="link" onClick={() => setHint(decisionKey)}>Ask for a hint</button> <span className="muted">Using a hint keeps this hand out of your rating.</span></p>
+          : <p className="hint-offer"><button type="button" className="link" onClick={() => setHint(decisionKey)}>Ask for a hint</button> <span className="muted">Using a hint keeps this hand out of your rating{course && " and the day’s aim"}.</span></p>
       )}
       {looking && view.seats.some((s) => s.name === looking) && (
         <div ref={notes} className="notes-panel">

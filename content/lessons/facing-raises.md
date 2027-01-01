@@ -164,7 +164,7 @@ why: Against one raise, jacks are a fine hand. Here the re-raiser has mostly que
 
 You raised to $8. Someone makes it $25. This feels personal. It almost never is.
 
-They're risking $25 to win the $11 that's out there. If that works more than about seven times in ten, they can do it with any two cards. So the baseline keeps a good share of what you raised with: about half from most seats, and a third from the button, where you raise the most hands.
+They're risking $25 to win the $11 that's out there. If that works more than about seven times in ten, they can do it with any two cards. So the baseline keeps a good share of what you raised with: about half from most seats, and a third from the button or the small blind, where you raise the most hands.
 
 | You raised from | Raise again | Call |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ They're risking $25 to win the $11 that's out there. If that works more than abo
 | Middle position | Queens or better, AK | Jacks down to sixes, AQ, and suited cards that are both ten or higher |
 | Late position | Queens or better, AK | Jacks down to fives, AQ, AJ, KQ, suited cards that are both nine or higher, and 98, 87 and 76 suited |
 
-Raising again is called a **[[four-bet]]**. Make it about **two and a half times their raise**: $25 becomes $60 or so. Queens and AK can go either way from any seat. A5 suited is the bluff. Everything else folds.
+Raising again is called a **[[four-bet]]**. Make it about **two and a half times their raise**: $25 becomes $60 or so. Queens and AK can go either way from any seat. A5 suited is the bluff, and from late seats A4 and A3 suited too. Everything else folds.
 
 > **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest. The opposite kind re-raises every few hands. Against them, keep even more than the table says, and raise again with jacks, tens and AQ too.
 
