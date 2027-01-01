@@ -27,10 +27,10 @@ if (process.argv[2] === "merge") {
       const hands = parts.reduce((sum, p) => sum + p[i].hands, 0);
       return { rating, hands, loss: parts.reduce((sum, p) => sum + p[i].loss * p[i].hands, 0) / hands };
     });
-    // Better players must never be rated as giving up more: average neighbours that cross.
+    // Neighbours that cross, or are too close to tell apart, become one point. Otherwise a little luck would swing the rating a lot.
     const blocks = raw.map((r) => ({ loss: r.loss * r.hands, hands: r.hands, ratings: [r.rating] }));
     for (let i = 0; i < blocks.length - 1; ) {
-      if (blocks[i].loss / blocks[i].hands < blocks[i + 1].loss / blocks[i + 1].hands) {
+      if (blocks[i].loss / blocks[i].hands < (1.25 * blocks[i + 1].loss) / blocks[i + 1].hands) {
         const b = blocks.splice(i + 1, 1)[0];
         blocks[i] = { loss: blocks[i].loss + b.loss, hands: blocks[i].hands + b.hands, ratings: [...blocks[i].ratings, ...b.ratings] };
         i = Math.max(0, i - 1);

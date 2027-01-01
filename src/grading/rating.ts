@@ -16,20 +16,20 @@ export interface RatedHand {
 
 const CURVES = curves as unknown as Record<string, [number, number][]>;
 
+const TOP = 2200;
+
 /** The rating of a player who gives up this much per hand at this level. */
 export function ratingForLoss(level: LevelId, loss: number): number {
-  const curve = CURVES[level];
+  // Giving up nothing at all is the top of the scale.
+  const curve = [...CURVES[level], [TOP, 0]];
   const y = (l: number) => Math.log(l + 0.02);
   const x = y(Math.max(0, loss));
-  if (curve.length === 1) return curve[0][0];
-  // Between measured points interpolate; beyond them follow the nearest slope.
-  let i = curve.findIndex(([, l]) => loss >= l);
-  if (i < 0) i = curve.length - 1;
-  i = Math.max(1, i);
+  // Between measured points interpolate; below the weakest follow the nearest slope.
+  const i = Math.max(1, curve.findIndex(([, l]) => Math.max(0, loss) >= l));
   const [r0, l0] = curve[i - 1];
   const [r1, l1] = curve[i];
   const r = r0 + ((x - y(l0)) / (y(l1) - y(l0))) * (r1 - r0);
-  return Math.max(300, Math.min(2200, r));
+  return Math.max(300, Math.min(TOP, r));
 }
 
 /** Skill rating from recent hands, or null when there are too few to say. */
