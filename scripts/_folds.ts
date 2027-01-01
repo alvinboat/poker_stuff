@@ -32,12 +32,13 @@ for (let h = Number(process.argv[5] ?? 1) * 1e6; Date.now() < until; h++) {
           // What the picture expects of everything this player might hold, before seeing their cards.
           const w = read.rangeFor(foe, boardOf(x)); let sum = 0, go = 0, pow = 0;
           const c = called[live.indexOf(foe)];
-          const standing = standingOf(w, prof.power); for (let i = 0; i < w.length; i++) if (w[i] > 0) { sum += w[i]; go += w[i] * continueChance(prof.power[i], price, x.street, typical, { called: c === 1, crowd: live.length > 1, standing }); pow += w[i] * prof.power[i]; }
+          const ord = (i: number) => (i - setup.button - 1 + 9) % 9, checked = ord(foe) < ord(me);
+          const standing = standingOf(w, prof.power), against = standingOf(read.rangeFor(me, boardOf(s)), prof.power); for (let i = 0; i < w.length; i++) if (w[i] > 0) { sum += w[i]; go += w[i] * continueChance(prof.power[i], price, x.street, typical, { called: c === 1, crowd: live.length > 1, standing, against }); pow += w[i] * prof.power[i]; }
           const id = comboIndex(...(setup.holes[foe] as [number, number]) as [never, never]);
           let under = 0, top = 0, goTop = 0; for (let i = 0; i < w.length; i++) { if (prof.power[i] < prof.power[id]) under += w[i]; else if (prof.power[i] === prof.power[id]) under += w[i] / 2; }
-          void top; void goTop; const ord = (i: number) => (i - setup.button - 1 + 9) % 9;
+          void top; void goTop;
           const a = decide(x, t, r, rng, 80);
-          out.push([level.id, x.street, live.length, c, price.toFixed(3), prof.power[id].toFixed(3), prof.draw[id].toFixed(3), a.type === "fold" ? 0 : a.type === "call" ? 1 : 2, t.skill.toFixed(3), t.stickiness.toFixed(3), (go / sum).toFixed(3), (pow / sum).toFixed(3), continueChance(prof.power[id], price, x.street, typical, { called: c === 1, crowd: live.length > 1, standing }).toFixed(3), (under / sum).toFixed(3), ord(foe) < ord(me) ? 1 : 0].join(" "));
+          out.push([level.id, x.street, live.length, c, price.toFixed(3), prof.power[id].toFixed(3), prof.draw[id].toFixed(3), a.type === "fold" ? 0 : a.type === "call" ? 1 : 2, t.skill.toFixed(3), t.stickiness.toFixed(3), (go / sum).toFixed(3), (pow / sum).toFixed(3), continueChance(prof.power[id], price, x.street, typical, { called: c === 1, crowd: live.length > 1, standing, against }).toFixed(3), (under / sum).toFixed(3), ord(foe) < ord(me) ? 1 : 0, standingOf(read.rangeFor(me, boardOf(s)), boardProfile(boardOf(s)).power).toFixed(3), prof.power[comboIndex(...(setup.holes[me] as [number, number]) as [never, never])].toFixed(3)].join(" "));
         }
       }
     }
