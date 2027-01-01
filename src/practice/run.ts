@@ -10,7 +10,7 @@ import { decide } from "@/opponents/decide";
 import { STYLE_NAMES, styleTraits, type Opponent } from "@/opponents/profile";
 import { apply, findSpot, type Spot } from "./finder";
 import { RECIPES, type QuizRecipe, type Recipe, type SpotRecipe } from "./recipes";
-import { TABLE_RECIPES } from "./tableDrills";
+import { raiseTo, TABLE_RECIPES } from "./tableDrills";
 
 export interface Deal {
   view: TableView;
@@ -48,7 +48,10 @@ export function judge(recipe: SpotRecipe, spot: Spot, action: Action, key: boole
     if ((good && fine) || !plays.includes(decision.best.type)) return { decision, good, note: because };
     const { best } = decision;
     if (good) return { decision, good, note: `${because} ${doing(best, s.street, legalActions(s).callAmount > 0).replace(/^./, (c) => c.toUpperCase())} would earn a little more.` };
-    const add = best.type === "raise" ? ` About $${best.to} is right.` : new RegExp(best.type, "i").test(because) ? "" : ` Here, that means ${doing(best, s.street, legalActions(s).callAmount > 0)}.`;
+    // Name the lesson's own size, unless the numbers clearly want another.
+    const taught = action.type === "raise" ? null : raiseTo(s);
+    const suits = taught !== null && ["good", "close"].includes(gradeDecision(s, { type: "raise", to: taught }, spot.read, step).verdict);
+    const add = best.type === "raise" ? ` About $${suits ? taught : best.to} is right.` : new RegExp(best.type, "i").test(because) ? "" : ` Here, that means ${doing(best, s.street, legalActions(s).callAmount > 0)}.`;
     return { decision, good, note: because + add };
   }
   if (fine && key && action.type !== spot.best.kind && spot.best.gap >= 0.05 && decision.best.type === spot.best.kind) {

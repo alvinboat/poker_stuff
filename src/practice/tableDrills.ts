@@ -64,7 +64,7 @@ const seatOf = (s: HandState) => `You’re ${s.setup.button === HERO ? "on" : "i
 interface Choice { kind: Kind; text: string }
 
 /** The amount the lessons would use, or null when nobody can raise. */
-function raiseTo(s: HandState): number | null {
+export function raiseTo(s: HandState): number | null {
   const legal = legalActions(s);
   if (!legal.canRaise) return null;
   const board = boardOf(s);
