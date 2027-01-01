@@ -35,11 +35,12 @@ export function standingOf(range: Weights, power: ArrayLike<number>): number {
 
 /** Chance that a holding of this strength continues when it must put in `price` of the final pot (0.25 for a half-pot bet). */
 export function continueChance(power: number, price: number, street: Street, t: Traits, c: CallContext = {}): number {
-  // Fitted to what opponents at each level really do. The weaker the player, the blurrier the line.
-  const need = [0.455, 0.455, 0.432 + 0.153 * t.skill, 0.459 + 0.177 * t.skill][street] + (1.635 + 0.289 * t.skill) * (price - 0.25) + 5.931 * (1 - 0.6 * t.skill) * Math.max(0, price - 0.36) - 0.391 * (t.stickiness - 0.45)
-    + (c.facingRaise ? 0.161 : 0) - (c.called ? 0.112 * (1 - t.skill) : 0) + (c.crowd ? 0.151 : 0) + 0.809 * ((c.standing ?? USUAL) - USUAL);
-  // Almost nobody folds the very best hands.
-  return logistic((power + 4.08 * Math.max(0, power - 0.85) - need) / (0.154 + 0.096 * (1 - t.skill)));
+  // Fitted to what opponents at each level really do.
+  const need = [0.498, 0.498, 0.583 + 0.114 * t.skill, 0.646 + 0.044 * t.skill][street] + (1.292 + 0.728 * t.skill) * (price - 0.25) + 5.096 * (1 - 0.6 * t.skill) * Math.max(0, price - 0.36) - 0.296 * (t.stickiness - 0.45)
+    + (c.facingRaise ? 0.143 : 0) - (c.called ? 0.147 * (1 - t.skill) : 0) + (c.crowd ? 0.159 : 0) + 0.721 * ((c.standing ?? USUAL) - USUAL);
+  // Having a pair or not makes the biggest difference, and almost nobody folds the very best hands.
+  const pair = (street > 1 ? 0.264 : 0.076) * (logistic((power - 0.5) / 0.02) - 0.5);
+  return logistic((power + pair + 3.474 * Math.max(0, power - 0.85) - need) / 0.189);
 }
 
 export interface BetContext {
@@ -65,24 +66,24 @@ export function aggressionChance(power: number, draw: number, t: Traits, c: BetC
   const late = c.street >= 2;
   if (c.facingBet || (c.wasCalling && late && c.size > 0.6)) {
     // The weaker the player, the better the hand a late raise means.
-    const need = late ? 0.964 - 0.014 * t.skill : 0.992 - 0.037 * t.skill;
-    const value = logistic((power - need) / (late ? 0.009 : 0.027)) * Math.min(1, late ? 0.21 + 0.659 * t.skill ** 2 : 0.988 + 0.038 * t.skill);
+    const need = late ? 0.97 - 0.02 * t.skill : 1.002 - 0.047 * t.skill;
+    const value = logistic((power - need) / (late ? 0.009 : 0.029)) * Math.min(1, late ? 0.166 + 0.729 * t.skill ** 2 : 1 + 0.029 * t.skill);
     // Only good players bluff this way, with hands that can't win by calling. On the turn and river that means the very best.
-    const bluff = (late ? 0.076 * t.skill ** 6 : 0.001 + 0.033 * t.skill) * logistic((0.5 - power) / 0.05) + (!late && draw > 0.15 ? 0.151 * t.skill ** 2 : 0);
+    const bluff = (late ? 0.079 * t.skill ** 6 : 0.001 + 0.044 * t.skill) * logistic((0.5 - power) / 0.05) + (!late && draw > 0.15 ? 0.165 * t.skill ** 2 : 0);
     return Math.min(0.97, value + (1 - value) * bluff);
   }
   // Strong hands bet for value, and some of the weak ones bluff. The middle mostly checks.
   // Among weaker players a bigger bet means a better hand. Also fitted to what opponents really do.
-  const need = 0.891 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6) + (c.wasCalling ? 0.041 : 0);
-  const value = logistic((power - need) / 0.066);
+  const need = 0.903 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6) + (c.wasCalling ? 0.038 : 0);
+  const value = logistic((power - need) / 0.06);
   // Everyone bluffs far less into a crowd, or after only calling.
-  const willing = 0.271 * t.bluff + 0.48 * t.aggression + [0, 0.171, 0.101, -0.071][c.street] * t.skill - 0.143;
-  const nerve = c.crowd ? willing * (0.907 - 0.462 * t.skill) : willing + 0.028 * (1 - t.skill);
+  const willing = 0.287 * t.bluff + 0.462 * t.aggression + [0, 0.248, 0.137, -0.096][c.street] * t.skill - 0.146;
+  const nerve = c.crowd ? willing * (0.914 - 0.485 * t.skill) : willing + 0.023 * (1 - t.skill);
   // On the river, good players bluff with the hands that can't win any other way.
-  const hopeless = c.street === 3 ? 1 + 0.14 * t.skill * logistic((0.4 - power) / 0.05) : 1;
-  const bluff = Math.max(0.01, nerve) * (c.wasCalling ? 0.216 + 0.707 * (1 - t.skill) : 1) * hopeless;
+  const hopeless = c.street === 3 ? 1 + 0.748 * t.skill * logistic((0.4 - power) / 0.05) : 1;
+  const bluff = Math.max(0.01, nerve) * (c.wasCalling ? 0.228 + 0.84 * (1 - t.skill) : 1) * hopeless;
   // Betting into the player who raised is rare, and mostly means a very good hand.
-  if (c.beforeRaiser) return 0.452 * logistic((power - 0.94) / 0.035) + 0.166 * bluff;
+  if (c.beforeRaiser) return 0.406 * logistic((power - 0.94) / 0.035) + 0.157 * bluff;
   return Math.min(0.97, value + (1 - value) * Math.min(1, bluff));
 }
 

@@ -126,6 +126,8 @@ function decidePostflop(s: HandState, t: Traits, read: TableRead, rng: Rng, samp
       value += curious * Math.exp(-price / 25);
       // Having called before, they want to see it through.
       if (wasCalling && a.made > 0.2) value += sloppy * 0.4 * (t.stickiness - 0.3);
+      // With no pair and no draw, even they give up most of the time.
+      if (a.made < 0.5 && a.draw < 0.1) value -= sloppy * (late ? 0.5 : 0.35);
       // But a big bet makes anyone think twice without a real hand.
       if (a.made < 0.93) value -= sloppy * 0.005 * Math.max(0, price - 8) * (1.3 - t.stickiness);
       // And hardly anyone pays off a bet of several times the pot.

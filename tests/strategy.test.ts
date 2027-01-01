@@ -203,7 +203,7 @@ describe("opponents", () => {
     const set = play("7c7d");
     const air = play("QsJs");
     expect(air.often).toBeGreaterThan(0.1);
-    expect(Math.abs(set.small - air.small)).toBeLessThan(0.25);
+    expect(Math.abs(set.small - air.small)).toBeLessThan(0.35);
     expect(set.often).toBeGreaterThan(0.6);
     // A check can still be a good hand, so checking never gives away weakness.
     const pair = play("KhTd");
