@@ -20,6 +20,8 @@ export interface CallContext {
   crowd?: boolean;
   /** Average strength of everything they could hold here. People call lighter when nobody has shown much. */
   standing?: number;
+  /** The same for whoever bets, just before the bet. Better players call lighter when the bettor hasn't shown much. */
+  against?: number;
 }
 
 /** Average strength of a range on this board. */
@@ -36,11 +38,12 @@ export function standingOf(range: Weights, power: ArrayLike<number>): number {
 /** Chance that a holding of this strength continues when it must put in `price` of the final pot (0.25 for a half-pot bet). */
 export function continueChance(power: number, price: number, street: Street, t: Traits, c: CallContext = {}): number {
   // Fitted to what opponents at each level really do.
-  const need = [0.498, 0.498, 0.583 + 0.114 * t.skill, 0.646 + 0.044 * t.skill][street] + (1.292 + 0.728 * t.skill) * (price - 0.25) + 5.096 * (1 - 0.6 * t.skill) * Math.max(0, price - 0.36) - 0.296 * (t.stickiness - 0.45)
-    + (c.facingRaise ? 0.143 : 0) - (c.called ? 0.147 * (1 - t.skill) : 0) + (c.crowd ? 0.159 : 0) + 0.721 * ((c.standing ?? USUAL) - USUAL);
+  const need = [0.478, 0.478, 0.623 + 0.006 * t.skill, 0.646 + 0.08 * t.skill][street] + (1.229 + 1.012 * t.skill) * (price - 0.25) + 5.26 * (1 - 0.6 * t.skill) * Math.max(0, price - 0.36) - 0.328 * (t.stickiness - 0.45)
+    + (c.facingRaise ? 0.17 : 0) - (c.called ? 0.176 * (1 - t.skill) : 0) + (c.crowd ? 0.188 : 0) + 0.206 * ((c.standing ?? USUAL) - USUAL)
+    + (street > 1 ? 2.815 * t.skill ** 2 : 1.143) * ((c.against ?? USUAL) - USUAL);
   // Having a pair or not makes the biggest difference, and almost nobody folds the very best hands.
-  const pair = (street > 1 ? 0.264 : 0.076) * (logistic((power - 0.5) / 0.02) - 0.5);
-  return logistic((power + pair + 3.474 * Math.max(0, power - 0.85) - need) / 0.189);
+  const pair = (street > 1 ? 0.288 : 0.098) * (logistic((power - 0.5) / 0.02) - 0.5);
+  return logistic((power + pair + 3.296 * Math.max(0, power - 0.85) - need) / 0.187);
 }
 
 export interface BetContext {
@@ -66,24 +69,24 @@ export function aggressionChance(power: number, draw: number, t: Traits, c: BetC
   const late = c.street >= 2;
   if (c.facingBet || (c.wasCalling && late && c.size > 0.6)) {
     // The weaker the player, the better the hand a late raise means.
-    const need = late ? 0.97 - 0.02 * t.skill : 1.002 - 0.047 * t.skill;
-    const value = logistic((power - need) / (late ? 0.009 : 0.029)) * Math.min(1, late ? 0.166 + 0.729 * t.skill ** 2 : 1 + 0.029 * t.skill);
+    const need = late ? 0.978 - 0.026 * t.skill : 1.003 - 0.045 * t.skill;
+    const value = logistic((power - need) / (late ? 0.01 : 0.031)) * Math.min(1, late ? 0.227 + 0.662 * t.skill ** 2 : 0.999 + 0.039 * t.skill);
     // Only good players bluff this way, with hands that can't win by calling. On the turn and river that means the very best.
-    const bluff = (late ? 0.079 * t.skill ** 6 : 0.001 + 0.044 * t.skill) * logistic((0.5 - power) / 0.05) + (!late && draw > 0.15 ? 0.165 * t.skill ** 2 : 0);
+    const bluff = (late ? 0.049 * t.skill ** 6 : 0.001 + 0.044 * t.skill) * logistic((0.5 - power) / 0.05) + (!late && draw > 0.15 ? 0.157 * t.skill ** 2 : 0);
     return Math.min(0.97, value + (1 - value) * bluff);
   }
   // Strong hands bet for value, and some of the weak ones bluff. The middle mostly checks.
   // Among weaker players a bigger bet means a better hand. Also fitted to what opponents really do.
-  const need = 0.903 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6) + (c.wasCalling ? 0.038 : 0);
-  const value = logistic((power - need) / 0.06);
+  const need = 0.907 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6) + (c.wasCalling ? 0.043 : 0);
+  const value = logistic((power - need) / 0.064);
   // Everyone bluffs far less into a crowd, or after only calling.
-  const willing = 0.287 * t.bluff + 0.462 * t.aggression + [0, 0.248, 0.137, -0.096][c.street] * t.skill - 0.146;
-  const nerve = c.crowd ? willing * (0.914 - 0.485 * t.skill) : willing + 0.023 * (1 - t.skill);
+  const willing = 0.273 * t.bluff + 0.461 * t.aggression + [0, 0.231, 0.104, -0.066][c.street] * t.skill - 0.16;
+  const nerve = c.crowd ? willing * (1 - 0.595 * t.skill) : willing + 0.046 * (1 - t.skill);
   // On the river, good players bluff with the hands that can't win any other way.
-  const hopeless = c.street === 3 ? 1 + 0.748 * t.skill * logistic((0.4 - power) / 0.05) : 1;
-  const bluff = Math.max(0.01, nerve) * (c.wasCalling ? 0.228 + 0.84 * (1 - t.skill) : 1) * hopeless;
+  const hopeless = c.street === 3 ? 1 + 0.478 * t.skill * logistic((0.4 - power) / 0.05) : 1;
+  const bluff = Math.max(0.01, nerve) * (c.wasCalling ? 0.301 + 0.699 * (1 - t.skill) : 1) * hopeless;
   // Betting into the player who raised is rare, and mostly means a very good hand.
-  if (c.beforeRaiser) return 0.406 * logistic((power - 0.94) / 0.035) + 0.157 * bluff;
+  if (c.beforeRaiser) return 0.419 * logistic((power - 0.94) / 0.035) + 0.138 * bluff;
   return Math.min(0.97, value + (1 - value) * Math.min(1, bluff));
 }
 
@@ -114,8 +117,8 @@ export const hasOnlyCalled = (s: HandState, seat: number) => {
 };
 
 /** How this player sees the bet they're facing. */
-export const answering = (s: HandState, seat: number, standing?: number): CallContext => ({
-  facingRaise: s.players[seat].bet > 0, called: hasOnlyCalled(s, seat), crowd: isCrowd(s), standing,
+export const answering = (s: HandState, seat: number, standing?: number, against?: number): CallContext => ({
+  facingRaise: s.players[seat].bet > 0, called: hasOnlyCalled(s, seat), crowd: isCrowd(s), standing, against,
 });
 
 /**
@@ -126,6 +129,8 @@ export class TableRead {
   readonly ranges: Weights[];
   /** Ranges before the flop narrowed them, for players who don't pay attention. */
   readonly loose: Weights[];
+  /** How strong the latest bettor looked just before betting. */
+  bettor = USUAL;
 
   constructor(private readonly traits: readonly Traits[]) {
     this.ranges = traits.map(() => new Float32Array(1326).fill(1));
@@ -175,7 +180,9 @@ export class TableRead {
     const price = owed > 0 ? owed / (pot + owed) : 0;
     const size = action.type === "raise" ? Math.min(2, (action.to! - s.players[seat].bet) / Math.max(1, pot)) : 0.5;
     const context: BetContext = { street: s.street, facingBet: owed > 0, wasCalling: hasOnlyCalled(s, seat), beforeRaiser: actsBeforeRaiser(s, seat), crowd: isCrowd(s), size };
-    const asked = answering(s, seat, owed > 0 ? standingOf(w, power) : undefined);
+    const standing = standingOf(w, power);
+    const asked = answering(s, seat, standing, this.bettor);
+    if (action.type === "raise") this.bettor = standing;
     // The better the player, the more often they follow balanced play where it is known.
     const trust = t.skill ** 2;
     const book = trust > 0.2 ? bookFor(s) : null;

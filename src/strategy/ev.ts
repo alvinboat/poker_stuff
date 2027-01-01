@@ -89,17 +89,22 @@ export function analyse(
   const order = (i: number) => (i - s.setup.button - 1 + n) % n;
 
   const profile = board.length >= 3 ? boardProfile(board) : null;
+  // How strong this player has looked so far, which decides how much a bet is believed.
+  const looked = profile ? standingOf(read.rangeFor(seat, board), profile.power) : undefined;
 
   const rivals = s.players.flatMap((p, i) => {
     if (i === seat || p.folded) return [];
     const range = read.rangeFor(i, dead);
+    const standing = profile ? standingOf(range, profile.power) : undefined;
     return [{
       seat: i,
       p,
       sampler: new RangeSampler(range),
       loose: attention < 1 ? new RangeSampler(read.loose[i]) : null,
       traits: read.traitsOf(i),
-      asked: answering(s, i, profile ? standingOf(range, profile.power) : undefined),
+      // Facing the bet already made, and facing a bet or raise by this player.
+      owes: answering(s, i, standing, read.bettor),
+      asked: answering(s, i, standing, looked),
       // After a check, they can bet on this street or lead on the next one.
       bet: {
         street: (order(i) > order(seat) ? s.street : s.street + 1) as HandState["street"],
@@ -236,7 +241,7 @@ export function analyse(
       for (let i = 0; i < rivals.length; i++) {
         const q = rivals[i].p;
         const owes = Math.min(q.stack, s.currentBet - q.bet);
-        stays[i] = owes <= 0 || luck[i] < continueChance(powerOf(i), owes / (total + owes), s.street, rivals[i].traits, rivals[i].asked) ? 1 : 0;
+        stays[i] = owes <= 0 || luck[i] < continueChance(powerOf(i), owes / (total + owes), s.street, rivals[i].traits, rivals[i].owes) ? 1 : 0;
         if (stays[i]) {
           if (owes > 0) {
             total += owes;

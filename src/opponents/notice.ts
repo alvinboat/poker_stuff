@@ -60,7 +60,7 @@ export class Notice {
     const { power, draw } = boardProfile(boardOf(s));
     if (owed > 0) {
       const price = owed / (potOf(s) + owed);
-      const asked = answering(s, seat, standingOf(w, power));
+      const asked = answering(s, seat, standingOf(w, power), read.bettor);
       note(this.calls, action.type !== "fold", usual((i) => continueChance(power[i], price, s.street, t, asked)));
     } else {
       const context = { street: s.street, facingBet: false, wasCalling: hasOnlyCalled(s, seat), beforeRaiser: actsBeforeRaiser(s, seat), crowd: isCrowd(s), size: 0.6 };

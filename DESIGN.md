@@ -160,6 +160,7 @@ Opponents behave like people, not scripts. Each is generated for the game with a
 - **Good players give little away.** Their bet sizes suit the board, not their cards. They sometimes check their best hands, and they bluff about as often as their bets need.
 - **Good players know the flop.** Balanced play is worked out ahead of time for 96 flops in five common situations. With one opponent, strong players start from the closest ones and lean toward whatever earns more.
 - **Good players notice you.** From a rating of 1100 up, they watch how often you play, bet and call, and slowly adjust. Bluff all the time and they call more. Fold all the time and they bluff more.
+- **Your story counts.** The better the player, the more they weigh what you've done so far. A big bet after a passive hand gets called more often than one that fits everything you did before.
 - **Mood shifts.** Some players get reckless after losing a big pot.
 - **Experts solve the hand in front of them.** With one opponent left on the turn or river, a level 6 player works out balanced play for both ranges and follows it, bluffs and all.
 - **No cheating.** Opponents never see your cards or the cards to come.

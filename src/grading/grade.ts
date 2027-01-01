@@ -189,7 +189,7 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   let verdict: Verdict;
   if (share < 0.045 || loss < 0.3) verdict = "good";
   else if (share < (priced ? 0.07 : 0.1) || loss < 0.8) verdict = "close";
-  else if (loss < 12 && (share < 0.28 || loss < 3)) verdict = "mistake";
+  else if (share < 0.12 || (loss < 12 && (share < 0.28 || loss < 3))) verdict = "mistake";
   else verdict = "big mistake";
   let counted = verdict === "good" ? 0 : loss;
 
