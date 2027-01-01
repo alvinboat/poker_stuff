@@ -40,6 +40,7 @@ why: "Suited, connected, in position and cheap. If these two folded to raises, y
 3. After limpers: raise good hands to $8, plus $2 for each limper. Call with small pairs and suited cards that are close together.
 4. Facing a raise: only your better hands. The earlier the raise, the tighter you are.
 5. Facing a re-raise: tens or better and AK. Fold the tens and jacks if a very tight player did it.
+6. A raise and a re-raise before it's your turn: only queens or better and AK.
 
 **After the flop**
 
@@ -49,13 +50,15 @@ why: "Suited, connected, in position and cheap. If these two folded to raises, y
 4. Price: a third needs 20%, half needs 25%, the full pot needs 33%.
 5. Facing a bet, keep about 3 hands in 4 against a third, 2 in 3 against half, 1 in 2 against the full pot.
 6. Outs times 2 for one card.
-7. In a crowd, move every hand down one step.
+7. They bet the flop and then stop: bet your top pairs, draws and overcards.
+8. In a crowd, move every hand down one step.
 
 **When it gets big**
 
 1. Top of your range bets, the middle checks, and some of the bottom bluffs. A full-pot river bet carries one bluff for every two good hands.
 2. One pair is worth three bets, not a raise.
 3. Two pair or better: get the money in.
+4. Close call on the river: count the hands that beat you and the draws that missed.
 
 **Against a habit**
 
