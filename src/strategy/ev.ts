@@ -302,7 +302,7 @@ export function analyse(
 
   const per = runs || 1;
   // Hardly anyone bets much more than the pot, so how often that gets called is a guess. Lean against it without a great hand.
-  const wild = (to: number) => (myPower > 0.93 ? 0 : 0.1 * Math.max(0, Math.min(to, Math.max(...rivals.map((r) => r.p.bet + r.p.stack))) - me.bet - 1.3 * (pot + legal.callAmount)));
+  const wild = (to: number) => (myPower > 0.93 ? 0 : 0.2 * Math.max(0, Math.min(to, Math.max(...rivals.map((r) => r.p.bet + r.p.stack))) - me.bet - 1.3 * (pot + legal.callAmount)));
   const options: Option[] = [];
   const foldChance: number[] = [];
   const calledEquity: number[] = [];

@@ -128,6 +128,8 @@ function decidePostflop(s: HandState, t: Traits, read: TableRead, rng: Rng, samp
       if (wasCalling && a.made > 0.2) value += sloppy * 0.4 * (t.stickiness - 0.3);
       // But a big bet makes anyone think twice without a real hand.
       if (a.made < 0.93) value -= sloppy * 0.005 * Math.max(0, price - 8) * (1.3 - t.stickiness);
+      // And hardly anyone pays off a bet of several times the pot.
+      if (a.made < 0.93) value -= 0.22 * (1.6 - t.stickiness) * (1 - 0.6 * t.skill) * Math.max(0, a.toCall / (pot - a.toCall) - 1.2);
     }
     if (o.action.type === "raise") {
       const size = (o.action.to - s.players[s.toAct].bet) / scale;
@@ -153,7 +155,7 @@ function decidePostflop(s: HandState, t: Traits, read: TableRead, rng: Rng, samp
         const drawing = !late && a.draw > 0.25;
         if (a.made < strong) value -= drawing ? 0.12 * (1 - t.aggression) : (late ? 0.75 : 0.45) * (1 - 0.75 * t.bluff)
           // Bluff raises come from hands that can't win by calling. Good players know that.
-          * (a.made < 0.5 ? 1 - 0.95 * t.skill ** 2 : 1 - 0.55 * t.skill);
+          * (a.made < 0.5 ? 1 - 0.9 * t.skill ** 2 : 1 - 0.55 * t.skill);
       }
     }
     return value + gaussian(rng) * 0.2 * sloppy;

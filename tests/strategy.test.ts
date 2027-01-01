@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseCards, type Card } from "@/engine/cards";
 import { comboIndex, handClass, rangeShare } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
-import { act, startHand, type Action, type HandSetup, type HandState } from "@/engine/table";
+import { act, potOf, startHand, type Action, type HandSetup, type HandState } from "@/engine/table";
 import { gradeDecision, gradeHand } from "@/grading/grade";
 import { ratingForLoss, ratingOf } from "@/grading/rating";
 import { decide } from "@/opponents/decide";
@@ -206,6 +206,20 @@ describe("opponents", () => {
     expect(Math.abs(set.small - air.small)).toBeLessThan(0.25);
     expect(set.often).toBeGreaterThan(0.6);
     expect(set.often).toBeLessThan(0.95);
+  });
+
+  it("don't pay off a bet of several times the pot with an ordinary pair, at any level", () => {
+    for (const level of [1, 2, 3, 4, 5] as LevelId[]) {
+      const t = levelById(level).typical;
+      const calls = (bet: number) => {
+        const { s, read } = headsUp("Th9h", "Kc9d5h2s", level, [check, check, to(bet)]);
+        const rng = seededRng(8);
+        return Array.from({ length: 150 }, () => decide(s, t, read, rng)).filter((a) => a.type !== "fold").length / 150;
+      };
+      const pot = potOf(headsUp("Th9h", "Kc9d5h2s", level, [check, check, check]).s);
+      expect(calls(pot * 4)).toBeLessThan(0.45);
+      expect(calls(Math.round(pot / 3))).toBeGreaterThan(calls(pot * 4) + 0.2);
+    }
   });
 
   it("notice a learner who never folds, and nothing about one they haven't seen play", () => {
