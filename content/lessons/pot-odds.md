@@ -220,7 +220,7 @@ steps:
   answer: Fold
   why: Four outs is about {{outs 4 46 1}}. The price needs 25%.
 - ask: Does the money you already put in the pot matter?
-  choices: ["No, only what it costs now and what you can win", "Yes, you should protect it", "Only if it was more than half your stack"]
+  choices: ["No, only what it costs now and what you can win", "Yes, you should protect what you've already invested", "Yes, once it's more than half of your stack"]
   answer: "No, only what it costs now and what you can win"
   why: That money belongs to the pot. Each decision starts fresh.
 - ask: A call needs 20% and you have about 35%. What should you do?
@@ -240,7 +240,7 @@ steps:
   answer: Call
   why: You need to win a third of the time and expect to win half.
 - ask: What's the most common mistake when working out the price?
-  choices: [Forgetting to include your own call in the pot, Counting the blinds, Rounding the numbers]
+  choices: ["Forgetting to include your own call in the pot", "Counting the blinds as part of the pot", "Rounding the numbers to make them easier"]
   answer: Forgetting to include your own call in the pot
   why: The pot you win includes your call. Leaving it out makes the price look worse than it is.
 - ask: You think they have a flush draw on the turn. Which bet makes their call a mistake?
@@ -260,7 +260,7 @@ steps:
   answer: "About {{outs 8 47 2}}, just short of the price"
   why: You'll see both cards, so times 4 applies. The price needs 33%, so it's close.
 - ask: '"I had to call, I had so much in already." What''s wrong with that?'
-  choices: [Money in the pot isn't yours any more, Nothing, They should have raised]
+  choices: ["Money in the pot isn't yours any more", "Nothing. A big investment has to be protected", "They should have raised"]
   answer: Money in the pot isn't yours any more
   why: A big pot can make a call right, but because of the price. Who put the money in doesn't matter.
 ```

@@ -113,7 +113,7 @@ Say a player shows K♠ 4♠ and a pair of kings. They called a raise with K4 su
 
 ```hand
 ask: At the showdown, a player who called a raise under the gun turns over 9♣ 4♣. What have you learned?
-choices: [They call raises with nearly anything, They're a great player, Nothing useful]
+choices: ["They call raises with nearly anything", "They're a great player", "Nothing useful, because it's only one hand out of many"]
 answer: They call raises with nearly anything
 why: Nobody with a sensible range has that hand there. Their range is much wider than normal.
 ```
@@ -157,7 +157,7 @@ People also change during a night. A careful player who just lost a big pot may 
 
 ```hand
 ask: A player raises three hands in a row. You just sat down. What do you think?
-choices: ["Maybe loose, maybe good cards. Keep watching", "Definitely a maniac", "Definitely a solid player"]
+choices: ["Maybe loose, maybe good cards. Keep watching", "Definitely a maniac, so call them with anything", "Definitely a solid player who's getting good cards"]
 answer: "Maybe loose, maybe good cards. Keep watching"
 why: Three hands is a tiny sample. Lean a little towards loose, and look at what they show down.
 ```
@@ -206,7 +206,7 @@ steps:
     say: "They call. The turn is the 6♥. The pot is $43. They check."
   - you: r32
     ask: Would you be worried by that call if it were a nit?
-    choices: ["Yes. But from a station it means any pair. Bet $32", "No, a call is always weak. Go all in"]
+    choices: ["Yes. But from a station it means any pair. Bet $32", "No, a call is a sign of weakness from anyone. Go all in"]
     answer: "Yes. But from a station it means any pair. Bet $32"
     why: "The same action means different things from different people. That's the point of today."
   - play: c k
@@ -236,7 +236,7 @@ steps:
   answer: Calling station
   why: Many hands, little raising.
 - ask: Which two questions sort players into types?
-  choices: ["How many hands do they play, and do they bet or call?", "How old are they, and how much do they have?", "Do they win, and do they talk?"]
+  choices: ["How many hands do they play, and do they bet or call?", "How long have they played, and how much money do they have?", "Are they winning tonight, and do they talk during hands?"]
   answer: "How many hands do they play, and do they bet or call?"
   why: Tight or loose, passive or aggressive. Those two cover most of what you need.
 - ask: A careful regular just lost a huge pot and is now raising every hand. What's likely?
@@ -252,7 +252,7 @@ steps:
   answer: One who hasn't raised all night
   why: The rarer the action, the more it means.
 - ask: A player shows down A♣ 2♦ after calling a raise and three bets with a pair of aces. What do you write down?
-  choices: ["Calls raises with weak aces, and never folds top pair", "Plays only strong hands", "Bluffs a lot"]
+  choices: ["Calls raises with weak aces, and never folds top pair", "Only plays strong hands before the flop, and gets lucky", "Bluffs a lot, since ace-deuce is a bluffing hand"]
   answer: "Calls raises with weak aces, and never folds top pair"
   why: That's two habits you can use from one hand.
 - ask: Someone has played 2 of 30 hands, both times calling a raise and folding the flop. What are they?
@@ -280,11 +280,11 @@ steps:
   answer: "Tight and aggressive"
   why: Few hands, played with bets and raises. Everything in this course points there.
 - ask: A calling station raises your bet on the turn. How does that compare with a maniac doing the same?
-  choices: [It means far more from the station, It means the same, It means more from the maniac]
+  choices: ["It means far more from the station", "It means about the same, since a raise is a raise", "It means more from the maniac, who raises more often"]
   answer: It means far more from the station
   why: One never raises without a hand. The other raises for fun.
 - ask: What can you read from messy chips and lots of chatting?
-  choices: ["A first guess that they're loose", "Proof that they're bad", "Nothing at all"]
+  choices: ["A first guess that they're loose", "Proof that they're a weak player", "Nothing at all, so ignore it completely"]
   answer: "A first guess that they're loose"
   why: It leans that way often enough to start with. Replace it as soon as you see how they play.
 - ask: Your table has turned into five careful regulars. Another table has an open seat. What's the best move?
@@ -292,7 +292,7 @@ steps:
   answer: Ask to change tables
   why: You win from mistakes, and these players make few. Choosing the table is part of playing well.
 - ask: Which tell is the most useful?
-  choices: [A change from how that person usually behaves, Sunglasses, Shuffling chips quickly]
+  choices: ["A change from how that person usually behaves", "Someone who's wearing sunglasses and a hat", "Someone who shuffles their chips quickly and well"]
   answer: A change from how that person usually behaves
   why: Habits differ from person to person. What you can compare is this moment with the rest of their evening.
 - ask: The betting says they're strong, but they look nervous. What should you trust?

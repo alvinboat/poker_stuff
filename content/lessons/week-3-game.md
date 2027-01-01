@@ -17,7 +17,7 @@ It takes a moment, and it stops you from making things up under pressure.
 ask: You have top pair with a good kicker on this flop. Which turn cards should make you slow down?
 hole: Ad Qc
 board: Qh 9h 4s
-choices: [A heart or a card like a ten or jack, A two or a three, Another queen]
+choices: ["A heart or a card like a ten or jack", "A low card like a two or a three", "Another queen, giving you three of them"]
 answer: A heart or a card like a ten or jack
 why: "Hearts complete the flush, and tens and jacks complete straights and two pairs. If you've thought of it already, you won't freeze when it comes."
 ```
@@ -73,7 +73,7 @@ What's **not** a reason to change it: a bad feeling, the size of the pot, or the
 
 ```hand
 ask: You planned three streets with an overpair. On the turn, a quiet player raises big. What happens to the plan?
-choices: [Stop. Something important changed, Carry on. A plan is a plan]
+choices: ["Stop. Something important changed", "Carry on. Changing it shows weakness"]
 answer: Stop. Something important changed
 why: This is exactly the new information worth listening to.
 ```
@@ -137,7 +137,7 @@ steps:
     say: "The button calls. The flop is K♣ 9♣ 5♦. The pot is $19. You're first to act. Make a plan before you bet."
   - you: r12
     ask: Which plan fits?
-    choices: ["Up to three streets. Slow down on a club, or if they raise big", "One small bet, then check", "Three streets whatever happens"]
+    choices: ["Up to three streets. Slow down on a club, or if they raise big", "One small bet on the flop, then check and call the rest", "Three streets whatever comes, because a plan is a plan"]
     answer: "Up to three streets. Slow down on a club, or if they raise big"
     why: "Top pair, top kicker, one opponent. The flush draw is the main danger, so bet about two thirds and make it pay."
   - play: c
@@ -181,7 +181,7 @@ steps:
   answer: "One"
   why: It beats bluffs and small pairs, and little else that calls twice.
 - ask: Which is a good reason to change your plan?
-  choices: [A quiet player suddenly raises, You lost the last hand, The pot is getting big]
+  choices: ["A quiet player suddenly raises", "You lost a big pot on the hand before", "The pot is getting big"]
   answer: A quiet player suddenly raises
   why: That's new information about their hand. The other two aren't.
 - ask: You have an overpair. Your opponent calls everything. How many streets do you bet?
@@ -201,7 +201,7 @@ steps:
   answer: "About 1 for every 2 good hands"
   why: They need to win one time in three to call, so one bet in three can be a bluff.
 - ask: Your hand is in the middle of your range on the turn. What does the baseline usually do with it?
-  choices: [Check and keep the pot small, Bet the full pot, Fold to any bet]
+  choices: ["Check and keep the pot small", "Bet the full pot to win it right now", "Fold as soon as anyone bets at it"]
   answer: Check and keep the pot small
   why: The top bets for value and some of the bottom bluffs. The middle wants a cheap showdown.
 - ask: You have a draw and one careful opponent who checks. Which play has two ways to win?
@@ -221,15 +221,15 @@ steps:
   answer: Call
   why: You showed weakness and they bluff sometimes. You need to win only one time in four.
 - ask: You have a good hand on a board with many draws. What should your bet size do?
-  choices: [Charge the draws more than their chance is worth, Stay small so that nobody leaves, Save chips for later]
+  choices: ["Charge the draws more than their chance is worth", "Stay small, so that the draws don't leave and keep paying you", "Save your chips until you see whether the draw comes in"]
   answer: Charge the draws more than their chance is worth
   why: Two thirds of the pot or more does that.
 - ask: You have the third-best flush possible on an unpaired board, and it's bet and raised in front of you by two quiet players. What does that tell you?
-  choices: [Your flush may not be best, You should raise, They're both bluffing]
+  choices: ["Your flush may not be best", "You should raise, since there are only two better flushes", "They're both bluffing"]
   answer: Your flush may not be best
   why: Two quiet players putting in big money means strong hands. Look at what beats you before you act.
 - ask: In a review, what's the best use of ten minutes?
-  choices: [Studying your two worst decisions closely, Skimming every hand, Counting your winnings]
+  choices: ["Studying your two worst decisions closely", "Skimming through every hand you played", "Counting what you won from each player"]
   answer: Studying your two worst decisions closely
   why: Most of your losses come from a few repeated mistakes.
 - ask: You're first to act with two pair on the river. They've called you twice. What's right?

@@ -13,7 +13,7 @@ So decisions cost more, and you have better information to make them with. Slow 
 
 ```hand
 ask: You bet the flop and they called. Compared with before the flop, what do you know about their hand?
-choices: [It has a pair or a draw most of the time, Nothing new, It must be very strong]
+choices: ["It has a pair or a draw most of the time", "Nothing new", "It must be very strong, or they'd have folded"]
 answer: It has a pair or a draw most of the time
 why: Hands with nothing usually fold. Very strong hands often raise. What calls is mostly in between.
 ```
@@ -283,7 +283,7 @@ steps:
 
 ```check
 - ask: What is a second barrel?
-  choices: [A second bet after your flop bet was called, A raise on the turn, A bet with two pair]
+  choices: ["A second bet after your flop bet was called", "A raise on the turn after someone bets", "The second player to bet on the same street"]
   answer: A second bet after your flop bet was called
   why: The first bet was on the flop, so this is the second.
 - ask: You have top pair with a good kicker. They called the flop. The turn is a blank. What's the usual play?
@@ -291,7 +291,7 @@ steps:
   answer: Bet again
   why: The hands that called are mostly behind you, and they'll often pay again.
 - ask: What is pot control?
-  choices: [Checking a medium hand to keep the pot small, Counting the pot, Betting to win the pot now]
+  choices: ["Checking a medium hand to keep the pot small", "Keeping count of the pot as the bets go in", "Betting enough to make everyone else fold"]
   answer: Checking a medium hand to keep the pot small
   why: You reach the showdown without paying off better hands.
 - ask: You have a flush draw on the turn. About how often will you hit on the river?
@@ -307,7 +307,7 @@ steps:
   answer: Give up
   why: They've shown they have something. Without a draw, a second bluff needs a special reason.
 - ask: Why can you have more bluffs on the flop than on the river?
-  choices: ["They also have to fear the next two bets", "Flop bets are free", "Nobody has anything on the flop"]
+  choices: ["They also have to fear the next two bets", "Bets on the flop are so small that they don't matter", "Hardly anyone has a hand worth calling with yet"]
   answer: "They also have to fear the next two bets"
   why: Calling the flop doesn't get them to the showdown. On the river no more bets are coming, so the balance needs more good hands.
 - ask: They called your flop bet. The turn completes a flush and they bet for the first time. You have one pair. What do you do?
@@ -315,7 +315,7 @@ steps:
   answer: Usually fold
   why: Calling and then betting when the draw arrives is what a flush looks like.
 - ask: A balanced player raised before the flop, and then checks a flop of K♦ 7♠ 2♣ behind you. What does that tell you?
-  choices: ["Not much. They check decent hands there too", They have nothing, They have a set]
+  choices: ["Not much. They check decent hands there too", "They have nothing, so any bet will win the pot", "They have a set and are trying to trap you"]
   answer: Not much. They check decent hands there too
   why: They check about one hand in three on that flop, and not only the bad ones. Many weaker players check only when they've missed, and then it tells you a lot.
 - ask: You flopped a set, called the flop, and they bet again on the turn. What's best?
@@ -323,7 +323,7 @@ steps:
   answer: Raise
   why: Only one street is left. If you want their whole stack, the pot has to grow now.
 - ask: Why does a second bet mean more than a first bet?
-  choices: [Many players bet the flop with nothing but stop when called, It's always bigger, The rules require a better hand]
+  choices: ["Many players bet the flop with nothing but stop when called", "The second bet is always bigger than the first one was", "People only ever bluff once in the same hand of poker"]
   answer: Many players bet the flop with nothing but stop when called
   why: So the hands that keep betting are stronger on average.
 - ask: You bet the flop with a missed hand. Which turn card is the best one to bet again?
@@ -343,15 +343,15 @@ steps:
   answer: Fold
   why: Two real bets usually mean top pair or better, and a third may be coming.
 - ask: You checked top pair on the turn for pot control and they bet the river. What does your check make more likely?
-  choices: [They're bluffing or betting a worse hand, They have the nuts, Nothing changes]
+  choices: ["They're bluffing or betting a worse hand", "They have the best possible hand, or close to it", "Nothing changes"]
   answer: They're bluffing or betting a worse hand
   why: You looked weak, so more of their hands will bet. That makes calling better than it was.
 - ask: You called the flop in position with middle pair, and they check the turn. What's your usual play?
-  choices: [Check and take the free card, Bet the full pot, Fold]
+  choices: ["Check and take the free card", "Bet the full pot, because they gave up", "Fold, since they called your raise"]
   answer: Check and take the free card
   why: You're often ahead, but the hands that would call a bet mostly beat you. A cheap showdown is what a medium hand wants.
 - ask: What is a delayed c-bet?
-  choices: ["Raising before the flop, checking the flop and betting the turn", "Calling the flop and raising the turn", "Betting the flop after thinking for a long time"]
+  choices: ["Raising before the flop, checking the flop and betting the turn", "Calling the flop, and then raising when they bet again on the turn", "Waiting a long time before betting the flop, so it looks like a hard choice"]
   answer: "Raising before the flop, checking the flop and betting the turn"
   why: It works best when they've checked twice. Most people with a hand would have bet the turn themselves.
 ```

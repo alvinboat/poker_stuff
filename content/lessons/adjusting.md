@@ -180,7 +180,7 @@ steps:
     say: "The hijack raises to $12. They've raised about every other hand for an hour, and shown down 9 5 and J 4. You have A♥ 10♥ on the button."
   - you: c
     ask: Against a normal raise from here, this is a close call. What about now?
-    choices: ["An easy continue: their range is full of worse hands", "Fold, a raise means strength"]
+    choices: ["An easy continue: their range is full of worse hands", "A clear fold: they raised again, so they must have it"]
     answer: "An easy continue: their range is full of worse hands"
     why: "Calling keeps them betting with all of it, and you have position. Re-raising is good too."
   - play: f f
@@ -203,7 +203,7 @@ steps:
     say: "The river is the K♥. The pot is $171. This time they check. Even maniacs give up sometimes."
   - you: k
     ask: Bet your pair of tens for value?
-    choices: ["Check. They call a bet mainly with a king", "Bet $116 all in"]
+    choices: ["Check. They call a bet mainly with a king", "Bet $116 all in. They call with anything"]
     answer: "Check. They call a bet mainly with a king"
     why: "They were betting, not calling. Most of what they have is nothing, and nothing won't call. A small bet would be all right too."
   - play: ""
@@ -220,7 +220,7 @@ steps:
 
 ```check
 - ask: What's the best way to beat a calling station?
-  choices: [Bet good hands big and don't bluff, Bluff often, Avoid them]
+  choices: ["Bet good hands big and don't bluff", "Bluff them often, in big pots", "Avoid them"]
   answer: Bet good hands big and don't bluff
   why: They make the mistake of calling too much. Let them.
 - ask: A nit who hasn't played in an hour re-raises you. You have a pair of tens. What's usually right?
@@ -232,15 +232,15 @@ steps:
   answer: "On your right, so you act after them"
   why: You decide after seeing their raise, instead of being surprised by it.
 - ask: You have top pair against a maniac who bets the flop. Why not raise?
-  choices: [Their bluffs would fold and you'd lose the bets they were going to make, It's against etiquette, Top pair is too weak to continue]
+  choices: ["Their bluffs would fold and you'd lose the bets they were going to make", "Raising a maniac makes them angry, and then they'd play even wilder", "Top pair is too weak to continue with against someone who bets this often"]
   answer: Their bluffs would fold and you'd lose the bets they were going to make
   why: Let them keep putting money in with nothing.
 - ask: You miss the flop against a very tight player who checks. What's a good adjustment?
-  choices: [Bet small. They usually fold, Always check, Go all in]
+  choices: ["Bet small. They usually fold", "Always check, since they're tight", "Go all in"]
   answer: Bet small. They usually fold
   why: They fold too much, so a small bluff wins often.
 - ask: The tight player calls that small bet. Now what?
-  choices: [Give up unless you improve, Bet again bigger, Go all in on the river]
+  choices: ["Give up unless you improve", "Bet again, bigger than before", "Go all in on the river whatever comes"]
   answer: Give up unless you improve
   why: They call only with something real, so the bluff is over.
 - ask: You have second pair with a good kicker on the river. A calling station checks. What's different from usual?
@@ -260,11 +260,11 @@ steps:
   answer: "+$24"
   why: 70% of $60 is $42, and 30% of $60 is $18. Against a balanced player the same bluff is worth nothing.
 - ask: What's the danger in leaving the baseline?
-  choices: [You open a hole that a careful player can use, It's against the rules, You'll always win less]
+  choices: ["You open a hole that a careful player can use", "You'll always win less than balanced play does", "Good players won't want to sit with you any more"]
   answer: You open a hole that a careful player can use
   why: If you never bluff, for example, they can fold every time you bet. Against people who don't notice, that doesn't matter.
 - ask: Every raise to $10 gets five callers at this table. What's the best adjustment with good hands?
-  choices: ["Raise bigger, like $15 to $20", "Stop raising", "Raise to $6"]
+  choices: ["Raise bigger, like $15 to $20", "Stop raising and limp with the others", "Raise smaller, like $6, to lose less"]
   answer: "Raise bigger, like $15 to $20"
   why: You want one or two opponents and more money from worse hands.
 - ask: A calling station has just hit a miracle card and won your stack's worth of chips. What should you change?

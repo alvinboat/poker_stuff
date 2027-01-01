@@ -246,7 +246,7 @@ steps:
   answer: "About {{outs 8 46 1}}"
   why: Eight times 2 is 16%, close to the exact figure.
 - ask: When should you use the times-4 shortcut?
-  choices: [When you'll surely see both the turn and river, Always on the flop, On the turn]
+  choices: ["When you'll surely see both the turn and river", "On every flop, whatever your opponent has behind", "On the turn, when only the river is left to come"]
   answer: When you'll surely see both the turn and river
   why: If there can be another bet on the turn, one call buys only one card.
 - ask: AA against 7♠ 6♠ before the flop. About how often do aces win?
@@ -258,11 +258,11 @@ steps:
   answer: "15"
   why: Nine diamonds, four aces and four nines, minus the ace and nine of diamonds counted twice.
 - ask: You hold 5♠ 4♠ on K♠ 9♠ 9♦. Why isn't your flush draw worth nine full outs?
-  choices: ["The board is paired, and your flush would be small", "You only have eight outs", "Spades are lower than hearts"]
+  choices: ["The board is paired, and your flush would be small", "Two of the spades are already on the board, so you have seven", "Spades rank below the other suits when two flushes meet"]
   answer: "The board is paired, and your flush would be small"
   why: Someone may have or make a full house, or hold two bigger spades.
 - ask: Which has the best chance of winning by the river?
-  choices: ["A flush draw with an open-ended straight draw", "A pair of fives hoping for a set", "An inside straight draw"]
+  choices: ["A flush draw with an open-ended straight draw", "A pair of fives that needs a third five", "An inside straight draw with one overcard"]
   answer: "A flush draw with an open-ended straight draw"
   why: Fifteen outs with two cards to come is better than even.
 - ask: "QQ against AK, all in before the flop. What do players call this?"
@@ -270,7 +270,7 @@ steps:
   answer: A coin flip
   why: The pair wins a bit more than half the time.
 - ask: You have A♦ 9♦ and they have A♣ K♠. Why are you in trouble?
-  choices: ["You share an ace and their kicker is better", "You have no pair", "They have more suits"]
+  choices: ["You share an ace and their kicker is better", "You have no pair", "Their hand has two suits and yours only has one"]
   answer: "You share an ace and their kicker is better"
   why: You're dominated. Mostly you need a nine or a flush.
 - ask: You have six outs on the flop and your opponent is all in. About how often will you hit by the river?
@@ -278,7 +278,7 @@ steps:
   answer: "About {{outs 6 47 2}}"
   why: You'll see both cards, so use times 4.
 - ask: What does it mean to have 30% equity in a $100 pot?
-  choices: ["On average, your share is worth $30", "You'll win $30", "You must put in $30"]
+  choices: ["On average, your share is worth $30", "You'll win $30 if the hand goes to a showdown", "You need to put in $30 to stay in the hand"]
   answer: "On average, your share is worth $30"
   why: You'll win the whole pot sometimes and nothing the rest of the time. The average is what counts.
 - ask: You hold 10♥ 9♥ on 8♣ 6♦ 2♠. How many outs to a straight?
@@ -290,7 +290,7 @@ steps:
   answer: "Nothing, it's still one in five"
   why: The cards don't remember. Each deal starts fresh.
 - ask: Two hands are equally weak on this flop, 9♦ 6♠ 2♣. One of them has three cards to a flush. What does that change?
-  choices: ["It's the slightly better one to go on with", "It has nine more outs", "Nothing"]
+  choices: ["It's the slightly better one to go on with", "It has nine more outs, like any flush draw", "Nothing, because a flush still needs two more cards"]
   answer: "It's the slightly better one to go on with"
   why: A backdoor flush draw is worth about one out. Its main use is that one turn card in five gives you a real draw.
 ```

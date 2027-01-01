@@ -28,7 +28,7 @@ Go down this list and stop at the first yes:
 ```hand
 ask: What are the nuts here?
 board: Qd 9d 4d Kc 2s
-choices: [A flush with the ace of diamonds, A straight, Three kings]
+choices: ["A flush with the ace of diamonds", "A straight up to the ace", "Three of a kind, kings"]
 answer: A flush with the ace of diamonds
 why: The board isn't paired. Three diamonds make a flush possible, and the one with the ace is best.
 verify: nuts
@@ -184,14 +184,14 @@ steps:
     say: "The button calls. The flop is Q♠ 8♣ 3♦. The pot is $19. What are the nuts? No pair, no three of a suit, no straight, so three queens. You have top pair with the best kicker."
   - you: r10
     ask: Is this board wet or dry, and what do you do?
-    choices: ["Dry. Bet about half the pot", "Wet. Bet the full pot", "Dry. Check and fold"]
+    choices: ["Dry. Bet about half the pot", "Wet. Bet the full pot", "Dry. Check, and fold to a bet"]
     answer: "Dry. Bet about half the pot"
     why: "Few draws are possible. Weaker queens, eights and pairs like tens will call a modest bet."
   - play: c
     say: "They call. The turn is the 9♠. The pot is $39. Look again: now J 10 makes a straight (Q J 10 9 8), and there are two spades."
   - you: r26
     ask: You're probably still ahead. What's different?
-    choices: ["There are draws now, so a bigger bet makes sense", "Nothing", "You're beaten, so check and fold"]
+    choices: ["There are draws now, so a bigger bet makes sense", "Nothing. You still have top pair, so bet the same as before", "The nine has probably beaten you, so check and fold to a bet"]
     answer: "There are draws now, so a bigger bet makes sense"
     why: "The board got wetter. Weaker queens still call, and spades and straight draws should pay to see the river. Two thirds of the pot is about right."
   - play: c
@@ -224,11 +224,11 @@ steps:
   answer: "K♠ 7♦ 2♣"
   why: No flush draw, and the ranks are too far apart for a straight draw to matter.
 - ask: What does "the nuts" mean?
-  choices: [The best possible hand on this board, Any flush or better, A lucky river card]
+  choices: ["The best possible hand on this board", "Any hand that's a flush or better", "The card you need to win the hand"]
   answer: The best possible hand on this board
   why: It changes with each new card, so look for it again on every street.
 - ask: The board is 10♠ 10♦ 6♠ 3♥ and you hold two spades, so any spade gives you a flush. What should you still worry about?
-  choices: [A full house already beating a flush, Running out of time, Nothing]
+  choices: ["A full house already beating a flush", "Nothing, because a flush beats anything", "Nothing at all"]
   answer: A full house already beating a flush
   why: On a paired board, some hands beat a flush even when you hit.
 - ask: You raised, one player called, and the flop is A♦ K♣ 5♠. Who does it favor?
@@ -236,7 +236,7 @@ steps:
   answer: You
   why: Raisers hold more aces and kings than callers do.
 - ask: What is a range advantage?
-  choices: [Holding better hands on average than the other player, Having more chips, Acting last]
+  choices: ["Holding better hands on average than the other player", "Being last to act on every street after the flop", "Having more chips"]
   answer: Holding better hands on average than the other player
   why: It lets you bet often. The flop can give it to either side, whatever two cards you happen to hold.
 - ask: One player has more of the very best hands on this board. What does that allow?
@@ -260,7 +260,7 @@ steps:
   answer: Three queens
   why: "Queen, nine and five don't fit inside five in a row, and there are no three cards of one suit."
 - ask: What is a blank?
-  choices: [A new card that probably helps nobody, A card dealt face down, A hand with no pair]
+  choices: ["A new card that probably helps nobody", "A card that completes the most likely draw", "A hand that hasn't made a pair yet"]
   answer: A new card that probably helps nobody
   why: On K 9 8 with a flush draw, a black deuce on the turn is a blank.
 - ask: The turn brings a third heart. Who does it usually help?
@@ -276,7 +276,7 @@ steps:
   answer: About half
   why: Most hands miss most flops, so ace high is often best until someone shows interest.
 - ask: Why is 7♦ 6♣ 5♠ a bad flop for someone who raised before the flop with A♠ K♠?
-  choices: [Callers have more hands that fit it, It has no high cards to beat, Aces don't count there]
+  choices: ["Callers have more hands that fit it", "It has no high cards, so nobody can have a good hand", "An ace counts as a low card when the board is this low"]
   answer: Callers have more hands that fit it
   why: Small pairs, 87 and 65 are calling hands. The raiser mostly has big cards.
 - ask: The board is 9♣ 9♦ 4♠. Two players check. What does it probably mean?

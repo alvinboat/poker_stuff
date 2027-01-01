@@ -26,14 +26,13 @@ describe("lessons", () => {
     });
   }
 
-  it("doesn’t give the answer away by its place in the list", () => {
-    const all = CHAPTERS.flatMap(({ slug }) => {
-      const l = readLesson(slug);
-      return [...l.check, ...l.blocks.flatMap((b) => (b.type === "hand" ? [b.question] : []))];
-    });
-    const first = all.filter((q) => q.answer === 0).length / all.length;
-    expect(first).toBeGreaterThan(0.25);
-    expect(first).toBeLessThan(0.5);
+  it("can’t be passed by guessing from the place or length of an answer", () => {
+    const three = CHAPTERS.flatMap((c) => readLesson(c.slug).check).filter((q) => q.choices.length === 3);
+    const by = (order: (a: string, b: string) => number) => three.filter((q) => [...q.choices].sort(order)[0] === q.choices[q.answer]).length / three.length;
+    for (const k of [0, 1, 2]) expect(three.filter((q) => q.answer === k).length / three.length).toBeLessThan(0.42);
+    // Most people who guess pick the longest answer, because it sounds the most careful.
+    expect(by((a, b) => b.length - a.length)).toBeLessThan(0.4);
+    expect(by((a, b) => a.length - b.length)).toBeLessThan(0.4);
   });
 
   it("works figures out from the engine", () => {

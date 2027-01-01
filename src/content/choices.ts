@@ -1,21 +1,16 @@
 import { seededRng, shuffle } from "@/engine/rng";
 
+const PLAYS = ["Fold", "Check", "Limp", "Call", "Bet", "Raise", "All in"];
+const value = (c: string) => (c === "Nothing" ? 0 : Number(c.replace("−", "-").match(/-?\$?\d[\d,.]*/)?.[0].replace(/[$,]/g, "")));
+
 /**
- * Orders the choices of a question. Authors tend to write the right answer first, so
- * they're mixed, the same way every time. Amounts and table actions keep their natural order.
+ * Orders the choices of a question. Authors tend to write the right answer first, so they're
+ * mixed, the same way every time. Amounts go from low to high and plays from fold to raise, as at a table.
  */
 export function arrange(choices: string[], ask: string): string[] {
   const sorted = [...choices];
-  if (!choices.some((c) => /^([$+−~\d]|About|Fold|Call|Check$|Bet|Raise|Split|You$)/.test(c)) || choices.every((c) => /^(Fold|Call|Check|Bet|Raise|All in)\b.{12,}/.test(c))) {
-    return shuffle(seededRng([...ask].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)), sorted);
-  }
-  if (choices.every((c) => /^[$+−]?\$?\d/.test(c))) {
-    const value = (c: string) => Number(c.replace("−", "-").replace(/[^\d.-]/g, ""));
-    return sorted.sort((a, b) => value(a) - value(b));
-  }
-  if (choices.every((c) => /^(Fold|Call|Check|Bet|Raise|All in)/.test(c))) {
-    const rank = (c: string) => ["Fold", "Check", "Call", "Bet", "Raise", "All in"].findIndex((w) => c.startsWith(w));
-    return sorted.sort((a, b) => rank(a) - rank(b));
-  }
-  return sorted;
+  if (choices.every((c) => c === "Nothing" || /^(About |To |~)?[+−]?\$?\d/.test(c) && !/[♠♥♦♣]/.test(c))) return sorted.sort((a, b) => value(a) - value(b));
+  const play = (c: string) => PLAYS.findIndex((w) => c.startsWith(w));
+  if (choices.every((c) => play(c) >= 0 && c.length < 20)) return sorted.sort((a, b) => play(a) - play(b));
+  return shuffle(seededRng([...ask].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7)), sorted);
 }

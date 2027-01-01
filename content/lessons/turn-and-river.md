@@ -201,11 +201,11 @@ steps:
   answer: Check
   why: A bet would fold out worse hands and get called by better ones.
 - ask: What is a thin value bet?
-  choices: [A bet with a hand only slightly better than what will call, A very small bluff, A bet with the nuts]
+  choices: ["A bet with a hand only slightly better than what will call", "A bet so small that nobody minds calling it", "A bluff with a hand that almost has showdown value"]
   answer: A bet with a hand only slightly better than what will call
   why: You expect to win a bit more than half the time when called.
 - ask: What's the test for a value bet on the river?
-  choices: ["If they call, do I win more than half the time?", "Do I have top pair?", "Did they check?"]
+  choices: ["If they call, do I win more than half the time?", "Do I have top pair?", "Did they check, so that they're probably weak?"]
   answer: "If they call, do I win more than half the time?"
   why: Being ahead of everything they could hold isn't enough. Think about the hands that call.
 - ask: You're first to act on the river with a very good hand, against someone who has been calling. What do you do?
@@ -213,7 +213,7 @@ steps:
   answer: Bet
   why: Callers check behind when they can. You have to bet for them.
 - ask: The pot is $90 and you bet $10 with a strong hand. What did you lose?
-  choices: [The money a normal bet would have won, Nothing, The pot]
+  choices: ["The money a normal bet would have won", "Nothing, because a strong hand wins the pot either way", "The whole pot, because a small bet lets them catch up"]
   answer: The money a normal bet would have won
   why: Hands that call $10 usually call $50 as well.
 - ask: The river completes the flush draw. You have top pair and they check. What's usually best?
@@ -221,15 +221,15 @@ steps:
   answer: Check
   why: Hands that called for the flush now beat you, and the rest won't call much.
 - ask: Your opponent folds everything except strong hands. How does that change your value bets?
-  choices: [You need a stronger hand to bet, You can bet with anything, It doesn't]
+  choices: ["You need a stronger hand to bet", "You can bet with almost anything, since they fold", "It doesn't change them"]
   answer: You need a stronger hand to bet
   why: What calls you is better on average, so fewer of your hands are ahead of it.
 - ask: Your opponent calls with any pair. How does that change your value bets?
-  choices: [You can bet with more hands and bet bigger, You should check more, You should bluff more]
+  choices: ["You can bet with more hands and bet bigger", "You should check more, because you'll be called more", "You should bluff more, because they'll have weak hands"]
   answer: You can bet with more hands and bet bigger
   why: Second pair can be a value bet against someone who calls with third pair.
 - ask: You both checked the turn, and they check the river too. You have top pair with a medium kicker. What do you do?
-  choices: [Bet a third to half of the pot, Check, Bet twice the pot]
+  choices: ["Bet a third to half of the pot", "Check, since the kicker isn't good", "Bet twice the pot, since they're weak"]
   answer: Bet a third to half of the pot
   why: They've shown no strength. A small bet gets called by pairs you beat.
 - ask: You win at the showdown. What else should you take from it?
@@ -241,11 +241,11 @@ steps:
   answer: Usually bet again
   why: Few hands contain that low card. It rarely changes who's ahead.
 - ask: In balanced play, which hands make the big river bets?
-  choices: ["The very best ones, and some of the worst as bluffs", "Everything better than a pair", "Medium hands that need protection"]
+  choices: ["The very best ones, and some of the worst as bluffs", "Everything that's better than one pair, and no bluffs at all", "Medium hands that would rather not see a showdown"]
   answer: "The very best ones, and some of the worst as bluffs"
   why: Medium hands check, because a big bet only gets called by better ones.
 - ask: You have a busted flush draw with ten high. Which kind of river hand is it?
-  choices: [One that can't win at a showdown, One that worse hands call, A medium hand]
+  choices: ["One that can't win at a showdown", "One that worse hands will call", "A medium hand that wants to check"]
   answer: One that can't win at a showdown
   why: Give it up, or bluff if the spot is right. Checking wins almost nothing.
 - ask: "You're the kind of player who thinks \"I'm probably ahead, but what if...\" What should you ask instead?"

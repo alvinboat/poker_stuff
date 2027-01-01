@@ -200,7 +200,7 @@ Two sizes to avoid:
 
 ```hand
 ask: The river. The pot is $60 and you have top pair. A friend says "bet $200, make them pay!" What's wrong with that?
-choices: [Only hands that beat you will call, It isn't allowed, It's too small]
+choices: ["Only hands that beat you will call", "Nothing, if top pair is probably the best hand", "You can't bet more than is already in the pot"]
 answer: Only hands that beat you will call
 why: Your worse hands were going to call $35 or $40. Nobody with a pair of eights calls $200.
 ```
@@ -224,7 +224,7 @@ steps:
     say: "The big blind calls and checks. The flop is Q♣ 6♥ 2♦. The pot is $17. Wet or dry?"
   - you: r7
     ask: What size suits this board?
-    choices: ["$7, a bit more than a third", "$17, the full pot", "$2"]
+    choices: ["$7, a bit more than a third", "$17, the full pot, so draws can't call", "$2, the smallest bet allowed"]
     answer: "$7, a bit more than a third"
     why: "It's dry. No flush draw, no straight draw. You want sixes, small pairs and weaker queens to stay."
   - play: c k
@@ -264,7 +264,7 @@ steps:
   answer: "J♥ 10♥ 6♣"
   why: It has flush and straight draws that will call and should pay.
 - ask: Why bet small on a very dry board?
-  choices: [Few hands can call a big bet, You might lose, It's faster]
+  choices: ["Few hands can call a big bet", "You'll often be behind, so lose less", "A small bet hides that you're strong"]
   answer: Few hands can call a big bet
   why: They have either something or nothing. A small bet keeps the weaker "somethings" in.
 - ask: The pot is $80. What's three quarters of it?
@@ -276,11 +276,11 @@ steps:
   answer: The most a worse hand will pay
   why: There are no cards left, so there's nothing to charge draws for.
 - ask: The pot is $70 and you bet $5 with top pair. What's the problem?
-  choices: [Everyone gets a great price and the pot barely grows, They might fold, It's not enough chips to be legal]
+  choices: ["Everyone gets a great price and the pot barely grows", "They might all fold, and then you win nothing more with a good hand", "Nothing. A small bet keeps worse hands in, and that's what you want"]
   answer: Everyone gets a great price and the pot barely grows
   why: "They need only {{need 75 5}} to call. Draws are delighted."
 - ask: You bet three times the pot with one pair. Who calls?
-  choices: [Mostly hands that beat you, Mostly weaker pairs, Nobody ever]
+  choices: ["Mostly hands that beat you", "Mostly weaker pairs who don't believe you", "Nobody ever does"]
   answer: Mostly hands that beat you
   why: You've chased away everything you wanted to keep.
 - ask: Three opponents, a wet flop, and you have two pair. The pot is $40. What's a good bet?
@@ -292,7 +292,7 @@ steps:
   answer: "$12 to $15"
   why: You want one or two callers. Find the size that does it.
 - ask: You bet a third of the pot on the turn against a flush draw. What price did you give them?
-  choices: ["About right for their chance, so a call costs them little", "Far too expensive", "Free"]
+  choices: ["About right for their chance, so a call costs them little", "Far too expensive, so calling would be a clear mistake for them", "Almost free, so they make a lot of money by calling"]
   answer: "About right for their chance, so a call costs them little"
   why: They need {{need 133 33}} and hit about {{outs 9 46 1}}. Bet more if you think they're drawing.
 - ask: What's a good default size with a good hand when you're not sure?
@@ -316,11 +316,11 @@ steps:
   answer: The full pot or more
   why: They seem to like their hand too. That's when big bets get paid.
 - ask: "You call it 'pot control' when you check a medium hand. What's the matching idea for bet size?"
-  choices: [Bet smaller with hands that are only a little ahead, Bet bigger with medium hands, Always bet the same]
+  choices: ["Bet smaller with hands that are only a little ahead", "Bet bigger with medium hands, so the draws go away", "Always bet the same"]
   answer: Bet smaller with hands that are only a little ahead
   why: A smaller bet keeps the slightly worse hands in and costs less when you're wrong.
 - ask: When does a bet of one and a half pots make sense on the river?
-  choices: [You can have the best hands and they mostly can't, You have top pair and want them to fold, You don't know what else to do]
+  choices: ["You can have the best hands and they mostly can't", "You have top pair and want worse pairs to fold before they get lucky", "You aren't sure what to do and want to end the hand right there"]
   answer: You can have the best hands and they mostly can't
   why: Your best hands want the biggest bet that still gets called, and a few bluffs can go with it. Top pair would only be called by better.
 ```

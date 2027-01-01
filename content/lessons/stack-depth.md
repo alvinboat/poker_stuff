@@ -57,7 +57,7 @@ ask: A player started the hand with $44. You raised with A♣ K♦, they called,
 hole: Ac Kd
 board: Ks 9h 4d
 facts: {Pot: $20, They have left: $35}
-choices: [Good enough to get all the money in, Good for one bet only, A hand to check]
+choices: ["Good enough to get all the money in", "Good for one small bet and no more", "A hand to check, and fold to a bet"]
 answer: Good enough to get all the money in
 why: There's less than two pots left to bet. With so little behind, top pair is a strong hand.
 ```
@@ -91,7 +91,7 @@ ask: In a normal raised pot, the pot is $17 and you both have $192. You have the
 hole: Qh Qs
 board: 9c 6d 2s
 facts: {Pot before your bet: $17, Left behind: $192}
-choices: ["No, the stack is 11 times the pot", "Yes, it's the same hand"]
+choices: ["No, the stack is 11 times the pot", "Yes, an overpair is worth it on any flop"]
 answer: "No, the stack is 11 times the pot"
 why: There's far more money to lose than to win. To get $192 in, a quiet player needs a set or two pair.
 ```
@@ -170,7 +170,7 @@ text: |
 
 ```hand
 ask: You have a set on the flop. The pot is $20 and you both have $180. You check the flop to be tricky, and so do they. What's the cost?
-choices: [It's now very hard to get all the money in, Nothing, You win more later]
+choices: ["It's now very hard to get all the money in", "Nothing. You'll win just as much by betting big on the river", "You win more, because now they think that you're weak"]
 answer: It's now very hard to get all the money in
 why: With two streets left and a $20 pot, even full-pot bets get only $80 in.
 ```
@@ -205,7 +205,7 @@ steps:
     say: "They check. Work out the ratio: $124 left, $55 in the pot."
   - you: r30
     ask: What does that ratio of just over 2 tell you?
-    choices: ["An overpair is happy to get everything in. Bet", "Be careful with one pair. Check"]
+    choices: ["An overpair is happy to get everything in. Bet", "Careful: one pair is too weak for a pot this big. Check"]
     answer: "An overpair is happy to get everything in. Bet"
     why: "In a normal pot you'd be careful with one pair. Here there are only about two bets left. A bet of $30 now sets up the rest on the turn."
   - play: c k
@@ -241,15 +241,15 @@ steps:
   answer: "2.5"
   why: 150 ÷ 60. At this ratio, top pair is usually good enough to go all in.
 - ask: The pot is $18 and you both have $190. You have one pair, and someone wants to put it all in. What does the ratio of about 10 tell you?
-  choices: ["One pair usually isn't enough", "You're committed", "It's a small pot, so call"]
+  choices: ["One pair usually isn't enough", "You're committed", "The pot is small, so a call can't hurt"]
   answer: "One pair usually isn't enough"
   why: With that much behind, people who put everything in have two pair or better.
 - ask: Why are overpairs stronger in a re-raised pot?
-  choices: [The stacks are small compared with the pot, The cards are higher, Fewer players see the flop]
+  choices: ["The stacks are small compared with the pot", "The cards on the board are usually lower", "Fewer players are left to draw out on you"]
   answer: The stacks are small compared with the pot
   why: Only one or two bets are left, and worse hands will put them in.
 - ask: You re-raised before the flop and got one call. The flop is K♠ 8♦ 3♣ and they check. What does balanced play do most of the time?
-  choices: [Bet about a third of the pot, Check, Bet twice the pot]
+  choices: ["Bet about a third of the pot", "Check", "Bet twice the pot to end it there"]
   answer: Bet about a third of the pot
   why: You have more kings, aces and big pairs than someone who only called. A small bet with most of your hands works well.
 - ask: With $500 stacks, which hand gains the most?
@@ -261,7 +261,7 @@ steps:
   answer: "50"
   why: 150 ÷ 3.
 - ask: You flop a set with $200 behind and $20 in the pot. Why start betting right away?
-  choices: ["Bets grow with the pot, so an early bet makes the later ones bigger", "They might leave", "Sets are weak"]
+  choices: ["Bets grow with the pot, so an early bet makes the later ones bigger", "They might lose interest and leave the hand if you wait too long", "A set loses by the river more often than it wins, so end it early"]
   answer: "Bets grow with the pot, so an early bet makes the later ones bigger"
   why: If you skip a street, you usually can't get everything in.
 - ask: Someone with $30 goes all in before the flop, and you have A♦ Q♠ on the button. Everyone else folds. What's right against most players?
@@ -269,15 +269,15 @@ steps:
   answer: Call
   why: With 15 big blinds, people put it in with many hands that AQ beats.
 - ask: You're new and buy in for $100 instead of $200. What gets easier?
-  choices: [Fewer big decisions on the turn and river, You get better cards, You can play more hands]
+  choices: ["Fewer big decisions on the turn and river", "You can play more hands before the flop", "You lose less when you play badly all night"]
   answer: Fewer big decisions on the turn and river
   why: The money goes in sooner, so there's less room for expensive mistakes.
 - ask: A raise to $12, and you have a pair of sixes with position. The raiser has $240, and so do you. Is it a call?
-  choices: ["Yes, there's 20 times the call behind", "No, the stacks are too short", "Only if two others call"]
+  choices: ["Yes, there's 20 times the call behind", "No, you need at least 40 times the call", "Only if two other players call the raise too"]
   answer: "Yes, there's 20 times the call behind"
   why: About 15 times is the guideline.
 - ask: Which hand drops in value when stacks are very deep?
-  choices: [Top pair with a medium kicker, A small pair, A suited ace]
+  choices: ["Top pair with a medium kicker", "A small pair like a pair of fours", "A suited ace like A♠ 5♠"]
   answer: Top pair with a medium kicker
   why: It wins small pots, and when a huge pot builds up, it's usually behind.
 - ask: Your $200 stack is down to $85 and you're playing well at a good table. What makes sense?
@@ -285,7 +285,7 @@ steps:
   answer: Top up to about $200
   why: If you're the better player, you want enough to win when you have a big hand.
 - ask: The pot is $40 on the flop and they have $35 left. You have a flush draw with two overcards. They check. What's a strong play?
-  choices: [Bet enough to put them all in, Check and hope, Fold]
+  choices: ["Bet enough to put them all in", "Check, and hope the turn is free", "Bet $10, so that you can fold later"]
   answer: Bet enough to put them all in
   why: They may fold, and if they call you're close to even. There are no later bets to worry about.
 - ask: You have $45 left and a pair of queens. Someone raises to $10. What's the simplest good play?

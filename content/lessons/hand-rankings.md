@@ -128,7 +128,7 @@ Go through the same steps every time. After a week it takes a second.
 ask: What's your best hand?
 hole: 9h 9c
 board: 9s Kd Kh 5c 2d
-choices: ["A full house, nines full of kings", "Three nines", "Two pair, kings and nines"]
+choices: ["A full house, nines full of kings", "Three of a kind, nines with a king kicker", "Two pair, kings and nines"]
 answer: "A full house, nines full of kings"
 why: Three nines from your pair and the board, plus the pair of kings on the board.
 ```
@@ -185,7 +185,7 @@ steps:
     say: They check to you. You have a pair of aces with a queen kicker.
   - you: r9
     ask: Which hands are you hoping will call?
-    choices: [Aces with a smaller kicker, A pair of kings, A set of eights]
+    choices: ["Aces with a smaller kicker", "A pair of kings or better", "Three of a kind, like a set of eights"]
     answer: Aces with a smaller kicker
     why: "Someone with A10 or A7 will call and be nearly beaten. That's the hand kickers are made for. Bet $9."
   - play: c k
@@ -260,7 +260,7 @@ steps:
   answer: They do
   why: You have two pair, nines and eights. They have three twos.
 - ask: Four spades are on the board. You have the J♠ and no other spade. Which hand beats your flush?
-  choices: ["Any hand with the Q♠, K♠ or A♠", Any hand with two spades, No other flush]
+  choices: ["Any hand with the Q♠, K♠ or A♠", "Any hand with two spades in it", "No other flush, because four are shared"]
   answer: "Any hand with the Q♠, K♠ or A♠"
   why: Everyone uses the four on the board plus their best spade, so the highest single spade wins.
 - ask: You have A♣ 9♦ and they have A♥ 9♠. The board is A♦ 9♥ 4♠ 4♣ K♠. What happens?
@@ -268,7 +268,7 @@ steps:
   answer: Split pot
   why: You both have aces and nines with a king. The suits don't matter.
 - ask: Your pair of fives is on a board of K♠ K♦ J♣ J♥ 3♠. What do you really have?
-  choices: ["Two pair, kings and jacks, with a five", "Three pair", "A full house"]
+  choices: ["Two pair, kings and jacks, with a five", "Three pair: kings, jacks and fives", "A full house, kings full of fives"]
   answer: "Two pair, kings and jacks, with a five"
   why: Your own pair doesn't count here. Anyone with a card higher than a five beats you.
 - ask: In a tie between two hands with the same pair, what do you compare next?

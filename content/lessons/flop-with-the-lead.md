@@ -204,7 +204,7 @@ ask: You raised from the cutoff and a strong, aggressive player called on the bu
 hole: Ac Kd
 board: Kh 7d 2c
 facts: {Pot: $19}
-choices: [Sometimes bet and sometimes check, Always bet, Always check]
+choices: ["Sometimes bet and sometimes check", "Always bet, because you have a strong hand", "Always check, because you're out of position"]
 answer: Sometimes bet and sometimes check
 why: "Both are worth about the same here. Checking this hand now and then is what stops them from betting every time you check."
 ```
@@ -263,14 +263,14 @@ steps:
     say: They check. Now you have second pair with an ace kicker.
   - you: k
     ask: Your miss has turned into a medium hand. Bet or check?
-    choices: ["Check, and keep the pot small", "Bet $30"]
+    choices: ["Check, and keep the pot small", "Bet $30, to make sure the draws fold"]
     answer: "Check, and keep the pot small"
     why: "Second pair is worth about one bet for value. Checking keeps the pot small, and makes your hand look weaker than it is."
   - play: k
     say: "The river is the 5♣. They check again. The pot is $29."
   - you: r15
     ask: They've checked twice. What now?
-    choices: ["Bet $15: eights and small pairs will call", "Check: only a king will call"]
+    choices: ["Bet $15: eights and small pairs will call", "Check: nothing worse than a king will ever call"]
     answer: "Bet $15: eights and small pairs will call"
     why: "Someone with a king would usually have bet by now. An eight often calls a modest bet, and you beat it. That's your one bet for value."
   - play: c
@@ -292,11 +292,11 @@ steps:
 
 ```check
 - ask: What is a continuation bet?
-  choices: [A flop bet by the player who raised before the flop, A bet on every street, Any bet after a check]
+  choices: ["A flop bet by the player who raised before the flop", "A bet that follows a bet on the street before", "The first bet on any street after everyone has checked"]
   answer: A flop bet by the player who raised before the flop
   why: You're continuing the story that you have a good hand.
 - ask: Why does a c-bet with nothing often work against one opponent?
-  choices: [They miss the flop about two times in three, They're scared of you, The rules make them fold]
+  choices: ["They miss the flop about two times in three", "They fold any hand that isn't at least two pair", "They're scared of you"]
   answer: They miss the flop about two times in three
   why: Without a pair or a draw, most players give up.
 - ask: When is a continuation bet with nothing most likely to work?
@@ -304,7 +304,7 @@ steps:
   answer: Against one opponent on a dry board
   why: One player misses most of the time, and a dry board gives them little to continue with.
 - ask: You raised, four players called, and you missed completely. What's best?
-  choices: [Check and give up if someone bets, Bet a third of the pot, Bet the full pot]
+  choices: ["Check and give up if someone bets", "Bet a third of the pot, since it's a cheap try", "Bet the full pot, so that all four believe you"]
   answer: Check and give up if someone bets
   why: Somebody nearly always has a piece when four players see the flop.
 - ask: About how big is a standard c-bet on K♠ 7♦ 2♣?
@@ -316,11 +316,11 @@ steps:
   answer: "8♦ 7♦ 6♣ against three opponents"
   why: Several opponents and a flop that suits callers. Both signs are bad.
 - ask: Which missed hand is best to bet with?
-  choices: [A flush draw with two overcards, A pair of threes on A K Q, Nine high with no draw]
+  choices: ["A flush draw with two overcards", "A pair of threes when the flop is A K Q", "Nine high with no draw of any kind"]
   answer: A flush draw with two overcards
   why: It can win now by a fold, or later by improving.
 - ask: Why use the same size with good hands and misses on the same kind of board?
-  choices: [So your size doesn't give your hand away, It's a rule, It's easier to count]
+  choices: ["So your size doesn't give your hand away", "Smaller bets are always safer than bigger ones", "It makes the pot easier to keep count of"]
   answer: So your size doesn't give your hand away
   why: Small with misses and big with hits is one of the easiest habits to spot.
 - ask: You c-bet with top pair and a tight, quiet player raises big. What do they usually have?
@@ -332,7 +332,7 @@ steps:
   answer: "$17"
   why: Flush draws, straight draws and nines will call. Make them pay about two thirds of the pot.
 - ask: You raised, one player called, and they bet into you before you could act. What changed?
-  choices: ["They've shown strength, so you need something to continue", "Nothing, you still have the lead", "You must raise"]
+  choices: ["They've shown strength, so you need something to continue", "Nothing. You raised before the flop, so you still have the lead", "They're trying to push you out, so you should always raise"]
   answer: "They've shown strength, so you need something to continue"
   why: Most players check to the raiser. When they don't, take it seriously.
 - ask: The button raised and the big blind called. About how often does balanced play c-bet on K♥ 7♦ 2♣?
@@ -344,7 +344,7 @@ steps:
   answer: One time in four
   why: The caller has more of the very strong hands here, so the raiser checks most of the time.
 - ask: With a weak hand on a good flop, balanced play sometimes bets and sometimes checks. What does that tell you?
-  choices: [Both are worth about the same, It's guessing, The hand should be folded]
+  choices: ["Both are worth about the same", "It's guessing", "Bets with weak hands lose money"]
   answer: Both are worth about the same
   why: If one were clearly better, it would always do that. So don't agonize over these.
 - ask: You're out of position with a missed hand and no draw. What's usually right?
@@ -364,7 +364,7 @@ steps:
   answer: It bets often and small
   why: With two queens on the table, hardly anyone has one. A small bet wins the pot from all the hands that missed.
 - ask: You raised with A♣ J♣ and missed a flop of K♦ 8♣ 3♠. Your friend missed the same flop with A♥ J♦. Why is yours the better bluff?
-  choices: [A club on the turn gives you a real draw, Clubs are higher than hearts, It isn't any different]
+  choices: ["A club on the turn gives you a real draw", "Clubs make a higher flush than hearts would", "It isn't. Both of you have ace-jack high"]
   answer: A club on the turn gives you a real draw
   why: You have a backdoor flush draw. About one turn card in five is a club, and then a second bet has two ways to win.
 ```

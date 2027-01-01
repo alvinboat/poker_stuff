@@ -146,7 +146,7 @@ steps:
     say: "The big blind calls. The flop is Q♦ 8♠ 3♥, and they check. You have nothing yet, but any nine gives you a straight."
   - you: k
     ask: They've told you they aren't excited. What does position allow here?
-    choices: ["Checking to see the turn for free", "Only betting", "Only folding"]
+    choices: ["Checking to see the turn for free", "Nothing but betting, now that it's your turn", "Waiting to see whether they bet after all"]
     answer: "Checking to see the turn for free"
     why: "A small bet would be fine too, and next week covers when to make it. The point is that you have the choice. If you were first to act, you'd have to guess."
   - play: k
@@ -184,7 +184,7 @@ steps:
   answer: The button does
   why: The big blind acts before the button on every later street.
 - ask: Why play fewer hands under the gun?
-  choices: [Many players are left who could have better hands, You get worse cards there, The raise costs more]
+  choices: ["Many players are left who could have better hands", "The cards dealt to that seat are usually worse", "A raise costs more there"]
   answer: Many players are left who could have better hands
   why: The cards are random. The danger comes from how many players act after you.
 - ask: Which seat should usually win the most money over time?
@@ -212,7 +212,7 @@ steps:
   answer: A small one
   why: You'll be guessing on every street, and guesses cost more when the pot is big.
 - ask: Why do the blinds lose money for most players?
-  choices: [They pay before seeing their cards and act first after the flop, They're dealt worse cards, The casino charges them more]
+  choices: ["They pay before seeing their cards and act first after the flop", "They're dealt weaker cards than the other seats get", "The card room charges them more than the other seats"]
   answer: They pay before seeing their cards and act first after the flop
   why: Those are two disadvantages at once. Losing less there is the goal.
 - ask: The small blind and the button see the flop together. Who acts first on the turn?
@@ -220,11 +220,11 @@ steps:
   answer: The small blind
   why: The order is the same on every street after the flop, no matter who bet.
 - ask: What does the code HJ stand for?
-  choices: ["Hijack, two seats before the button", "High jack, a kind of hand", "The seat left of the big blind"]
+  choices: ["Hijack, two seats before the button", "High jack, a hand like A J", "The seat just left of the big blind"]
   answer: "Hijack, two seats before the button"
   why: The order into the button is lojack, hijack, cutoff, button.
 - ask: An opponent checks to you on the flop. What have you learned?
-  choices: [They probably aren't very strong, They have nothing at all, They're about to raise]
+  choices: ["They probably aren't very strong", "They have nothing at all", "They're setting a trap and will raise if you bet"]
   answer: They probably aren't very strong
   why: It's a hint, not proof. But you got it for free because you act after them.
 - ask: You have the same medium hand in two situations. Where would you rather have it?

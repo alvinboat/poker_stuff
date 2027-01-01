@@ -162,7 +162,7 @@ steps:
     say: "The big blind checks. Your queens are higher than every card on the board, which is called an overpair."
   - you: r60
     ask: If you bet now and the big blind calls, where does that money go?
-    choices: [Into a side pot between the two of you, Into the main pot, To the cutoff if they win]
+    choices: ["Into a side pot between the two of you", "Into the main pot, along with everything else", "To the cutoff, if the cutoff wins the hand"]
     answer: Into a side pot between the two of you
     why: The cutoff can only win what they matched. You bet $60 because the big blind may call with a pair of jacks.
   - play: c k
@@ -230,7 +230,7 @@ steps:
   answer: "Nothing"
   why: Most rooms take nothing from a pot that ends before the flop.
 - ask: Ana is all in for $25. Ben and Cal each put in $100. Ana has the worst hand. Who gets the main pot?
-  choices: [The better hand of Ben and Cal, Ana gets her $25 back, It's split three ways]
+  choices: ["The better hand of Ben and Cal", "Ana gets her $25 back", "All three of them split it equally"]
   answer: The better hand of Ben and Cal
   why: The main pot goes to the best hand of everyone who paid into it. That could be any of the three.
 - ask: The pot is $30 in the middle. One player has bet $20 and you're next. If someone asks how big the pot is, what's the useful answer?

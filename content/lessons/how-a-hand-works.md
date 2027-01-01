@@ -204,7 +204,7 @@ At a real table, about two minutes. You'll see 25 to 30 hands an hour, and fold 
   answer: Check or raise
   why: Your $2 already matches the bet, so checking is free. You can also raise.
 - ask: Who acts first on the flop?
-  choices: [The first player left of the button who hasn't folded, The button, Whoever raised before the flop]
+  choices: ["The first player left of the button who hasn't folded", "The button", "Whoever made the last raise before the flop"]
   answer: The first player left of the button who hasn't folded
   why: It doesn't matter who raised earlier. The order after the flop always starts left of the button.
 - ask: Everyone folds to your bet on the turn. Do you have to show your cards?
@@ -212,11 +212,11 @@ At a real table, about two minutes. You'll see 25 to 30 hands an hour, and fold 
   answer: "No"
   why: With no opponents left there's no showdown. You take the pot and can keep your cards private.
 - ask: How many of your own two cards must be part of your final hand?
-  choices: ["None: any five of the seven will do", Exactly one, Both]
+  choices: ["None: any five of the seven will do", "Exactly one of them, with four from the table", "Both of them, with three from the table"]
   answer: "None: any five of the seven will do"
   why: You make the best five cards from all seven, in any combination.
 - ask: What is the pot?
-  choices: [All the money bet so far in this hand, The chips in front of you, The blinds only]
+  choices: ["All the money bet so far in this hand", "The chips each player has in front of them", "Only the blinds posted before the deal"]
   answer: All the money bet so far in this hand
   why: Every blind, call, bet and raise goes into it. Someone will win all of it, or it will be split.
 - ask: Which round comes right after the flop?
@@ -232,11 +232,11 @@ At a real table, about two minutes. You'll see 25 to 30 hands an hour, and fold 
   answer: Check
   why: Checking is only possible when there's nothing to call.
 - ask: Why do the blinds exist?
-  choices: [So there's always something to play for, To pay the dealer, To punish weak players]
+  choices: ["So there's always something to play for", "To pay the dealer for running the game", "To punish people who play too many hands"]
   answer: So there's always something to play for
   why: Without them, everyone could wait forever for perfect cards.
 - ask: After each hand, what happens to the dealer button?
-  choices: [It moves one seat to the left, It stays where it is, It goes to the winner]
+  choices: ["It moves one seat to the left", "It stays put until someone goes broke", "It goes to whoever won the hand"]
   answer: It moves one seat to the left
   why: That way every player takes a turn at each seat, including the blinds.
 - ask: You have $80 in front of you. What's the most you can bet in no-limit?
@@ -244,7 +244,7 @@ At a real table, about two minutes. You'll see 25 to 30 hands an hour, and fold 
   answer: "$80"
   why: You can bet every chip you have on the table at any time. That's called going all in.
 - ask: Two players are left after the river betting. What happens next?
-  choices: [They turn over their cards, They bet again, They split the pot]
+  choices: ["They turn over their cards", "They keep betting until one of them folds", "They split the pot"]
   answer: They turn over their cards
   why: That's the showdown. The best five-card hand wins, and only equal hands split.
 - ask: Before the flop, why can't the first player to act check?
@@ -252,7 +252,7 @@ At a real table, about two minutes. You'll see 25 to 30 hands an hour, and fold 
   answer: The big blind counts as a bet
   why: There are already $2 to match, so the choices are fold, call or raise.
 - ask: What does "heads-up" mean?
-  choices: [Only two players are left in the hand, The cards are face up, Everyone checked]
+  choices: ["Only two players are left in the hand", "Everyone's cards are turned face up", "Everyone at the table has checked"]
   answer: Only two players are left in the hand
   why: You'll hear it often. "We went to the flop heads-up."
 ```

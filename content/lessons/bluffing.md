@@ -187,7 +187,7 @@ steps:
     say: "The big blind calls. They've been playing carefully and have folded to several big bets. The flop is K♦ 9♦ 4♠. The pot is $17 and they check."
   - you: r12
     ask: You have nothing yet. Why bet?
-    choices: ["They may fold, and nine diamonds make the best flush", "To find out what they have", "Don't bet, just check"]
+    choices: ["They may fold, and nine diamonds make the best flush", "To find out whether they really have a pair or better", "There's no good reason to bet, so just check behind"]
     answer: "They may fold, and nine diamonds make the best flush"
     why: "That's a semi-bluff. The king also suits your story."
   - play: c k
@@ -212,7 +212,7 @@ steps:
 
 ```check
 - ask: What is a semi-bluff?
-  choices: [A bet with a hand that can still improve, A very small bluff, A bluff before the flop]
+  choices: ["A bet with a hand that can still improve", "A bluff with about half the usual bet", "A bluff made before the flop comes"]
   answer: A bet with a hand that can still improve
   why: It can win right away or later, which makes it the best kind of bluff.
 - ask: You bluff the size of the pot. How often must it work to break even?
@@ -236,15 +236,15 @@ steps:
   answer: "{{folds 20 40}}"
   why: 20 ÷ (40 + 20) is one third.
 - ask: The river misses everyone's draws. Which hand is the best bluff?
-  choices: [One that can't win a showdown, Second pair, Ace high]
+  choices: ["One that can't win a showdown", "Second pair, since it's weak", "Ace high"]
   answer: One that can't win a showdown
   why: The others win some pots by checking. A bluff throws that away.
 - ask: The spade draw missed. Why is a bluff with two spades in your own hand a little worse?
-  choices: ["They're less likely to have a missed draw that folds", "Spades are unlucky", "They'll see your cards"]
+  choices: ["They're less likely to have a missed draw that folds", "They're more likely to have a flush and call", "They'll guess from your bet that you missed"]
   answer: "They're less likely to have a missed draw that folds"
   why: You want them to hold the hands that give up. Your two spades make those rarer.
 - ask: You checked the flop and turn, and nothing scary has come. Why is a big river bluff hard to believe?
-  choices: [A strong hand would usually have bet earlier, The river is always called, It's against the rules]
+  choices: ["A strong hand would usually have bet earlier", "People almost never fold on the river, whatever the story is", "A big bet on the river always means that someone is bluffing"]
   answer: A strong hand would usually have bet earlier
   why: Your story doesn't fit together, so they'll call more.
 - ask: Two opponents each fold half the time. How often does a bluff get past both?
@@ -252,15 +252,15 @@ steps:
   answer: "One time in four"
   why: Half of a half. That's why you bluff one player, not two.
 - ask: You've bet the flop and turn as a bluff. The river changes nothing. Which is the worst reason to bet again?
-  choices: [You've already put in two bets, They look ready to fold, You can't win by checking]
+  choices: ["You've already put in two bets", "They look like they're ready to fold now", "Your hand can't win by checking"]
   answer: You've already put in two bets
   why: That money's gone. The third bet has to make sense on its own.
 - ask: You got caught bluffing. What will probably happen over the next hour?
-  choices: ["They'll call you more, so bet your good hands", "They'll fold more, so bluff again", Nothing]
+  choices: ["They'll call you more, so bet your good hands", "They'll be embarrassed for you and fold more, so bluff again", "Nothing will change"]
   answer: "They'll call you more, so bet your good hands"
   why: Being seen to bluff gets your value bets paid.
 - ask: Which river spot is best for a bluff?
-  choices: ["One tight opponent, and a scary card you could have", "Two callers, and a blank", "One player who never folds, and a big pot"]
+  choices: ["One tight opponent, and a scary card you could have", "Two callers, and a card that changes nothing", "One player who never folds, and a very big pot"]
   answer: "One tight opponent, and a scary card you could have"
   why: They can fold, and your story makes sense.
 - ask: You have a weak pair that might win if everyone checks. Should you turn it into a bluff?
@@ -272,7 +272,7 @@ steps:
   answer: "{{outs 9 47 2}}"
   why: That's why a called semi-bluff isn't a disaster.
 - ask: Why does a bet with a flush draw need fewer folds than a bet with nothing?
-  choices: [You still win sometimes when they call, Draws look scarier, It doesn't]
+  choices: ["You still win sometimes when they call", "A flush draw looks scarier to the other players", "You can bet less with a draw than with nothing"]
   answer: You still win sometimes when they call
   why: The outs pay part of the bill. With nine outs on the turn, a three-quarter-pot bet needs about half as many folds.
 ```

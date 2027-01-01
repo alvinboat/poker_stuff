@@ -208,7 +208,7 @@ From the big blind against a small bet, balanced play check-raises about one tim
 ask: You called from the big blind. The button raised before the flop and c-bets nearly every time.
 hole: 8d 7d
 board: 8s 7c 2h
-choices: ["Check, then raise when they bet", "Bet $10 yourself", "Check, then just call"]
+choices: ["Check, then raise when they bet", "Bet $10 yourself, before they can", "Check, then just call when they bet"]
 answer: "Check, then raise when they bet"
 why: "They'll bet with everything they have. Let them, and then make it about three times as much."
 ```
@@ -227,7 +227,7 @@ steps:
     say: "The hijack raises to $8. You're on the button with J♦ 10♦."
   - you: c
     ask: What makes this a good call?
-    choices: ["Suited, connected, in position, with deep stacks", "It's the best hand", "You've already folded a lot"]
+    choices: ["Suited, connected, in position, with deep stacks", "It's probably the best hand before the flop", "You've folded for a while, so it will look strong"]
     answer: "Suited, connected, in position, with deep stacks"
     why: Everything a calling hand needs. AJ offsuit in the same spot would be closer, because it can be dominated.
   - play: f f
@@ -243,7 +243,7 @@ steps:
     say: "The turn is the 2♣. The pot is $39 and they check. They've stopped telling the story."
   - you: k
     ask: Should you bet now?
-    choices: ["Check: medium hand, small pot", "Bet $30"]
+    choices: ["Check: medium hand, small pot", "Bet $30: protect your pair from overcards"]
     answer: "Check: medium hand, small pot"
     why: "A small bet would be fine as well. But you have a medium hand, so a cheap showdown suits you. Better hands won't fold and few worse ones call."
   - play: k
@@ -272,7 +272,7 @@ steps:
   answer: Fold
   why: Most hands miss. The flop is the cheapest place to give up.
 - ask: You flopped a set and someone bets into you. Why raise instead of trapping?
-  choices: [The pot grows while they still like their hand, Sets are weak, You want them to fold]
+  choices: ["The pot grows while they still like their hand", "A set is often beaten by the river, so end it now", "You want them to fold"]
   answer: The pot grows while they still like their hand
   why: They'll call with top pair now, and a scary card later could stop the betting.
 - ask: They bet half the pot with nothing. How often does that have to work to make money?
@@ -292,7 +292,7 @@ steps:
   answer: Call
   why: It keeps bluffs and worse hands in, and the pot stays sensible for one pair.
 - ask: Why not raise with middle pair?
-  choices: [Worse hands fold and better hands stay, It's against the rules, It's too strong]
+  choices: ["Worse hands fold and better hands stay", "Everyone folds, so you win too little with it", "Middle pair is too strong to show you like it"]
   answer: Worse hands fold and better hands stay
   why: You'd turn a hand that beats bluffs into one that beats almost nothing that's left.
 - ask: Which bettor most likely has a strong hand?
@@ -300,7 +300,7 @@ steps:
   answer: Someone betting into four opponents
   why: A bluff has to get through all four, so most people wait for a real hand.
 - ask: What is a check-raise?
-  choices: [Checking and then raising after someone bets, Raising after you've been raised, Checking twice]
+  choices: ["Checking and then raising after someone bets", "Raising someone who has just raised you", "Checking twice and then betting the river"]
   answer: Checking and then raising after someone bets
   why: It's a strong play, best with strong hands and big draws.
 - ask: You have an inside straight draw and they bet two thirds of the pot. What do you do?
@@ -320,7 +320,7 @@ steps:
   answer: They hit the flop
   why: Most players check to the raiser when they have nothing.
 - ask: You have two pair, using both your cards, on a board with two hearts. What's the danger in just calling?
-  choices: [Draws see the next card cheaply, They might fold, The pot gets too big]
+  choices: ["Draws see the next card cheaply", "They may fold on the turn if you only call", "The pot gets too big for two pair"]
   answer: Draws see the next card cheaply
   why: Raise now, while you're ahead and they'll pay.
 - ask: Two players are still to act behind you when someone bets. How does that change things?
@@ -328,7 +328,7 @@ steps:
   answer: You need a better hand to call
   why: Either of them could have a strong hand or raise.
 - ask: You have A♠ K♠ on Q♠ 7♠ 2♦ and they bet. Which group is your hand in?
-  choices: ["Hopeful, and near the top of it", "Nothing", "Very strong"]
+  choices: ["Hopeful, and near the top of it", "Nothing, because you don't have a pair yet", "Very strong, because the ace is the highest card"]
   answer: "Hopeful, and near the top of it"
   why: Nine flush outs, plus an ace or king that may win. You can call or raise.
 ```

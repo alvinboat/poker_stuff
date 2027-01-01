@@ -205,7 +205,7 @@ steps:
   answer: "About three times in four"
   why: Skill shows up slowly. Good players lose over ten nights often enough that it proves nothing.
 - ask: What should you write down after each session?
-  choices: ["Hours, result and one decision to think about", "Only the wins", "Nothing, it brings bad luck"]
+  choices: ["Hours, result and one decision to think about", "Only the sessions you won", "Every hand you played, as well as you can remember"]
   answer: "Hours, result and one decision to think about"
   why: Memory flatters you. A record doesn't.
 - ask: You've been winning all night and start raising with nearly everything. What's that?
@@ -213,15 +213,15 @@ steps:
   answer: Another kind of tilt
   why: Winning makes people careless. The chart is the same when you're ahead.
 - ask: When is it right to move up in stakes?
-  choices: [When you've won for a long time and your bankroll has grown, When you want to win back a loss, After one very good night]
+  choices: ["When you've won for a long time and your bankroll has grown", "After one very good night at the stakes you usually play", "When you want to win back a loss faster than you lost it"]
   answer: When you've won for a long time and your bankroll has grown
   why: Bigger games have better players and bigger swings.
 - ask: '"I''ll leave when I''m even." What''s wrong with this plan?'
-  choices: ["It keeps you playing when you're tired and behind", "Nothing", "You should leave only when you're ahead"]
+  choices: ["It keeps you playing when you're tired and behind", "Nothing. It's a good rule", "You should only ever leave when you're ahead for the day"]
   answer: "It keeps you playing when you're tired and behind"
   why: Leave because of the clock, your limit or your mood. Being even has nothing to do with it.
 - ask: Which money belongs in a bankroll?
-  choices: [Money you can afford to lose completely, This month's rent, Money borrowed from a friend]
+  choices: ["Money you can afford to lose completely", "This month's rent, if you put it back later", "Money a friend lent you for the evening"]
   answer: Money you can afford to lose completely
   why: Playing with money you need makes you play badly, and losing it hurts more than the game is worth.
 ```

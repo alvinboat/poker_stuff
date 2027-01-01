@@ -90,7 +90,7 @@ ask: You're on the turn with a flush draw. The pot was $60 and they bet $30. You
 hole: 8s 7s
 board: Ks 9s 2d 4h
 facts: {Pot before the bet: $60, Bet to you: $30, Left behind: $200 each}
-choices: ["Yes, if you can win $30 or more on the river when you hit", "No, never", "Yes, a flush draw is always a call"]
+choices: ["Yes, if you can win $30 or more on the river when you hit", "No, the pot odds alone aren't good enough and that settles it", "Yes, a flush draw on the turn is always worth a call"]
 answer: "Yes, if you can win $30 or more on the river when you hit"
 why: By price alone it's short. The money behind makes up the difference.
 ```
@@ -206,7 +206,7 @@ steps:
     say: "Under the gun raises to $8 and it's folded to you on the button with two fives. You both have $200."
   - you: c
     ask: What makes this a call?
-    choices: ["$8 to try for a set, with 24 times that behind", "Fives are ahead of their hand", "The pot odds alone are good enough"]
+    choices: ["$8 to try for a set, with 24 times that behind", "A pair of fives is usually ahead of a hand that raised", "The pot odds alone pay for the times you hit a set"]
     answer: "$8 to try for a set, with 24 times that behind"
     why: "Under the gun has bigger cards or a bigger pair nearly always. You're playing for the one time in {{oneIn 2 50 3}} that a five comes."
   - play: f f
@@ -215,7 +215,7 @@ steps:
     say: They bet $12. On this board they probably have a king, or a big pair.
   - you: r38
     ask: You have a set. What are you trying to do for the rest of the hand?
-    choices: ["Get as much of their $180 into the pot as you can. Raise", "Win the pot right now. Go all in", "Keep the pot small. Call"]
+    choices: ["Get as much of their $180 into the pot as you can. Raise", "Win the pot right now, before they can draw out. Go all in", "Keep the pot small in case they have a bigger set. Call"]
     answer: "Get as much of their $180 into the pot as you can. Raise"
     why: "This is what all the folded small pairs were paying for. Raise to about three times the bet, $38. A player with a pair of kings won't fold to that."
   - play: c
@@ -224,7 +224,7 @@ steps:
     say: They check. They're a little worried now, but they haven't gone anywhere.
   - you: r70
     ask: You both have $154 left. What's the plan?
-    choices: ["Bet $70, and the rest on the river", "Check to look weak"]
+    choices: ["Bet $70, and the rest on the river", "Check both streets, so they bluff at it"]
     answer: "Bet $70, and the rest on the river"
     why: "Two streets, $154. A bet of $70 now leaves $84 for the river, which will look small next to the pot."
   - play: c k
@@ -258,7 +258,7 @@ steps:
   answer: "No"
   why: The decision was profitable on average. One result doesn't change that.
 - ask: A computer calls with a certain hand 40% of the time and folds it 60%. Why not always one or the other?
-  choices: [Calling and folding are worth the same with that hand, It can't make up its mind, The hand is too strong to fold]
+  choices: ["Calling and folding are worth the same with that hand", "The hand is too strong to fold but too weak to call every time", "It's trying to confuse you, and one of the two costs it money"]
   answer: Calling and folding are worth the same with that hand
   why: If one were worth more, it would do that every time.
 - ask: What is folding worth, from this moment on?
@@ -274,7 +274,7 @@ steps:
   answer: "{{hit 2 50 3}}"
   why: About 1 time in {{oneIn 2 50 3}}.
 - ask: What are reverse implied odds?
-  choices: [Losing extra when you hit a second-best hand, Winning extra when you hit, The odds of your opponent folding]
+  choices: ["Losing extra when you hit a second-best hand", "Winning extra after you hit your draw", "The chance that your opponent folds to a bet"]
   answer: Losing extra when you hit a second-best hand
   why: A weak ace or a low flush can hit and still cost you a big pot.
 - ask: You win $200 with a call you know was bad. What should you think?
@@ -286,7 +286,7 @@ steps:
   answer: "−$5"
   why: 20% of $75 is $15. 80% of $25 is $20. The difference is −$5.
 - ask: A raise to $15. The raiser has $120 behind and you have $400. Is a pair of threes a good call?
-  choices: ["No, there's only 8 times the call to win", "Yes, you have plenty of chips", "Yes, any pair is a call"]
+  choices: ["No, there's only 8 times the call to win", "Yes, your own stack is more than 25 times the call", "Yes, any pair is a call"]
   answer: "No, there's only 8 times the call to win"
   why: The smaller stack decides what you can win. You want about 15 times.
 - ask: Why is a set worth more than a flush in most games, though a flush beats it?
@@ -294,7 +294,7 @@ steps:
   answer: Nobody sees it coming
   why: Three spades on the board slow everyone down. A set looks like nothing.
 - ask: Your call needs 25% and you have 20%. When can it still be right?
-  choices: [When you can win enough more money after you hit, When you feel lucky, When you've already put a lot in]
+  choices: ["When you can win enough more money after you hit", "When you've already put more than half your stack in", "When you feel lucky"]
   answer: When you can win enough more money after you hit
   why: That's what implied odds are.
 - ask: Which hand causes reverse implied odds most often?
@@ -306,7 +306,7 @@ steps:
   answer: "$200"
   why: Small edges, repeated, are where a winning player's money comes from.
 - ask: When is the best time to judge a decision?
-  choices: [Before you see how it turned out, After you know the result, At the end of the night]
+  choices: ["Before you see how it turned out", "Once you've seen whether it won the pot", "At the end of the night, when you count your chips"]
   answer: Before you see how it turned out
   why: Afterwards, the result colors everything.
 - ask: You have a flush draw and your opponent is all in. How much are your implied odds worth?
@@ -314,7 +314,7 @@ steps:
   answer: Nothing
   why: They have no more money to lose, so only the price counts.
 - ask: A call before the flop needs 35%, and your hand has 42% equity. Why might it still be a fold?
-  choices: [You'll often have to fold before the end, The pot odds are wrong, 42% is less than half]
+  choices: ["You'll often have to fold before the end", "42% is less than half, so you lose money by calling", "The pot odds only count once the flop is out"]
   answer: You'll often have to fold before the end
   why: Equity counts the times you'd win with all the cards dealt. Acting first with a weak hand, you'll give up many of those to a bet.
 ```

@@ -24,7 +24,7 @@ The same question comes up if you leave the table and the blinds pass while you'
 
 ```hand
 ask: You sit down just after the button has passed. The dealer asks if you'd like to post. What's the relaxed choice?
-choices: ["Wait for the big blind and watch the others", "Post twice", "Leave the table"]
+choices: ["Wait for the big blind and watch the others", "Post twice, so you get cards right away", "Leave the table"]
 answer: "Wait for the big blind and watch the others"
 why: You'll pay the big blind anyway when it reaches you. Ten minutes of watching is worth more than a few extra hands.
 ```
@@ -98,7 +98,7 @@ If you need a moment for a big decision, say "time, please". People will wait. A
 
 ```hand
 ask: At the showdown, an opponent says "I have a flush" but hasn't shown it. You have a straight. What should you do?
-choices: [Keep your cards and wait to see theirs, Fold right away, Argue]
+choices: ["Keep your cards and wait to see theirs", "Fold right away, because a flush beats a straight", "Turn your cards over and say that you don't believe it"]
 answer: Keep your cards and wait to see theirs
 why: The cards decide, not what someone says. If you throw yours away, you can't win.
 ```
@@ -128,7 +128,7 @@ text: |
 
 ```hand
 ask: Someone puts out $5 before the cards are dealt, "straddling". You're next to act before the flop with K♣ 9♦. What's changed?
-choices: ["It costs $5 to call now, so play tighter", "Nothing", "You must straddle too"]
+choices: ["It costs $5 to call now, so play tighter", "You have to put out $10 if you want to play the hand", "Nothing. It's their money, so play as you normally would"]
 answer: "It costs $5 to call now, so play tighter"
 why: The big blind is effectively $5, so everyone's stack is worth fewer big blinds and marginal hands get worse.
 ```
@@ -203,7 +203,7 @@ steps:
   answer: You must raise
   why: Spoken actions in turn are binding.
 - ask: What's a string bet?
-  choices: [Putting chips in with more than one motion without announcing, Betting on every street, A very small bet]
+  choices: ["Putting chips in with more than one motion without announcing", "Betting on the flop, the turn and the river in a row", "Putting in one chip that's worth more than the bet you're calling"]
   answer: Putting chips in with more than one motion without announcing
   why: Announce the amount first and you'll never have this problem.
 - ask: You're losing and have $40 on the table with aces. Can you add $100 in the middle of the hand?
@@ -211,11 +211,11 @@ steps:
   answer: "No, only between hands"
   why: Table stakes means you play with what was on the table when the hand started.
 - ask: Why put a chip on your cards?
-  choices: [So they can't be swept away by mistake, For luck, To show you're all in]
+  choices: ["So they can't be swept away by mistake", "To show the others that you're all in", "So the dealer knows you want to play"]
   answer: So they can't be swept away by mistake
   why: Unprotected cards that get mixed with the discards usually can't be recovered.
 - ask: What's a slow roll?
-  choices: [Taking your time to show a hand you know has won, Betting slowly, Dealing slowly]
+  choices: ["Taking your time to show a hand you know has won", "Thinking for a long time before you call a big bet", "Dealing the cards so slowly that people complain"]
   answer: Taking your time to show a hand you know has won
   why: It's considered one of the rudest things you can do.
 - ask: There's a dispute about a bet. What do you do?
@@ -243,7 +243,7 @@ steps:
   answer: You
   why: The player who made the last bet shows first.
 - ask: What is a straddle?
-  choices: [A voluntary bet before the cards are dealt, A seat between two players, A kind of string bet]
+  choices: ["A voluntary bet before the cards are dealt", "An empty seat between two players in a pot", "Putting chips in with more than one motion"]
   answer: A voluntary bet before the cards are dealt
   why: It makes the game bigger for one hand. You never have to do it.
 - ask: You folded early in the hand. Your neighbor asks what you had, and two players are still betting. What do you do?

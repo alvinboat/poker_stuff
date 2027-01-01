@@ -200,7 +200,7 @@ steps:
   answer: More hands could beat it
   why: Each extra player is another chance that someone has two pair, a set or a better kicker.
 - ask: Three of you face a full-pot bet. Why can each of you fold more than if you were alone?
-  choices: ["The bettor has to get past all three of you", "The pot is smaller", "Big bets are always strong"]
+  choices: ["The bettor has to get past all three of you", "The pot is smaller when more people are in the hand", "A big bet into three people is always the best hand"]
   answer: "The bettor has to get past all three of you"
   why: Together you call often enough to stop a bluff, even if each of you keeps only one hand in five.
 - ask: You have a set in a five-way pot. How do you play it?
@@ -220,7 +220,7 @@ steps:
   answer: Usually fold
   why: Two players like their hands. One pair is seldom best.
 - ask: Which starting hands like having many opponents?
-  choices: [Small pairs and suited aces, "A♠ J♦ and K♣ Q♦", Big pairs only]
+  choices: ["Small pairs and suited aces", "Offsuit high cards like A J and K Q", "Only big pairs like aces and kings"]
   answer: Small pairs and suited aces
   why: They make hidden, very strong hands, and more players means more people to pay.
 - ask: You raise to $8 with K♠ K♣ and get five callers every time. What should you try?
@@ -228,11 +228,11 @@ steps:
   answer: Raise more
   why: Find the size that leaves you one or two opponents.
 - ask: Three players each miss the flop two times in three. How often do all three miss?
-  choices: [Less than one time in three, Two times in three, Half the time]
+  choices: ["Less than one time in three", "Two times in three", "About half of the time"]
   answer: Less than one time in three
   why: Two thirds of two thirds of two thirds is about 30%.
 - ask: Why can you call with a strong draw more often when several others have called?
-  choices: [The pot gives you a better price, They won't raise, Your draw hits more often]
+  choices: ["The pot gives you a better price", "They won't raise", "Your draw comes in more often with more players"]
   answer: The pot gives you a better price
   why: Your chance of hitting doesn't change. What you win does.
 - ask: You have middle pair in a five-way pot and someone bets half the pot. What do you do?
@@ -244,11 +244,11 @@ steps:
   answer: Three quarters of the pot
   why: Many hands will call, and many could beat you with one card.
 - ask: You're second to act with top pair, and three players are behind you. The first player bets. What worries you?
-  choices: [Any of the three could have a better hand or raise, You can't raise from there, Nothing]
+  choices: ["Any of the three could have a better hand or raise", "You aren't allowed to raise from the middle", "Nothing. Top pair is strong enough to go all in here"]
   answer: Any of the three could have a better hand or raise
   why: In the middle you need a stronger hand than you would as the last to act.
 - ask: Aces get four callers. What's true?
-  choices: ["They win less often, but more money on average", "They become a bad hand", "They win just as often"]
+  choices: ["They win less often, but more money on average", "They become a hand you should usually fold on the flop", "They win just as often as against one player"]
   answer: "They win less often, but more money on average"
   why: You're still the favorite, and everyone else is putting in money with worse.
 ```

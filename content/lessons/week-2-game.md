@@ -111,7 +111,7 @@ steps:
     say: "UTG+2 bets $18 and the lojack folds. Outs: nine clubs for a flush, and any ten for a straight, but the 10♣ is already counted. That's 12. A king or queen might help as well."
   - you: c
     ask: Which group is this hand in, and what do you do?
-    choices: ["Hopeful, and close to even. Call $18", "Nothing. Fold", "Medium. Fold"]
+    choices: ["Hopeful, and close to even. Call $18", "Nothing, because you don't have a pair. Fold", "Medium, with two high cards. Fold to a bet"]
     answer: "Hopeful, and close to even. Call $18"
     why: "The price needs {{need 45 18}}. Twelve outs give about {{outs 12 47 1}} on the next card and {{outs 12 47 2}} by the river, with plenty of money behind. Raising is good too."
   - play: r40
@@ -145,7 +145,7 @@ steps:
   answer: Fold
   why: "The price needs {{need 75 25}} and you have about {{outs 9 46 1}}."
 - ask: You raised, one player called, and the flop is A♠ 8♦ 3♣. You have K♥ Q♥. They check. What's a good play?
-  choices: [Bet about a third of the pot, Bet the full pot, Check and fold]
+  choices: ["Bet about a third of the pot", "Bet the full pot, so they can't call with an eight", "Check, and fold if they bet the turn"]
   answer: Bet about a third of the pot
   why: One opponent and a dry, ace-high flop that suits the raiser. A small bet often wins it.
 - ask: What are the nuts on K♣ 10♣ 7♣ 7♦?
@@ -153,7 +153,7 @@ steps:
   answer: Four sevens
   why: The board is paired. Always check for a pair first.
 - ask: You flop top pair and get raised by a player who never raises. What do you usually do?
-  choices: [Slow down and be ready to fold, Raise again, Go all in]
+  choices: ["Slow down and be ready to fold", "Raise again, to find out where you stand", "Go all in"]
   answer: Slow down and be ready to fold
   why: Quiet players raise with two pair or better.
 - ask: How many outs does an open-ended straight draw have?
@@ -193,11 +193,11 @@ steps:
   answer: "8♥ 7♥ 6♣"
   why: Callers have more small pairs and connected middle cards.
 - ask: '"I''ve put too much in to fold." What''s the right reply?'
-  choices: [What does the call cost now and how often do I win?, That's true after half your stack, Never fold a big pot]
+  choices: ["What does the call cost now and how often do I win?", "True, but only once more than half your stack is in the pot", "A big pot is worth defending even when you're probably behind"]
   answer: What does the call cost now and how often do I win?
   why: The money in the pot is gone. Only the price and your chance matter.
 - ask: You bet with a hand and can't name a worse hand that calls or a better hand that folds. What was the bet for?
-  choices: [Nothing. It should have been a check, Value, A bluff]
+  choices: ["Nothing. It should have been a check", "Value. It was probably ahead of what they have", "A bluff. Some of their hands would have folded"]
   answer: Nothing. It should have been a check
   why: Every bet needs one of the two reasons.
 ```

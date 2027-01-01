@@ -63,7 +63,7 @@ But a bluff needs someone who can fold. That's why it works against careful play
 
 ```hand
 ask: Your opponent has called every bet you've seen tonight. You missed your draw. What kind of bet can still make money against them?
-choices: [Only a value bet with a real hand, A big bluff, A small bluff]
+choices: ["Only a value bet with a real hand", "A small bluff, because it risks less", "A big bluff, because it scares them more"]
 answer: Only a value bet with a real hand
 why: A bluff needs a fold. This player doesn't fold. Wait for a good hand and let them call that.
 ```
@@ -80,7 +80,7 @@ People call this **protection**, as if it were a third reason. It isn't, really.
 ask: You flop top pair on a board with two hearts. Why not check to be tricky?
 hole: Ad Qc
 board: Qh 9h 4s
-choices: [A free card lets draws catch up for nothing, Checking isn't allowed, They'll think you're weak]
+choices: ["A free card lets draws catch up for nothing", "Top pair is strong enough that you never need to think about draws", "They'd think you're weak"]
 answer: A free card lets draws catch up for nothing
 why: Worse hands and draws will call a bet now, so make them pay.
 ```
@@ -99,7 +99,7 @@ ask: You have a pair of eights on this board. One opponent checks. You're thinki
 hole: 8c 8d
 board: Ks Jd 5h
 facts: {Pot: $25}
-choices: [Worse hands fold and better hands call, Better hands fold, Worse hands call]
+choices: ["Worse hands fold and better hands call", "Better hands fold, so you win a pot you were losing", "Worse hands call, so the pot grows while you're ahead"]
 answer: Worse hands fold and better hands call
 why: Kings and jacks stay, and everything you beat leaves. You'd rather check and see if you can win a small pot.
 ```
@@ -152,7 +152,7 @@ steps:
     say: "The cutoff calls. The flop is 10♥ 7♣ 4♦. The pot is $23. You're first to act."
   - you: r15
     ask: What worse hands will call?
-    choices: ["Tens, sevens, pairs like nines and eights", "Only aces", "None, so check"]
+    choices: ["Tens, sevens, pairs like nines and eights", "Only an ace, and that isn't worse", "None, so check and hope to win at the end"]
     answer: "Tens, sevens, pairs like nines and eights"
     why: "You can name plenty. That makes it a value bet. The only hands ahead of you are sets, two pair and aces."
   - play: c
@@ -166,7 +166,7 @@ steps:
     say: "They call. The river is the Q♣. The pot is $123."
   - you: r65
     ask: "The queen is higher than their tens. Does it hurt you?"
-    choices: ["Only against a queen, which is unlikely. Bet $65", "Yes. Check and fold"]
+    choices: ["Only against a queen, which is unlikely. Bet $65", "Yes, they often have a queen here. Check and fold to a bet"]
     answer: "Only against a queen, which is unlikely. Bet $65"
     why: "What would call the flop and turn with a queen? Very little. A pair of tens will grumble and call one more time."
   - play: c
@@ -187,7 +187,7 @@ steps:
   answer: So people can't fold every time you bet
   why: If you only bet strong hands, nobody would pay them off. Some bluffs mean they have to call sometimes.
 - ask: What is a polarized betting range?
-  choices: [Strong hands and bluffs with nothing between, Only medium hands, Every hand you hold]
+  choices: ["Strong hands and bluffs with nothing between", "Mostly medium hands, betting to protect themselves", "Every hand you hold, always for the same size"]
   answer: Strong hands and bluffs with nothing between
   why: The middle checks, because a big bet folds out worse hands and gets called by better ones.
 - ask: What makes a bet a value bet?
@@ -199,7 +199,7 @@ steps:
   answer: Check
   why: Neither reason to bet applies.
 - ask: You flop top pair with a good kicker against a player who calls a lot. What's your plan?
-  choices: ["Bet the flop and turn, and often the river", Check to hide your hand, Bet once and stop]
+  choices: ["Bet the flop and turn, and often the river", "Check every street, so they never know what you have", "Bet once and stop"]
   answer: "Bet the flop and turn, and often the river"
   why: They'll pay you with weaker pairs on every street.
 - ask: You have a full house on the river. They'll call with any pair. What kind of bet is this?
@@ -219,7 +219,7 @@ steps:
   answer: One in three
   why: That's why a flop bet against one player works so often.
 - ask: '"I bet to see where I was." What''s wrong with that?'
-  choices: [It pays to learn what a check would tell you cheaper, Nothing, It should have been a bigger bet]
+  choices: ["It pays to learn what a check would tell you cheaper", "Nothing. Information is worth paying for when you aren't sure", "It should have been a bigger bet, so the answer is clearer"]
   answer: It pays to learn what a check would tell you cheaper
   why: Worse hands fold, better hands stay, and you've made the pot bigger with a medium hand.
 - ask: Which hand wants a small pot?
@@ -231,7 +231,7 @@ steps:
   answer: Bet
   why: They'll call anyway. Every check is a bet they would have paid.
 - ask: What does protection mean?
-  choices: [Betting so draws have to pay for the next card, Covering your cards, Folding a good hand]
+  choices: ["Betting so draws have to pay for the next card", "Putting a chip on your cards so they can't be folded by mistake", "Folding a good hand before it costs you a lot"]
   answer: Betting so draws have to pay for the next card
   why: It's really a kind of value bet, because the draw is a worse hand that calls.
 - ask: Against which player should you almost never bluff?
@@ -239,7 +239,7 @@ steps:
   answer: One who calls too much
   why: A bluff only works if they fold.
 - ask: What do beginners most often do wrong with medium and strong hands?
-  choices: [Bet the medium ones and check the strong ones, Fold both, Bet both too big]
+  choices: ["Bet the medium ones and check the strong ones", "Bet the strong ones and check the medium ones", "Bet both of them much too big"]
   answer: Bet the medium ones and check the strong ones
   why: It feels clever to hide strength and test weakness. It costs money both ways.
 - ask: You're thinking of a river bet. You can name three worse hands that would call and one better hand that would. What do you do?

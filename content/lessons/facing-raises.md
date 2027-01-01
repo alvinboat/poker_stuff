@@ -72,7 +72,7 @@ verify: chart raised HJ UTG
 ```hand
 ask: The hijack raises to $8 and has only $50 more. You're in the cutoff with a pair of fours. Why is this a worse call than usual?
 hole: 4c 4d
-choices: [There isn't enough money left to win when you hit, Fours are too low to win, You're out of position]
+choices: ["There isn't enough money left to win when you hit", "A pair of fours can't win against a hand that raised", "You'll be first to act on every street after the flop"]
 answer: There isn't enough money left to win when you hit
 why: You need to win about eight times your call when you flop a set, on average more. Here the most you can win is about six times.
 ```
@@ -254,7 +254,7 @@ steps:
     say: "They call. The turn is the K♦, and they check. The pot is $115."
   - you: k
     ask: "A king is the card you didn't want. What does it change?"
-    choices: ["Some of their hands, like AK, now beat you", "Nothing at all", "You must fold"]
+    choices: ["Some of their hands, like AK, now beat you", "Nothing. You still have the same pair of queens", "Everything. You should fold to any bet now"]
     answer: "Some of their hands, like AK, now beat you"
     why: "You're still ahead of jacks and tens, but a pair of kings is now possible, and jacks won't enjoy calling again. Check to keep the pot reasonable. You'll learn this play, pot control, in week three."
   - play: k
@@ -280,7 +280,7 @@ steps:
 
 ```check
 - ask: Why is KJ offsuit risky against an early raise?
-  choices: [Better kings and jacks are common in the raiser's hands, It can't make a straight, It's too strong to call with]
+  choices: ["Better kings and jacks are common in the raiser's hands", "Two cards like that can hardly ever make a straight", "It's so strong that calling gives away what you have"]
   answer: Better kings and jacks are common in the raiser's hands
   why: When you make a pair, you're often up against the same pair with a better kicker.
 - ask: You raised A♠ K♠ from the cutoff and someone re-raised. What's reasonable?
@@ -288,7 +288,7 @@ steps:
   answer: Raise again or call
   why: AK suited is one of the best starting hands and does fine even against most re-raises.
 - ask: What is a 3-bet?
-  choices: [The first re-raise before the flop, A bet of three big blinds, The third raise in a hand]
+  choices: ["The first re-raise before the flop", "A bet of exactly three big blinds", "The third player to put money in"]
   answer: The first re-raise before the flop
   why: The big blind counts as the first bet and the raise as the second.
 - ask: Someone raises to $10. You're on the button with two aces. About how much do you raise to?
@@ -304,7 +304,7 @@ steps:
   answer: Call $8
   why: There's nearly 25 times the call behind, which is enough to play for a set.
 - ask: What does it mean to be dominated?
-  choices: [You share a card with a better hand, You have fewer chips, You're out of position]
+  choices: ["You share a card with a better hand", "Your opponent has more chips than you", "Your opponent acts after you on every street"]
   answer: You share a card with a better hand
   why: AJ against AQ is the classic example. You're mostly playing for one card.
 - ask: A player who hasn't raised all night re-raises you to $30. You have A♦ J♦. What do you do?
@@ -320,7 +320,7 @@ steps:
   answer: "$48"
   why: Four times the raise from out of position is $32, plus $8 for each caller.
 - ask: Why does the baseline re-raise a hand like A5 suited now and then?
-  choices: [So your re-raises aren't only strong hands, Because it beats most hands, Because calling is never allowed]
+  choices: ["So your re-raises aren't only strong hands", "Because it's ahead of most hands that raise first", "Because calling is never right"]
   answer: So your re-raises aren't only strong hands
   why: If you only re-raised monsters, everyone could fold. The ace also makes it less likely that they have aces or AK.
 - ask: You hold an ace. What does that do to the chance that your opponent has a pair of aces?
@@ -332,7 +332,7 @@ steps:
   answer: Call
   why: Jacks are too good to fold to one re-raise and not good enough to want all the money in.
 - ask: Why re-raise with aces instead of just calling?
-  choices: [Weaker hands will pay more and fewer players see the flop, To scare everyone away, Because calling isn't allowed]
+  choices: ["Weaker hands will pay more and fewer players see the flop", "Everyone folds, so aces can't be beaten by a lucky flop", "Just calling would tell the whole table that you have aces"]
   answer: Weaker hands will pay more and fewer players see the flop
   why: Aces beat one opponent most of the time and five opponents only about half the time.
 - ask: There's a raise to $8, a re-raise to $25, and it's your turn with 10♠ 10♣. You haven't put money in. What do you do?

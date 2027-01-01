@@ -271,7 +271,7 @@ steps:
   answer: A very strong hand
   why: There are no draws left on the river, and passive players rarely bluff-raise.
 - ask: What is a bluff catcher?
-  choices: [A hand that beats only a bluff, A hand with two pair, A player who calls a lot]
+  choices: ["A hand that beats only a bluff", "A hand that beats most value bets", "A player who calls too many bets"]
   answer: A hand that beats only a bluff
   why: Whether to call with it depends on how often this player bluffs.
 - ask: They bet the full pot on the river. How often must you win for a call to break even?
@@ -303,11 +303,11 @@ steps:
   answer: The one with a card their strong hands need
   why: It makes their good hands a little rarer and leaves all their bluffs in.
 - ask: The biggest losses for most casual players come from what?
-  choices: [Paying off strong hands with one pair, The rake, The blinds]
+  choices: ["Paying off strong hands with one pair", "Folding the best hand to a bluff", "The rake"]
   answer: Paying off strong hands with one pair
   why: Two or three such hands a night cost more than everything else together.
 - ask: A flush draw missed on the river and an aggressive player bets big. How does the missed draw change your decision?
-  choices: ["They could be bluffing with it, so calling is better", "They must have hit, so folding is better", "It doesn't matter"]
+  choices: ["They could be bluffing with it, so calling is better", "They must have hit something else to bet this much, so folding is better", "It doesn't change anything, because you can't see what they're holding"]
   answer: "They could be bluffing with it, so calling is better"
   why: Missed draws are the hands people bluff with.
 - ask: '"I had to see it." What did that call cost?'
@@ -319,7 +319,7 @@ steps:
   answer: Usually fold
   why: Two pair sounds strong, but on this board any one card makes a straight, and they've just started betting.
 - ask: Why does it matter whether they usually call with weak hands?
-  choices: ["Then a raise means something different and stronger", "Then they never have good hands", "It doesn't"]
+  choices: ["Then a raise means something different and stronger", "Then you know they never have a good hand when they raise", "It doesn't, because a raise always means the same thing"]
   answer: "Then a raise means something different and stronger"
   why: People have habits. A change in the strong direction is the clearest signal you'll get.
 - ask: You have an overpair and there's a raise and a call in front of you on the flop. What's your hand worth now?
@@ -335,7 +335,7 @@ steps:
   answer: Fold
   why: You win 6 times in 30, or one in five. A full-pot bet needs one in three.
 - ask: No draw was possible on any street, and a sensible player bets big three times. What does that tell you?
-  choices: [There are few hands they could be bluffing with, They must be bluffing, Nothing at all]
+  choices: ["There are few hands they could be bluffing with", "They must be bluffing, because nobody gets three good cards", "Nothing at all"]
   answer: There are few hands they could be bluffing with
   why: Most natural bluffs are draws that missed. Without them, nearly everything in their range is a real hand.
 ```

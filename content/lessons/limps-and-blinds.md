@@ -11,7 +11,7 @@ So a limp is good news. It's a player with a weak hand who has already put in $2
 
 ```hand
 ask: Two players limp in front of you. What do they probably have?
-choices: [Medium and weak hands they didn't want to fold, Big pairs, Nothing at all]
+choices: ["Medium and weak hands they didn't want to fold", "Big pairs like aces, and they're setting a trap", "Nothing at all"]
 answer: Medium and weak hands they didn't want to fold
 why: Now and then someone limps with aces to set a trap. It's rare enough that you shouldn't plan around it.
 ```
@@ -216,7 +216,7 @@ steps:
   answer: "$14"
   why: Four big blinds plus one per limper is seven big blinds, or $14.
 - ask: What does it mean to isolate a limper?
-  choices: [Raise so that you play against them alone, Limp behind them, Sit next to them]
+  choices: ["Raise so that you play against them alone", "Limp behind them and hope nobody raises", "Wait until everyone else has folded to them"]
   answer: Raise so that you play against them alone
   why: You get one weak opponent, position and the lead.
 - ask: You're in the big blind and nobody has raised. When should you fold?
@@ -232,7 +232,7 @@ steps:
   answer: Raise to $12
   why: You're far ahead of everything they limped with. Make them pay to find out.
 - ask: Why is the small blind the worst seat?
-  choices: ["You pay, and then act first on every street", "It gets worse cards", "You pay more than the big blind"]
+  choices: ["You pay, and then act first on every street", "It's dealt worse cards than the other seats", "It pays more than the big blind does"]
   answer: "You pay, and then act first on every street"
   why: Half a blind buys you the whole hand out of position.
 - ask: The small blind folds to a raise and loses $1. Was that a mistake?
@@ -244,7 +244,7 @@ steps:
   answer: A raise from the button
   why: The button raises the widest range, so more of your hands do well against it.
 - ask: What happens if the blinds fold nearly every time the button raises?
-  choices: [The button can raise any two cards and make money, Nothing because folding is free, The button stops raising]
+  choices: ["The button can raise any two cards and make money", "Nothing, because folding a blind doesn't cost anything", "The button needs better hands to go on raising"]
   answer: The button can raise any two cards and make money
   why: A raise to $8 wins $3 whenever everyone folds. If that works more than about three times in four, the cards don't matter.
 - ask: You raise to $6 over two limpers and get four callers. What went wrong?

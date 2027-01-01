@@ -188,14 +188,14 @@ steps:
     say: "They call. The turn is the 7♠. The pot is $65. They tap again."
   - you: r42
     ask: What worse hands call?
-    choices: ["Weaker queens, nines, J 10, small pairs. Bet $42", "None. Check"]
+    choices: ["Weaker queens, nines, J 10, small pairs. Bet $42", "None, now that they called the flop. Check behind"]
     answer: "Weaker queens, nines, J 10, small pairs. Bet $42"
     why: "You can name four kinds without trying. Two thirds of the pot."
   - play: c k
     say: "They sigh and call. The river is the 2♣. A blank. The pot is $149. They check."
   - you: r95
     ask: "Your heart is beating. What's the most common expensive mistake in poker?"
-    choices: ["Checking a good hand on the river. Bet $95", "Betting too much. Check"]
+    choices: ["Checking a good hand on the river. Bet $95", "Betting too much on the river. Check it back"]
     answer: "Checking a good hand on the river. Bet $95"
     why: "They've never raised, so they'd have told you by now if they had you beaten. \"Ninety-five.\""
   - play: c
@@ -212,7 +212,7 @@ steps:
 
 ```check
 - ask: What should you do in your first half hour at a new table?
-  choices: [Watch and play only your best hands, Bluff early to set the tone, Play as many hands as you can]
+  choices: ["Watch and play only your best hands", "Bluff a few times, so that they respect you", "Play as many hands as you can to get a feel"]
   answer: Watch and play only your best hands
   why: You don't know who's who yet. Folding costs little, and watching earns a lot.
 - ask: About how many hands an hour does a live table play?
@@ -244,7 +244,7 @@ steps:
   answer: Fold
   why: Passive players who raise the river have a very strong hand nearly every time.
 - ask: On the river you have top pair with a good kicker. A calling station has called twice and checks. What do you do?
-  choices: [Bet about two thirds of the pot, Check, Bet $5]
+  choices: ["Bet about two thirds of the pot", "Check, since two calls mean a strong hand", "Bet $5, so that they're sure to call you"]
   answer: Bet about two thirds of the pot
   why: They'll pay with worse pairs. This is where your profit is.
 - ask: You've lost your buy-in and feel your face getting warm. What's the first thing to do?
@@ -260,23 +260,23 @@ steps:
   answer: "{{need 135 45}}"
   why: Half the pot needs one time in four. Against someone who bluffs, top pair does better than that.
 - ask: When should you review the session?
-  choices: ["The next day, two decisions in detail", "In the car, every hand", "Never, if you won"]
+  choices: ["The next day, two decisions in detail", "On the way home, every hand you can remember", "Only when you've lost and want to know why"]
   answer: "The next day, two decisions in detail"
   why: With a clear head you'll learn more from two hands than from twenty.
 - ask: You sit down with strong players you've never seen. What do you play?
-  choices: ["The baseline, until you've seen a habit", "As if they all call too much", "Only the best hands, all night"]
+  choices: ["The baseline, until you've seen a habit", "As if they all call too much, like most players", "Only the very best hands, for the whole night"]
   answer: "The baseline, until you've seen a habit"
   why: It can't be attacked. Move away from it once you have a reason.
 - ask: In a review, what's the best question about a spot you got wrong?
-  choices: ["What would I do with every hand I could have there?", "What did they have?", "How much did it cost me?"]
+  choices: ["What would I do with every hand I could have there?", "What did they have that time, and how could I have known it?", "How much did it cost me, and how do I win that back?"]
   answer: "What would I do with every hand I could have there?"
   why: The answer helps you every time the spot comes up, whatever cards you hold next time.
 - ask: You're completely lost in the middle of a hand with second pair. What does the simple plan say?
-  choices: ["Call one small bet, and let it go after that", "Go all in", "Raise to find out"]
+  choices: ["Call one small bet, and let it go after that", "Go all in, so that they have to decide", "Raise to find out"]
   answer: "Call one small bet, and let it go after that"
   why: The simple plan is never far wrong and never expensive.
 - ask: You're reviewing a river call from last night. Which question comes first?
-  choices: [Which hands would they play this way?, Did I win?, What were they wearing?]
+  choices: ["Which hands would they play this way?", "Did I win?", "Did they look nervous when they bet?"]
   answer: Which hands would they play this way?
   why: Start with their range on each street. Then the price tells you how often you needed to be right.
 ```

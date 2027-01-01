@@ -11,7 +11,7 @@ You've been doing this already. "What worse hands will call?" is a question abou
 
 ```hand
 ask: You have top pair and someone bets. Which question is the most useful?
-choices: ["Which hands would they bet here, and how many do I beat?", "Do they have two pair?", "Are they lying?"]
+choices: ["Which hands would they bet here, and how many do I beat?", "Do they look like someone who has two pair or better here?", "Are they bluffing this time, or do they really have it?"]
 answer: "Which hands would they bet here, and how many do I beat?"
 why: The other two ask for a single yes or no that you can't know. A list you can estimate.
 ```
@@ -97,7 +97,7 @@ why: They liked their hand enough to call twice, but never raised. That's how mo
 ```hand
 ask: A tight player raised under the gun. The board runs out with four cards that make a straight for anyone with a six. Should you be worried about a six?
 board: 9c 8d 7s 5h Kd
-choices: ["Not much. They'd have folded nearly every six before the flop", "Yes, any six beats me"]
+choices: ["Not much. They'd have folded nearly every six before the flop", "Yes. Four cards to a straight means someone nearly always has it by now"]
 answer: "Not much. They'd have folded nearly every six before the flop"
 why: "Only a pair of sixes, or something like A6 suited, fits. That's a few combinations out of a long list of big cards."
 ```
@@ -170,7 +170,7 @@ steps:
     say: "They check. That tells you little. Most people check to the raiser."
   - you: r30
     ask: Which hands on that list can call a bet?
-    choices: ["Jacks, nines, tens, queens, and heart draws", "Only sets", "None of them"]
+    choices: ["Jacks, nines, tens, queens, and heart draws", "Only the sets: eights, nines and jacks", "None of them, after the way they've played"]
     answer: "Jacks, nines, tens, queens, and heart draws"
     why: "Plenty of hands that you beat. Of the ones that beat you, only three jacks and three eights fit. That's a clear value bet."
   - play: c k
@@ -184,7 +184,7 @@ steps:
     say: "They call. The river is the 9♦. It completes 10 7 for a straight and gives nines a set. Few of those are on the list. The pot is $241 and they check with $81 left."
   - you: r81
     ask: What's left, and how does your hand do?
-    choices: ["Mostly jacks and missed draws. Bet the last $81", "Mostly straights. Check"]
+    choices: ["Mostly jacks and missed draws. Bet the last $81", "Mostly straights that just got there. Check and fold"]
     answer: "Mostly jacks and missed draws. Bet the last $81"
     why: "AJ alone is 12 combinations: four aces with three jacks. Straights would need 10 7 or Q 10, and those folded long ago or were never there."
   - play: c
@@ -202,15 +202,15 @@ steps:
 
 ```check
 - ask: What is a range?
-  choices: [All the hands someone could have here, The size of a bet, The distance between two cards]
+  choices: ["All the hands someone could have here", "The size of a bet", "How far apart two cards are in rank"]
   answer: All the hands someone could have here
   why: You then compare your hand with the whole list.
 - ask: They called before the flop, then raised big on the turn. What happens to their range?
-  choices: [It gets stronger and narrower, It gets wider, It stays the same]
+  choices: ["It gets stronger and narrower", "It gets wider, because they could be bluffing", "It stays the same"]
   answer: It gets stronger and narrower
   why: Few hands want to raise the turn, and most of those are strong.
 - ask: A loose player limps in. What should you assume?
-  choices: [A wide range of medium and weak hands, Aces, Exactly one hand]
+  choices: ["A wide range of medium and weak hands", "A big pair that they're trying to hide", "One hand in particular, which you can work out"]
   answer: A wide range of medium and weak hands
   why: Players like this limp with nearly anything and usually raise their best hands.
 - ask: Which are you more likely to be up against, if they'd play both the same way?
@@ -238,7 +238,7 @@ steps:
   answer: "A♣ 10♣"
   why: Aces would have re-raised before the flop. Q7 has nothing to call with. A medium ace fits perfectly.
 - ask: What does "never add a hand back in" mean?
-  choices: ["If they'd have folded it earlier, they can't have it now", "Don't play the same hand twice", "Don't change your mind"]
+  choices: ["If they'd have folded it earlier, they can't have it now", "If you folded a hand once, don't play it again in the same session", "Once you've decided what they have, you shouldn't change your mind"]
   answer: "If they'd have folded it earlier, they can't have it now"
   why: The list only gets shorter. A scary river card doesn't put new hands on it.
 - ask: You have Q♠ Q♥ and a tight player has re-raised twice before the flop. What's their range?
@@ -250,11 +250,11 @@ steps:
   answer: "3"
   why: Three eights are left, and there are three ways to pick two of them.
 - ask: What does it mean to think about your own range?
-  choices: ["Asking what you'd do with every hand you could have here", "Remembering the hands you've folded tonight", "Playing only the best hands"]
+  choices: ["Asking what you'd do with every hand you could have here", "Remembering which hands you've already played and folded tonight", "Playing only hands that are near the top of the chart"]
   answer: "Asking what you'd do with every hand you could have here"
   why: That's what your opponent is up against. Your bets should make sense for the whole range, not just for today's two cards.
 - ask: Why is it a mistake to think "they always have it"?
-  choices: ["You're playing against the scariest hand and not the whole list", "Nobody ever has it", "It's bad luck to say it"]
+  choices: ["You're playing against the scariest hand and not the whole list", "Nobody ever has the best hand, so you can nearly always call them", "It makes you nervous, and the others can see that on your face"]
   answer: "You're playing against the scariest hand and not the whole list"
   why: You'd fold too much. Count how much of the list you beat, then compare it with the price.
 ```

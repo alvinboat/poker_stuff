@@ -281,19 +281,19 @@ steps:
   answer: "J♠ J♦"
   why: Jacks are in the top few percent of hands. The other two are for late position only.
 - ask: Why use the same raise size with every hand?
-  choices: [So your size doesn't tell people what you have, It's a casino rule, It wins more blinds]
+  choices: ["So your size doesn't tell people what you have", "Card rooms only allow one size", "Bigger raises win the blinds more often"]
   answer: So your size doesn't tell people what you have
   why: Big raises with big hands are easy to read. One size for everything gives nothing away.
 - ask: What is balanced play, or GTO?
-  choices: [A way of playing that nobody can beat in the long run, Betting the same amount on every street, Winning half your hands]
+  choices: ["A way of playing that nobody can beat in the long run", "A way of betting the same amount on every street, whatever you hold", "A way of playing that wins exactly half your hands"]
   answer: A way of playing that nobody can beat in the long run
   why: If both players keep adjusting to each other, this is where they end up. It's your baseline when you know nothing about an opponent.
 - ask: "A computer chart says: raise this hand half the time, fold it half the time. What does that tell you?"
-  choices: [Raising and folding earn about the same, You must flip a coin, The hand is very strong]
+  choices: ["Raising and folding earn about the same", "The computer couldn't work out the answer", "The hand is very strong"]
   answer: Raising and folding earn about the same
   why: If one of them earned more, the chart would always choose it. So with a hand like that, either is fine.
 - ask: What does A9s mean?
-  choices: [An ace and a nine of the same suit, An ace and a nine of spades, Nine-high with an ace]
+  choices: ["An ace and a nine of the same suit", "An ace and a nine, both of them spades", "An ace and a nine of different suits"]
   answer: An ace and a nine of the same suit
   why: The small s stands for suited, any suit.
 - ask: You're under the gun with A♠ 10♦. What do you do?
@@ -321,7 +321,7 @@ steps:
   answer: One in five
   why: It feels very tight if you're used to home games. It's the right amount.
 - ask: What's wrong with limping when you're first in?
-  choices: [It can't win the blinds and it invites everyone in, It's against the rules, It costs more than a raise]
+  choices: ["It can't win the blinds and it invites everyone in", "It's against the rules unless someone has raised before you", "It costs you more than a raise would have"]
   answer: It can't win the blinds and it invites everyone in
   why: You end up in a pot with several players and no idea what they have.
 - ask: Which hand plays best from late position but not from early?
