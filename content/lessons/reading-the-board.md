@@ -135,7 +135,7 @@ why: You'd often have an ace after raising, and they usually wouldn't. The eight
 
 ## Boards that suit the raiser, boards that suit the caller
 
-The player who raised before the flop has more big cards: aces, kings and high pairs. The caller has more small pairs and connected middle cards. So some flops belong to one side:
+The player who raised before the flop has more big cards: aces, kings and high pairs. The caller has more small pairs and connected middle cards. So some flops belong to one side.
 
 Here's what that does after a raise from under the gun and a call from the big blind. The middle column is how often the raiser's hands win on average if the cards just run out. The last one counts very strong hands: two pair with both cards, or better.
 
