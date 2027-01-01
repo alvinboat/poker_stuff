@@ -1,6 +1,7 @@
 import type { Card } from "@/engine/cards";
-import { COMBO_CLASS, removeDead, type Weights } from "@/engine/ranges";
+import { ALL_COMBOS, COMBO_CLASS, removeDead, type Weights } from "@/engine/ranges";
 import { boardOf, potOf, type HandState, type Street } from "@/engine/table";
+import { bookFor } from "@/solver/book";
 import { boardProfile } from "./board";
 import { HAND_PERCENTILE } from "./hands";
 import { preflopPolicy, preflopSpot, type Traits } from "./preflop";
@@ -10,12 +11,12 @@ const logistic = (x: number) => 1 / (1 + Math.exp(-x));
 /**
  * Chance that a holding of this strength continues when it must put in
  * `price` of the final pot (0.25 for a half-pot bet). A raise gets more respect than a bet.
+ * Weaker players who have `called` on an earlier street want to see it through.
  */
-export function continueChance(power: number, price: number, street: Street, t: Traits, facingRaise = false): number {
-  // Fitted to how often opponents at each level really fold (scripts/check-folds.ts).
-  const base = street === 3 ? 0.51 + 0.1 * t.skill : street === 2 ? 0.55 : 0.49;
-  const need = base + 1.15 * (price - 0.2) + 0.6 * Math.max(0, price - 0.36) - 0.42 * (t.stickiness - 0.45) + (facingRaise ? 0.07 : 0);
-  return logistic((power - need) / 0.06);
+export function continueChance(power: number, price: number, street: Street, t: Traits, facingRaise = false, called = false): number {
+  // Fitted to what opponents at each level really do. The weaker the player, the blurrier the line.
+  const need = 0.527 + 0.051 * Number(street > 1) + 1.246 * (price - 0.25) + 8 * Math.max(0, price - 0.34) - 0.366 * (t.stickiness - 0.45) + (facingRaise ? 0.079 : 0) - (called ? 0.152 * (1 - t.skill) : 0);
+  return logistic((power - Math.min(1, need)) / (0.145 + 0.142 * (1 - t.skill)));
 }
 
 export interface BetContext {
@@ -26,6 +27,8 @@ export interface BetContext {
   wasCalling: boolean;
   /** Acting before whoever bet or raised last, so the habit is to check and wait. */
   beforeRaiser: boolean;
+  /** More than one opponent left. */
+  crowd: boolean;
   /** The bet as a share of the pot. */
   size: number;
 }
@@ -38,22 +41,25 @@ export interface BetContext {
 export function aggressionChance(power: number, draw: number, t: Traits, c: BetContext): number {
   const late = c.street >= 2;
   if (c.facingBet || (c.wasCalling && late && c.size > 0.6)) {
-    const need = late ? 0.952 - 0.015 * t.skill : 0.955 - 0.03 * t.aggression;
-    const value = logistic((power - need) / (late ? 0.013 : 0.025)) * (0.6 + 0.35 * t.aggression);
-    const bluff = t.bluff * (late ? 0.03 : 0.06) * (0.3 + t.skill) + (draw > 0.15 ? (late ? 0.05 : 0.22) * t.aggression : 0);
+    // The weaker the player, the better the hand a late raise means.
+    const need = !late ? 0.972 - 0.05 * t.aggression : c.facingBet ? 0.999 - 0.05 * t.skill : 0.952 - 0.015 * t.skill;
+    const value = logistic((power - need) / (late ? 0.013 : 0.018)) * (0.6 + 0.35 * t.aggression);
+    // Only the best players ever bluff this way on the turn and river.
+    const bluff = (late ? 0.35 * t.skill ** 4 : t.skill) * (0.08 * t.bluff + (draw > 0.15 ? 0.22 * t.aggression : 0));
     return Math.min(0.97, value + (1 - value) * bluff);
   }
-  // Bigger bets, and bets on later streets, come from stronger hands.
-  const need = 0.82 - 0.28 * t.aggression + 0.16 * (Math.min(1.5, c.size) - 0.5) + (late ? 0.03 : 0);
-  const value = logistic((power - need) / 0.05) * (0.45 + 0.5 * t.aggression);
-  const semi = draw > 0.15 ? 0.45 * t.aggression : 0;
-  const air = power < 0.5 ? t.bluff * (0.3 + 0.55 * t.skill) * (late ? 0.8 : 1.1) : 0.1 * t.aggression;
-  const chance = Math.min(0.97, value + (1 - value) * Math.max(semi, air));
-  return c.beforeRaiser ? chance * LEAD_RATE : chance;
+  // Strong hands bet for value, and some of the weak ones bluff. The middle mostly checks.
+  // Among weaker players a bigger bet means a better hand. Also fitted to what opponents really do.
+  const need = 0.878 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6);
+  const value = logistic((power - need) / 0.071) * Math.min(1, 0.759 + 0.647 * t.aggression);
+  // Good players bluff less on each street. Everyone bluffs far less into a crowd.
+  const willing = 0.329 * t.bluff + 0.56 * t.aggression + [0, 0.298, 0.159, -0.113][c.street] * t.skill - 0.178;
+  const nerve = c.crowd ? willing * (0.866 - 0.617 * t.skill) : willing + 0.065 * (1 - t.skill);
+  const bluff = Math.max(0.01, nerve) * (1 - 0.12 * logistic((power - 0.56) / 0.05));
+  // Betting into the player who raised is rare, and mostly means a very good hand.
+  if (c.beforeRaiser) return 0.6 * logistic((power - 0.94) / 0.035) + 0.12 * bluff;
+  return Math.min(0.97, value + (1 - value) * bluff);
 }
-
-/** How often live players bet into the previous raiser, compared with other spots. */
-const LEAD_RATE = 0.3;
 
 /** True when the last player to bet or raise on the previous street has yet to act on this one. */
 export function actsBeforeRaiser(s: HandState, seat: number): boolean {
@@ -67,6 +73,8 @@ export function actsBeforeRaiser(s: HandState, seat: number): boolean {
   const order = (i: number) => (i - s.setup.button - 1 + n) % n;
   return order(raiser) > order(seat);
 }
+
+export const isCrowd = (s: HandState) => s.players.filter((p) => !p.folded).length > 2;
 
 /** True when this player has called after the flop and never bet or raised there. */
 export const hasOnlyCalled = (s: HandState, seat: number) => {
@@ -135,16 +143,21 @@ export class TableRead {
     const pot = potOf(s);
     const price = owed > 0 ? owed / (pot + owed) : 0;
     const size = action.type === "raise" ? Math.min(2, (action.to! - s.players[seat].bet) / Math.max(1, pot)) : 0.5;
-    const context: BetContext = { street: s.street, facingBet: owed > 0, wasCalling: hasOnlyCalled(s, seat), beforeRaiser: actsBeforeRaiser(s, seat), size };
+    const context: BetContext = { street: s.street, facingBet: owed > 0, wasCalling: hasOnlyCalled(s, seat), beforeRaiser: actsBeforeRaiser(s, seat), crowd: isCrowd(s), size };
+    // The better the player, the more often they follow balanced play where it is known.
+    const trust = t.skill ** 2;
+    const book = trust > 0.2 ? bookFor(s) : null;
     for (let i = 0; i < 1326; i++) {
       if (!w[i]) continue;
       const bets = aggressionChance(power[i], draw[i], t, context);
       let like: number;
       if (action.type === "raise") like = bets;
-      else if (owed > 0) like = continueChance(power[i], price, s.street, t, s.players[seat].bet > 0) * (1 - bets);
+      else if (owed > 0) like = continueChance(power[i], price, s.street, t, s.players[seat].bet > 0, context.wasCalling) * (1 - bets);
       else like = 1 - bets;
+      const split = book?.(ALL_COMBOS[i]);
+      if (split) like += trust * ((action.type === "raise" ? (owed > 0 ? split[2] : split[1] + split[2]) : split[owed > 0 ? 1 : 0]) - like);
       // A tiny floor keeps surprising hands possible without letting them pile up.
-      w[i] *= 0.002 + like;
+      w[i] *= 0.0003 + like;
     }
   }
 

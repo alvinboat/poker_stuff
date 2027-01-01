@@ -515,6 +515,15 @@ export class Solution {
     return node.acts.map((act, a) => ({ act, share: all ? sums[a] / all : 0 }));
   }
 
+  /** How often each hand gets to a decision, and how often it then takes each action. */
+  plan(path: readonly (number | { card: Card })[] = []): { id: number; weight: number; shares: number[] }[] {
+    const { node, reach } = this.at(path);
+    const { ids, n } = this.hands[node.side];
+    const plan = node.acts.map(() => new Float64Array(n));
+    this.policy(node, true, plan);
+    return Array.from({ length: n }, (_, i) => ({ id: ids[i], weight: reach[node.side][i], shares: plan.map((p) => p[i]) }));
+  }
+
   /** Balanced play for every hand at a decision: how often each action, and what each is worth. */
   choices(path: readonly (number | { card: Card })[] = []): Map<number, Choice[]> {
     const { node, board, reach } = this.at(path);

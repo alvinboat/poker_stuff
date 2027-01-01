@@ -87,7 +87,7 @@ Start with your strongest hands. Against an early raise that's queens or better 
 
 Why not just call with aces to trap people? Because most of the time, they'll call you anyway. A re-raise builds a big pot with the best hand, and gets rid of players who might get lucky cheaply.
 
-**How much?** About **3 times their raise** if you'll be in position, and **4 times** if you won't. Add one more raise-size for each player who has already called.
+**How much?** About **3 times their raise** if you'll be in position, and **4 times** if you won't. Add one more raise-size for each player who has already called. Re-raising over a raise and a call is known as a **squeeze**: the raiser is caught between you and the caller, so it wins the pot on the spot more often.
 
 ```hand
 ask: The cutoff raises to $8. You're on the button with two kings. How much do you raise to?
@@ -139,7 +139,7 @@ They're risking $25 to win the $11 that's out there. If you gave up every time w
 | Middle position | Queens or better, AK | Jacks down to eights, AQ, AJ and KQ suited |
 | Late position | Queens or better, AK | Jacks down to sixes, AQ, and suited cards that are both ten or higher |
 
-Raising again is called a **[[four-bet]]**. Queens and AK can go either way from any seat. From middle and late seats, A5 suited is the bluff. Everything else folds, and that's most of what you raised with.
+Raising again is called a **[[four-bet]]**. Make it about **two and a half times their raise**: $25 becomes $60 or so. Queens and AK can go either way from any seat. From middle and late seats, A5 suited is the bluff. Everything else folds, and that's most of what you raised with.
 
 > **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest.
 

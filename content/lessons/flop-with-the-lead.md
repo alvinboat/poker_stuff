@@ -159,6 +159,27 @@ If they check to you, you have a free choice: bet, or take a free card. That's p
 
 If you're first to act, it's harder. You have to decide before knowing anything. So bet your good hands and your good draws, and check more of the rest. On K 7 2, balanced play bets {{solved Kh7d2c bets first}} out of position instead of {{solved Kh7d2c bets}}. It's the cost of the seat, and it's why you raised fewer hands from there.
 
+Some of those checks are strong hands, on purpose. If you only ever checked when you'd missed, a good opponent would bet every time you did. Here's how often balanced play bets two pair or better on the same flop:
+
+| Flop | You act last | You act first |
+| --- | --- | --- |
+| K♥ 7♦ 2♣ | {{solved Kh7d2c very-strong}} | {{solved Kh7d2c very-strong first}} |
+| J♥ 8♥ 3♣ | {{solved Jh8h3c very-strong}} | {{solved Jh8h3c very-strong first}} |
+
+Acting last, a check gives up a whole street of betting. Acting first, it doesn't have to: they may bet, and then you can call or raise.
+
+> **Adjust.** This only matters against someone who attacks your checks. Most people don't. They call, so keep betting your strong hands.
+
+```hand
+ask: You raised from the cutoff and a strong, aggressive player called on the button. You're first to act on the flop with top pair and the best kicker. What does balanced play do?
+hole: Ac Kd
+board: Kh 7d 2c
+facts: {Pot: $19}
+choices: [Sometimes bet and sometimes check, Always bet, Always check]
+answer: Sometimes bet and sometimes check
+why: "Both are worth about the same here. Checking this hand now and then is what stops them from betting every time you check."
+```
+
 If someone else made the last raise before the flop, check and let them act.
 
 ## When they raise your c-bet
@@ -236,6 +257,7 @@ steps:
 - "The best misses to bet are draws and overcards. Give up the rest."
 - "Against one opponent: bet more than half the time on flops that suit you, one time in four on flops that suit them."
 - "One pair on a flop that already allows a straight or flush: one bet at most."
+- "First to act against a strong player: check some good hands too, so they can't attack every check."
 - "If a quiet player raises your c-bet, believe it."
 ```
 
@@ -300,6 +322,10 @@ steps:
   choices: [Check, Bet big, Bet small three times]
   answer: Check
   why: You'd be betting without information and with nothing to fall back on.
+- ask: You're first to act against a strong player. Why does balanced play check some of its best hands?
+  choices: ["So they can't bet every time you check", "To save money when you're beaten", "Because strong hands don't need more money"]
+  answer: "So they can't bet every time you check"
+  why: If a check always meant weakness, they'd bet and you'd fold. With some strong hands in there, attacking your checks is risky.
 - ask: What does the raiser have more of than the caller?
   choices: [Big cards and big pairs, Small pairs and connected cards, Flush draws]
   answer: Big cards and big pairs

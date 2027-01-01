@@ -4,6 +4,7 @@ import { ALL_CLASSES, handClass } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, boardOf, legalActions, startHand, type Action, type HandRecord, type HandState, type Street } from "@/engine/table";
 import type { Card } from "@/engine/cards";
+import { bookFor } from "@/solver/book";
 import { balancedPlay, canSolve, CAREFUL } from "@/solver/spot";
 import { analyse, candidateRaises, type Analysis } from "@/strategy/ev";
 import { HAND_PERCENTILE } from "@/strategy/hands";
@@ -201,13 +202,23 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
   const boardPaired = new Set(boardRanks).size < board.length;
   // Likewise three of a kind, when all three are on the board.
   const boardTrips = boardRanks.some((r) => boardRanks.filter((x) => x === r).length >= 3);
-  const onePair = mine <= Category.Pair || (mine === Category.TwoPair && boardPaired) || (mine === Category.Trips && boardTrips);
-  const middling = onePair && a.made < (boardPaired ? 0.8 : 0.89);
+  // And when four on the board share a suit, anything short of a flush is a modest hand.
+  const fourSuited = [0, 1, 2, 3].some((x) => board.filter((c) => (c & 3) === x).length >= 4);
+  const onePair = mine <= Category.Pair || (fourSuited && mine < Category.Flush) || (mine === Category.TwoPair && boardPaired) || (mine === Category.Trips && boardTrips);
+  const middling = onePair && (fourSuited || a.made < (boardPaired ? 0.8 : 0.89));
   const normalSize = (to: number) => {
     const f = (to - s.currentBet) / (a.pot + a.toCall);
     return f >= 0.28 && f <= 1.05;
   };
-  const debatable =
+  // Against good players, a play that balanced play makes regularly with this kind of hand is no mistake either.
+  const split = read.traitsOf(s.toAct).skill > 0.6 ? bookFor(s)?.(hole) : null;
+  const often = !split ? 0 : action.type !== "raise" ? split[action.type === "call" ? 1 : 0] : a.toCall ? split[2] : split[1] + split[2];
+  if (often >= 0.6 && verdict !== "good" && best.action.type !== action.type) {
+    verdict = "good";
+    counted = 0;
+    best = chosen;
+  }
+  const debatable = often >= 0.2 ||
     (action.type === "call" && best.action.type === "raise" && onePair) ||
     (action.type === "check" && best.action.type === "raise" && middling) ||
     (action.type === "raise" && best.action.type === "raise" && normalSize(action.to)) ||
@@ -231,7 +242,7 @@ function gradePostflop(s: HandState, action: Action, read: TableRead, samples: n
     verdict,
     loss: round(counted),
     numbers: { equity: a.equity, required: a.required, options: a.options.map((o) => ({ action: o.action, ev: round(o.ev) })) },
-    ...explainPostflop({ s, action, best: best.action, verdict, debatable, analysis: a }),
+    ...explainPostflop({ s, action, best: best.action, verdict, debatable, often, analysis: a }),
   };
 }
 

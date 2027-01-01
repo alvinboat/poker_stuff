@@ -3,6 +3,7 @@
  * doesn't reach the goal, the table is testing something that isn't taught.
  *   npx tsx scripts/check-taught.ts [slug, or all] [hands] [show]
  */
+import { groupOf } from "@/strategy/board";
 import { cardsLabel } from "@/engine/cards";
 import { seededRng } from "@/engine/rng";
 import { boardOf, legalActions, positionOf, potOf } from "@/engine/table";
@@ -12,7 +13,6 @@ import { actionWords } from "@/grading/explain";
 import type { Spot } from "@/practice/finder";
 import { RECIPES } from "@/practice/recipes";
 import { judge, PracticeRun } from "@/practice/run";
-import { groupOf } from "@/practice/taught";
 import { WEEKS } from "./student";
 
 const only = process.argv[2] ?? "all";

@@ -9,7 +9,7 @@ import { act, boardOf, potOf, startHand, type HandRecord, type HandState } from 
 import { doing } from "@/grading/explain";
 import type { Decision } from "@/grading/grade";
 import { HERO } from "@/game/session";
-import { drawOuts, textureOf, textureWord } from "@/strategy/board";
+import { drawOuts, groupOf, textureOf, textureWord } from "@/strategy/board";
 import type { Traits } from "@/strategy/preflop";
 import { facing, facingShare, hasLead, heroActed, rivals, type Kind } from "./finder";
 
@@ -20,24 +20,6 @@ export interface Lesson {
 }
 export type Rule = (s: HandState) => Lesson;
 
-/** The hand in the words the lessons use. "Top pair" here has a weak kicker, and "strong" is one good pair. */
-export type HandGroup = "nothing" | "small pair" | "middle pair" | "top pair" | "strong" | "very strong";
-
-export function groupOf(hole: readonly Card[], board: readonly Card[]): HandGroup {
-  const mine = categoryOf(evaluate([...hole, ...board]));
-  const shared = board.length === 5 ? categoryOf(evaluate(board)) : new Set(board.map(rankOf)).size < board.length ? Category.Pair : Category.HighCard;
-  const ranks = board.map(rankOf).sort((a, b) => b - a);
-  const [a, b] = hole.map(rankOf);
-  if (mine >= Category.Trips && mine > shared) return "very strong";
-  if (mine === Category.TwoPair && a !== b && ranks.includes(a) && ranks.includes(b)) return "very strong";
-  if (a === b) return a > ranks[0] ? "strong" : a > ranks[1] ? "middle pair" : "small pair";
-  const paired = [a, b].filter((r) => ranks.includes(r));
-  if (!paired.length) return "nothing";
-  const best = Math.max(...paired);
-  if (best === ranks[0]) return (best === a ? b : a) >= JACK ? "strong" : "top pair";
-  return best >= ranks[1] ? "middle pair" : "small pair";
-}
-const JACK = 9;
 const QUEEN = 10;
 
 // ---------------------------------------------------------------- reading the hand

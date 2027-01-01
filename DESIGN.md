@@ -63,7 +63,7 @@ Each idea arrives on the day it's needed:
 | When two plays earn the same, mixing them costs nothing | Expected value |
 | Some boards favor one player's whole range | Reading the board |
 | Bet strong and weak hands, check the middle | Why you bet |
-| Bet small and often, or big and seldom | The flop when you raised |
+| Bet small and often, or big and seldom. Check some strong hands when you act first | The flop when you raised |
 | How much to defend, so bluffing you isn't free | The flop when you called |
 | The size of a bet sets how many bluffs belong with it | Bet sizing |
 | Fewer bluffs on each street. A checked flop isn't proof of weakness | The turn |
@@ -156,7 +156,10 @@ Click a player's name to see what anyone could have noticed: how many hands they
 Opponents behave like people, not scripts. Each is generated for the game with a skill rating and a personality: how many hands they play, how aggressive they are, how often they bluff, and how hard they are to push off a hand.
 
 - **Choices are weighted, not fixed.** For each decision, an opponent estimates its hand and the price, gives every option a probability, and picks one at random. The same spot can play out differently.
-- **Lower skill means human mistakes,** such as overrating a weak pair, chasing draws at a bad price, or ignoring position.
+- **Lower skill means human mistakes,** such as overrating a weak pair, chasing draws at a bad price, or ignoring position. Weak players bet when they have it, call too much, and change their bet size with their hand.
+- **Good players give little away.** Their bet sizes suit the board, not their cards. They sometimes check their best hands, and they bluff about as often as their bets need.
+- **Good players know the flop.** Balanced play is worked out ahead of time for 96 flops in five common situations. With one opponent, strong players start from the closest ones and lean toward whatever earns more.
+- **Good players notice you.** From a rating of 1100 up, they watch how often you play, bet and call, and slowly adjust. Bluff all the time and they call more. Fold all the time and they bluff more.
 - **Mood shifts.** Some players get reckless after losing a big pot.
 - **Experts solve the hand in front of them.** With one opponent left on the turn or river, a level 6 player works out balanced play for both ranges and follows it, bluffs and all.
 - **No cheating.** Opponents never see your cards or the cards to come.
@@ -175,7 +178,7 @@ Reflection judges your decisions, not your results, so a good call that loses is
 3. It compares the expected value of folding, calling and betting, and labels your choice **good**, **close**, **mistake** or **big mistake**.
 4. It explains the verdict in one or two plain sentences and links to the relevant chapter or drill. When a rule from the course fits, that comes first, with the numbers in smaller text below. Following a rule from the course never counts as a mistake. If the numbers disagree, the app says so and calls it close.
 
-At level 6, turn and river decisions against one opponent are judged by the solver instead. The review says how often balanced play makes each choice, and any choice it makes often counts as good.
+From level 4, a flop decision against one opponent is never called a mistake when balanced play often does the same with that kind of hand, and the review says how often that is. At level 6, turn and river decisions against one opponent are judged by the solver. Any choice it makes often counts as good.
 
 These are well-founded approximations, not perfect solutions. When options are nearly equal, the app says the decision was close and doesn't invent a right answer.
 

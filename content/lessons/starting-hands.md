@@ -195,7 +195,7 @@ So raise {{range SB}} of hands, a little tighter than on the button, and fold th
 
 Learn it in this order, and the grid fills itself in:
 
-1. Under the gun: 66+, suited A10 and up, suited broadway cards, AJ offsuit and KQ offsuit. ("Broadway" means ten and up.)
+1. Under the gun: 66+ (sixes and every higher pair), suited A10 and up, suited broadway cards, AJ offsuit and KQ offsuit. ("Broadway" means ten and up.)
 2. Button: any pair, any ace, any suited king, and hands that look connected.
 3. Everything between is a slide from the first to the second. A hand that's on one list and not on the next is close, so either choice is fine.
 

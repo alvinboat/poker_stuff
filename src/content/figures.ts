@@ -3,7 +3,7 @@ import { equityOf, equityVsRanges, hitChance, requiredEquity } from "@/engine/eq
 import { ALL_COMBOS, parseRange, rangeShare, weightsFrom, type Weights } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import type { Position } from "@/engine/table";
-import { groupOf as handGroup } from "@/practice/taught";
+import { groupOf as handGroup } from "@/strategy/board";
 import { groupOf, OPEN, VS_RAISE } from "@/strategy/charts";
 import solved from "../../content/solved.json";
 

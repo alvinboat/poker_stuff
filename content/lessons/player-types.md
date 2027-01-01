@@ -138,6 +138,22 @@ why: Three hands is a tiny sample. Lean a little towards loose, and look at what
 
 > **In this app.** During a mock game, click a player's name to see what they've done so far and what they've shown. You can note what kind of player you think they are. The app won't tell you at the table, because nobody would at a real one. When you leave the game, the review shows who they really were.
 
+## Choosing a table
+
+Your money comes from other people's mistakes. Once you can tell players apart, you can choose to sit where the mistakes are, and that's often worth more than playing your own hands a little better.
+
+- **A good table:** four or five players see most flops, few people raise before it, and everyone is having a nice time.
+- **A hard table:** most pots are raised and re-raised, and few hands get to a flop. Everyone is waiting for a mistake, including yours.
+
+If you're at a hard table and another has a seat, ask to move. It's a normal request.
+
+```hand
+ask: You've watched two tables for ten minutes. Which do you choose?
+choices: ["Five players see most flops, and hardly anyone raises", "Two players see most flops, and there are a lot of re-raises"]
+answer: "Five players see most flops, and hardly anyone raises"
+why: They're calling too much, so your good hands get paid. At the other table, people fold what they should.
+```
+
 ```worked
 title: Using what you've seen
 you: CO
@@ -184,6 +200,7 @@ steps:
 - "A showdown teaches more than twenty folds. Run the hand backwards."
 - "First impressions are guesses. Update them."
 - "The same action means different things from different players."
+- "Choose the table where the most people call."
 ```
 
 ```check
@@ -243,4 +260,8 @@ steps:
   choices: ["A first guess that they're loose", "Proof that they're bad", "Nothing at all"]
   answer: "A first guess that they're loose"
   why: It leans that way often enough to start with. Replace it as soon as you see how they play.
+- ask: Your table has turned into five careful regulars. Another table has an open seat. What's the best move?
+  choices: [Ask to change tables, Stay and outplay them, Play more hands]
+  answer: Ask to change tables
+  why: You win from mistakes, and these players make few. Choosing the table is part of playing well.
 ```

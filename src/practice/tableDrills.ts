@@ -9,12 +9,11 @@ import { HERO } from "@/game/session";
 import { gradeDecision } from "@/grading/grade";
 import { balancedPlay, type FAST } from "@/solver/spot";
 import type { Style } from "@/opponents/profile";
-import { textureOf, textureWord } from "@/strategy/board";
+import { groupOf, textureOf, textureWord } from "@/strategy/board";
 import { preflopSpot, standardRaise } from "@/strategy/preflop";
 import { facing, findSpot, onlyRival, type Kind, type Spot, type SpotFilter } from "./finder";
 import type { Quiz } from "./quizzes";
 import { RECIPES, type QuizRecipe } from "./recipes";
-import { groupOf } from "./taught";
 
 type Find = (rng: Rng) => SpotFilter;
 /** The same hands the practice tables of these days deal. */

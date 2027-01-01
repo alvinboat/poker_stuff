@@ -7,8 +7,7 @@ import { handClass } from "@/engine/ranges";
 import type { Rng } from "@/engine/rng";
 import { boardOf, legalActions, liveSeats, potOf, type Action, type HandState } from "@/engine/table";
 import { HERO } from "@/game/session";
-import { groupOf } from "@/practice/taught";
-import { drawOuts, textureOf, textureWord } from "@/strategy/board";
+import { drawOuts, textureOf, textureWord, groupOf } from "@/strategy/board";
 import { preflopSpot, soundPlay, standardRaise } from "@/strategy/preflop";
 
 const kindOf = (s: HandState) => groupOf(s.setup.holes[HERO], boardOf(s));

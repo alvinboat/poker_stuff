@@ -2,6 +2,7 @@ import { seededRng, type Rng } from "@/engine/rng";
 import { act, dealHand, startHand, type Action, type HandRecord, type HandState } from "@/engine/table";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
+import { Notice, NOTICES } from "@/opponents/notice";
 import { createOpponent, createTable, currentTraits, isDecent, updateMood, type Opponent } from "@/opponents/profile";
 import { TableRead } from "@/strategy/read";
 import { BIG_BLIND, BUY_IN, SMALL_BLIND } from "./stakes";
@@ -22,6 +23,9 @@ export class Session {
   button: number;
   hand!: HandState;
   read!: TableRead;
+  /** The same, as it looks to good players, who have noticed how the learner plays. */
+  private sharp!: TableRead;
+  private readonly habits: Notice;
   record!: HandRecord;
   /** What changed at the table before this hand. */
   notice = "";
@@ -32,6 +36,7 @@ export class Session {
   constructor(levelId: LevelId, seed: number, players = 9) {
     this.rng = seededRng(seed);
     this.level = levelById(levelId);
+    this.habits = new Notice(this.level.typical);
     const table = createTable(this.rng, this.level, players - 1);
     this.seats = [
       { stack: BUY_IN, opponent: null },
@@ -55,6 +60,7 @@ export class Session {
     this.hand = startHand(setup);
     // Everyone judges the others by how this kind of table usually plays.
     this.read = new TableRead(setup.stacks.map(() => this.level.typical));
+    this.sharp = new TableRead(setup.stacks.map((_, i) => (i === HERO ? this.habits.traits() : this.level.typical)));
   }
 
   /** Carries results over: stacks, moods, top-ups and new faces. Notes anything the learner would wonder about. */
@@ -94,7 +100,9 @@ export class Session {
   }
 
   apply(action: Action): void {
+    if (this.hand.toAct === HERO) this.habits.observe(this.hand, action, this.read);
     this.read.observe(this.hand, action);
+    this.sharp.observe(this.hand, action);
     act(this.hand, action);
     this.record.actions.push(action);
   }
@@ -103,7 +111,7 @@ export class Session {
   stepOpponent(): Action {
     const o = this.seats[this.hand.toAct].opponent;
     if (!o) throw new Error("It’s the learner’s turn");
-    const action = decide(this.hand, currentTraits(o), this.read, this.rng);
+    const action = decide(this.hand, currentTraits(o), o.rating >= NOTICES ? this.sharp : this.read, this.rng);
     this.apply(action);
     return action;
   }

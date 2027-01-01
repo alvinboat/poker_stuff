@@ -137,8 +137,10 @@ export function explainBalanced({ s, action, verdict, often, gap, analysis: a }:
 
 export function explainPostflop(x: {
   s: HandState; action: Action; best: Action; verdict: Verdict; debatable: boolean; analysis: Analysis;
+  /** How often balanced play does the same with this kind of hand. 0 when unknown. */
+  often: number;
 }): { why: string; lesson: Lesson } {
-  const { s, action, best, verdict, debatable, analysis: a } = x;
+  const { s, action, best, verdict, debatable, often, analysis: a } = x;
   const facing = a.toCall > 0;
   const river = s.street === 3;
   const at = (act: Action) => a.options.findIndex((o) => o.action.type === act.type && (act.type !== "raise" || (o.action as { to: number }).to === act.to));
@@ -191,15 +193,19 @@ export function explainPostflop(x: {
     }
   };
 
-  if (verdict === "good") return { why: reason(), lesson };
+  const verb = { fold: "folds", check: "checks", call: "calls", raise: facing ? "raises" : "bets" }[action.type];
+  const habit = !often ? "" : ` Balanced play ${often > 0.92 ? `nearly always ${verb}` : `${verb} about ${pct(Math.round(often * 20) / 20)} of the time`} with a hand like this.`;
+
+  if (verdict === "good") return { why: reason() + habit, lesson };
   if (verdict === "close") {
     if (sameType && action.type === "raise" && debatable && actionWords(action, s.street, facing) !== actionWords(best, s.street, facing)) {
       const bigger = (best as { to: number }).to > (action as { to: number }).to;
       return { lesson: { chapter: "bet-sizing", drill: "bet-sizing" }, why: `The size is fine. ${better} might earn a little more, because ${bigger ? "weaker hands here will often pay it" : "it risks less and keeps more weaker hands in"}.` };
     }
+    if (!sameType && habit) return { lesson, why: `${cap(doing(action, s.street, facing))} is a sound choice.${habit} ${better} may earn a little more against the hands they’re likely to hold.` };
     if (!sameType && debatable) return { lesson, why: `${cap(doing(action, s.street, facing))} is a sound choice. ${better} may earn a little more, but it’s too close to be sure.` };
     if (!sameType) return { lesson, why: `Close decision, with ${doing(best, s.street, facing)} perhaps slightly better. ${win}${facing ? `, and ${needs}` : ""}.` };
-    return { lesson, why: `Close decision: more than one play is worth nearly the same here. ${reason()}` };
+    return { lesson, why: `Close decision: more than one play is worth nearly the same here. ${reason()}${habit}` };
   }
 
   let why: string;

@@ -1,5 +1,5 @@
 import { rankOf, suitOf, type Card } from "@/engine/cards";
-import { evaluate } from "@/engine/evaluate";
+import { Category, categoryOf, evaluate } from "@/engine/evaluate";
 import { ALL_COMBOS } from "@/engine/ranges";
 
 export interface BoardProfile {
@@ -110,3 +110,22 @@ export function textureOf(board: readonly Card[]): Texture {
 }
 
 export const textureWord = (t: Texture) => (t.wetness >= 0.5 ? "wet" : t.wetness < 0.2 ? "dry" : "medium");
+
+/** The hand in the words the lessons use. "Top pair" here has a weak kicker, and "strong" is one good pair. */
+export type HandGroup = "nothing" | "small pair" | "middle pair" | "top pair" | "strong" | "very strong";
+
+export function groupOf(hole: readonly Card[], board: readonly Card[]): HandGroup {
+  const mine = categoryOf(evaluate([...hole, ...board]));
+  const shared = board.length === 5 ? categoryOf(evaluate(board)) : new Set(board.map(rankOf)).size < board.length ? Category.Pair : Category.HighCard;
+  const ranks = board.map(rankOf).sort((a, b) => b - a);
+  const [a, b] = hole.map(rankOf);
+  if (mine >= Category.Trips && mine > shared) return "very strong";
+  if (mine === Category.TwoPair && a !== b && ranks.includes(a) && ranks.includes(b)) return "very strong";
+  if (a === b) return a > ranks[0] ? "strong" : a > ranks[1] ? "middle pair" : "small pair";
+  const paired = [a, b].filter((r) => ranks.includes(r));
+  if (!paired.length) return "nothing";
+  const best = Math.max(...paired);
+  if (best === ranks[0]) return (best === a ? b : a) >= JACK ? "strong" : "top pair";
+  return best >= ranks[1] ? "middle pair" : "small pair";
+}
+const JACK = 9;

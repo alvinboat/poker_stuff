@@ -48,6 +48,8 @@ Practice tables are described in `src/practice/recipes.ts`: which hands to look 
 
 Figures about balanced play on the flop, such as `{{solved Kh7d2c bets}}`, come from `content/solved.json`. To work them out again, run `npx tsx scripts/solve-flops.ts 0 1` and then `npx tsx scripts/solve-flops.ts merge`. It takes about an hour. Running `0 3`, `1 3` and `2 3` at the same time splits the work.
 
+Strong opponents, and the feedback from level 4 up, look up balanced flop play in `src/solver/flops.json`. `scripts/solve-book.ts` makes that file in the same way, in about two hours on four cores. Run it again if the starting-hand charts change.
+
 ## Checks
 
 ```
@@ -56,6 +58,8 @@ npm run simulate -- 9000      # do higher levels beat lower ones?
 npx tsx scripts/check-table.ts 3    # how does level 3 play: pots, hands played, betting?
 npx tsx scripts/check-folds.ts 3    # does the grader predict their folds correctly?
 npx tsx scripts/check-ranges.ts 3   # does it judge the strength of their bets correctly?
+npx tsx scripts/check-estimates.ts 3 # is a bet worth what it says, when both choices are played out?
+npx tsx scripts/check-variety.ts 3   # does the same hand get played in different ways?
 npx tsx scripts/check-practice.ts    # are practice hands quick to find, varied and fair?
 npx tsx scripts/check-taught.ts      # can you pass each practice table by following the lessons?
 npx tsx scripts/follow-course.ts 500 3    # does following each week's lessons earn good marks?

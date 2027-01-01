@@ -318,7 +318,7 @@ The poker room:
 - {term: Stand-up game, def: "A side game: everyone stands until they win a pot, and the last one standing pays the others. You can say no.", say: "Stand-up game, five dollars each?", in: customs}
 - {term: Straddle, also: [straddles, straddling], def: "A voluntary bet before the cards are dealt, usually twice the big blind. It makes the game bigger for one hand.", say: "I'll straddle. Five.", in: customs}
 - {term: String bet, also: [string bets], def: "Putting chips in with more than one motion without announcing the amount. Not allowed.", say: "String bet. That's just a call.", in: customs}
-- {term: Table change, def: "Moving to another table with the same game.", say: "Can I get on the list for a table change?", in: adjusting}
+- {term: Table change, def: "Moving to another table with the same game.", say: "Can I get on the list for a table change?", in: player-types}
 - {term: Table stakes, def: "You can only bet what you had on the table when the hand began.", say: "It's table stakes, so you can't add on now.", in: customs}
 - {term: Time, quiet: true, def: "What you say when you need a moment to think. In some rooms, also a fee you pay per half hour instead of rake.", say: "Time, please.", in: customs}
 - {term: Tip, also: [tips, toke], quiet: true, def: "A small thank-you to the dealer after winning a pot, often a dollar.", say: "Don't forget to tip the dealer.", in: customs}

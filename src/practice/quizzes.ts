@@ -16,11 +16,10 @@ import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
 import { createStyled, createTable, STYLE_NAMES, type Opponent, type Style } from "@/opponents/profile";
 import { analyse } from "@/strategy/ev";
-import { boardProfile, drawOuts, textureOf, textureWord } from "@/strategy/board";
+import { boardProfile, drawOuts, groupOf, textureOf, textureWord } from "@/strategy/board";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { TableRead } from "@/strategy/read";
 import { findSpot, type Spot, type SpotFilter } from "./finder";
-import { groupOf } from "./taught";
 
 export interface Quiz {
   view: TableView;

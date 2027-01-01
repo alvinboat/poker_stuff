@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { parseCards, type Card } from "@/engine/cards";
-import { handClass, rangeShare } from "@/engine/ranges";
+import { comboIndex, handClass, rangeShare } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, startHand, type Action, type HandSetup, type HandState } from "@/engine/table";
 import { gradeDecision, gradeHand } from "@/grading/grade";
 import { ratingForLoss, ratingOf } from "@/grading/rating";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
+import { Notice } from "@/opponents/notice";
 import { drawOuts, textureOf } from "@/strategy/board";
+import { analyse } from "@/strategy/ev";
 import { OPEN, OPENING_SEATS, VS_LIMP, VS_RAISE, VS_THREE_BET, VS_FOUR_BET, VS_COLD_THREE_BET, type Response } from "@/strategy/charts";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { preflopPolicy, preflopSpot } from "@/strategy/preflop";
@@ -17,7 +19,7 @@ const fold: Action = { type: "fold" }, check: Action = { type: "check" }, call: 
 const to = (n: number): Action => ({ type: "raise", to: n });
 
 /** Two-player pot after the flop: seat 0 (button) opened, seat 2 (big blind) called. */
-function heads(hero: string, board: string, level: LevelId, actions: Action[], stack = 200) {
+function headsUp(hero: string, board: string, level: LevelId, actions: Action[], stack = 200) {
   const spare = "2h3h4h5h6h7h8h9h2s3s4s5s6s7s8s9s2d3d4d5d".match(/../g)!.map((c) => parseCards(c)[0]);
   const used = new Set([...parseCards(hero), ...parseCards(board)]);
   const free = spare.filter((c) => !used.has(c));
@@ -35,6 +37,10 @@ function heads(hero: string, board: string, level: LevelId, actions: Action[], s
     act(s, a);
   }
   expect(s.toAct).toBe(0);
+  return { s, read };
+}
+function heads(...spot: Parameters<typeof headsUp>) {
+  const { s, read } = headsUp(...spot);
   return (a: Action) => gradeDecision(s, a, read, 0, 4000);
 }
 const bad = ["mistake", "big mistake"];
@@ -139,6 +145,22 @@ describe("grading against textbook answers", () => {
     expect(bad).toContain(river(check).verdict);
   });
 
+  it("keeps a side pot away from a player who is already all in", () => {
+    // The button is all in for $20. The two blinds have put in $60 each, so $80 is a side pot.
+    const holes = ["KcKd", "AhAc", "8h7h"].map((h) => parseCards(h) as [Card, Card]);
+    const s = startHand({ stacks: [20, 200, 200], button: 0, smallBlind: 1, bigBlind: 2, rake: null, holes, runout: parseCards("Kh9s4d2c3s") });
+    const read = new TableRead([0, 1, 2].map(() => levelById(3).typical));
+    for (const a of [to(20), call, to(60), call, check, check, check, check]) { read.observe(s, a); act(s, a); }
+    // Everyone's cards are known here: the kings win the main pot, the aces the side pot.
+    holes.forEach(([a, b], i) => { read.ranges[i].fill(0); read.ranges[i][comboIndex(a, b)] = 1; });
+    const { options, pot } = analyse(s, read, 400, seededRng(1), { raises: [40] });
+    expect(pot).toBe(140);
+    expect(options[0].action.type).toBe("check");
+    expect(options[0].ev).toBeGreaterThan(75);
+    expect(options[0].ev).toBeLessThan(95);
+    expect(options[1].ev).toBeLessThan(125);
+  });
+
   it("doesn’t bluff calling stations", () => {
     const g = heads("7h6h", "KcQd8s4c2d", 1, [check, to(10), call, check, to(20), call, check]);
     expect(g(check).verdict).not.toMatch(/mistake/);
@@ -160,7 +182,7 @@ describe("opponents", () => {
       const s = startHand({ stacks: [200, 200, 200], button: 0, smallBlind: 1, bigBlind: 2, rake: null, holes, runout: parseCards("Ks7h4d2cJc") });
       const typical = levelById(3).typical;
       const read = new TableRead([typical, typical, typical]);
-      for (const a of [to(8), fold, call]) { read.observe(s, a); act(s, a); }
+      for (const a of [to(8), fold, call, check, to(12)]) { read.observe(s, a); act(s, a); }
       const rng = seededRng(3);
       return new Set(Array.from({ length: 40 }, () => JSON.stringify(decide(s, typical, read, rng))));
     };
@@ -168,6 +190,31 @@ describe("opponents", () => {
     expect(a.size).toBeGreaterThan(1);
     // Changing everyone else's cards changes nothing.
     expect(deal("3h3d5h5d")).toEqual(a);
+  });
+
+  it("bet the same amounts with strong and weak hands when skilled, and sometimes check the best ones", () => {
+    const t = { ...levelById(5).typical, skill: 1 };
+    const play = (hero: string) => {
+      const { s, read } = headsUp(hero, "Kc7h2d", 5, [check]);
+      const rng = seededRng(6);
+      const bets = Array.from({ length: 400 }, () => decide(s, t, read, rng)).flatMap((a) => (a.type === "raise" ? [a.to] : []));
+      return { often: bets.length / 400, small: bets.filter((x) => x <= 7).length / bets.length };
+    };
+    const set = play("7c7d");
+    const air = play("QsJs");
+    expect(air.often).toBeGreaterThan(0.1);
+    expect(Math.abs(set.small - air.small)).toBeLessThan(0.25);
+    expect(set.often).toBeGreaterThan(0.6);
+    expect(set.often).toBeLessThan(0.95);
+  });
+
+  it("notice a learner who never folds, and nothing about one they haven't seen play", () => {
+    const typical = levelById(5).typical;
+    const notice = new Notice(typical);
+    expect(notice.traits()).toEqual(typical);
+    const { s, read } = headsUp("AhKd", "Qc8h4d", 5, [to(8)]);
+    for (let i = 0; i < 40; i++) notice.observe(s, call, read);
+    expect(notice.traits().stickiness).toBeGreaterThan(typical.stickiness + 0.2);
   });
 
   it("open wider in late position when skilled", () => {

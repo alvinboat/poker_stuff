@@ -28,7 +28,7 @@ If you remember this table, the rest of the day is examples.
 Every step away from the baseline opens a hole of your own. If you stop bluffing, a careful player can fold whenever you bet. So let two things decide how far you go:
 
 - **How sure are you?** One strange hand: hardly move. An hour of the same habit: move a lot.
-- **Will they notice?** A calling station never will, so drop your bluffs completely. A regular might, so lean a little and come back.
+- **Will they notice?** A calling station never will, so drop your bluffs completely. A regular might, so lean a little and come back. In this app, most players from level 4 up do notice how often you play, bet and call.
 
 And change only what the mistake touches. If someone calls too much on the river, that's no reason to play different hands before the flop against everyone else.
 

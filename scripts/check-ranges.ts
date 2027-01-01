@@ -11,7 +11,7 @@ import { decide } from "@/opponents/decide";
 import { levelById } from "@/opponents/levels";
 import { createTable } from "@/opponents/profile";
 import { boardProfile } from "@/strategy/board";
-import { actsBeforeRaiser, aggressionChance, hasOnlyCalled, TableRead } from "@/strategy/read";
+import { actsBeforeRaiser, aggressionChance, hasOnlyCalled, isCrowd, TableRead } from "@/strategy/read";
 
 const level = levelById(Number(process.argv[2]));
 const until = Date.now() + Number(process.argv[3] ?? 20) * 1000;
@@ -36,7 +36,7 @@ for (let h = 0; Date.now() < until; h++) {
       let total = 0, bets = 0;
       for (let i = 0; i < 1326; i++) if (w[i]) {
         total += w[i];
-        bets += w[i] * aggressionChance(power[i], draw[i], level.typical, { street: s.street, facingBet, wasCalling: hasOnlyCalled(s, seat), beforeRaiser, size: 0.5 });
+        bets += w[i] * aggressionChance(power[i], draw[i], level.typical, { street: s.street, facingBet, wasCalling: hasOnlyCalled(s, seat), beforeRaiser, crowd: isCrowd(s), size: 0.5 });
       }
       last = { key: `${["", "flop", "turn", "river"][s.street]} ${facingBet ? "raise" : beforeRaiser ? "lead" : "bet"}`, chance: bets / total };
     } else last = null;

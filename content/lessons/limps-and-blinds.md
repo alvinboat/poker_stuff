@@ -91,6 +91,8 @@ You also have to, or the raiser gets your $2 for nothing. A raise to $8 risks $8
 | Middle position | The same, plus most suited hands with two connected or high cards |
 | Late position | About a third of all hands |
 
+A raise from the small blind counts as late position. You'll act after them for the rest of the hand, so those calls are easier to play well.
+
 But remember what you're buying: a hand played out of position until the end. Don't call with hands like K6 offsuit or Q8 offsuit just because you're "already in". Money in the pot isn't yours any more.
 
 ```hand

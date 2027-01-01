@@ -10,9 +10,8 @@ import { parseCards, type Card } from "@/engine/cards";
 import { equityVsRanges } from "@/engine/equity";
 import { ALL_COMBOS, weightsFrom } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
-import { groupOf } from "@/practice/taught";
 import { Solution } from "@/solver/solve";
-import { drawOuts } from "@/strategy/board";
+import { drawOuts, groupOf } from "@/strategy/board";
 import { OPEN, VS_RAISE, VS_THREE_BET } from "@/strategy/charts";
 
 /** The raiser has position on the big blind, unless marked "first": then a raiser in the cutoff faces a caller on the button. */

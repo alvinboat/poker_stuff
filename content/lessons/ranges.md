@@ -136,6 +136,8 @@ Say you raised under the gun, the big blind called, and you've bet the flop and 
 
 That's 27. Suppose those are the only hands you bet on the river. Then a careful player folds every time, and your best hands win nothing extra. But if you also bet some hands that missed, like Q♥ J♥, they can't tell which kind you have. Now they have to call some of the time.
 
+Checks work the same way. If you check only when you've missed, a careful player bets every time you check. So a few strong hands belong there too, as you saw when you were first to act on the flop.
+
 How many misses should you add? That depends on how much you bet, and it's tomorrow's subject.
 
 ```hand
