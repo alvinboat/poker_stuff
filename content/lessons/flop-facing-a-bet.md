@@ -171,7 +171,7 @@ verify: play 3 BTN f f r8 f f f c f f r12
 The same bet means different things from different people:
 
 - **The player who raised before the flop** bets often, with good hands and bad. That's a c-bet. Give it normal respect.
-- **A player who only called before the flop** and now bets into the raiser usually has something. Give it more.
+- **A player who only called before the flop** and now bets into the raiser usually has something, most often a pair or a draw they'd like to keep cheap. It's known as a **[[donk bet]]**. Give it more respect than a c-bet, but don't be scared of it: call with your good pairs and draws, raise two pair or better, and let your misses go.
 - **Someone who bets into three or four people** nearly always has something. Give it a lot.
 
 And count the players **behind** you. If two people still have to act, you need a better hand to call, for the same reason you did before the flop.
@@ -183,6 +183,17 @@ board: Kc 9s 5h
 choices: [Fold, Call $20, Raise to $60]
 answer: Fold
 why: Someone bet into four opponents, so they have a king or better most of the time. And three people behind you could have one too.
+```
+
+```hand
+ask: You raised on the button and the big blind called. Before you can do anything, they bet.
+hole: Ac Qd
+board: Jh 8h 4s
+facts: {Pot before the bet: $17, Bet to you: $12}
+choices: [Fold, Call $12, Raise to $40]
+answer: Fold
+why: They bet into the player who showed strength, so they nearly always have a pair or a draw. You have neither, and two thirds of the pot is a lot to pay for six uncertain outs.
+verify: play 3 BTN f f f f f f r8 f c r12
 ```
 
 ## Check-raising

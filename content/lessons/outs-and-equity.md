@@ -91,6 +91,8 @@ why: No more betting is possible, so one call buys both cards.
 
 With a flush draw and an open-ended straight draw, it's tempting to add 9 and 8 and say 17. But two of those cards do both jobs. The right number is 15.
 
+A straight draw and a flush draw together are called a **[[combo draw]]**. It's the strongest draw there is. On a flop of K♣ 9♥ 6♥, 8♥ 7♥ beats a pair of kings {{equity 8h7h v AsKd on Kc9h6h}} of the time, with nothing made yet.
+
 ```hand
 ask: How many cards give you a straight or a flush?
 hole: Jh 10h
