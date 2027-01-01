@@ -206,7 +206,8 @@ export const RECIPES: Record<string, Recipe> = {
     brief: "You raised before the flop and it’s your turn to bet or check.",
     tips: ["Whose flop is it? High cards suit you, low connected ones suit them.", "One opponent and a dry board: bet often, and small.", "Several opponents: bet when you have something."],
     finds: [1, 1, 2].map((most) => () => ({
-      level: 3, street: 1, want: ["raise", "raise", "check"], at: (s) => hasLead(s) && canCheck(s) && (most === 1 ? rivals(s) === 1 : rivals(s) >= 2), clear: 0.05, rule: TAUGHT.flopLead,
+      level: 3, street: 1, want: most === 1 ? ["raise", "raise", "check"] : ["raise", "check", "check"], clear: 0.05, rule: TAUGHT.flopLead,
+      at: (s) => hasLead(s) && canCheck(s) && (most === 1 ? rivals(s) === 1 : rivals(s) >= 2),
     })),
   },
   "flop-facing-a-bet": {

@@ -2,7 +2,7 @@ import { COMBO_CLASS } from "@/engine/ranges";
 import { boardOf, potOf, type Action, type HandState } from "@/engine/table";
 import { boardProfile } from "@/strategy/board";
 import { preflopPolicy, preflopSpot, type Traits } from "@/strategy/preflop";
-import { actsBeforeRaiser, aggressionChance, continueChance, hasOnlyCalled, isCrowd, type TableRead } from "@/strategy/read";
+import { actsBeforeRaiser, aggressionChance, answering, continueChance, hasOnlyCalled, isCrowd, standingOf, type TableRead } from "@/strategy/read";
 
 /** From this rating up, opponents pay attention to how the learner plays. */
 export const NOTICES = 1100;
@@ -60,8 +60,8 @@ export class Notice {
     const { power, draw } = boardProfile(boardOf(s));
     if (owed > 0) {
       const price = owed / (potOf(s) + owed);
-      const raised = s.players[seat].bet > 0;
-      note(this.calls, action.type !== "fold", usual((i) => continueChance(power[i], price, s.street, t, raised, hasOnlyCalled(s, seat))));
+      const asked = answering(s, seat, standingOf(w, power));
+      note(this.calls, action.type !== "fold", usual((i) => continueChance(power[i], price, s.street, t, asked)));
     } else {
       const context = { street: s.street, facingBet: false, wasCalling: hasOnlyCalled(s, seat), beforeRaiser: actsBeforeRaiser(s, seat), crowd: isCrowd(s), size: 0.6 };
       note(this.bets, action.type === "raise", usual((i) => aggressionChance(power[i], draw[i], t, context)));

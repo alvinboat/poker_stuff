@@ -6,7 +6,7 @@ import { randomInt, type Rng } from "@/engine/rng";
 import { boardOf, legalActions, potOf, type Action, type HandState } from "@/engine/table";
 import { boardProfile } from "./board";
 import type { Traits } from "./preflop";
-import { actsBeforeRaiser, aggressionChance, continueChance, hasOnlyCalled, isCrowd, type TableRead } from "./read";
+import { actsBeforeRaiser, aggressionChance, answering, continueChance, hasOnlyCalled, isCrowd, standingOf, type TableRead } from "./read";
 
 export interface Option {
   action: Action;
@@ -88,15 +88,18 @@ export function analyse(
   const n = s.players.length;
   const order = (i: number) => (i - s.setup.button - 1 + n) % n;
 
+  const profile = board.length >= 3 ? boardProfile(board) : null;
+
   const rivals = s.players.flatMap((p, i) => {
     if (i === seat || p.folded) return [];
+    const range = read.rangeFor(i, dead);
     return [{
       seat: i,
       p,
-      sampler: new RangeSampler(read.rangeFor(i, dead)),
+      sampler: new RangeSampler(range),
       loose: attention < 1 ? new RangeSampler(read.loose[i]) : null,
       traits: read.traitsOf(i),
-      called: hasOnlyCalled(s, i),
+      asked: answering(s, i, profile ? standingOf(range, profile.power) : undefined),
       // After a check, they can bet on this street or lead on the next one.
       bet: {
         street: (order(i) > order(seat) ? s.street : s.street + 1) as HandState["street"],
@@ -105,7 +108,6 @@ export function analyse(
     }];
   });
   const inPosition = rivals.every((r) => order(r.seat) < order(seat));
-  const profile = board.length >= 3 ? boardProfile(board) : null;
   const myId = comboIndex(hole[0], hole[1]);
   const myPower = profile ? profile.power[myId] : 0.5;
   // Weak hands often get pushed off before showdown, more so when acting first.
@@ -234,7 +236,7 @@ export function analyse(
       for (let i = 0; i < rivals.length; i++) {
         const q = rivals[i].p;
         const owes = Math.min(q.stack, s.currentBet - q.bet);
-        stays[i] = owes <= 0 || luck[i] < continueChance(powerOf(i), owes / (total + owes), s.street, rivals[i].traits, false, rivals[i].called) ? 1 : 0;
+        stays[i] = owes <= 0 || luck[i] < continueChance(powerOf(i), owes / (total + owes), s.street, rivals[i].traits, rivals[i].asked) ? 1 : 0;
         if (stays[i]) {
           if (owes > 0) {
             total += owes;
@@ -260,7 +262,7 @@ export function analyse(
         const q = rivals[i].p;
         const owes = Math.min(q.stack, to - q.bet);
         const x = powerOf(i);
-        const stay = owes <= 0 || luck[i] < continueChance(x, owes / (total + owes), s.street, rivals[i].traits, q.bet > 0, rivals[i].called);
+        const stay = owes <= 0 || luck[i] < continueChance(x, owes / (total + owes), s.street, rivals[i].traits, rivals[i].asked);
         stays[i] = stay ? 1 : 0;
         if (!stay || capped[i]) continue;
         anyone = true;

@@ -99,11 +99,13 @@ export function bestKind(s: HandState, read: TableRead, rng: Rng): { kind: Kind;
 /** Plays hands until one fits. Settles for a less clear-cut one when time runs short. */
 export function findSpot(f: SpotFilter, rng: Rng, budgetMs = 1500): Spot {
   const started = performance.now();
-  const wanted = f.want ? pick(rng, f.want) : null;
+  let wanted = f.want ? pick(rng, f.want) : null;
   let fallback: Spot | null = null;
   for (let tries = 0; ; tries++) {
     const spent = performance.now() - started;
     if (spent > budgetMs && fallback) return fallback;
+    // Some plays are rarely right. After a fair search, any play this table asks for will do.
+    if (spent > budgetMs) wanted = null;
     if (spent > budgetMs * 12) throw new Error("Couldn’t find a suitable hand");
 
     const position = f.positions ? pick(rng, f.positions) : null;
@@ -141,6 +143,7 @@ export function findSpot(f: SpotFilter, rng: Rng, budgetMs = 1500): Spot {
         if (lesson && (wanted ? !lesson.plays.includes(wanted) : !lesson.plays.length)) break;
         const { kind, gap } = (spot.best = bestKind(s, spot.read, rng));
         if (lesson && !lesson.plays.includes(kind)) break;
+        if (f.want && !f.want.includes(kind)) break;
         if (gap >= (f.clear ?? CLEAR) && (!wanted || kind === wanted)) return spot;
         if (!fallback && gap >= 0.03) fallback = spot;
         break;

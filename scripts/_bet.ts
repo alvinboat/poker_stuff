@@ -33,7 +33,7 @@ for (let h = 0; Date.now() < until; h++) {
       const ctx = { street: s.street, facingBet: true, wasCalling: hasOnlyCalled(s, me), beforeRaiser: false, crowd: isCrowd(s), size: 0.6 };
       const key = `${["", "flop ", "turn ", "river"][s.street]} ${p.bet > 0 ? "raised    " : price < 0.22 ? "small bet " : price < 0.3 ? "medium bet" : "big bet   "}`;
       const r = (facing.get(key) ?? facing.set(key, Array.from({ length: 10 }, () => [0, 0, 0, 0, 0])).get(key)!)[Math.min(9, Math.floor(b.power[id] * 10))];
-      const raises = aggressionChance(b.power[id], b.draw[id], t, ctx), goes = continueChance(b.power[id], price, s.street, t, p.bet > 0);
+      const raises = aggressionChance(b.power[id], b.draw[id], t, ctx), goes = continueChance(b.power[id], price, s.street, t, { facingRaise: p.bet > 0 });
       r[0]++; r[1] += a.type === "fold" ? 0 : 1; r[2] += raises + (1 - raises) * goes; r[3] += a.type === "raise" ? 1 : 0; r[4] += raises;
       if (a.type !== "fold") seen[0]++;
     }

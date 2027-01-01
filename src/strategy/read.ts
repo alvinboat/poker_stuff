@@ -8,15 +8,38 @@ import { preflopPolicy, preflopSpot, type Traits } from "./preflop";
 
 const logistic = (x: number) => 1 / (1 + Math.exp(-x));
 
-/**
- * Chance that a holding of this strength continues when it must put in
- * `price` of the final pot (0.25 for a half-pot bet). A raise gets more respect than a bet.
- * Weaker players who have `called` on an earlier street want to see it through.
- */
-export function continueChance(power: number, price: number, street: Street, t: Traits, facingRaise = false, called = false): number {
+/** How strong a player's range usually is, on average. */
+const USUAL = 0.64;
+
+export interface CallContext {
+  /** Facing a raise of their own bet, which gets more respect than a bet. */
+  facingRaise?: boolean;
+  /** Called on an earlier street. Weaker players then want to see it through. */
+  called?: boolean;
+  /** More than one opponent left. */
+  crowd?: boolean;
+  /** Average strength of everything they could hold here. People call lighter when nobody has shown much. */
+  standing?: number;
+}
+
+/** Average strength of a range on this board. */
+export function standingOf(range: Weights, power: ArrayLike<number>): number {
+  let sum = 0;
+  let all = 0;
+  for (let i = 0; i < range.length; i++) {
+    sum += range[i] * power[i];
+    all += range[i];
+  }
+  return all ? sum / all : USUAL;
+}
+
+/** Chance that a holding of this strength continues when it must put in `price` of the final pot (0.25 for a half-pot bet). */
+export function continueChance(power: number, price: number, street: Street, t: Traits, c: CallContext = {}): number {
   // Fitted to what opponents at each level really do. The weaker the player, the blurrier the line.
-  const need = 0.527 + 0.051 * Number(street > 1) + 1.246 * (price - 0.25) + 8 * Math.max(0, price - 0.34) - 0.366 * (t.stickiness - 0.45) + (facingRaise ? 0.079 : 0) - (called ? 0.152 * (1 - t.skill) : 0);
-  return logistic((power - Math.min(1, need)) / (0.145 + 0.142 * (1 - t.skill)));
+  const need = [0.438, 0.438, 0.451 + 0.115 * t.skill, 0.484 + 0.137 * t.skill][street] + (1.645 + 0.54 * t.skill) * (price - 0.25) - 0.398 * (t.stickiness - 0.45)
+    + (c.facingRaise ? 0.166 : 0) - (c.called ? 0.132 * (1 - t.skill) : 0) + (c.crowd ? 0.16 : 0) + 0.833 * ((c.standing ?? USUAL) - USUAL);
+  // Almost nobody folds the very best hands.
+  return logistic((power + 3.745 * Math.max(0, power - 0.85) - need) / (0.167 + 0.08 * (1 - t.skill)));
 }
 
 export interface BetContext {
@@ -50,15 +73,17 @@ export function aggressionChance(power: number, draw: number, t: Traits, c: BetC
   }
   // Strong hands bet for value, and some of the weak ones bluff. The middle mostly checks.
   // Among weaker players a bigger bet means a better hand. Also fitted to what opponents really do.
-  const need = 0.878 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6);
-  const value = logistic((power - need) / 0.071) * Math.min(1, 0.759 + 0.647 * t.aggression);
-  // Good players bluff less on each street. Everyone bluffs far less into a crowd.
-  const willing = 0.329 * t.bluff + 0.56 * t.aggression + [0, 0.298, 0.159, -0.113][c.street] * t.skill - 0.178;
-  const nerve = c.crowd ? willing * (0.866 - 0.617 * t.skill) : willing + 0.065 * (1 - t.skill);
-  const bluff = Math.max(0.01, nerve) * (1 - 0.12 * logistic((power - 0.56) / 0.05));
+  const need = 0.89 + 0.16 * (1 - t.skill ** 2) * (Math.min(1.5, c.size) - 0.6) + (c.wasCalling ? 0.045 : 0);
+  const value = logistic((power - need) / 0.068);
+  // Everyone bluffs far less into a crowd, or after only calling.
+  const willing = 0.315 * t.bluff + 0.461 * t.aggression + [0, 0.176, 0.118, -0.06][c.street] * t.skill - 0.148;
+  const nerve = c.crowd ? willing * (0.897 - 0.425 * t.skill) : willing + 0.01 * (1 - t.skill);
+  // On the river, good players bluff with the hands that can't win any other way.
+  const hopeless = c.street === 3 ? 1 + 0.243 * t.skill * logistic((0.4 - power) / 0.05) : 1;
+  const bluff = Math.max(0.01, nerve) * (c.wasCalling ? 0.427 : 1) * hopeless;
   // Betting into the player who raised is rare, and mostly means a very good hand.
-  if (c.beforeRaiser) return 0.6 * logistic((power - 0.94) / 0.035) + 0.12 * bluff;
-  return Math.min(0.97, value + (1 - value) * bluff);
+  if (c.beforeRaiser) return 0.465 * logistic((power - 0.94) / 0.035) + 0.16 * bluff;
+  return Math.min(0.97, value + (1 - value) * Math.min(1, bluff));
 }
 
 /** True when the last player to bet or raise on the previous street has yet to act on this one. */
@@ -86,6 +111,11 @@ export const hasOnlyCalled = (s: HandState, seat: number) => {
   }
   return called;
 };
+
+/** How this player sees the bet they're facing. */
+export const answering = (s: HandState, seat: number, standing?: number): CallContext => ({
+  facingRaise: s.players[seat].bet > 0, called: hasOnlyCalled(s, seat), crowd: isCrowd(s), standing,
+});
 
 /**
  * What each player could hold, judged only from public actions. Feed it every
@@ -144,6 +174,7 @@ export class TableRead {
     const price = owed > 0 ? owed / (pot + owed) : 0;
     const size = action.type === "raise" ? Math.min(2, (action.to! - s.players[seat].bet) / Math.max(1, pot)) : 0.5;
     const context: BetContext = { street: s.street, facingBet: owed > 0, wasCalling: hasOnlyCalled(s, seat), beforeRaiser: actsBeforeRaiser(s, seat), crowd: isCrowd(s), size };
+    const asked = answering(s, seat, owed > 0 ? standingOf(w, power) : undefined);
     // The better the player, the more often they follow balanced play where it is known.
     const trust = t.skill ** 2;
     const book = trust > 0.2 ? bookFor(s) : null;
@@ -152,7 +183,7 @@ export class TableRead {
       const bets = aggressionChance(power[i], draw[i], t, context);
       let like: number;
       if (action.type === "raise") like = bets;
-      else if (owed > 0) like = continueChance(power[i], price, s.street, t, s.players[seat].bet > 0, context.wasCalling) * (1 - bets);
+      else if (owed > 0) like = continueChance(power[i], price, s.street, t, asked) * (1 - bets);
       else like = 1 - bets;
       const split = book?.(ALL_COMBOS[i]);
       if (split) like += trust * ((action.type === "raise" ? (owed > 0 ? split[2] : split[1] + split[2]) : split[owed > 0 ? 1 : 0]) - like);
