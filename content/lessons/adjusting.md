@@ -117,7 +117,7 @@ why: Unless they have a king or a pair in their hand, they fold. A small bet onl
 - Don't bluff them. They don't like folding either.
 - With a big hand, let them do the betting until the river. Then raise.
 
-**At the table:** try to sit on their left, so you act after them. If a seat opens up there, ask for it.
+**At the table:** try to sit with them on your right, so you act after them. If a seat like that opens up, ask for it.
 
 ```hand
 ask: A maniac has bet every street and now bets $60 into $80.
