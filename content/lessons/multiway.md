@@ -1,5 +1,5 @@
 ---
-intro: Five people have seen the flop, and somebody has hit it. Today you learn to assume so, and to be glad of the crowd when the somebody is you.
+intro: Five people have seen the flop, and somebody has hit it. Assume so, and be glad of the crowd when the somebody is you.
 ---
 ## Somebody has something
 

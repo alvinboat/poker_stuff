@@ -1,5 +1,5 @@
 ---
-intro: Someone bets $20. Someone else has $31 left and wants to put it all in. A third player wants to raise. Today you learn who owes what, and who can win it.
+intro: Someone bets $20. Someone else has $31 left and wants to put it all in. A third player wants to raise. Who owes what, and who can win it? By tonight you could settle it for the whole table.
 ---
 ## Keeping count of the pot
 

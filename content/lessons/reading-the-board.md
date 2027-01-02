@@ -1,5 +1,5 @@
 ---
-intro: Two pair can be nearly unbeatable or nearly worthless, and your own two cards won't tell you which. Today you learn to read the ones in the middle.
+intro: Two pair can be nearly unbeatable or nearly worthless, and your own two cards won't tell you which. For that you have to read the ones in the middle.
 ---
 ## Your hand has no fixed value
 

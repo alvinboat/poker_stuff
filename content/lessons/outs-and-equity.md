@@ -1,5 +1,5 @@
 ---
-intro: Nine hearts are still out there, and one of them would win you the pot. Today you learn to turn that into a percentage in about two seconds, without a calculator.
+intro: Nine hearts are still out there, and one of them would win you the pot. You can turn that into a percentage in about two seconds, without a calculator.
 ---
 ## Behind now, ahead later
 

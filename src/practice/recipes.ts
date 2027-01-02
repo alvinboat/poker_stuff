@@ -247,9 +247,14 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "turn-and-river": {
     kind: "spots", playOn: false, count: 15, goal: 12,
-    brief: "It’s the river and nobody has bet. Get paid, or take the showdown?",
-    tips: ["Which worse hands would call?", "If they’ve been calling, don’t be shy.", "Medium hands check."],
-    finds: [() => ({ level: 2, street: 3, want: ["raise", "check"], at: (s) => canCheck(s) && rivals(s) <= 2, clear: 0.05, rule: TAUGHT.river, cards: (h, b) => connects(h, b) })],
+    brief: "It’s the river. Usually nobody has bet yet, and sometimes they bet first. Get paid, or take the showdown?",
+    tips: ["Which worse hands would call?", "If they’ve been calling, don’t be shy.", "Medium hands check.", "They bet and you’re very strong? Raise. With one pair, never."],
+    finds: [
+      ...Array<() => SpotFilter>(4).fill(() => ({ level: 2, street: 3, want: ["raise", "check"], at: (s) => canCheck(s) && rivals(s) <= 2, clear: 0.05, rule: TAUGHT.river, cards: (h, b) => connects(h, b) })),
+      // Regulars bet the river often enough to find these quickly.
+      () => ({ level: 4, street: 3, want: ["raise"], at: (s) => facing(s) >= 4 && facingShare(s) <= 1 && rivals(s) <= 2, clear: 0.04, rule: TAUGHT.riverBet, cards: (h, b) => percentile(h) < 0.35 && made(h, b) >= Category.Trips && connects(h, b) }),
+      () => ({ level: 4, street: 3, want: ["call"], at: (s) => facing(s) >= 6 && facingShare(s) <= 0.8 && rivals(s) === 1, clear: 0.04, rule: TAUGHT.riverBet, cards: (h, b) => percentile(h) < 0.35 && topPairPlus(h, b) && made(h, b) === Category.Pair }),
+    ],
   },
   "facing-big-bets": {
     kind: "spots", playOn: false, count: 15, goal: 11,

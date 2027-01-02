@@ -1,5 +1,5 @@
 ---
-intro: You know why you're betting. Now, how much? Four sizes cover almost every bet you'll ever make, and today you learn which goes where.
+intro: You know why you're betting. Now, how much? Four sizes cover almost every bet you'll ever make, and the board usually tells you which.
 ---
 ## Think in fractions of the pot
 

@@ -1,6 +1,6 @@
 # Fifth Street
 
-Learn No-Limit Texas Hold'em from zero: a 30-day course built on balanced (GTO) play, with a practice table for every day, drills at a real table or on one skill, mock games against six levels of computer players, a glossary of about 340 terms, and a review that grades your decisions instead of your results. The design is in [DESIGN.md](DESIGN.md).
+Learn No-Limit Texas Hold'em from zero: a 30-day course built on balanced (GTO) play, with a practice table for every day, drills at a real table or on one skill, mock games against six levels of computer players, a glossary of about 360 terms, and a review that grades your decisions instead of your results. The design is in [DESIGN.md](DESIGN.md).
 
 ## Run it
 
@@ -24,7 +24,7 @@ Everything works without it. To turn it on, copy `.env.example` to `.env.local`,
 
 | Folder | What it does |
 | --- | --- |
-| `content/` | Lessons and glossary as plain text files |
+| `content/` | Lessons, lookup pages and glossary as plain text files |
 | `src/engine/` | Cards, hand comparison, betting rules, side pots, odds |
 | `src/strategy/` | Starting-hand charts, board reading, estimated ranges, expected value |
 | `src/solver/` | Works out balanced play for two players after the flop |
@@ -40,7 +40,9 @@ Everything works without it. To turn it on, copy `.env.example` to `.env.local`,
 
 ## Editing lessons
 
-Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/figures.ts`). Put quotes around any choice that contains a comma. Glossary terms are marked automatically, except everyday words like "turn", which you mark as `[[turn]]`. A `verify:` line makes the tests check an answer against the engine or the charts. Worked hands are played through the engine, and the plays they recommend have to pass the app's own grading.
+Numbers such as `{{outs 9 47 2}}` are worked out by the app (see `src/content/figures.ts`). Put quotes around any choice that contains a comma. Glossary terms are marked automatically, except everyday words like "turn", which you mark as `[[turn]]`. A `verify:` line makes the tests check an answer against the engine or the charts. Worked hands are played through the engine, and the plays they recommend have to pass the app's own grading. Give a seat to one of the regulars with a line such as `names: {BB: Marge}`.
+
+A quote that starts `> **Common mistake.**` becomes a note in the margin. One that starts `> *1976.*` is set as a story from poker's history. List where it came from in [SOURCES.md](SOURCES.md).
 
 After changing a lesson, run `npx tsx scripts/check-lessons.ts <lesson>`. It names anything that doesn't add up.
 

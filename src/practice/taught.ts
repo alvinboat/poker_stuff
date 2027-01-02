@@ -172,6 +172,14 @@ const river: Rule = (s) => {
   return g === "top pair" ? unsettled : say("Only better hands would call: check and take the showdown.", "check");
 };
 
+/** They bet the river first. */
+const riverBet: Rule = (s) => {
+  const g = group(s);
+  if (scary(s)) return unsettled;
+  if (g === "very strong") return say("Worse hands will call a raise, and a call only wins what’s already there: raise.", "raise");
+  return g === "strong" || g === "top pair" ? say("Good enough for a small bet. But only better hands would call a raise: just call.", "call") : unsettled;
+};
+
 /** Against people who don't bluff enough, which is most of them. A balanced player calls for the baseline instead. */
 const bigBets: Rule = (s) => {
   const g = group(s);
@@ -239,7 +247,7 @@ const onPlainBoards = (rule: Rule): Rule => (s) => {
 export const TAUGHT = {
   potOdds, impliedOdds, byType: (style: Parameters<typeof byType>[0]) => onPlainBoards(byType(style)),
   flopLead: onPlainBoards(flopLead), flopCalled: onPlainBoards(flopCalled), sizing: onPlainBoards(sizing), turn: onPlainBoards(turn), theyStopped: onPlainBoards(theyStopped),
-  river: onPlainBoards(river), bigBets: onPlainBoards(bigBets), bluffs: onPlainBoards(bluffs), shortStacks: onPlainBoards(shortStacks), crowd: onPlainBoards(crowd),
+  river: onPlainBoards(river), riverBet: onPlainBoards(riverBet), bigBets: onPlainBoards(bigBets), bluffs: onPlainBoards(bluffs), shortStacks: onPlainBoards(shortStacks), crowd: onPlainBoards(crowd),
 };
 
 /**

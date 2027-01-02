@@ -1,6 +1,6 @@
 # Fifth Street design doc
 
-January 1, 2027
+January 2, 2027
 
 ## Goal
 
@@ -46,7 +46,19 @@ A lesson teaches one or two rules you can use at the table. Extra detail goes in
 
 Each lesson ends with a few lines to remember. All of them are collected on one page for quick review.
 
-The starting-hand charts for every seat and situation are on a page of their own, linked from the guide. They're the same charts the grading uses.
+Three pages are for looking things up, all linked from the guide:
+
+- **Starting-hand charts** for every seat and situation. They're the same charts the grading uses.
+- **Hand by hand:** the plan for each kind of hand, before and after the flop, and what a play by someone else usually means.
+- **Odds and prices:** every number the course uses, in one place.
+
+### Voice
+
+The lessons sound like someone who has played for years and likes the game: plain, dry and short. They name a real situation before they name an idea, and they'd rather be specific than clever.
+
+- **Four regulars.** Marge calls everything, Len waits for aces, Dutch raises with anything and Faye is good. The reader meets the first of them in week 1, long before Day 25 explains what they are. They turn up in the worked hands, at the practice tables and as small portraits in the margin.
+- **True stories.** Ten days have a short one from poker's history, in the margin style of an old almanac. Each is listed with its source in SOURCES.md. When a story is doubtful, it says so.
+- **No pep talk.** No praise for showing up, no slogans, and no lesson that ends by summing itself up.
 
 ### Balanced play
 
@@ -206,19 +218,22 @@ Its answers are based on the app's calculated numbers, not its own arithmetic. D
 
 ## Glossary
 
-The glossary holds about 340 terms: everything used in the lessons, what you're likely to hear at a live table, and the words players use when they study.
+The glossary holds about 360 terms: everything used in the lessons, what you're likely to hear at a live table, and the words players use when they study.
 
 Each entry has a plain one- or two-sentence definition, an example of someone saying it, and a link to the lesson that covers it. The page is searchable and can be narrowed by topic. In lessons and reviews, hovering over a term shows its definition.
 
 ## Look and feel
 
-The app should feel like a well-made book: calm, light and simple, with a few basic but elegant graphics.
+The app should feel like a well-made book about cards: calm, light and simple, with a few drawings of its own.
+
+- **A deck of thirty.** The course is a deck. Each day is a card in its week's suit, clubs to spades, and the home page lays them out face down until they're done.
+- **Its own cards.** The court cards, the card back, the joker on the "page not found" screen and the four portraits are drawn for the app, in one flat style. The logo is five cards with the last one turned: fifth street.
 
 - **Color:** off-white background, dark text, one muted green accent.
-- **Graphics:** flat, cleanly drawn cards, chips and an oval table, plus small diagrams in lessons where a picture explains faster than words.
+- **Graphics:** flat, cleanly drawn cards, chips and an oval table, plus small diagrams in lessons where a picture explains faster than words. The six levels are casino chips, white to orange.
 - **Motion:** short and functional, such as cards being dealt and chips moving to the pot.
 - **Layout:** one main thing per screen, set like a page. A single column of text, with small labels in the left margin saying where you are ("Week 4, day 27") or what a passage is ("Your turn", "Common mistake"). Lists are separated by thin lines, not boxes. Designed for computer screens only.
-- **Type:** a serif for reading, and a plain sans for buttons, labels and figures. Printed quotes and apostrophes throughout. The suits in the text are the same drawings as on the cards.
+- **Type:** Besley, a sturdy old slab serif, for headings and card numbers. Literata for reading. Instrument Sans for buttons, labels and figures. Printed quotes and apostrophes throughout. The suits in the text are the same drawings as on the cards.
 - **Steady screens:** the table stays put. Answers and buttons appear in space already kept for them, and only one panel is open at a time.
 - **Honest defaults:** an amount the app fills in is one it would grade as good. Where choosing the amount is the exercise, the box starts empty.
 - **Feedback:** a colored word and a sentence, never a badge.

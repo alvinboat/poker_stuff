@@ -1,5 +1,5 @@
 ---
-intro: Marge has called the big blind again. Marge calls it with nearly anything. Today you learn what to do about Marge, and how to lose less from the two seats that cost you money every round.
+intro: Marge has called the big blind again. Marge calls it with nearly anything. There's a good way to deal with Marge, and there are ways to lose less from the two seats that cost you money every round.
 ---
 ## What a limp tells you
 

@@ -51,7 +51,27 @@ What the solver assumes: two players, 100 big blinds, this app's own charts as t
 - **Rake of about 10% up to $5 or $6:** [PokerListings](https://www.pokerlistings.com/poker-guides/poker-rake-explained-the-complete-cash-game-guide), [Two Plus Two forum](https://forumserver.twoplustwo.com/170/live-no-limit-holdem-cash/1-3-open-size-1839275/).
 - **20 to 40 buy-ins:** [PokerNews](https://www.pokernews.com/strategy/how-to-manage-your-poker-bankroll-tips-and-recommendations-23914.htm), [Deuces Cracked](https://www.deucescracked.com/blog/cash-game-bankroll-management-2026-rules-traffic-light-system).
 - **Tells:** [888poker](https://www.888poker.com/magazine/strategy/verbal-poker-tells), [Rare Pike](https://rarepike.com/poker/tells/), [WPT Global](https://wptglobal.com/poker/blog/poker-guides/intermediate/poker-patterns), [PokerNews](https://www.pokernews.com/news/2025/11/breaking-down-poker-live-reads-and-tells-49735.htm), [PokerListings](https://www.pokerlistings.com/blog/pokerlisted/top-5-soft-tells). These were seen only as search summaries, not read in full. Experts disagree about what staring means, so the lesson leaves it out.
+- **Playing online:** 60 to 80 hands an hour at a full table, and starting well below your live stakes ([PokerNews](https://www.pokernews.com/strategy/transitioning-from-live-to-online-cash-games-37061.htm)). How often good six-handed players put money in and raise ([PokerSkill](https://www.pokerskill.com/poker-glossary/vpip/), [PokerListings](https://www.pokerlistings.com/strategy/interpreting-your-opponents-stats)). Sources differ by a few points.
+- **What bet sizes give away:** PokerNews ([1](https://www.pokernews.com/strategy/hand-reading-and-bet-sizing-in-small-stakes-cash-games-23576.htm), [2](https://www.pokernews.com/strategy/using-bet-sizing-tells-to-detect-a-bluff-35400.htm)), [Ed Miller](https://cardplayer.com/poker-news/20644-poker-strategy-with-ed-miller-three-bet-sizing-tells). Nobody gives figures for the smallest possible raise, so that line is table wisdom.
+- **Hosting a game:** PokerNews ([setup](https://www.pokernews.com/poker-home-games/setup-your-poker-table.htm), [rules](https://www.pokernews.com/poker-home-games/betting-blinds-and-rules.htm)). The chip counts are this project's own.
 - **Tipping a dollar per pot:** common knowledge. No source was found.
+
+## The stories
+
+Checked through search summaries, like everything else here. Where a story is shaky, the lesson says so.
+
+| Day | Story | Source |
+| --- | --- | --- |
+| 1 | Robstown and Corky McCorquodale | [Texas House resolution](https://capitol.texas.gov/tlodocs/80R/billtext/html/HC00109F.htm), [PokerNews](https://www.pokernews.com/news/2017/04/poker-pop-culture-047-mystery-texas-holdem-history-27558.htm), [Wikipedia](https://en.wikipedia.org/wiki/Corky_McCorquodale) |
+| 2 | The dead man's hand | [PokerNews](https://www.pokernews.com/news/2016/07/poker-pop-culture-012-25371.htm), [Wikipedia](https://en.wikipedia.org/wiki/Dead_man%27s_hand) |
+| 4 | Passing the buck | [Grammarphobia](https://www.grammarphobia.com/blog/2010/03/passing-the-buck.html), [Phrase Finder](https://phrases.org.uk/meanings/pass-the-buck.html) |
+| 5 | Cepheus | [University of Alberta](https://www.ualberta.ca/folio/2015/01/poker-playing-program-knows-when-to-fold-em.html), [IJCAI](https://www.ijcai.org/Abstract/15/097) |
+| 11 | Doyle Brunson's ten-deuce | Card Player ([1976](https://cardplayer.com/poker-news/4381-wsop-history-1976-recap), [1977](https://cardplayer.com/poker-news/4387-wsop-history-1977-recap)) |
+| 12 | Where "the nuts" comes from | A folk story with no evidence, and told as one ([Anskypoker](https://medium.com/anskypoker/the-history-behind-7-popular-poker-terms-6dc4f1c5ebec), [American Dialect Society](https://listserv.linguistlist.org/pipermail/ads-l/2022-November/162547.html)) |
+| 15 | Pluribus and donk bets | [Carnegie Mellon](https://www.cmu.edu/news/stories/archives/2019/july/cmu-facebook-ai-beats-poker-pros.html) |
+| 22 | Jack Straus and the deuce | [Wikipedia](https://en.wikipedia.org/wiki/Jack_Straus) |
+| 24 | A chip and a chair | [CBS News](https://www.cbsnews.com/news/all-you-need-is-a-chip-and-a-chair), [Wikipedia](https://en.wikipedia.org/wiki/Jack_Straus) |
+| 28 | Chris Moneymaker | [ESPN](https://www.espn.com/poker/story/_/id/23594337/world-series-poker-life-legacy-chris-moneymaker-15-years-2003-wsop-main-event-win-changed-world-poker), [Wikipedia](https://en.wikipedia.org/wiki/2003_World_Series_of_Poker) |
 
 ## Coverage and teaching
 

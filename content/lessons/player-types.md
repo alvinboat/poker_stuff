@@ -1,5 +1,5 @@
 ---
-intro: Sit at enough tables and you'll notice that you keep playing against the same four people. You've met most of them already. Today you learn to recognize them when they turn up under another name.
+intro: Sit at enough tables and you'll notice that you keep playing against the same four people. You've met most of them already. They turn up under other names, and by tonight you should know them on sight.
 ---
 ## Two questions
 

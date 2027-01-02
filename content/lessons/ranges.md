@@ -1,5 +1,5 @@
 ---
-intro: Nobody can look at you and see a pair of kings, whatever they tell you. What good players do is keep a list of what you might have and cross things off it. Today you learn to keep one too.
+intro: Nobody can look at you and see a pair of kings, whatever they tell you. What good players do is keep a list of what you might have and cross things off it. Yours starts today.
 ---
 ## Think in lists, not guesses
 

@@ -1,5 +1,5 @@
 ---
-intro: Len hasn't raised all night. Len has just raised. You have top pair, and you would very much like it to be good. Today is about that moment.
+intro: Len hasn't raised all night. Len has just raised. You have top pair, and you would very much like it to be good. Most people call here. It's how Len pays his rent.
 ---
 ## The size of the problem
 

@@ -1,5 +1,5 @@
 ---
-intro: You can play well and lose for weeks. Today is about surviving that, in your wallet and in your head.
+intro: You can play well and lose for weeks. You'll need enough money for that, and enough sense not to chase it.
 ---
 ## How big luck is
 
