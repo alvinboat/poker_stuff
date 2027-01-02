@@ -1,5 +1,5 @@
 ---
-intro: The bets double in size and only one card is left. The turn is where good hands get paid and bad plans fall apart.
+intro: The bets have doubled and there's one card to come. Everyone who called the flop "just to see" now has to decide what it was they wanted to see.
 ---
 ## Why the turn is different
 
@@ -9,7 +9,7 @@ On the flop the pot is small and two cards are coming. On the turn:
 - **There's only one card to come.** Draws have half the chance they had. A flush draw is down to about one in five.
 - **You know more.** They've already called or bet once. The hands that would fold are gone.
 
-So decisions cost more, and you have better information to make them with. Slow down here. Take a few seconds more than on the flop.
+So decisions cost more here, and you know more when you make them. Take a few seconds longer than you did on the flop.
 
 ```hand
 ask: You bet the flop and they called. Compared with before the flop, what do you know about their hand?
@@ -113,7 +113,7 @@ why: "Count them: three spades on the board and two in your hand make five. It's
 verify: play 3 BTN f f f f f f r8 f c k r6 c k
 ```
 
-Read the board on every card, even when you think you know what you have.
+Read the board again on every card, even when you're sure you know what you have. Especially then.
 
 ```hand
 ask: Now a real draw. You bet the flop with overcards, one careful player called, and they check the turn.

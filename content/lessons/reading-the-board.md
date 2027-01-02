@@ -1,5 +1,5 @@
 ---
-intro: The same hand can be great on one board and worthless on another. Reading the board means seeing what it could give everyone else.
+intro: Two pair can be nearly unbeatable or nearly worthless, and your own two cards won't tell you which. Today you learn to read the ones in the middle.
 ---
 ## Your hand has no fixed value
 
@@ -8,7 +8,7 @@ You have two pair, nines and eights. Is that good?
 - On 9♠ 8♦ 2♣ it's excellent. Only a few hands beat you.
 - On 9♥ 8♥ 7♥ 6♣ it's in terrible shape. Any ten, any five and any two hearts are ahead.
 
-It's the same two pair. So "I have two pair" isn't enough. The better sentence is "I have two pair **on this board**".
+It's the same two pair both times. So finish the sentence when you describe your hand to yourself: two pair **on this board**.
 
 Today gives you three tools: finding the best possible hand, judging how wet the board is, and working out how strong you really are.
 
@@ -63,6 +63,8 @@ verify: nuts
 
 Do this on every flop, even when you've folded. After a week you'll see it at a glance.
 
+> *The name.* You'll hear that "the nuts" goes back to gamblers who bet the nuts off their own wagon wheels, and who would only risk being stranded with an unbeatable hand. Nobody seems to have any evidence for it. Repeat it anyway. It's better than the dictionary.
+
 ## Tool 2: wet or dry
 
 A **dry** board has few draws. The ranks are far apart and the suits don't match. Whoever is ahead usually stays ahead.
@@ -94,13 +96,13 @@ A paired flop such as 8♣ 8♦ 3♠ is dry in a special way. It's hard for anyo
 
 ## Tool 3: how strong are you, really?
 
-Names mislead. Try this instead: of all the hands someone could hold, how many do you beat?
+"Top pair" sounds strong and "middle pair" sounds weak, and neither tells you much. Try this instead: of all the hands someone could hold, how many do you beat?
 
 - Top pair with a good kicker on a dry flop beats about nine hands in ten.
 - Middle pair beats about three in four.
 - Ace high, with no pair, beats about half.
 
-Those sound comfortable. But people don't stay in with random hands. Once someone has called two bets, the bad half of their hands is gone, and what's left is much stronger. So your "nine in ten" shrinks with every bet they call.
+Those sound comfortable until you remember that people don't stay in with random hands. Once someone has called two bets, the bad half of their hands is gone, and what's left is much stronger. So your "nine in ten" shrinks with every bet they call.
 
 ```hand
 ask: You have top pair and they've called a bet on the flop and a bet on the turn. Compared with the flop, how strong is your hand now?

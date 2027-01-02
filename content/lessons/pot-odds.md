@@ -1,5 +1,5 @@
 ---
-intro: Yesterday you learned how often you'll win. Today you learn what it costs. Compare the two and you know whether to call.
+intro: Yesterday was about how often you'll get there. Today is about what they're charging you to try.
 ---
 ## Would you take this bet?
 
@@ -7,9 +7,9 @@ A friend offers you a game. You roll a die. If it's a six, they pay you $10. If 
 
 You'll lose five times out of six. You should still play all night, because the one win is worth more than the five losses.
 
-Now they change the offer: a six pays you $3. Same die, same chance, and now you should refuse. The chance didn't change. The **price** did.
+Now they change the offer: a six pays you $3. Same die, same chance, and now you should keep your money in your pocket, because the **price** is wrong.
 
-Calling a bet in poker is the same. It's never just "how likely am I to win?" It's "how likely, compared with what it costs?"
+Calling a bet works the same way. "How likely am I to win?" is half a question. The other half is what it costs to find out.
 
 ## The price of a call
 
@@ -80,7 +80,7 @@ verify: price 80 20 KsQd
 ```
 
 ```hand
-ask: Same cards, bigger bet.
+ask: Now they bet the whole pot.
 hole: Ah 5h
 board: Kh 9h 2c 7d
 facts: {Pot before the bet: $80, Bet to you: $80}
@@ -90,7 +90,7 @@ why: "Now you pay $80 for a final pot of $240, which needs {{need 160 80}}. Your
 verify: price 80 80 KsQd
 ```
 
-The cards didn't change. The price did. If you remember one sentence from this week, make it this one: **a hand isn't good or bad on its own, only at a price.**
+You called with this hand once and folded it once, and you were right both times. If you remember one sentence from this week, make it this one: **a draw is only good or bad at a price.**
 
 ## Common draws at common prices
 
@@ -104,7 +104,7 @@ Put the last two days side by side. For one card to come:
 | Flush and inside straight (12) | {{outs 12 47 1}} | About half |
 | Flush and open-ended straight (15) | {{outs 15 47 1}} | The full pot, nearly |
 
-By price alone, most draws can't call a normal bet. That surprises people, and it's the most expensive thing beginners don't know. Tomorrow you'll add one more piece, the money you can win **later**, which makes some of these calls right after all. But start from here.
+By price alone, most draws can't call a normal bet. Hardly anyone believes this the first time, and plenty of people pay for years rather than believe it. Tomorrow you'll add one more piece, the money you can win **later**, which makes some of these calls right after all. But start from here.
 
 ```hand
 ask: The turn. You have only a flush draw and they bet the full pot. Both of you have just a little money left after this. Call or fold?
@@ -122,7 +122,7 @@ why: "Nine outs is about {{outs 9 46 1}}, and the price needs {{need 120 60}}. I
 
 The money you've bet belongs to the pot. It doesn't matter who put it there. The only questions are what it costs **now** and what you can win **now**.
 
-This works in both directions. A big pot makes calls cheaper, whoever built it. So it's sometimes right to call at the end of a hand you should never have played.
+It cuts the other way too. A big pot makes calls cheaper, whoever built it, so it's sometimes right to call at the end of a hand you should never have played.
 
 ```hand
 ask: You've already put $70 into this pot and you regret it. On the river they bet $40 into $150. You think you win about 1 time in 4. Call or fold?
@@ -154,7 +154,7 @@ Everything today works in reverse. When you bet, you set the price for them.
 
 If you think they have a flush draw, a bet of a third of the pot gives them a fair price. A bet of two thirds charges {{need 167 67}} for something that happens {{outs 9 46 1}} of the time. If they call, you profit, even though they'll sometimes hit.
 
-So when you have a good hand and draws are possible, the right thought isn't "I hope they fold". It's "I hope they call at this price".
+So with a good hand on a board full of draws, hope they call. You set the price, and it's a bad one.
 
 > **At a real table.** You have plenty of time. Nobody will complain if you take ten seconds to add up the pot. Look at the chips, say the numbers in your head, then act.
 

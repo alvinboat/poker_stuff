@@ -1,11 +1,11 @@
 ---
-intro: Where you sit matters almost as much as what you hold. Acting last means you've seen what everyone else did first.
+intro: When you act last, everyone else has already had to show you something. That's worth so much that the same two cards can be a raise in one seat and a fold three seats away.
 ---
 ## Two players, same cards, different results
 
 Imagine two players with identical cards and identical skill. One always acts first after the flop and one always acts last. Over a year, the second one wins a lot of money from the first.
 
-Nothing about the cards explains it. The second player simply decides with more information, on every street, in every hand.
+The cards don't explain it. The second player just gets to hear the other one's answer before giving their own, on every street of every hand.
 
 That advantage is called **position**. When you act after an opponent, you're **in position** against them. They're **out of position** against you.
 
@@ -53,7 +53,7 @@ why: The button, the small blind and the big blind.
 
 ## The order changes after the flop
 
-This catches everyone at first, so take a moment with it.
+This trips up everyone in the first week, so read it twice.
 
 - **Before the flop,** the player left of the big blind starts. The blinds act **last**.
 - **After the flop,** the first player left of the button starts. The blinds act **first**.
@@ -63,6 +63,8 @@ So the big blind has the last word before the flop and then the first word on ev
 To count how many players act after you before the flop, go clockwise from your seat up to the big blind.
 
 The button is the only seat that acts last on the flop, the turn and the river, every time.
+
+> *The buck.* Before there were plastic disks, players marked the deal with whatever was handy and called it the buck, some say after a knife with a buckhorn handle. If you didn't want to deal, you passed it to the next person. That's where "passing the buck" comes from, and why President Truman kept a sign on his desk saying where it stopped.
 
 ```hand
 ask: You're in the big blind and call a raise from the button. Who has position for the rest of the hand?
@@ -84,7 +86,7 @@ Before you play a hand, count the players still to act. Each one is another chan
 
 With eight players behind you, at least one of them has aces, kings, queens or AK {{anyof QQ+,AK 8}} of the time. With two players behind you, it's {{anyof QQ+,AK 2}}.
 
-That's the whole reason a hand can be a fold in one seat and a raise in another. The cards are the same. The number of people who could beat them isn't.
+So a hand can be a fold in one seat and a raise in another. It didn't get any better on the way. There are just fewer people left who might have it beaten.
 
 ```hand
 ask: You have K♠ 9♦ and everyone before you has folded. Which of these is the best seat to raise it from?
@@ -123,7 +125,7 @@ If you keep records for a year, you'll see the same pattern as every winning pla
 - The early seats roughly break even.
 - Both blinds lose. Everyone loses there, because they pay before seeing their cards and act first afterwards.
 
-You can't avoid the blinds. The goal is to lose less in them than your opponents do, and to make it back with interest on the button.
+Nobody can avoid the blinds. Lose less in them than your opponents do, and make it back with interest on the button.
 
 > **A simple rule to start with.** Out of position, play fewer hands and keep pots small. In position, play more hands and let pots grow.
 

@@ -1,5 +1,5 @@
 ---
-intro: You raised before the flop, someone called, and three cards are on the table. You'll be in this spot more than any other, so today is worth learning well.
+intro: You raised, someone called, and the flop has nothing to do with your hand. You'll be here more often than anywhere else after the flop, so it gets a day to itself.
 ---
 ## Having the lead
 
@@ -62,7 +62,7 @@ Here's what a computer does when the button raised, the big blind called and the
 
 So: **more than half the time when the flop suits you, about one time in four when it suits them.**
 
-Why does it work at all? A bet of a third of the pot has to succeed {{folds 33 100}} of the time. On K 7 2, even a perfect big blind folds {{solved Kh7d2c folds}}. They simply don't have enough good hands. On 8 7 6 they fold only {{solved 8h7h6c folds}}.
+Why does it work at all? A bet of a third of the pot has to succeed {{folds 33 100}} of the time. On K 7 2, even a perfect big blind folds {{solved Kh7d2c folds}}. They don't have enough good hands to do better. On 8 7 6 they fold only {{solved 8h7h6c folds}}.
 
 Now look at **which** hands it bets:
 
@@ -158,7 +158,7 @@ You'll miss two times in three as well, so have a plan for it. Sort your misses:
 - **In between:** one overcard, or nothing much on a flop that suits you. Here a backdoor draw decides it. With three cards to a flush, one turn card in five gives you a reason to bet again. Bet those, and let more of the others go.
 - **Poor misses:** no draw, no overcards, several opponents, or a flop that already allows a straight or a flush. Check, and fold if someone bets.
 
-Giving up is a normal part of this. A player who c-bets every flop is easy to beat: just call or raise them. Against more than one opponent, give up much more.
+You'll give up a lot, and that's fine. Someone who c-bets every single flop is easy to beat: you just call or raise them. Against more than one opponent, give up much more.
 
 ```hand
 ask: You raised and one player called. They check.

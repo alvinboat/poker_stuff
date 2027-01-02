@@ -1,5 +1,5 @@
 ---
-intro: Poker is a betting game played with hidden cards. Today you follow one hand from the first chip to the last, and then play eight of your own.
+intro: Two cards that only you can see, five that everyone can, and four chances to bet on them. Today you follow one hand from the first chip to the last, then play eight of your own.
 ---
 ## What you're trying to do
 
@@ -8,13 +8,15 @@ You're trying to win the **pot**, which is all the money bet during a hand. Ther
 1. Everyone else gives up.
 2. You have the best cards at the end.
 
-The first way is more common than beginners expect. In most hands, nobody ever shows their cards. That's why poker isn't only about being dealt good ones.
+The first way is more common than films suggest. Most hands end with one player left and nobody's cards shown, so being dealt good ones is only part of the game.
 
-You also don't have to win many hands. A good player gives up on about four out of five before they've cost much, and tries to win more money in the few they keep.
+Nor do you have to win many hands. A good player throws away about four in five before they've cost much, and tries to win more money with the ones that are left.
 
 ## The cards
 
 This app teaches No-Limit Texas Hold'em, the game you'll find in nearly every casino. Each player gets two private cards, called **hole cards**. Then up to five more cards are dealt face up in the middle of the table. That's called the **board**, and everyone shares it.
+
+> *1963.* Robstown, Texas, is the official birthplace of hold'em. The state legislature said so in 2007, though nobody has found anything written down at the time to prove it. How it left Texas is better recorded. In 1963 a gambler named Corky McCorquodale introduced it at the California Club in Las Vegas, and it soon spread to the casinos nearby.
 
 Your hand is the best five cards you can make out of those seven. You can use both of your hole cards, one of them, or neither.
 
@@ -30,7 +32,7 @@ why: You use both of your cards to make two pair, aces and sevens. They can only
 verify: winner
 ```
 
-Because the board is shared, everyone's hand grows at the same time. A card that helps you might help someone else more. You'll come back to that thought every day of this course.
+Because the board is shared, every card that lands helps or hurts everybody. The ace that gives you a pair may give someone else a straight. So you'll be asking "who did that help?" for the next thirty days.
 
 ```hand
 ask: The board shows five cards that make a very strong hand by themselves. What does each player use?
@@ -50,7 +52,7 @@ The button matters because it decides who pays first and who acts first.
 kind: seats
 ```
 
-The names around the table look like a lot. For today you need three: the button, and the two seats to its left.
+Ignore most of those names for now. Today you need three seats: the button, and the two to its left.
 
 ## The blinds
 
@@ -135,7 +137,7 @@ If two or more players are left after the river betting, they turn over their ca
 
 If everyone else has folded, there's no showdown. The last player takes the pot and can keep their cards secret. So you can win with nothing, as long as nobody calls.
 
-Now follow a full hand. At each of your turns, decide first, then read on.
+Now follow a full hand. At each of your turns, make up your mind before you read on.
 
 ```worked
 title: Your first full hand

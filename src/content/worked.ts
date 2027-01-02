@@ -22,6 +22,8 @@ export interface RawWorked {
   board: string;
   /** Known cards of others, by seat, for the showdown. */
   shows?: Partial<Record<Position, string>>;
+  /** Who sits where, when it's someone the course has met. */
+  names?: Partial<Record<Position, string>>;
   /** Stacks that aren't $200, by seat. */
   stacks?: Partial<Record<Position, number>>;
   level?: LevelId;
@@ -90,7 +92,8 @@ export function buildWorked(raw: RawWorked, where: string): Worked {
   const done: Action[] = [];
   const steps: WorkedStep[] = [];
   const decisions: Worked["decisions"] = [];
-  const show = () => viewOf(s, NAMES, HERO, "showdown");
+  const names = NAMES.map((name, i) => raw.names?.[positionOf(i, setup.button, NAMES.length)] ?? name);
+  const show = () => viewOf(s, names, HERO, "showdown");
   const street = () => (s.done ? "Result" : STREET_NAMES[s.street]);
   const move = (code: string) => {
     const action = parseAction(code);

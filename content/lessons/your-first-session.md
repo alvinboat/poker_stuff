@@ -3,9 +3,9 @@ intro: A month ago you didn't know what beats what. Today you make a plan for a 
 ---
 ## You already have an edge
 
-Most people who play poker have never studied it. They limp, they call too much, and they play every hand that looks pretty. They don't count the pot. They get angry.
+Most people who play poker have never studied it. They limp, they call too much, they play anything with a face on it, and they couldn't tell you what's in the pot. Then they get angry.
 
-You know which hands to play from which seat. You can price a call, name a reason for each bet, and say how often a bluff has to work. Against a strong player you have a baseline to stand on, and against a weak one you know how to leave it. You don't need to be brilliant. You need to do those ordinary things for a few hours in a row.
+You know which hands to play from which seat. You can price a call, name a reason for each bet, and say how often a bluff has to work. Against a strong player you have a baseline to stand on, and against a weak one you know how to leave it. None of that is brilliant. Doing all of it for five hours in a row very nearly is.
 
 ## Your plan for a session
 
@@ -131,7 +131,23 @@ Go through it with the same questions every time:
 
 Five minutes, one clear sentence at the end. That's worth more than reading about ten hands you didn't play.
 
-Then come back here. The daily practice picks up whatever you got wrong before. Ten minutes a day keeps the numbers fresh, and an hour of mock games a week keeps the habits.
+## If it isn't working
+
+After a few sessions you'll have a complaint. Most complaints have a cause, and a day to read again:
+
+| What keeps happening | What's usually behind it | Read |
+| --- | --- | --- |
+| You lose a little every night, slowly | Too many hands, and limping | Days 5 and 7 |
+| You win small pots and lose big ones | Paying off big bets with one pair | Day 21 |
+| You have good hands and they win nothing | Checking the turn and river with them | Days 19 and 20 |
+| You keep paying for draws that don't come | Calling without counting | Days 9 and 10 |
+| Your bluffs never work | Bluffing people who don't fold, or several at once | Days 22 and 26 |
+| Everyone pushes you around | Folding whenever the flop misses | Day 15 |
+| You get stuck out of position with a so-so hand | Calling raises from the blinds and the early seats | Days 4, 6 and 7 |
+| You're up after two hours and broke after five | Tired, bored or angry | Day 29 |
+| None of these, and you still lose | It may just be luck. Look at your decisions | Days 11 and 29 |
+
+Whatever it turns out to be, come back here between sessions. The daily practice picks up whatever you got wrong before. Ten minutes a day keeps the numbers fresh, and an hour of mock games a week keeps the habits.
 
 ```hand
 ask: You won $240 tonight. Afterwards you remember that you called a $90 river raise with one pair, and happened to win. What do you write in your notes?
@@ -177,40 +193,41 @@ you: BTN
 hole: Ah Qh
 board: Qc 9d 4h 7s 2c
 shows: {LJ: Qd 10s}
+names: {LJ: Marge}
 level: 3
 steps:
   - play: f f c c f f
-    say: "UTG+2 and the lojack limp. You've watched the lojack for half an hour. They've limped a lot, called a lot and never raised. You're on the button. Seat, action... now look at your cards: A♥ Q♥."
+    say: "UTG+2 limps, and so does Marge in the lojack. In half an hour she's limped a lot, called a lot and never raised. You're on the button. Seat, action... now look at your cards: A♥ Q♥."
   - you: r12
     ask: Two limpers.
     choices: [Call $2, Raise to $12, Raise to $6]
     answer: Raise to $12
     why: "Four big blinds plus one for each limper. \"Twelve,\" you say, and put out the chips."
   - play: f f f c
-    say: "The blinds fold, UTG+2 folds, the lojack calls. That's who you wanted. The pot is $29. The flop is Q♣ 9♦ 4♥."
+    say: "The blinds fold, UTG+2 folds, Marge calls. That's who you wanted. The pot is $29. The flop is Q♣ 9♦ 4♥."
   - play: k
-    say: "They tap the table. The nuts are three queens. Mostly dry. You have top pair with the best kicker. Plan: three streets, unless they raise."
+    say: "She taps the table. The nuts are three queens. Mostly dry. You have top pair with the best kicker. Plan: three streets, unless she raises."
   - you: r18
-    ask: This player calls too much. What size?
+    ask: Marge calls too much. What size?
     choices: ["$18", "$8", "Check"]
     answer: "$18"
     why: "A dry board usually means a small bet. Against someone who calls too much, make it bigger."
   - play: c k
-    say: "They call. The turn is the 7♠. The pot is $65. They tap again."
+    say: "She calls. The turn is the 7♠. The pot is $65. She taps again."
   - you: r42
     ask: What worse hands call?
-    choices: ["Weaker queens, nines, J 10, small pairs. Bet $42", "None, now that they called the flop. Check behind"]
+    choices: ["Weaker queens, nines, J 10, small pairs. Bet $42", "None, now that she called the flop. Check behind"]
     answer: "Weaker queens, nines, J 10, small pairs. Bet $42"
     why: "You can name four kinds without trying. Two thirds of the pot."
   - play: c k
-    say: "They sigh and call. The river is the 2♣. A blank. The pot is $149. They check."
+    say: "She sighs and calls. The river is the 2♣. A blank. The pot is $149. She checks."
   - you: r95
     ask: "Your heart is beating. What's the most common expensive mistake in poker?"
     choices: ["Checking a good hand on the river. Bet $95", "Betting too much on the river. Check it back"]
     answer: "Checking a good hand on the river. Bet $95"
-    why: "They've never raised, so they'd have told you by now if they had you beaten. \"Ninety-five.\""
+    why: "A hand that beats yours would have made even Marge raise by now. \"Ninety-five,\" you say."
   - play: c
-    say: "They look at you, look at their cards, and call. You turn over your hand. They show Q♦ 10♠ and say \"nice hand\". You win $339. A month ago, you'd have called $2 before the flop and checked it down."
+    say: "Marge looks at you, looks at her cards, and calls. You turn over your hand. She shows Q♦ 10♠ and says \"nice hand, dear\". You win $339. A month ago you'd have called $2 before the flop and checked it down."
 ```
 
 ```remember

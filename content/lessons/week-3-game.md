@@ -1,5 +1,5 @@
 ---
-intro: Three weeks in, you can play a whole hand with a plan. Today you practice the one skill that ties it together, thinking ahead, against players who punish mistakes.
+intro: Before you bet the flop, know what you'll do on the turn. That one habit is today's lesson, and then there are 30 hands at the mixed table to try it on.
 ---
 ## A plan, not three separate bets
 
@@ -11,7 +11,7 @@ Before you bet the flop, answer three quick questions:
 2. **Which cards change my mind?** Name the bad ones now, before they come.
 3. **What do I do if they raise?**
 
-It takes a moment, and it stops you from making things up under pressure.
+It takes a moment, and then you aren't inventing things on the river with $100 in the middle.
 
 ```hand
 ask: You have top pair with a good kicker on this flop. Which turn cards should make you slow down?
@@ -61,6 +61,38 @@ answer: "8♠ 5♦ 2♣"
 why: There you beat all your ace-king and ace-queen hands. On the other flop, those have all passed you.
 ```
 
+## Three hands everybody asks about
+
+Put two players together and sooner or later one of them says "I never know what to do with jacks." These three come up all the time, and each has a plan.
+
+**Jacks and tens.** At least one higher card comes on {{hit 12 50 3}} of flops when you have jacks, and {{hit 16 50 3}} when you have tens. That doesn't make your pair bad. Against one opponent, bet the flop once or call one bet as if nothing had happened, because they've usually missed too. If a second big bet comes from someone who doesn't bluff much, let it go. With two or three opponents and an ace or king out there, check and give up sooner.
+
+**Ace-king that misses.** It misses about two flops in three, like any two cards. On a flop that suits you, bet once, a third of the pot. You have six outs if they call. After that, stop unless the turn helps. What costs people money is calling bets with it, street after street, because it was so pretty before the flop.
+
+**A small pair that doesn't make a set.** That's seven flops out of eight. If you raised, have one opponent and the flop is high and dry, one small bet is fine. If you called, you were there for the set. Check, fold, and don't think about it again.
+
+```hand
+ask: You raised with jacks and one sensible player called from the big blind. You bet this flop and they called. The turn is the 2♠. They now bet $45 into $41. What do you do?
+hole: Jh Jc
+board: Qs 8d 4c 2s
+choices: [Fold, Raise all in, "Call, and call the river as well"]
+answer: Fold
+why: The first bet was right. Now a sensible player has called with a queen on the board and then bet more than the pot. Jacks beat only a bluff here, and sensible players seldom bluff like this. You've lost $20 with the hand, which is about what jacks should lose when a queen comes.
+verify: play 3 BTN f f f f f f r8 f c k r12 c r45
+```
+
+```hand
+ask: You raised with ace-king, the big blind called, and you bet this flop and got called. The turn is the 5♦. They check.
+hole: Ac Kh
+board: Jd 8s 3c 5d
+choices: [Check, Bet $30, Go all in]
+answer: Check
+why: You've had your one bet. They have something, most likely a pair of jacks or eights, and you have ace high with six outs. Take the free card. Sometimes ace high even wins at the end.
+verify: play 3 BTN f f f f f f r8 f c k r6 c k
+```
+
+The same kind of plan for every other hand you'll be dealt is on [one page](/guide/hands).
+
 ## When the plan breaks
 
 A plan isn't a promise. Change it when you learn something new:
@@ -69,7 +101,7 @@ A plan isn't a promise. Change it when you learn something new:
 - **The board got worse.** A top pair worth three streets is now worth one.
 - **They check twice, and they usually bet.** Your medium hand just got better.
 
-What's **not** a reason to change it: a bad feeling, the size of the pot, or the last hand.
+A bad feeling isn't new information. Neither is the size of the pot, or what happened last hand.
 
 ```hand
 ask: You planned three streets with an overpair. On the turn, a quiet player raises big. What happens to the plan?
@@ -146,7 +178,7 @@ steps:
     ask: Does the plan still hold?
     choices: ["Yes. Bet $30", "No. Check"]
     answer: "Yes. Bet $30"
-    why: "Nothing changed. Weaker kings, nines and club draws all call. This is the street where draws make their mistake."
+    why: "The deuce missed everybody. Weaker kings, nines and club draws all call. This is the street where draws make their mistake."
   - play: c
     say: "They call. The river is the 8♣. That's the card you named on the flop. The pot is $103."
   - you: k
@@ -236,4 +268,8 @@ steps:
   choices: [Bet, Check and hope they bet]
   answer: Bet
   why: Callers check behind. If you want the money, ask for it.
+- ask: "You raised with ace-king, missed the flop, bet a third of the pot and got called. The turn is a blank and they check. What now?"
+  choices: ["Check", "Bet again, bigger", "Go all in"]
+  answer: "Check"
+  why: "One bet was your share of bluffing with this hand. They have something, and you have six outs you can now try for free."
 ```

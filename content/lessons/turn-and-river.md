@@ -1,5 +1,5 @@
 ---
-intro: No more cards, and the biggest pot of the hand. The river is simpler than it feels, because every hand is one of three kinds.
+intro: The cards are all out, so there's nothing left to hope for. What you have now is what you've got, and it's one of three kinds.
 ---
 ## Three kinds of hand
 
@@ -9,7 +9,7 @@ On the river, draws are finished. They either got there or became nothing. So yo
 2. **A hand that wins sometimes, but only gets called by better.** Check it.
 3. **A hand that can't win at a showdown.** Give up, or bluff.
 
-Sort your hand into one of the three and the play follows. Today is about telling 1 from 2, because that's where the money is. Bluffing gets its own day.
+Sort your hand and the play follows. Today is mostly about telling 1 from 2, which is where people leave the most money behind. Bluffing gets its own day.
 
 ```hand
 ask: You have the third-best pair on the river. Your opponent checks. Which kind is it?
@@ -74,7 +74,7 @@ answer: Check
 why: "Who calls? A tight player with a smaller pair folds. An ace that calls has a better kicker, and K 10, Q J and 8 6 beat you too. You win at a showdown often, and rarely when called."
 ```
 
-The two hands look alike. The difference is who you're up against and what they'd call with. **Value depends on the caller, not on your cards.**
+The two hands look alike on paper. In the first, somebody would call with worse. In the second, they wouldn't. **Your hand is only worth a bet if there's somebody to pay it.**
 
 ## Being first to act
 
@@ -115,6 +115,37 @@ answer: "K♦ J♦"
 why: A pair of kings with a fair kicker beats most of what called, but not by much, so bet a third to a half. The set of fours wants the big bet. The pair of nines only gets called by better, so it checks.
 ```
 
+## When they bet and you have the goods
+
+So far you've done the betting. Sometimes they bet the river for you, and you're holding something very good. Most people call here, turn over the winner, and never notice the money they left.
+
+Before you call, ask one question: **would worse hands call a raise?** If you can name two or three, raise. Make it about three times their bet, or all in if that's close to what's left.
+
+- **The best hand, or near it:** raise. A flush or a full house gets called by smaller ones, straights and sets, from people who can't bear not to look.
+- **Two pair or a small set on a quiet board:** raise against someone who pays. Call against someone who doesn't, because only better hands would stay.
+- **One pair:** never raise it. Anything worse folds, and anything better calls or puts you all in. It can only call or fold.
+
+```hand
+ask: You called the flop and turn with a flush draw, and it came in. They bet $40 into $60 on the river.
+hole: Ah 9h
+board: Kh 8h 3c 5s 2h
+facts: {Pot before the bet: $60, Bet to you: $40}
+choices: ["Raise to $130", "Call $40", "Fold"]
+answer: Raise to $130
+why: "Nothing beats this. Kings, sets and every smaller flush are worth a raise, and some of them will pay it. Calling wins $100. A raise that gets called wins $190."
+verify: play 3 BTN f f f f f r8 c f f r6 c r14 c r40
+```
+
+```hand
+ask: The same river. This time you have top pair, and they bet $40 into $60 after checking the turn.
+hole: Kd Jd
+board: Kh 8h 3c 5s 2h
+facts: {Pot before the bet: $60, Bet to you: $40}
+choices: ["Call or fold, but don't raise", "Raise to $130 for value", "Raise to $130 as a bluff"]
+answer: Call or fold, but don't raise
+why: What worse hand would call $130? Hardly any. And you beat too much to turn it into a bluff. Call if they're the sort to bluff, or fold if they aren't.
+```
+
 ## The river card that changes everything
 
 Before you bet, look at the last card once more. Ask who it helped.
@@ -133,13 +164,13 @@ answer: Check
 why: "The flush draw arrived, and 8 6 made a straight. Many of the hands that called twice now beat you, and the ones that missed won't call. Take the showdown."
 ```
 
-Is checking right every time here? No. Against a very loose caller a small bet can still be good. It's a close one, and close ones aren't where you lose money.
+Is checking right every time here? No. Against Marge a small bet can still be good. It's close, and you can get close ones wrong all night without it costing you much.
 
 ## Showing down
 
 When you're called on the river, or when you both check, turn your cards face up right away if you think you've won. Don't make people wait. If you've lost, you can usually throw your cards away without showing.
 
-And look at what they show. That's free information about every hand they'll play for the rest of the night. "She called two bets with second pair" is worth more than the pot you just lost.
+And look at what they show. That's free information about every hand they'll play for the rest of the night. "Marge called two bets with second pair" is worth more than the pot you just lost.
 
 > **Common mistake.** Betting tiny amounts on the river "to be safe". $10 into $90 gets called by everything that would have called $50. You've left $40 on the table.
 
@@ -188,6 +219,7 @@ steps:
 - "Checking a good hand on the river is the most common expensive mistake."
 - "Thin value: bet if you win more than half the time **when called**, and size it down."
 - "First to act with a good hand? Bet. They won't do it for you."
+- "They bet and you're very strong? Raise if worse hands would call. Never raise one pair."
 - "Look at the river card before you bet. Did the draw get there?"
 ```
 
@@ -216,6 +248,14 @@ steps:
   choices: ["The money a normal bet would have won", "Nothing, because a strong hand wins the pot either way", "The whole pot, because a small bet lets them catch up"]
   answer: The money a normal bet would have won
   why: Hands that call $10 usually call $50 as well.
+- ask: They bet the river and you have the best possible flush. Why not just call?
+  choices: ["Smaller flushes and sets would have called a raise", "Calling could let them see another card for free", "Because the rules say you have to raise with the nuts"]
+  answer: Smaller flushes and sets would have called a raise
+  why: A call wins what's there. If you can name worse hands that call a raise, raise.
+- ask: They bet the river and you have one pair. Why is raising it a mistake?
+  choices: ["Worse hands fold, and better ones don't", "It gives away that your hand is strong", "One pair always loses on the river"]
+  answer: Worse hands fold, and better ones don't
+  why: So the raise can't win anything a call wouldn't. Call or fold.
 - ask: The river completes the flush draw. You have top pair and they check. What's usually best?
   choices: [Check, Bet the full pot, Fold]
   answer: Check

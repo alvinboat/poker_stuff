@@ -11,6 +11,7 @@ export function Diagram({ spec }: { spec: Spec }) {
     case "seats": return <Seats />;
     case "rankings": return <Rankings />;
     case "types": return <Types />;
+    case "portrait": return <figure className="margin portrait"><Portrait style={spec.who as Style} /><figcaption>{CAST[spec.who as Style]}</figcaption></figure>;
     case "range": return <RangeGrid spot={{ kind: spec.raiser ? "raised" : "open", position: spec.seat as Position, raiser: (spec.raiser as Position) ?? null }} />;
     case "boards":
       return (
@@ -73,11 +74,15 @@ function Rankings() {
   );
 }
 
+const Portrait = ({ style }: { style: Style }) => (
+  <svg viewBox="0 0 60 60" aria-hidden="true">{PORTRAITS[style].map(([cut, d]) => <path key={d} d={d} className={cut ? "portrait-cut" : undefined} />)}</svg>
+);
+
 /** The four kinds of player, each as the person who stands for it in the course. */
 function Types() {
   const cell = (style: Style, does: string) => (
     <div>
-      <svg viewBox="0 0 60 60" aria-hidden="true">{PORTRAITS[style].map(([cut, d]) => <path key={d} d={d} className={cut ? "portrait-cut" : undefined} />)}</svg>
+      <Portrait style={style} />
       <p><strong>{CAST[style]}</strong>{STYLE_NAMES[style]}<span>{does}</span></p>
     </div>
   );

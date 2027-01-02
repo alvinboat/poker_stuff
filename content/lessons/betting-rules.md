@@ -1,11 +1,11 @@
 ---
-intro: The rules for how much you can bet are few, but they decide thousands of dollars every night. Today you learn to follow the money exactly.
+intro: Someone bets $20. Someone else has $31 left and wants to put it all in. A third player wants to raise. Today you learn who owes what, and who can win it.
 ---
 ## Keeping count of the pot
 
-Every good decision in this course starts with one number: how much is in the pot. Casinos don't display it. The dealer won't tell you in a no-limit game either. You have to know.
+Nearly every decision from here on starts with the size of the pot. There's no display for it in a casino, and in a no-limit game the dealer won't tell you. So you keep count yourself.
 
-It isn't hard if you count as you go. The trick is to count by **round**, not by chip:
+It's easy if you count once per **round** instead of chasing every chip:
 
 1. When a round ends, multiply the bet by the number of players who paid it.
 2. Add anyone who put money in and then folded.
@@ -27,7 +27,7 @@ answer: "$57"
 why: $27 plus two times $15.
 ```
 
-You don't need to be exact to the dollar. "About fifty-five" is good enough for every decision you'll make. But you do need to be close.
+Close is good enough. "About fifty-five" will do for any decision you'll ever face. "Quite a lot" won't.
 
 ## Bets still in front of people
 
@@ -46,7 +46,7 @@ why: The bet is $12 and you already have $2 in, so you add the difference.
 
 A bet can be any size from the big blind up to all your chips. A raise has a minimum: it must be **at least as big as the last bet or raise**.
 
-Be careful with the words. A raise has two numbers, the amount added and the new total. If the bet is $10 and you raise by $15, you've raised **to** $25. At the table, always say the total: "Raise to twenty-five."
+The words cause more trouble here than the math. A raise has two numbers, the amount added and the new total. If the bet is $10 and you raise by $15, you've raised **to** $25. At the table, always say the total: "Raise to twenty-five."
 
 - Someone bets $10. The smallest raise is to $20, because you must add at least $10.
 - Someone bets $10, and another player raises to $30. That raise added $20. So the next raise must be to at least $50.
@@ -110,7 +110,7 @@ answer: "$120"
 why: The main pot of $90 goes to Ruth. The side pot is the extra $60 from each of Gus and Nell, or $120, and Gus beats Nell.
 ```
 
-In a casino the dealer builds the side pots. You only need to know what you're playing for.
+In a casino the dealer builds the side pots, and it's a pleasure to watch. You only need to know what you're playing for.
 
 ```more
 title: when an all-in is too small to count as a raise
@@ -124,7 +124,7 @@ text: |
 
 A casino makes money by taking a little from each pot, called the **rake**. At $1/$2 it's often 10% of the pot, up to about $5. Usually nothing is taken if the hand ends before the flop.
 
-It sounds small, but it adds up to more than $100 an hour across a table. It means small pots aren't worth fighting over with weak hands. From level 3 up, the app takes a rake too, so you get used to it.
+It sounds small, but across a table it comes to more than $100 an hour, and it all comes out of the players. So don't fight over small pots with weak hands. From level 3 up, the app takes a rake too, so you get used to it.
 
 ```hand
 ask: The rake is 10%, up to $5. The pot is $80. How much does the casino take?

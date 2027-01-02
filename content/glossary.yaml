@@ -3,6 +3,8 @@
 # `quiet: true` is for everyday words. They're marked in lessons only when written as [[word]].
 
 Cards and hands:
+- {term: Dead man's hand, def: "Two pair, aces and eights. Wild Bill Hickok is said to have held it when he was shot.", say: "Aces and eights. Dead man's hand.", in: hand-rankings}
+- {term: The Brunson, quiet: true, def: "A ten and a deuce, after Doyle Brunson, who won the World Series twice in a row with it. Not a hand to play.", say: "He called a raise with the Brunson.", in: expected-value}
 - {term: Ace, also: [aces], quiet: true, def: "The highest card. In a straight it can also be the lowest: A 2 3 4 5.", say: "Ace on the river!", in: hand-rankings}
 - {term: Aces up, def: "Two pair, where the higher pair is aces.", say: "Aces up. Aces and nines.", in: hand-rankings}
 - {term: Bad beat, also: [bad beats], def: "Losing with a hand that was a big favorite.", say: "Aces cracked again. What a bad beat.", in: bankroll}
@@ -65,6 +67,10 @@ Cards and hands:
 - {term: Wheel, def: "The lowest straight: A 2 3 4 5.", say: "I made a wheel.", in: hand-rankings}
 
 Betting and the pot:
+- {term: Bet-fold, also: [bet-folding], def: "To bet, and fold if someone raises. Good with one pair against quiet players.", say: "I'd bet-fold the river there.", in: turn-and-river}
+- {term: Check-call, also: [check-calling], def: "To check, and call when someone bets.", say: "I check-called two streets with second pair.", in: flop-facing-a-bet}
+- {term: Check-fold, also: [check-folding], def: "To check, and fold when someone bets.", say: "Nothing there. Check-fold.", in: flop-facing-a-bet}
+- {term: Limp-reraise, also: [limp-raise], def: "To limp, wait for someone to raise, and then raise them back. From most players it's aces or kings.", say: "She limp-reraised, so I threw away my jacks.", in: limps-and-blinds}
 - {term: Action, def: "Betting, raising and calling. Also whose turn it is.", say: "The action's on you.", in: betting-rules}
 - {term: All in, also: [all-in], def: "Betting every chip you have in front of you.", say: "I'm all in.", in: betting-rules}
 - {term: Ante, also: [antes], def: "A small forced bet from every player. Rare in low-stakes cash games.", say: "There's no ante in this game.", in: betting-rules}
@@ -118,6 +124,7 @@ Betting and the pot:
 - {term: Three-bet, also: [3-bet, three-bets, three-betting], def: "The first re-raise before the flop. The big blind counts as the first bet.", say: "I three-bet with ace-king.", in: facing-raises}
 
 Seats and position:
+- {term: Buck, quiet: true, def: "The marker that showed who was dealing, before there was a button. Passing it on was passing the buck.", say: "Whose buck is it?", in: position}
 - {term: Behind you, quiet: true, def: "The players who act after you in this betting round.", say: "There were three players behind me, so I folded.", in: position}
 - {term: Big blind, also: [big blinds], def: "The larger of the two forced bets, and the player who posts it. Stacks are often measured in big blinds.", say: "I had about 100 big blinds.", in: how-a-hand-works}
 - {term: Blind versus blind, def: "When everyone folds to the small blind, so only the two blinds are left.", say: "Blind versus blind, I raise a lot.", in: limps-and-blinds}
@@ -140,6 +147,7 @@ Seats and position:
 - {term: Under the gun, also: [UTG], def: "The first player to act before the flop.", say: "Under the gun raises to eight.", in: position}
 
 Draws and odds:
+- {term: Equity denial, also: [deny equity], def: "Making someone fold a hand that could still have beaten you.", say: "Betting there is good for equity denial.", in: why-you-bet}
 - {term: Backdoor, also: [backdoor flush, backdoor draw], def: "A draw that needs both the turn and the river to complete.", say: "I hit a backdoor flush.", in: outs-and-equity}
 - {term: Break even, def: "Neither win nor lose on average.", say: "I need to win a quarter of the time to break even.", in: pot-odds}
 - {term: Clean outs, also: [clean out], def: "Outs that win for sure when they come.", say: "Only six of them were clean outs.", in: outs-and-equity}
@@ -235,6 +243,11 @@ Strategy:
 - {term: Way ahead or way behind, def: "A spot where you're either far in front or far behind, with little in between. Checking is often best.", say: "I was way ahead or way behind, so I just called.", in: facing-big-bets}
 
 Players:
+- {term: Hoodie, quiet: true, def: "A young player who learned online. Usually knows the baseline well.", say: "Two hoodies just sat down. Table change, please.", in: player-types}
+- {term: HUD, def: "Short for heads-up display: a program that shows each player's numbers on an online table.", say: "My HUD says he folds to everything.", in: customs}
+- {term: PFR, def: "Preflop raise: how often a player raises before the flop.", say: "Eighteen VPIP, fifteen PFR. Solid.", in: customs}
+- {term: Timing tell, also: [timing tells], def: "A hint in how quickly or slowly someone acts.", say: "He snap-called. Timing tell, that's a draw.", in: player-types}
+- {term: VPIP, def: "Short for voluntarily put money in the pot: how often a player puts money in by choice before the flop.", say: "His VPIP is over fifty. Any two cards.", in: customs}
 - {term: ABC poker, also: [ABC], def: "Simple, straightforward play: bet good hands, fold bad ones. Enough to beat beginners.", say: "I just play ABC poker here.", in: week-3-game}
 - {term: Aggressive, def: "Betting and raising more than checking and calling.", say: "She's aggressive, so expect a raise.", in: player-types}
 - {term: Calling station, also: [calling stations, station, stations], def: "A player who calls far too often and rarely raises.", say: "Don't bluff him, he's a calling station.", in: player-types}
@@ -262,8 +275,10 @@ Players:
 - {term: Whale, quiet: true, def: "A player who loses large amounts and doesn't mind.", say: "Everyone wants the seat next to the whale.", in: player-types}
 
 The poker room:
+- {term: Satellite, also: [satellites], def: "A cheap tournament where the prize is a seat in an expensive one.", say: "I won my seat in a satellite.", in: customs}
+- {term: Tournament, also: [tournaments], quiet: true, def: "A game where everyone pays once for the same number of chips and plays until one person has them all.", say: "I busted the tournament in an hour.", in: your-first-session}
 - {term: Add on, also: [top up, topping up], quiet: true, def: "Buy more chips between hands to bring your stack back up.", say: "I'd like to add on, sixty.", in: customs}
-- {term: Angle, also: [angle shooting, angle-shooting], def: "A trick that's not quite cheating, such as pretending to bet to see a reaction.", say: "That was an angle, and he knows it.", in: customs}
+- {term: Angle, also: [angle shooting, angle-shooting, angle shooter, angle shooters], def: "A trick that's not quite cheating, such as pretending to bet to see a reaction.", say: "That was an angle, and he knows it.", in: customs}
 - {term: Bad beat jackpot, def: "A prize some rooms pay when a very strong hand loses to a stronger one.", say: "The bad beat jackpot is up to sixty thousand.", in: customs}
 - {term: Bankroll, def: "Money set aside only for poker.", say: "My bankroll can't handle that game.", in: bankroll}
 - {term: Betting line, def: "A line on the table. In some rooms, chips that cross it count as a bet.", say: "Does the betting line count here?", in: customs}
@@ -327,6 +342,7 @@ The poker room:
 - {term: Verbal is binding, also: [verbal], def: "What you say on your turn counts, even before you move chips.", say: "You said raise. Verbal is binding.", in: customs}
 
 Table talk:
+- {term: A chip and a chair, quiet: true, def: "All you need to come back and win, after Jack Straus did it in 1982.", say: "I've still got a chip and a chair.", in: stack-depth}
 - {term: Air, quiet: true, def: "Nothing at all. No pair and no draw.", say: "I had total air.", in: bluffing}
 - {term: Any two, quiet: true, def: "Any starting hand at all.", say: "He'll play any two.", in: player-types}
 - {term: Baby, quiet: true, def: "A low card, usually five or below.", say: "The flop came all babies.", in: reading-the-board}

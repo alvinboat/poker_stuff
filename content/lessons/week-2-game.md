@@ -1,5 +1,5 @@
 ---
-intro: You can now count, compare a price with a chance, and give a reason for a flop bet. Today you use all of it at once, at the home game.
+intro: A short review, and then 30 hands at the home game, where somebody's cousin is in every single pot. Everything from this week gets used.
 ---
 ## The flop in four questions
 
@@ -47,7 +47,7 @@ verify: play 3 BTN f f f f f r9 c f f r10
 | Flop a set | 1 in {{oneIn 2 50 3}} |
 | Miss the flop with two unpaired cards | 2 in 3 |
 
-If you know these eight numbers, you know more than most people who play.
+Most of the people you'll play against couldn't give you one of these. The rest of the numbers in this course are on [one page](/guide/odds).
 
 ## Three habits that cost the most
 
@@ -57,7 +57,7 @@ After two weeks, these are the mistakes that usually remain:
 
 **Checking a good hand.** You flop top pair, someone calls, and you get nervous and check. Ask what worse hands would call. If you can name some, bet.
 
-**Drawing without counting.** A draw feels like hope, and hope isn't a number. Count the outs, every time, even when you're sure.
+**Drawing without counting.** "It feels like a heart's coming" isn't a number between 0 and 52. Count the outs, every time, even when you're sure.
 
 ```hand
 ask: The turn. They bet $20 into $25 and you have an inside straight draw. A voice says "it's only $20". What's the real price?

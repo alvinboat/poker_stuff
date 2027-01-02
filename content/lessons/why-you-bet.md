@@ -1,5 +1,5 @@
 ---
-intro: Every bet should have a reason. There are really only two, and knowing which one you have tells you how to play the rest of the hand.
+intro: There are two good reasons to bet and about a dozen bad ones. Most of the bad ones feel perfectly sensible while you're reaching for your chips.
 ---
 ## The question before every bet
 
@@ -10,7 +10,7 @@ Before you put chips in, answer this:
 
 If you can name some worse hands that call, you're betting **for value**. If you can name some better hands that fold, you're betting as a **[[bluff]]**. If the answer to both is "none", don't bet.
 
-That's the whole lesson. The rest is practice in answering honestly.
+Two short questions. The trouble is answering them honestly.
 
 ```hand
 ask: On the river you have a pair of nines. You think they only call with a pair of tens or better, and fold everything worse. Should you bet?
@@ -24,9 +24,14 @@ why: No worse hand calls and no better hand folds, so a bet only loses more when
 
 ## Betting for value
 
+```diagram
+kind: portrait
+who: station
+```
+
 You want to be called. You're hoping they have a decent hand, and you're asking them to pay for it.
 
-Against most people, this is where the money is. Their biggest mistake is that they call too much. You don't need to outsmart them. Have a better hand, and keep betting it.
+Against most people, this is where the money is, because most people call too much. Take Marge, who has been calling with third pair since dinner. You don't need a clever plan for Marge. You need a better hand than hers and the nerve to keep betting it.
 
 A value bet doesn't have to be a sure thing. On the river it makes money if you win more than half the time **when you're called**. Notice the last three words. It's not enough to be ahead of all their hands. You have to be ahead of the ones that call.
 
@@ -87,7 +92,7 @@ why: Worse hands and draws will call a bet now, so make them pay.
 
 ## Bets that have no reason
 
-These four bets feel natural, and they lose money:
+These are the four you'll be most tempted by:
 
 - **"To see where I stand."** You bet a medium hand to find out whether they're strong. It's an expensive question. If they raise, you've paid to learn you're beaten. If they fold, they had nothing anyway.
 - **"To win it right now."** With a strong hand, this is backwards. You don't want better hands to stay and worse ones to leave.
@@ -114,7 +119,7 @@ Put this together and every hand falls into one of three groups:
 | **Medium** | Usually check | A bet folds out worse and gets called by better |
 | **Weak** | Give up, or bluff | It can't win at a showdown |
 
-The surprise is the middle row. Beginners bet medium hands and check strong ones. It should be the other way round.
+The middle row is the one people fight. Most beginners bet their medium hands, to find out, and check their strong ones, to be sneaky. Do it the other way round.
 
 Betting the top and the bottom of your range and checking the middle is called betting a **polarized** range. It's how balanced play makes its big bets. With a small bet, the middle can join in more often, because it risks so little. You'll see that tomorrow.
 
@@ -139,6 +144,7 @@ you: HJ
 hole: Kh Ks
 board: 10h 7c 4d 2s Qc
 shows: {CO: Jd 10d}
+names: {CO: Marge}
 level: 2
 steps:
   - play: f f f f
@@ -149,28 +155,28 @@ steps:
     answer: Raise to $10
     why: "At this table people call raises. Worse hands will pay, so it's a value bet, before the flop."
   - play: c f f f
-    say: "The cutoff calls. The flop is 10♥ 7♣ 4♦. The pot is $23. You're first to act."
+    say: "Marge calls from the cutoff. The flop is 10♥ 7♣ 4♦. The pot is $23. You're first to act."
   - you: r15
     ask: What worse hands will call?
     choices: ["Tens, sevens, pairs like nines and eights", "Only an ace, and that isn't worse", "None, so check and hope to win at the end"]
     answer: "Tens, sevens, pairs like nines and eights"
     why: "You can name plenty. That makes it a value bet. The only hands ahead of you are sets, two pair and aces."
   - play: c
-    say: "They call. The turn is the 2♠, a blank. The pot is $53."
+    say: "Marge calls. The turn is the 2♠, a blank. The pot is $53."
   - you: r35
     ask: Same question.
     choices: [Check, Bet $35]
     answer: Bet $35
-    why: "Nothing changed. Everything that called the flop is still behind."
+    why: "A deuce helps nobody. Everything she called the flop with is still behind."
   - play: c
-    say: "They call. The river is the Q♣. The pot is $123."
+    say: "She calls. The river is the Q♣. The pot is $123."
   - you: r65
-    ask: "The queen is higher than their tens. Does it hurt you?"
-    choices: ["Only against a queen, which is unlikely. Bet $65", "Yes, they often have a queen here. Check and fold to a bet"]
+    ask: "The queen is higher than her tens. Does it hurt you?"
+    choices: ["Only against a queen, which is unlikely. Bet $65", "Yes, she often has a queen here. Check and fold to a bet"]
     answer: "Only against a queen, which is unlikely. Bet $65"
     why: "What would call the flop and turn with a queen? Very little. A pair of tens will grumble and call one more time."
   - play: c
-    say: "They call and show J♦ 10♦. You win $253. You bet every street for the same reason, and could have named the hands that would pay you each time."
+    say: "Marge calls and shows J♦ 10♦. You win $253. You had the same reason for every bet, and each time you could have named the hands that would pay you."
 ```
 
 ```remember

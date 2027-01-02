@@ -1,5 +1,5 @@
 ---
-intro: So far most of your hands have been against one player. When four or five people see the flop, nearly everything you've learned about betting changes.
+intro: Five people have seen the flop, and somebody has hit it. Today you learn to assume so, and to be glad of the crowd when the somebody is you.
 ---
 ## Somebody has something
 
@@ -12,7 +12,7 @@ One player misses the flop about two times in three. But when several see it, th
 | 3 | {{power 0.67 3}} |
 | 4 | {{power 0.67 4}} |
 
-With one opponent, a bet with nothing usually works. With four, it hardly ever does. A pot with three or more players is called **multiway**, and this table is the reason for every rule below.
+With one opponent, a bet with nothing usually works. With four, it hardly ever does. A pot with three or more players is called **multiway**, and every rule below comes out of this table.
 
 ```hand
 ask: You raised with A♠ K♦ and four players called. You missed the flop completely and everyone checks to you. What now?
@@ -42,7 +42,7 @@ why: It draws to the best flush and has two overcards, so it does well even when
 
 ## Rule 2: your hands go down in value
 
-Against one opponent, top pair is a strong hand. Against four, it's a decent one. There are simply more hands out there that could beat it.
+Against one opponent, top pair is a strong hand. Against four, it's a decent one. Four people hold eight cards, and one of those eight is often a better one.
 
 | Hand | Against one | Against four |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ why: One player bet into three others and another called. Between them, someone 
 
 ## Rule 3: bet your strong hands bigger
 
-This is the good news. When you do have it, there are more people to pay you, and more people who could draw out on you. Both are reasons to bet more.
+Now the good news. When you do have it, there are more people to pay you, and more people who could draw out on you. Both are reasons to bet more.
 
 Two thirds of the pot is the minimum. Three quarters is better. The pot is already big, so the bets get big fast. With two pair or a set, you can often get everything in.
 

@@ -1,9 +1,9 @@
 ---
-intro: Equity is your share of the pot if the rest of the cards were dealt right now. Counting outs is how you estimate it at the table, without a calculator.
+intro: Nine hearts are still out there, and one of them would win you the pot. Today you learn to turn that into a percentage in about two seconds, without a calculator.
 ---
 ## Behind now, ahead later
 
-So far you've compared finished hands. But most decisions come earlier, when cards are still to come. A hand that's losing now can win by the river, and you need to know how often.
+So far you've compared finished hands. Most decisions come sooner than that, with a card or two still to come and the losing hand very much alive. You need to know how alive.
 
 An **out** is a card that turns your hand into the likely winner. Say you hold two hearts and the flop has two more. Thirteen hearts exist and you can see four of them, so nine are left. You have nine outs to a flush.
 
@@ -40,7 +40,7 @@ verify: outs
 | Flush draw | 9 | {{outs 9 47 1}} |
 | Flush draw and open-ended straight draw | 15 | {{outs 15 47 1}} |
 
-Look at the first and last lines. A pair hoping to improve almost never does. A big combined draw gets there one time in three on the very next card. Both are "drawing", and they're nothing alike.
+Look at the first and last lines. A pair hoping to improve almost never does. A big combined draw gets there one time in three on the very next card. People use the same word, "drawing", for both.
 
 Learn the outs. The next section gives you a shortcut for the percentages.
 
@@ -51,7 +51,7 @@ Multiply your outs:
 - **times 2** for the next card
 - **times 4** for both cards, from the flop
 
-With nine outs that gives 18% and 36%. The exact figures are {{outs 9 47 1}} and {{outs 9 47 2}}. Close enough for any decision you'll ever make.
+With nine outs that gives 18% and 36%. The exact figures are {{outs 9 47 1}} and {{outs 9 47 2}}. Nobody at the table will be closer.
 
 With 12 outs or more, times 4 runs a little high. Take off a few points.
 
@@ -160,7 +160,7 @@ answer: "8♥ 7♥"
 why: "Every card in 87 is different from theirs, so all six can help. The other two share a card and are dominated."
 ```
 
-Two things to keep: a big favorite before the flop still loses often, so don't be shocked when aces lose. And a draw is worth much more against one pair than against a set.
+Keep two things from this table. Big favorites before the flop still lose often, so don't be shocked when your aces do. And a draw is worth far more against one pair than against a set.
 
 ```more
 title: how draws do against made hands

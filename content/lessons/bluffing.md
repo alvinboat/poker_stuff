@@ -1,5 +1,5 @@
 ---
-intro: Bluffing is the most famous part of poker, and mostly people pick the wrong hands for it. Today you learn how many bluffs to have, which hands to use, and when to leave it alone.
+intro: In films, the hero bluffs with nothing at all and stares. At a real table the good bluffs are mostly flush draws, aimed at somebody who knows how to fold.
 ---
 ## What a bluff has to do
 
@@ -48,7 +48,7 @@ why: Queen high can't win by checking. The pair of nines sometimes does, and the
 
 The baseline bluffs everyone equally. You don't have to, and here the adjustment matters more than anywhere else.
 
-Many people came to play, and folding isn't playing. They call with second pair, third pair, ace high. Against them the math above can't be met. If someone folds one time in five, no normal bluff makes money.
+Many people came to play, and folding isn't playing. Marge calls with second pair, third pair, ace high. She folds about one time in five, and no normal bluff makes money against that.
 
 So before any big bluff, ask: **have I seen this person fold a decent hand?** If you've seen the opposite, don't. If you don't know yet, stay near the baseline and choose your hands well.
 
@@ -77,7 +77,7 @@ It can win two ways:
 1. They fold now.
 2. They call, and you hit.
 
-That makes a big difference. A flush draw on the flop gets there {{outs 9 47 2}} of the time by the river. So even if the bluff "fails", you're often still winning the pot.
+The second one counts for a lot. A flush draw on the flop gets there {{outs 9 47 2}} of the time by the river. So even if the bluff "fails", you're often still winning the pot.
 
 What you gain from the chance that they fold is called **fold equity**. It adds to the equity you have when they call, so a semi-bluff needs far fewer folds than a pure one. Take a $30 bet into $40 on the turn:
 
@@ -118,6 +118,8 @@ You raised before the flop, bet a K 8 3 flop, and bet again when an ace came. Th
 But if you check the flop, check the turn, and then bet big on a river that changes nothing, what hand are you supposed to have? They may not think it through in words, but they'll feel it, and call.
 
 Test: **would I play my good hands this way?** If yes, the bluff is believable. If no, don't.
+
+> *The deuce.* Jack Straus, the story goes, once raised with 7 2, the worst hand there is. The flop came 7 3 3, he bet, and an opponent with a big pair raised him hard. He called. The turn was a 2, no help at all, and Straus bet a fortune. Then he offered to show either one of his cards for $25. The opponent paid, pointed, and got the deuce. Why would anyone sell that? It had to be a pair of deuces, and a full house. The big pair was folded.
 
 ```hand
 ask: You raised before the flop and bet the flop. Which turn card makes a second bluff most believable?
@@ -162,7 +164,7 @@ why: Both would have to fold, and one of them doesn't. Good players give up lots
 - **Into three or more players.** Somebody has something.
 - **Because you're losing** and want it back quickly.
 - **Because you've already bet twice.** That money's gone. Each bet needs its own reason.
-- **To show them.** Nobody's giving out prizes, and once they've seen a bluff, they'll call you more.
+- **To show them.** There's no prize, and once they've seen a bluff, they'll call you more.
 
 That last one has a use, though. If you do get caught bluffing, don't be embarrassed. Players will call you more for the next hour. Just value bet them.
 
@@ -174,6 +176,7 @@ you: BTN
 hole: Ad 5d
 board: Kd 9d 4s 7c 2h
 shows: {BB: 10h 9s}
+names: {BB: Len}
 level: 4
 steps:
   - play: f f f f f f
@@ -184,21 +187,21 @@ steps:
     answer: Raise to $8
     why: "It often wins the blinds, and it can make the best possible flush."
   - play: f c k
-    say: "The big blind calls. They've been playing carefully and have folded to several big bets. The flop is K♦ 9♦ 4♠. The pot is $17 and they check."
+    say: "Len calls from the big blind. He's been playing carefully and has folded to several big bets. The flop is K♦ 9♦ 4♠. The pot is $17 and he checks."
   - you: r12
     ask: You have nothing yet. Why bet?
-    choices: ["They may fold, and nine diamonds make the best flush", "To find out whether they really have a pair or better", "There's no good reason to bet, so just check behind"]
-    answer: "They may fold, and nine diamonds make the best flush"
+    choices: ["He may fold, and nine diamonds make the best flush", "To find out whether he really has a pair or better", "There's no good reason to bet, so just check behind"]
+    answer: "He may fold, and nine diamonds make the best flush"
     why: "That's a semi-bluff. The king also suits your story."
   - play: c k
-    say: "They call. The turn is the 7♣. The pot is $41. They check again."
+    say: "He calls. The turn is the 7♣. The pot is $41. He checks again."
   - you: r28
     ask: Bet again?
     choices: ["Bet $28", "Check"]
     answer: "Bet $28"
-    why: "You need folds {{folds 28 41}} of the time by pure math, but you also have nine diamonds and three aces when they call. A careful player with a nine will find this hard. Checking to see the river for free would also be fine."
+    why: "You need folds {{folds 28 41}} of the time by pure math, but you also have nine diamonds and three aces when he calls. Len with a pair of nines will hate this. Checking to see the river for free would also be fine."
   - play: f
-    say: "They think for a while and fold, showing a nine. You win the pot with ace high. Notice what made it work: one opponent, someone who can fold, a story about a king, and outs in case they called."
+    say: "Len thinks for a while, shows you a nine and folds it. You win the pot with ace high. Four things made it work: one opponent, somebody who can fold, a story about a king, and outs in case he called."
 ```
 
 ```remember

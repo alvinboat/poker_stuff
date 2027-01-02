@@ -1,5 +1,5 @@
 ---
-intro: You need to know what beats what without stopping to think. There are nine kinds of hand and one rule for breaking ties.
+intro: Nine kinds of hand, always in the same order, and one rule for breaking ties. By tonight you should be able to say who wins without moving your lips.
 ---
 ## From best to worst
 
@@ -7,7 +7,7 @@ intro: You need to know what beats what without stopping to think. There are nin
 kind: rankings
 ```
 
-The order isn't arbitrary. The harder a hand is to make, the more it's worth. If you ever blank on whether a flush beats a straight, that's why it does: flushes are rarer.
+The rarer the hand, the higher it ranks. So if you ever blank on whether a flush beats a straight, it does. Flushes come along less often.
 
 A way to memorize it is to group them:
 
@@ -64,7 +64,7 @@ Three of a kind comes in two forms, and players use different words for them:
 - A **[[set]]** is made with a pair in your hand and one matching card on the board. It's well hidden.
 - **Trips** use one card in your hand and a pair on the board. Everyone can see the pair, so it's easier to guess.
 
-They're worth exactly the same. The difference is how much money you can win with them.
+They rank exactly the same. A set just tends to win a bigger pot, because nobody sees it coming.
 
 ```hand
 ask: Who wins?
@@ -85,7 +85,9 @@ Two players often have the same kind of hand. Then you compare cards, in this or
 1. The cards that make the hand. A pair of queens beats a pair of tens.
 2. The leftover cards, highest first. These are called **kickers**.
 
-Only the best five cards count. That's the rule people forget most.
+Only the best five cards count. People who have played for years still forget that one.
+
+> *1876.* Two pair, aces and eights, is called the dead man's hand. Wild Bill Hickok is supposed to have been holding it when he was shot from behind in a saloon in Deadwood. Nobody wrote down his cards at the time. The aces and eights come from the town barber, in a book printed fifty years later.
 
 ```hand
 ask: You both have a pair of aces. Who wins?
@@ -162,7 +164,7 @@ why: The board gives everyone two pair, kings and nines. Your sixes would be a t
 verify: winner
 ```
 
-That one hurts, and it happens a lot. It's called being **counterfeited**: a board card made your own pair worthless.
+That's called being **counterfeited**. The second pair on the board made your own pair worthless, and there was nothing you could have done about it. It happens to everyone who plays small pairs.
 
 ```worked
 title: The kicker decides

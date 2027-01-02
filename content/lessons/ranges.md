@@ -1,11 +1,11 @@
 ---
-intro: You can't know someone's exact cards. You can work out which hands they'd play this way, and shorten the list each time they act. Then you do the same for yourself.
+intro: Nobody can look at you and see a pair of kings, whatever they tell you. What good players do is keep a list of what you might have and cross things off it. Today you learn to keep one too.
 ---
 ## Think in lists, not guesses
 
 New players try to guess one hand: "It's ace-king." Then the cards come over, it's a pair of sixes, and they feel tricked.
 
-Good players think of **every hand that fits**. That list is called a **range**. Then they ask how their own hand does against the whole list, not against the scariest hand on it.
+Good players think of **every hand that fits**. That list is called a **range**. Then they ask how their own hand does against the whole list, including the parts that don't frighten them.
 
 You've been doing this already. "What worse hands will call?" is a question about a range. Today you do it on purpose, from the first action.
 
@@ -109,7 +109,7 @@ Now compare your hand with everything that's left. Take a pair of jacks before t
 - Against QQ or better and AK, it wins about {{vsrange JsJd QQ+,AK}} of the time.
 - Against a loose player's any pair, any ace and any two high cards, about {{vsrange JsJd 22+,A2s+,A2o+,KTs+,KTo+,QTs+,QTo+,JTs,JTo}}.
 
-The cards are the same. Against one list you should fold to a big re-raise, and against the other you should be delighted. That's why "what should I do with jacks?" has no answer until you say who's raising.
+Against the first list you should fold to a big re-raise. Against the second you should be delighted. So when someone asks "what do you do with jacks?", ask them who raised.
 
 ```hand
 ask: You have jacks before the flop. A tight player and a loose player each go all in for $80. Against which one is calling better?
@@ -121,7 +121,7 @@ why: Jacks are well ahead of a wide range and well behind a range of big pairs a
 
 ## Your own range
 
-All of this works on you, too. An opponent doesn't see your two cards. They see every hand you'd play this way.
+It works on you, too. To a good opponent you're a list as well: every hand you'd have played this way.
 
 That's the main idea of balanced play. Don't only ask "what do I do with this hand?" Ask **"what would I do with every hand I could have here?"** Then find the place of the one you hold.
 

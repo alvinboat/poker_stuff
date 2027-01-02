@@ -1,9 +1,9 @@
 ---
-intro: When someone has already raised, you need a better hand than you would raise with yourself. Today covers folding, calling, re-raising, and what to do when it happens to you.
+intro: Somebody got there first. Now you need a better hand than you'd have raised with yourself, and there are three things you can do with it. Later today, somebody does the same to you.
 ---
 ## Why you need a better hand to call than to raise
 
-If you're first in, you can win two ways: everyone folds, or you have the best hand. If someone has already raised, they've told you their hand is good. You can no longer win the blinds with a normal bet, and you're starting behind.
+If you're first in, you can win two ways: everyone folds, or you have the best hand. A raiser in front of you has taken away the first. They've also told you they like their cards, so on average you're starting behind.
 
 So ask two questions, in this order:
 
@@ -132,7 +132,7 @@ seat: BTN
 raiser: CO
 ```
 
-Your seat is the same in both. Who raised is the whole difference. The other seats are on the [charts page](/guide/charts).
+Same seat, and now about 15 hands in a hundred are worth playing, where it was 9 or 10. All that moved was the person who raised. The other seats are on the [charts page](/guide/charts).
 
 > **Adjust.** Some players never fold once they've raised. Against them, leave the bluffs out and re-raise only your good hands. You lose nothing, because they weren't going to fold anyway.
 
@@ -174,9 +174,9 @@ They're risking $25 to win the $11 that's out there. If that works more than abo
 
 Raising again is called a **[[four-bet]]**. Make it about **two and a half times their raise**: $25 becomes $60 or so. Queens and AK can go either way from any seat. A5 suited is the bluff, and from late seats A4 and A3 suited too. Everything else folds.
 
-> **Adjust.** Many players re-raise only with a big pair or AK. You'll know them: they've been quiet for an hour, and now it's $25. Against them, keep aces, kings, queens and AK, maybe jacks, and fold the rest. The opposite kind re-raises every few hands. Against them, keep even more than the table says, and raise again with jacks, tens and AQ too.
+> **Adjust.** Many players re-raise only with a big pair or AK. Picture Len, who has folded for an hour, and now it's $25. Against Len, keep aces, kings, queens and AK, maybe jacks, and fold the rest. Then picture Dutch, who re-raises every few hands and laughs about it. Against Dutch, keep even more than the table says, and raise again with jacks, tens and AQ too. You'll see both of them again.
 
-Folding after you've raised isn't weak. You lose $8. Calling and making a pair of queens against a pair of kings loses $100.
+There's no shame in raising and then folding. It costs you $8. Calling, and then making a pair of queens against a pair of kings, costs you $100.
 
 ```hand
 ask: You raised K♥ Q♥ to $8 from under the gun. A tight player makes it $26.

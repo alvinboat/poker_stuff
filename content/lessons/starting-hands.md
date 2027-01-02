@@ -1,13 +1,13 @@
 ---
-intro: Which hands should you raise when nobody has raised yet? Today you get a chart for every seat, and the idea the rest of the course is built on.
+intro: Everyone has folded and they're all looking at you. Today you get a chart for every seat, and the idea behind the charts, which carries the rest of the course.
 ---
 ## Most hands are folds
 
 Most beginners see the flop with half their hands. A strong player plays about one in five.
 
-That single difference is worth more than any clever play. If you arrive at the flop with better cards, you make better pairs, with better kickers, and you're the one getting paid instead of the one paying.
+If you learned nothing else, closing that gap would already put you ahead of most tables. Better cards before the flop make better pairs after it, with better kickers, and now the other player is the one paying to find out.
 
-It also takes patience. You'll fold for twenty minutes at a time. Today's practice table lets you see 20 decisions in ten minutes, but remember what the real thing feels like.
+The price is boredom. At a real table you'll sometimes go twenty minutes without playing a hand. Today's practice table squeezes 20 decisions into ten minutes, so it can't prepare you for that part.
 
 ## Two words you need
 
@@ -50,7 +50,9 @@ Picture two players who know exactly how the other one plays. One bluffs too muc
 
 What they've arrived at is called **balanced play**, or **GTO**, short for "game theory optimal". A player like that could tell you their whole strategy, and you still couldn't beat them in the long run.
 
-Computers have worked out close versions of it, and the charts in this lesson follow them. From here on you'll meet balanced play on most days, always in the same two steps:
+> *2015.* Researchers at the University of Alberta announced Cepheus, a program for the simplest serious form of hold'em: two players, fixed bet sizes. It had played itself for two months on thousands of processors, and a person playing it for a lifetime couldn't show that it wasn't perfect. No-limit with nine players is far too big for that, so there we have very good approximations.
+
+Computers have worked out close versions of it for the game you're learning, and the charts in this lesson follow them. From here on you'll meet balanced play on most days, always in the same two steps:
 
 1. **Learn the baseline.** It's how to play when you know nothing special about the other person.
 2. **Leave it on purpose.** When someone keeps making the same mistake, another play wins more. Week four is about that.
@@ -154,7 +156,7 @@ verify: chart open HJ
 
 ## From late position
 
-This is where you play. The cutoff raises {{range CO}} of hands and the button {{range BTN}}.
+This is where you get to play. The cutoff raises {{range CO}} of hands and the button {{range BTN}}.
 
 ```diagram
 kind: range
@@ -219,6 +221,16 @@ text: |
   Count the players behind you, and use the seat that has the same number. At a table of six, the first to act has five players behind them, just like the lojack at a full table. So start from the lojack's chart and go on from there. The button and the blinds stay the same.
 
   With fewer players the blinds come round faster, so waiting for great hands costs more. That's why everyone plays more hands at a small table, and why you should too.
+```
+
+```more
+title: when only two are left
+text: |
+  With two players the blinds work differently. The **button posts the small blind** and acts first before the flop. After the flop the big blind acts first and the button last, as usual.
+
+  Nobody can hide with only two at the table. You pay a blind every hand, and there's just one opponent who could have something. So the button raises about four hands in five, and the big blind answers with more than half. Any pair is good, any ace is strong, and king-high often wins without improving.
+
+  You won't meet this in the app. At a live table it happens when a game is just starting or about to end, and it's fine to say you'd rather wait for more players.
 ```
 
 > **Common mistake.** Playing a hand because you've folded ten in a row. The cards don't know. Your eleventh hand is no better for the wait.

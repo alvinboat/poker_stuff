@@ -1,5 +1,5 @@
 ---
-intro: You know the rules, the seats and the hands. Today you put the week together, first on paper and then in a real game of 25 hands.
+intro: No new rules today. You put the week's pieces in the order you'll need them, try them on paper, and then sit down for 25 hands.
 ---
 ## What you can do now
 
@@ -53,7 +53,7 @@ why: Limpers show weakness. Four big blinds plus two gives $12, and you'll often
 verify: chart limped CO
 ```
 
-The same two cards every time. Only the seat and the action changed, and so did the answer. That's Week 1.
+The same two cards three times, and the right play kept moving. If that seems obvious to you now, the week has done its job.
 
 ## What to do after the flop, for now
 
@@ -95,7 +95,7 @@ These are the four most common leaks in a first game:
 3. **Calling raises with pretty hands** that are dominated.
 4. **Refusing to let go.** One pair isn't a promise.
 
-Expect to fold about 19 of the 25 hands. If that feels dull, use the time to watch: who plays every hand? Who never raises? You'll need that skill in week four.
+Expect to fold about 19 of the 25 hands. It's dull, so give yourself something to do: who plays every hand? Who never raises? You'll need that skill in week four.
 
 ```worked
 title: A normal hand, played well

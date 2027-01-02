@@ -1,5 +1,5 @@
 ---
-intro: Expected value is what a decision earns on average if you could repeat it forever. It's how you judge a play, whatever happened this time.
+intro: You made a good call and lost $200. Last week you made a terrible one and won. Today is about telling those two apart, even when the chips are saying the opposite.
 ---
 ## One number for a decision
 
@@ -26,13 +26,15 @@ You won't calculate EV at the table. You'll use it afterwards, to look back and 
 
 ## Good decisions, bad results
 
-This is the hardest lesson in poker, and it isn't mathematical.
+Poker's hardest lesson has no math in it.
 
 If you get all your money in with aces against kings, you'll lose {{equity KdKc v AsAh}} of the time. When it happens, it feels like you did something wrong. You didn't. You'd do it again tomorrow, and the day after.
 
 The other way round is more dangerous. You call a big bet with an inside straight draw, the card comes, and you win $300. It feels like a good call. It was a bad one, and if you learn the wrong lesson from it, you'll pay that $300 back many times.
 
-Results in one hand say almost nothing about how well you played. That's why this app grades your decisions and not your winnings. A bad call that wins is still marked as a mistake.
+One result says almost nothing about how well you played. So this app grades your decisions and ignores your winnings, and a bad call that wins is still marked as a mistake.
+
+> *1976.* Doyle Brunson won the World Series of Poker holding a ten and a deuce. He was well behind when the money went in, and the last two cards gave him a full house. A year later he won it again, and the last hand was, once more, a ten and a deuce that became a full house. Players still call it "the Brunson". It's still a fold.
 
 ```hand
 ask: You folded a flush draw to a pot-sized bet. The next card would have made your flush. Was the fold a mistake?
@@ -50,7 +52,7 @@ A balanced opponent puts you there on purpose. They bet $50 into $50, with just 
 Two things follow, and they take a lot of worry out of the game:
 
 - **Close decisions are cheap.** If you can't tell which play is better, the difference is probably small. Pick one and move on.
-- **Mixing is normal.** When a computer says "call 40% of the time and fold 60%", it's because both earn the same. You don't need to copy the percentages.
+- **Mixing is normal.** When a computer says "call 40% of the time and fold 60%", it's because both earn the same. You can leave the percentages to the computer.
 
 It stops being equal when someone bluffs too much or too little. Then one play is clearly better, and that's where you win money.
 
@@ -152,7 +154,7 @@ That's **reverse implied odds**: you win little when you're ahead and lose a lot
 - low flush draws, like 5♠ 4♠
 - the bottom end of a straight
 
-It's the real reason those hands are folds before the flop. They look like they can win. They win the wrong pots.
+It's the real reason those hands are folds before the flop. They do win. They just win the small ones.
 
 ```hand
 ask: Which draw should worry you most, even when it hits?

@@ -1,11 +1,11 @@
 ---
-intro: The same hand can be worth your whole stack against one player and a fold against another. The difference is how much money is left to bet.
+intro: A pair of queens is worth everything you own against one player and a fold against the next. Before you look at the queens again, look at their chips.
 ---
 ## Only the smaller stack counts
 
 If you have $400 and they have $60, how much can you win or lose in this hand? $60. Your other $340 might as well be in your pocket.
 
-That number, the smaller of the two stacks, is called the **effective stack**. Look at it before you play a hand, and again on the flop. Most beginners never do.
+That number, the smaller of the two stacks, is called the **effective stack**. Look at it before you play a hand, and again on the flop. Most people never look at all.
 
 ```hand
 ask: You have $350. The only other player in the hand has $90. What's the effective stack?
@@ -62,6 +62,8 @@ answer: Good enough to get all the money in
 why: There's less than two pots left to bet. With so little behind, top pair is a strong hand.
 ```
 
+> *A chip and a chair.* The way it's usually told, Jack Straus, the man who sold his opponent a look at the deuce, pushed in his chips at the 1982 World Series and lost. He was getting up to leave when one chip turned up that he'd missed. He had never said "all in", so he was still in the tournament, and he went on to win it. In a cash game you don't need the miracle. You can just buy more chips.
+
 ## Compare the stack with the pot
 
 Here's a simple tool that good players use on every flop. Divide the effective stack by the pot. It's called the **stack-to-pot ratio**, or SPR, and it tells you how strong a hand you need to put everything in.
@@ -72,7 +74,7 @@ Here's a simple tool that good players use on every flop. Divide the effective s
 | 3 to 7 | A strong overpair or two pair |
 | Over 7 | A set or better, on most boards |
 
-In a normal raised pot at $1/$2, the pot is about $18 and you have $190 behind. That's an SPR of about 10. So one pair isn't a hand to go broke with, just as you learned last week. This is the reason why.
+In a normal raised pot at $1/$2, the pot is about $18 and you have $190 behind. That's an SPR of about 10. So one pair isn't a hand to go broke with. Last week that was a rule to take on trust. This is where it comes from.
 
 In a **re-raised** pot, everything changes. The pot might be $55, with $170 behind. That's an SPR of 3. Now an overpair is happy to get it all in.
 
@@ -96,7 +98,7 @@ answer: "No, the stack is 11 times the pot"
 why: There's far more money to lose than to win. To get $192 in, a quiet player needs a set or two pair.
 ```
 
-Same cards, same flop. What changed is the money.
+Same queens, same flop, and three times as much money to lose behind them.
 
 ## Betting the flop after you re-raised
 

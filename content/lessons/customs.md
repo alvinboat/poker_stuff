@@ -1,5 +1,5 @@
 ---
-intro: Live poker has its own customs, in card rooms and around kitchen tables. None of them are hard, and knowing them lets you relax and think about the cards.
+intro: None of this will win you a pot. It will stop you from losing one because you threw in the wrong chip, and it leaves your mind free for the cards.
 ---
 ## Going to a card room
 
@@ -143,9 +143,53 @@ why: The big blind is effectively $5, so everyone's stack is worth fewer big bli
 - Don't splash chips into the middle. Put them in a neat stack in front of you, so the dealer can count.
 - You can leave whenever you want, even right after winning a big pot. "Good game, everyone" is enough. Do it between hands: ask for a **rack**, fill it with your chips and take it to the **cage**, the window where they turn chips into cash.
 
+**Cheating and sharp practice.** Most games are honest, and a card room has cameras over every table. What you may meet is an **[[angle shooter]]**, someone who stays inside the rules and tries to trick you: saying "you win" before you've shown, starting a bet to see how you react, hiding big chips behind small ones. Waiting for the dealer, keeping hold of your cards and asking "how much is that?" defeats nearly all of it. In a private game, be wary if two players always seem to raise each other with you in between, and leave if it smells wrong. You don't have to prove anything.
+
 If anything goes wrong, say "Floor, please." The [[floor]] manager settles disputes. Every room has its own rules, so ask if you're unsure.
 
-And telling the dealer it's your first time is a good idea. They'll help you with the blinds and the betting, and nobody will think less of you. Some players will even be nicer to you.
+## Hosting a game at home
+
+A home game is the best place to start, and somebody has to own the table. What you need:
+
+- **Two decks with different backs.** While one is being dealt, somebody shuffles the other, and nobody sits around waiting.
+- **Enough chips.** About 50 for each player, counting the ones they'll buy later, in three or four colors. For blinds of 25¢ and 50¢, give everyone $50: twelve at 25¢, twelve at $1, and seven at $5.
+- **One banker.** One person sells the chips and keeps the cash in a box, and nobody takes anything out until they leave.
+- **A button.** A jar lid will do. Whoever has it deals, and then it moves one seat to the left.
+
+Agree on three things before the first hand: what the blinds are, whether people can buy more chips, and when the last hand is. Put the last one on the wall. Most arguments at home games happen at one in the morning between people who are losing.
+
+Laws on private games differ from place to place. In many, the line is whether the host makes money from it, so never take a cut of the pots, and look up the rules where you live.
+
+## Playing online
+
+The rules are the same, and a few things aren't:
+
+- **It's fast.** You'll see 60 to 80 hands an hour at one table, and the clock gives you 15 seconds or so to act.
+- **Tables are smaller.** Six seats is normal. Use the charts from the lojack on, as Day 5 explains.
+- **It's tougher for the same money.** Many players reckon a 10¢ big blind online is about as hard as $1/$2 in a casino. Start at the lowest stakes they have.
+- **You can't see anyone.** Bet sizes and timing are all the tells you get.
+
+Many players use programs that count what everyone does. Two of the numbers turn up in every conversation about online poker, and they're just Day 25's two questions with a decimal point:
+
+| | How often they | At six seats, a good player |
+| --- | --- | --- |
+| **[[VPIP]]** | put money in by choice before the flop | 20 to 27% |
+| **[[PFR]]** | raise before the flop | 17 to 22% |
+
+A wide gap between the two, like 45 and 6, is Marge. Two small numbers, like 10 and 7, are Len. Two big ones are Dutch.
+
+> *2003.* Chris Moneymaker, which is his real name, was an accountant from Tennessee who won an online tournament with an $86 entry fee. That led to a seat in the main event of the World Series of Poker. He beat 838 others and took home $2.5 million. The next year 2,576 people turned up.
+
+```hand
+ask: You're playing online and the numbers say a player has a VPIP of 48 and a PFR of 5. They raise your bet on the turn. What do you make of it?
+choices: ["They call with everything but rarely raise, so this is a strong hand", "They play almost every hand, so this is probably a bluff", "The numbers only matter before the flop"]
+answer: "They call with everything but rarely raise, so this is a strong hand"
+why: Playing 48% of hands and raising 5% is a calling station. When someone who nearly always calls decides to raise, one pair is usually beaten.
+```
+
+## First time out
+
+Telling the dealer it's your first time is a good idea. They'll help you with the blinds and the betting, and nobody will think less of you. Some players will even be nicer to you.
 
 ```worked
 title: A whole hand, said out loud
@@ -254,4 +298,12 @@ steps:
   choices: ["Yes, any time", "No, you have to stay an hour", "Only if you ask the others"]
   answer: "Yes, any time"
   why: It's your money and your evening. Say good night and go.
+- ask: "Online, a player has a VPIP of 46 and a PFR of 4. Who does that sound like?"
+  choices: ["Marge, who calls with everything", "Len, who waits for aces", "Dutch, who raises with everything"]
+  answer: "Marge, who calls with everything"
+  why: "They play nearly half their hands and almost never raise. That's a calling station."
+- ask: "An opponent says \"you win\" at the showdown but hasn't shown their cards. What do you do with yours?"
+  choices: ["Keep them and turn them face up", "Throw them away face down, since the hand is over", "Hand them to the dealer face down"]
+  answer: "Keep them and turn them face up"
+  why: "Until the pot is pushed to you, your cards are your only proof. Show them and let the dealer decide."
 ```

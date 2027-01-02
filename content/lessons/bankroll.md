@@ -99,9 +99,9 @@ verify: chart open UTG
 
 A **bad beat** is losing with a much better hand. Someone calls your big bet with an inside straight draw, and it comes.
 
-Turn it around. For that to happen, they had to put in a lot of money with a terrible hand. That's precisely what you want them to do. If they never got lucky, they'd stop coming.
+Turn it around. For that to happen, they had to put in a lot of money with a terrible hand. You'd like them to do that every week. If they never got lucky, they'd stop coming.
 
-Say "nice hand", and mean it. Someone who enjoys playing with you will keep paying you off.
+Say "nice hand", and try to mean it. Someone who enjoys playing with you will come back and do it again.
 
 ```hand
 ask: You get all your money in on the turn with a set against a flush draw. They hit. What did you do wrong?
@@ -135,7 +135,7 @@ why: You set the limit while you were calm, for exactly this moment. Nobody play
 
 Money takes hundreds of hours to show how well you play. Your rating in this app gets there much sooner, because it looks at every decision and ignores the luck. Give it about 500 hands. Around 1,200 means you decide better than most casual players. Above 1,800, you're close to balanced play.
 
-It isn't a promise that you'll win on a particular night. Nothing is.
+It can't promise you a good night. Nothing can.
 
 If poker stops being fun, if you hide how much you play, or if you're playing with money you need, stop and talk to someone. In the United States, you can call 1-800-GAMBLER or 1-800-MY-RESET for free and confidential help.
 
@@ -156,7 +156,7 @@ steps:
     answer: "Fold"
     why: "Q10 offsuit isn't on the chart from the hijack. The voice is tilt. On another day you'd have folded it in half a second."
   - play: ""
-    say: "You fold. The button and the big blind play a small pot without you, and you didn't miss anything. You stand up, tell the dealer you'll sit out a round, and get some water. Nobody noticed what you just did. It was the best decision of your night."
+    say: "You fold. The button and the big blind play a small pot without you, and you didn't miss anything. You stand up, tell the dealer you'll sit out a round, and get some water. Nobody noticed what you just did, and it was the best decision of your night."
 ```
 
 ```remember

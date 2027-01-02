@@ -1,5 +1,5 @@
 ---
-intro: You know why to bet. The next question is how much. The right size depends on what you want to happen, and a few standard sizes cover almost everything.
+intro: You know why you're betting. Now, how much? Four sizes cover almost every bet you'll ever make, and today you learn which goes where.
 ---
 ## Think in fractions of the pot
 
@@ -56,7 +56,7 @@ If you only remember one, take **two thirds**. It's right or nearly right most o
 
 On K♠ 7♥ 2♦ nobody has a draw. They have a king, a seven, a pocket pair, or nothing. If they have nothing, they fold to any bet. If they have a seven or a pair of nines, a small bet keeps them in and a big one scares them off.
 
-So bet about a third to a half. You're not in danger, and you want company.
+So bet about a third to a half. You're in no danger, and you could use the company.
 
 ```hand
 ask: You have top pair on a dry board against one solid player.
@@ -155,7 +155,7 @@ The same thinking applies, in big blinds instead of pot fractions:
 - Over limpers: 4 big blinds plus one for each.
 - Re-raises: 3 times the raise in position, 4 times out of it.
 
-In a loose game, go bigger. If $10 gets five callers, try $15. You're looking for the size that leaves you with one or two.
+In a loose game, go bigger. If $10 gets five callers, try $15, and if $15 gets four, try $20. Somewhere up there is a number that leaves you with one or two.
 
 ```hand
 ask: At this table, every raise to $8 gets four callers. You have A♥ A♣ under the gun. How much do you raise to?

@@ -1,5 +1,5 @@
 ---
-intro: Nobody plays the baseline perfectly, and most people miss it in one of a few ways. If you can spot which, you'll know how to move away from it yourself.
+intro: Sit at enough tables and you'll notice that you keep playing against the same four people. You've met most of them already. Today you learn to recognize them when they turn up under another name.
 ---
 ## Two questions
 
@@ -8,13 +8,13 @@ Watch a player for a few rounds and ask:
 1. **How many hands do they play?** Few is **tight**. Many is **loose**.
 2. **When they play, do they bet and raise, or check and call?** Betting is **aggressive**. Calling is **passive**.
 
-Two questions with two answers each make four types:
+Two questions with two answers each make four types. Here's one of each:
 
 ```diagram
 kind: types
 ```
 
-You can learn most of this from hands you've folded. You'll fold four out of five, so there's plenty of time. That's your job when you're not in a hand.
+You can learn most of this from hands you've folded, and since you'll fold four out of five, there's plenty of time. Watching is your job when you aren't in a hand.
 
 ## What normal looks like
 
@@ -41,20 +41,30 @@ answer: "Tight and aggressive"
 why: Few hands, and when they play, they raise. This is what a good player usually looks like.
 ```
 
-## The calling station (loose and passive)
+## Marge, the calling station
 
-The most common type, and your best customer. They came to play, so they see lots of flops, and they call with any pair because folding is boring.
+```diagram
+kind: portrait
+who: station
+```
+
+Loose and passive. This is the most common type, and your best customer. Marge came to play, so she sees lots of flops, and she calls with any pair because folding is boring. She has a lovely time, and she's good company.
 
 **How to spot them:**
 - limps often, and calls raises after limping
 - calls on the flop and turn, and seldom raises
 - shows down third pair and says "I had to see it"
 
-**What it means:** their calls tell you little. Their raises tell you everything.
+**What it means:** her calls tell you very little. Her raises tell you everything.
 
-## The nit (tight and passive)
+## Len, the nit
 
-A **nit** is a tight, cautious player. They wait for great hands and play them carefully. They hate losing a pot more than they like winning one.
+```diagram
+kind: portrait
+who: nit
+```
+
+Tight and passive. A **nit** waits for great hands and then plays them as if they might break. Len hates losing a pot more than he likes winning one, and he can tell you about every pair of aces that ever lost.
 
 **How to spot them:**
 - folds hand after hand, sometimes for an hour
@@ -62,11 +72,16 @@ A **nit** is a tight, cautious player. They wait for great hands and play them c
 - bets only with something strong, and often small
 - shows a good hand every time there's a showdown
 
-**What it means:** their chips going in is a warning. Their checks are an invitation.
+**What it means:** when Len's chips go in, be careful. When he checks, help yourself.
 
-## The maniac (loose and aggressive)
+## Dutch, the maniac
 
-They raise constantly, often with nothing. It's stressful, and it's profitable if you stay calm.
+```diagram
+kind: portrait
+who: maniac
+```
+
+Loose and aggressive. Dutch raises constantly, often with nothing, and orders for the table. It's stressful to sit with him, and profitable if you stay calm.
 
 **How to spot them:**
 - raises before the flop more than one hand in four
@@ -74,7 +89,7 @@ They raise constantly, often with nothing. It's stressful, and it's profitable i
 - makes bets much larger than the pot
 - shows down hands that make you blink
 
-**What it means:** a bet from them is just a bet. Your medium hands are worth much more.
+**What it means:** a bet from Dutch is just a bet. Your medium hands are worth much more.
 
 ```hand
 ask: You bet the river and get raised. From whom is a raise most likely to be a bluff?
@@ -83,16 +98,21 @@ answer: The maniac
 why: They raise with anything. A nit or a station who raises the river has a very strong hand, for opposite reasons. The nit waits for one, and the station calls with everything else.
 ```
 
-## The solid regular (tight and aggressive)
+## Faye, the solid regular
 
-They play few hands, and play them well. They bet good hands, fold bad ones and pay attention. You want to be this player.
+```diagram
+kind: portrait
+who: solid
+```
+
+Tight and aggressive. Faye plays few hands and plays them well. She bets the good ones, folds the bad ones, and knows what you had last time. You want to be Faye.
 
 **How to spot them:**
 - folds a lot, and raises most of the hands they do play
 - seldom limps
 - watches the table when they aren't in the hand
 
-**What it means:** they're close to the baseline, so there isn't an easy mistake to use. Against them, stay close to it yourself.
+**What it means:** she's close to the baseline, so there isn't an easy mistake to use. Against her, stay close to it yourself.
 
 ```hand
 ask: Two players have shown you a hand each. Bao called three bets with a pair of fives. Kip bet three times with a pair of fives. Who's the station and who's the maniac?
@@ -101,7 +121,7 @@ answer: "Bao is the station, Kip is the maniac"
 why: The same weak hand, played in opposite ways. Calling too much and betting too much are different mistakes, and you beat them differently.
 ```
 
-## Showdowns are worth more than statistics
+## When they turn their cards over
 
 One showdown can tell you more than twenty folded hands. When cards come over, run the hand backwards:
 
@@ -118,6 +138,26 @@ answer: They call raises with nearly anything
 why: Nobody with a sensible range has that hand there. Their range is much wider than normal.
 ```
 
+## What their bet sizes say
+
+The baseline uses one size for good hands and bluffs. Most people don't, and after an hour you can often read the amount like a label:
+
+| They bet | It's usually |
+| --- | --- |
+| A few dollars into a big pot | A weak pair or a draw, hoping to see the next card cheaply |
+| Half to two thirds | Their normal bet. It tells you little |
+| Much more than they've bet all night | A strong hand, from everyone except a maniac |
+| The smallest possible raise, on the turn or river | A very strong hand that wants a call |
+
+Compare the bet with **that player's own habit**, never with yours. $40 from Dutch is a Tuesday. $40 from someone who has bet $15 all evening is news.
+
+```hand
+ask: A player has bet about half the pot every time tonight. On the river, with a third heart on the board, they bet $110 into $70. You have top pair. What does the size tell you?
+choices: ["They have something very good, so fold", "They're nervous, so call", "Nothing, since anyone can bet any amount"]
+answer: "They have something very good, so fold"
+why: It's twice their usual bet or more, on the card that completes the flush. People who never change their size do it for a reason, and it's rarely a bluff.
+```
+
 ## Quick clues from the first ten minutes
 
 You won't have numbers when you sit down. These are weaker clues, but they lean in the right direction:
@@ -128,7 +168,7 @@ You won't have numbers when you sit down. These are weaker clues, but they lean 
 - **Knows the dealer's name and folds a lot:** a regular.
 - **Is chatting, drinking, watching the football:** calls too much, rarely bluffs.
 
-Treat them as a first guess only. Actions beat appearances every time.
+Treat them as a first guess only. The best player at the table may be the one watching the football.
 
 ## Tells
 
@@ -173,6 +213,15 @@ Your money comes from other people's mistakes. Once you can tell players apart, 
 
 If you're at a hard table and another has a seat, ask to move. It's a normal request.
 
+Your chair matters too. Chips tend to drift clockwise, towards the players who act last. So you want the people who raise a lot on your **right**, where you see what they do before you decide. Quiet, careful players belong on your **left**, since they'll rarely trouble you from there. When a better seat opens up, tell the dealer you'd like it.
+
+```hand
+ask: Two seats are free. Seat A has the wildest raiser at the table directly to its right. Seat B has the same player directly to its left. Which do you take?
+choices: [Seat A, Seat B, It makes no difference]
+answer: Seat A
+why: With the raiser on your right, they act just before you, so you nearly always know whether a raise is coming. In seat B they act right behind you, and every hand you enter is at their mercy.
+```
+
 ```hand
 ask: You've watched two tables for ten minutes. Which do you choose?
 choices: ["Five players see most flops, and hardly anyone raises", "Two players see most flops, and there are a lot of re-raises"]
@@ -186,38 +235,39 @@ you: CO
 hole: Qh Jh
 board: Jd 9c 4s 6h 3s
 shows: {BB: 9h 5h}
+names: {BB: Marge}
 level: 1
 steps:
   - play: f f f f f
-    say: "You've watched the big blind for an hour. They've seen most flops, never raised, and once called three bets with a pair of fours. Everyone folds to you in the cutoff with Q♥ J♥."
+    say: "Marge is in the big blind. In the last hour she's seen most flops, never raised, and once called three bets with a pair of fours. Everyone folds to you in the cutoff with Q♥ J♥."
   - you: r8
     ask: What type is the player in the big blind?
     choices: ["A calling station. Raise your good hands", "A nit. Steal their blind with anything", "A maniac. Be careful"]
     answer: "A calling station. Raise your good hands"
-    why: "They'll call, so your raise is for value. With a weak hand you'd rather fold than try to push them out."
+    why: "She'll call, so your raise is for value. With a weak hand you'd rather fold than try to push her out."
   - play: f f c k
-    say: "They call, of course. The flop is J♦ 9♣ 4♠. The pot is $17. They check."
+    say: "Marge calls, of course. The flop is J♦ 9♣ 4♠. The pot is $17. She checks."
   - you: r13
-    ask: You have top pair with a queen kicker. How does their type change your size?
+    ask: You have top pair with a queen kicker. How does it change your size that this is Marge?
     choices: ["Bet bigger: $13", "Bet small: $4", "Check, to hide your hand"]
     answer: "Bet bigger: $13"
-    why: "They call $13 with the same hands as $6. And there's no point in hiding anything from someone who doesn't look."
+    why: "She calls $13 with the same hands as $6. And there's no point in hiding anything from someone who doesn't look."
   - play: c k
-    say: "They call. The turn is the 6♥. The pot is $43. They check."
+    say: "She calls. The turn is the 6♥. The pot is $43. She checks."
   - you: r32
-    ask: Would you be worried by that call if it were a nit?
+    ask: Would that call worry you if it had come from Len?
     choices: ["Yes. But from a station it means any pair. Bet $32", "No, a call is a sign of weakness from anyone. Go all in"]
     answer: "Yes. But from a station it means any pair. Bet $32"
-    why: "The same action means different things from different people. That's the point of today."
+    why: "Len calls with a good hand. Marge calls because it's her turn."
   - play: c k
-    say: "They call. The river is the 3♠. The pot is $107 and they check."
+    say: "She calls. The river is the 3♠. The pot is $107 and she checks."
   - you: r70
     ask: Against an average player, a third bet here would be close. What about this one?
     choices: ["Bet $70", "Check"]
     answer: "Bet $70"
-    why: "You've seen them call three bets with a pair of fours. Any nine will pay you."
+    why: "She once called three bets with a pair of fours. Any nine will pay you."
   - play: c
-    say: "They shrug, call, and show 9♥ 5♥. You win $247. You had a decent hand. What made it worth three big bets was knowing who you were playing."
+    say: "Marge shrugs, calls, and shows 9♥ 5♥. \"I had to see it.\" You win $247 with a hand that would have been worth two bets against anyone else."
 ```
 
 ```remember
@@ -299,4 +349,12 @@ steps:
   choices: [The betting, Their face, Neither]
   answer: The betting
   why: People get nervous with big hands as well as with bluffs. A tell is only for decisions that were close already.
+- ask: "Where would you like the wildest raiser at the table to sit?"
+  choices: ["On your right", "On your left", "Across from you"]
+  answer: "On your right"
+  why: "On your right they act just before you, so you see the raise before you decide."
+- ask: "A quiet player who usually bets half the pot makes the smallest possible raise on the river. What is it most often?"
+  choices: ["A very strong hand that wants a call", "A bluff that wants to be cheap", "A medium hand that wants to see where it stands"]
+  answer: "A very strong hand that wants a call"
+  why: "Quiet people don't make small raises to scare you. They make them so you'll pay."
 ```

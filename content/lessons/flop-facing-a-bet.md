@@ -1,5 +1,5 @@
 ---
-intro: Yesterday you were the one betting. Today someone bets at you, and you have to decide what your hand is worth.
+intro: Yesterday you did the betting. Today it comes at you, and you find out how few of your hands want to see it.
 ---
 ## Sort your hand first
 
@@ -12,7 +12,7 @@ When someone bets the flop, put your hand in one of four groups before you think
 | **Hopeful** | Flush draws, open-ended straight draws, middle pair | Call if the price is right |
 | **Nothing** | No pair, no real draw, a small pair against a big bet | Fold |
 
-Most hands are in the last group. That's normal. You paid to see three cards, and they didn't help. Folding the flop is the cheapest place to be wrong.
+Most hands end up in the last group. You paid to see three cards and they didn't help. If you're going to be wrong about a fold, the flop is the cheapest place to do it.
 
 ```hand
 ask: You called a raise from the button. They bet $12 into $19.
@@ -174,6 +174,8 @@ The same bet means different things from different people:
 - **A player who only called before the flop** and now bets into the raiser usually has something, most often a pair or a draw they'd like to keep cheap. It's known as a **[[donk bet]]**. Give it more respect than a c-bet, but don't be scared of it: call with your good pairs and draws, raise two pair or better, and let your misses go.
 - **Someone who bets into three or four people** nearly always has something. Give it a lot.
 
+> *2019.* "Donk" is short for donkey, which is what good players called anyone who bet this way. Then a program named Pluribus beat a table of professionals at six-player no-limit, and it made donk bets far more often than they did. It also knew exactly when. Most people who do it don't.
+
 And count the players **behind** you. If two people still have to act, you need a better hand to call, for the same reason you did before the flop.
 
 ```hand
@@ -211,6 +213,43 @@ board: 8s 7c 2h
 choices: ["Check, then raise when they bet", "Bet $10 yourself, before they can", "Check, then just call when they bet"]
 answer: "Check, then raise when they bet"
 why: "They'll bet with everything they have. Let them, and then make it about three times as much."
+```
+
+## When nobody raised before the flop
+
+Sometimes four people limp, you check your big blind, and here comes a flop. Or you limped along with a small pair. Nobody has the lead, and that changes how you read everyone:
+
+- **Big pairs are rare.** Anyone who had one would have raised. So top pair is often the best hand.
+- **Odd hands are common.** People limp with 9 6 and 8 4, and the big blind can have anything at all. Low flops hit somebody more often than you'd think.
+- **The pot is small and the stacks aren't.** There might be $10 in the middle and $198 behind. If someone wants to put in all of that, they have more than a pair.
+
+So keep it simple:
+
+| You have | Do this |
+| --- | --- |
+| Two pair or better | Bet, close to the full pot, and keep betting |
+| Top pair, good kicker | Bet about two thirds. Slow down if anyone raises |
+| Top pair, weak kicker, or a good draw | Bet once if it's checked to you, or call one normal bet |
+| Anything else | Check, and let it go |
+
+```hand
+ask: Four players limped and you checked your big blind. You're second to act and the small blind checks. The pot is $10. What now?
+hole: Kd 9s
+board: 9c 6h 2s
+choices: [Bet $7, Check and fold, Bet $40]
+answer: Bet $7
+why: Top pair with a king next to it, and nobody has shown any strength. Sixes, twos, straight draws and smaller nines will call. $40 into $10 would fold all of them and get called only by two pair or a set.
+verify: play 2 BB c f f c f c f c k k
+```
+
+```hand
+ask: Same pot, but now you hold this, and the small blind bets $8 into $10. Three players are still behind you.
+hole: Kd 9s
+board: Qc 8h 7h
+choices: [Fold, "Call, hoping for a jack or a ten", Raise]
+answer: Fold
+why: You have king high and not quite a straight draw, with three people left who could raise. You haven't put a cent in by choice. This is an easy one to let go.
+verify: play 2 BB c f f c f c f c k r8
 ```
 
 > **Common mistake.** Calling the flop "to see what happens" and folding the turn to any bet. If you wouldn't call the turn on most cards, you're usually better off folding now.
@@ -331,4 +370,8 @@ steps:
   choices: ["Hopeful, and near the top of it", "Nothing, because you don't have a pair yet", "Very strong, because the ace is the highest card"]
   answer: "Hopeful, and near the top of it"
   why: Nine flush outs, plus an ace or king that may win. You can call or raise.
+- ask: "Five players limped and nobody raised. You flop top pair with a good kicker. What now?"
+  choices: ["Bet about two thirds of the pot", "Check, since nobody has the lead", "Go all in"]
+  answer: "Bet about two thirds of the pot"
+  why: "A big pair would have raised, so top pair is often best, and there are plenty of worse hands to call. The stacks are far too deep to put everything in with it."
 ```

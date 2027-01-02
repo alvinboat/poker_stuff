@@ -1,5 +1,5 @@
 ---
-intro: The baseline is hard to beat, but it doesn't win the most. Today you learn to leave it on purpose, to take more from each kind of player.
+intro: Against Faye you play it straight. Play it straight against Marge, Len and Dutch and you'll still win, but you'll leave money on the table. Today you go back for it.
 ---
 ## Why leave the baseline at all?
 
@@ -11,7 +11,7 @@ Say the pot is $60 and you bluff $60. Against a balanced player this is worth no
 | 7 times in 10 | +$24 |
 | 3 times in 10 | −$24 |
 
-Same cards, same bet. A small habit of theirs turns a play worth nothing into a clearly good or a clearly bad one. That's called **[[exploiting]]** a mistake, and it's where most of the money in poker comes from.
+The bet is the same each time. A small habit of theirs turns a play worth nothing into a clearly good or a clearly bad one. That's called **[[exploiting]]** a mistake, and it's where most of the money in poker comes from.
 
 Everyone who loses does something **too much**. Calls too much, folds too much, or bets too much. Your job is to be on the right side when they do.
 
@@ -21,7 +21,7 @@ Everyone who loses does something **too much**. Calls too much, folds too much, 
 | **Folding** | More small bluffs. Believe their big bets |
 | **Betting** | More calls with decent hands. Let them bet |
 
-If you remember this table, the rest of the day is examples.
+Everything else today is an example of this table.
 
 ## How far to go
 
@@ -47,6 +47,11 @@ why: They fold too much, so bet more. It works even with nothing.
 ```
 
 ## Against calling stations
+
+```diagram
+kind: portrait
+who: station
+```
 
 **Before the flop:** raise bigger with your good hands. If they call $15 as easily as $8, make it $15. Isolate their limps whenever you can. Don't try to steal their blind with junk, because they won't fold it.
 
@@ -76,9 +81,14 @@ answer: Check
 why: They'll call with any pair or draw, and you don't have one. Take the free card and wait for a hand.
 ```
 
-The hardest part is emotional. They'll call you with nothing and hit a miracle card, and it will feel like they're being rewarded for it. They are, tonight. Over a hundred nights, those calls are where your profit comes from.
+The hard part is keeping your temper. Marge will call you with nothing, hit a miracle card and look delighted. Let her. She'll make the same call a hundred more times, and you'll be paid for most of them.
 
 ## Against tight, careful players
+
+```diagram
+kind: portrait
+who: nit
+```
 
 **Before the flop:** raise their blinds with a wider range. They fold, and you win $3. It sounds small, but it adds up. When they raise, fold everything but your best hands.
 
@@ -108,6 +118,11 @@ why: Unless they have a king or a pair in their hand, they fold. A small bet onl
 ```
 
 ## Against maniacs
+
+```diagram
+kind: portrait
+who: maniac
+```
 
 **Before the flop:** wait for a decent hand, but not a perfect one. A10, KQ and pairs like eights are strong against someone who raises half their hands. Then re-raise, or call if they'll keep betting for you.
 
@@ -142,12 +157,17 @@ why: AQ is far ahead of a range this wide, and you'd like to play this pot alone
 
 ## Against solid regulars
 
+```diagram
+kind: portrait
+who: solid
+```
+
 They make few mistakes, so there's no single habit to attack. This is what the baseline is for:
 
 - Mix in your bluffs at the normal rate. They can fold, and they'll notice if you never bluff.
 - Call with the better half of your hands against big bets. They do bluff.
 - Use the same sizes with good hands and bluffs.
-- Don't try to outplay them. That's pride, not profit.
+- Don't set out to outplay them. Nobody pays extra for beating the good players.
 
 And most of all: **play pots with the others.** At a table with two good players and six weak ones, your money comes from the six.
 
@@ -156,6 +176,23 @@ ask: You can choose who to play pots with tonight. Who do you want most?
 choices: [The one who calls three bets with any pair, The one who folds everything but aces, The one who plays like you]
 answer: The one who calls three bets with any pair
 why: Your profit comes from other people's mistakes, and calling too much is the biggest and most common one.
+```
+
+## What do they think of you?
+
+Everyone you're sizing up has an opinion of you as well, and it's built from the few hands they've seen. That's your **[[table image]]**. It changes what works:
+
+- **You've folded for an hour.** They take you for Len. Your raises and bluffs get more respect than they deserve, so this is a good time for a well-chosen one.
+- **You've just been caught bluffing,** or shown down something silly. They expect more of it. Stop bluffing for a while and bet your good hands bigger.
+- **You've shown three strong hands in a row.** They'll fold to you. Steal more blinds, and expect less when you hit.
+
+Only people who pay attention have an opinion worth using. Marge isn't keeping notes.
+
+```hand
+ask: You were caught bluffing on the last hand, and everyone laughed. Now you have top pair with a good kicker on the river, and the same player checks to you. What's different?
+choices: ["They're more likely to call, so bet, and bet a bit more than usual", "They're watching you now, so check", "Nothing, since every hand starts fresh"]
+answer: "They're more likely to call, so bet, and bet a bit more than usual"
+why: They've just learned that you bluff. For the next hour, your good hands get paid by people who want to catch you again.
 ```
 
 ## Adjusting to the whole table
@@ -169,45 +206,46 @@ Sometimes it's not one player but the whole table.
 > **When not to adjust.** If you haven't seen enough to know, play the baseline. It's good against everyone.
 
 ```worked
-title: Letting a maniac bet
+title: Letting Dutch bet
 you: BTN
 hole: Ah 10h
 board: 10c 7d 2s 5c Kh
 shows: {HJ: Qd 8d}
+names: {HJ: Dutch}
 level: 3
 steps:
   - play: f f f f r12 f
-    say: "The hijack raises to $12. They've raised about every other hand for an hour, and shown down 9 5 and J 4. You have A♥ 10♥ on the button."
+    say: "Dutch raises to $12 from the hijack. He's raised about every other hand for an hour, and shown down 9 5 and J 4. You have A♥ 10♥ on the button."
   - you: c
     ask: Against a normal raise from here, this is a close call. What about now?
-    choices: ["An easy continue: their range is full of worse hands", "A clear fold: they raised again, so they must have it"]
-    answer: "An easy continue: their range is full of worse hands"
-    why: "Calling keeps them betting with all of it, and you have position. Re-raising is good too."
+    choices: ["An easy continue: his range is full of worse hands", "A clear fold: he raised again, so he must have it"]
+    answer: "An easy continue: his range is full of worse hands"
+    why: "Calling keeps him betting with all of it, and you have position. Re-raising is good too."
   - play: f f
     say: "The blinds fold. The flop is 10♣ 7♦ 2♠. The pot is $27. You have top pair with the best kicker."
   - play: r22
-    say: "They bet $22, nearly the whole pot, as they do every time."
+    say: "Dutch bets $22, nearly the whole pot, as he does every time."
   - you: c
     ask: You're very likely ahead. Raise or call?
-    choices: ["Call, and let them keep bluffing", "Raise, to find out where you stand"]
-    answer: "Call, and let them keep bluffing"
-    why: "If you raise, their worst hands fold and only the good ones stay. You want the opposite. There aren't many draws here to worry about."
+    choices: ["Call, and let him keep bluffing", "Raise, to find out where you stand"]
+    answer: "Call, and let him keep bluffing"
+    why: "If you raise, his worst hands fold and only the good ones stay. You want the opposite. There aren't many draws here to worry about."
   - play: r50
-    say: "The turn is the 5♣. The pot was $71 and they bet $50."
+    say: "The turn is the 5♣. The pot was $71 and Dutch bets $50."
   - you: c
     ask: Two big bets. From a quiet player you'd think about folding. And here?
     choices: ["Call $50", "Fold"]
     answer: "Call $50"
-    why: "You've seen what they bet with. Two bets from them mean about as much as none."
+    why: "You've seen what he bets with. Two bets from Dutch mean about as much as none."
   - play: k
-    say: "The river is the K♥. The pot is $171. This time they check. Even maniacs give up sometimes."
+    say: "The river is the K♥. The pot is $171. Dutch checks, and looks at the ceiling. Even he gives up sometimes."
   - you: k
     ask: Bet your pair of tens for value?
-    choices: ["Check. They call a bet mainly with a king", "Bet $116 all in. They call with anything"]
-    answer: "Check. They call a bet mainly with a king"
-    why: "They were betting, not calling. Most of what they have is nothing, and nothing won't call. A small bet would be all right too."
+    choices: ["Check. He calls a bet mainly with a king", "Bet $116 all in. He calls with anything"]
+    answer: "Check. He calls a bet mainly with a king"
+    why: "Dutch loves to bet, which isn't the same as loving to call. Most of what he has is nothing, and nothing won't pay you. A small bet would be all right too."
   - play: ""
-    say: "They show Q♦ 8♦, nothing at all. You win $171, and nearly all of it was money they bet into you. All you did was not fold, and not scare them."
+    say: "Dutch shows Q♦ 8♦, nothing at all, and says he nearly had you. You win $171. He did all the betting. You sat there and didn't fold."
 ```
 
 ```remember
@@ -283,4 +321,8 @@ steps:
   choices: [A little at most, Call every bet from now on, Avoid them completely]
   answer: A little at most
   why: One hand is thin evidence. Look for a pattern.
+- ask: "You haven't played a hand in an hour, and everyone has noticed. What works better than usual?"
+  choices: ["A well-chosen bluff", "Calling with weak pairs", "Betting your good hands bigger"]
+  answer: "A well-chosen bluff"
+  why: "They think you only play great cards, so they fold more. That helps your bluffs and costs your good hands a caller or two."
 ```

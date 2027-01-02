@@ -1,13 +1,18 @@
 ---
-intro: Plenty of players just call the big blind. Today you learn to make them pay for it, and how to defend the two seats that cost you money every round.
+intro: Marge has called the big blind again. Marge calls it with nearly anything. Today you learn what to do about Marge, and how to lose less from the two seats that cost you money every round.
 ---
 ## What a limp tells you
 
-A player who just calls the big blind is **limping**. At a relaxed table you'll see two or three limpers in many hands.
+```diagram
+kind: portrait
+who: station
+```
+
+What Marge does has a name. Just calling the big blind is **limping**, and at a relaxed table you'll see two or three limpers in many hands.
 
 What do they have? Usually something like K♦ 7♦, Q♣ 9♠, A♣ 4♥ or a small pair. Good enough that they didn't want to fold, not good enough to raise. When they have a great hand, most of them raise.
 
-So a limp is good news. It's a player with a weak hand who has already put in $2 and is likely to put in more.
+So a limp is good news. Somebody with a weak hand has put in $2 and will probably put in more.
 
 ```hand
 ask: Two players limp in front of you. What do they probably have?
@@ -24,7 +29,9 @@ With a good hand, raise. You want to play against one limper, alone, with the be
 
 A smaller raise doesn't work. If two people have limped and you make it $6, both will call, and maybe the blinds too. Then you have a good hand in a five-way pot, which is worth much less.
 
-Which hands? A little wider than you'd call a raise with. From late position: pairs of sixes and up, A10 and KJ or better, and good suited hands.
+**What if the limper raises you back?** From someone who never raises, a limp and then a re-raise is nearly always aces or kings. They were hoping you'd do exactly this. Keep your very best hands and let the rest go.
+
+Which hands should you raise with? A little wider than you'd call a raise with. From late position: pairs of sixes and up, A10 and KJ or better, and good suited hands.
 
 ```hand
 ask: Two players limp for $2. You're on the button.
@@ -158,48 +165,49 @@ verify: chart raised SB HJ
 
 After a few hours in a loose game, everyone starts to limp. It looks harmless, and it's the slowest way to lose money there is. You put in $2 with weak hands forty times a night, win a few small pots and pay off a few big ones.
 
-If you're first in, raise or fold. That doesn't change because the table is loose.
+First in, you still raise or fold, however cheerful the table is.
 
 ```worked
-title: Making a limper pay
+title: Making Marge pay
 you: BTN
 hole: As Js
 board: Ad 7h 3c 9c 5d
 shows: {UTG+2: Ac 6c}
+names: {UTG+2: Marge}
 level: 2
 steps:
   - play: f f c f c f
-    say: "UTG+2 limps for $2 and the hijack limps behind. The cutoff folds. You're on the button with A♠ J♠. The pot is $7."
+    say: "Marge limps for $2 from UTG+2 and the hijack limps behind. The cutoff folds. You're on the button with A♠ J♠. The pot is $7."
   - you: r12
     ask: Two limpers and a good hand in the best seat.
     choices: [Call $2, Raise to $12]
     answer: Raise to $12
     why: Four big blinds plus one for each limper. You want to be alone with one of them.
   - play: f f c f
-    say: "The blinds fold. The first limper calls and the second folds. It worked: one opponent, and you have position. The pot is $29. The flop is A♦ 7♥ 3♣."
+    say: "The blinds fold. Marge calls and the other limper folds. It worked: one opponent, and you have position. The pot is $29. The flop is A♦ 7♥ 3♣."
   - play: k
-    say: "They check. You have a pair of aces with a jack kicker, on a flop with no draws."
+    say: "Marge checks. You have a pair of aces with a jack kicker, on a flop with no draws."
   - you: r12
     ask: Which hands will pay you here?
     choices: [Smaller aces and sevens, Flush draws, Only better aces]
     answer: Smaller aces and sevens
     why: Limpers love weak aces. A small bet of $12 keeps all of them in.
   - play: c k
-    say: "They call. The turn is the 9♣ and they check. The pot is $53."
+    say: "She calls. The turn is the 9♣ and she checks. The pot is $53."
   - you: r30
     ask: Bet again?
     choices: [Check, Bet $30]
     answer: Bet $30
-    why: "Nothing has changed. If they called with a weak ace, they'll call again."
+    why: "The nine is no help to a weak ace, and if she called with one on the flop, she'll call again."
   - play: c k
-    say: They call. The river is the 5♦. They check. The pot is $113.
+    say: She calls. The river is the 5♦. She checks. The pot is $113.
   - you: r60
     ask: One more?
     choices: [Check, Bet $60]
     answer: Bet $60
-    why: This player has called every time and never raised. That's someone who doesn't like folding an ace.
+    why: Marge has called every time and never raised. That's someone who doesn't like folding an ace.
   - play: c
-    say: "They call and show A♣ 6♣. You win $233. If you'd just limped behind, the pot before the flop would have been about $10 instead of $29, and every bet after it would have been smaller too."
+    say: "Marge calls and shows A♣ 6♣. You win $233. If you'd just limped behind, the pot before the flop would have been about $10 instead of $29, and every bet after it would have been smaller too."
 ```
 
 ```remember
@@ -271,4 +279,8 @@ steps:
   choices: [Fold, Limp, Raise]
   answer: Fold
   why: Don't limp because others do. This hand isn't good enough to raise from here, so fold.
+- ask: "A player who never raises limps, you make it $12, and now they raise to $45. What do they usually have?"
+  choices: ["Aces or kings", "A suited hand that got ambitious", "A small pair"]
+  answer: "Aces or kings"
+  why: "Someone who never raises has just done it twice as hard. They limped so that you'd raise. Keep only your very best hands."
 ```

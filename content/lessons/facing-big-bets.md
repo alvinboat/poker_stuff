@@ -1,13 +1,18 @@
 ---
-intro: You have a decent hand and someone puts in a big bet. First you learn how often to call so nobody can push you around. Then you learn when to call far less.
+intro: Len hasn't raised all night. Len has just raised. You have top pair, and you would very much like it to be good. Today is about that moment.
 ---
 ## The size of the problem
 
-Think about where money is lost at poker. It isn't in the $8 calls before the flop. It's in the two or three hands a night when you have a good hand, someone has a better one, and you pay them all the way.
+```diagram
+kind: portrait
+who: nit
+```
+
+Most of the money people lose at poker goes in two or three hands a night. They have a good hand, someone has a better one, and they pay all the way to the end.
 
 You can't avoid it completely. If you have a set and they have a bigger set, you'll lose your stack, and that's correct. But most of these hands aren't like that. They're one pair against two pair, or one pair against a flush, with plenty of warning.
 
-Today you learn to hear the warning.
+First you'll learn how often to call so that nobody can push you around. Then you'll learn when to call far less.
 
 ## The baseline: keep enough hands
 
@@ -81,7 +86,7 @@ Here's a rough guide to how much each hand is worth with $200 stacks:
 | Two pair | Three bets, usually a raise too |
 | Set or better | Everything, on most boards |
 
-When the money going in is more than your hand deserves, alarm bells should ring.
+When more than that is going in, stop and ask yourself who wants it there.
 
 ```hand
 ask: You have aces on this board. You bet the turn, and a quiet player who only ever calls makes it $110.
@@ -122,7 +127,7 @@ why: "Top pair with the best kicker is near the top of everything you could have
 verify: play 6 BTN f f f f f f r8 f c k r10 c k r24 c r120
 ```
 
-Nothing changed except the player. That's the whole idea of this course in two questions: **know the baseline, then move away from it for a reason.**
+Those two questions are the course in miniature: **know the baseline, then leave it for a reason.**
 
 ```hand
 ask: The river. They checked the turn, and now bet $8 into $33. You have second pair.
@@ -179,17 +184,17 @@ You won't do this in full at the table. Do it the next day, with a hand that bot
 
 ## Folding is not losing
 
-It feels terrible to fold a good hand and never find out. Three thoughts that help:
+It feels terrible to fold a good hand and never find out. Three things to tell yourself on the way home:
 
 1. **You'll be shown a bluff now and then.** If you're folding to people who bluff one time in ten, it's right the other nine.
 2. **The money in the pot was already gone.** You're not losing $60. You're saving $80.
 3. **You're supposed to fold some winners.** Against a pot-sized bet, even the baseline folds half its hands.
 
-What you must not do is call "to see". Curiosity is the most expensive habit at the table. If you want to know what they had, watch the next ten hands instead.
+What you must not do is call "to see". You can't afford to be that curious. If you want to know what they had, watch the next ten hands for free.
 
 ## When not to fold
 
-Don't take today too far. Folding too much is a leak as well. Keep calling when:
+Don't take today too far, or you'll turn into Len. Keep calling when:
 
 - the bet is **small** compared with the pot
 - the player is **aggressive** and you've seen them bluff
@@ -221,6 +226,7 @@ you: CO
 hole: Kc Ks
 board: 9d 7s 3h 8h 2c
 shows: {BB: 7h 7c}
+names: {BB: Marge}
 level: 1
 steps:
   - play: f f f f f
@@ -231,28 +237,28 @@ steps:
     answer: Raise to $8
     why: Same size as with every other hand you raise.
   - play: f f c k
-    say: "The big blind calls. They've played most hands tonight and haven't raised once. The flop is 9♦ 7♠ 3♥. The pot is $17 and they check."
+    say: "Marge calls from the big blind. She's played most hands tonight and hasn't raised once. The flop is 9♦ 7♠ 3♥. The pot is $17 and she checks."
   - you: r12
     ask: An overpair on a fairly dry board.
     choices: [Check, Bet $12]
     answer: Bet $12
     why: Nines, sevens and small pairs will call.
   - play: c k
-    say: "They call. The turn is the 8♥. The pot is $41. They check."
+    say: "She calls. The turn is the 8♥. The pot is $41. She checks."
   - you: r28
     ask: Some draws are possible now. Bet again?
     choices: [Check, Bet $28]
     answer: Bet $28
-    why: You're still ahead of all their one-pair hands, and draws should pay.
+    why: You're still ahead of all her one-pair hands, and draws should pay.
   - play: r90
-    say: "For the first time tonight, they raise. $90. The pot is $159, and it costs you $62 to call."
+    say: "For the first time tonight, Marge raises. $90. The pot is $159, and it costs you $62 to call."
   - you: f
     ask: The price needs only {{need 159 62}}. Is it a call?
     choices: [Call $62, Fold, Go all in]
     answer: Fold
-    why: "What would this player raise with? Not a nine. They'd call with a nine, as they have all night. That leaves two pair, a set, or 10 6 and J 10 for a straight. You're far behind most of those, and they'll bet again on the river. Kings are one pair."
+    why: "What would Marge raise with? Not a nine. She'd call with a nine, as she has all night. That leaves two pair, a set, or 10 6 and J 10 for a straight. You're far behind most of those, and she'll bet again on the river. Kings are one pair."
   - play: ""
-    say: "They smile and show 7♥ 7♣, a set. Most people never show, so you'd normally never know. You lost $48. Many players in your seat would have lost $200."
+    say: "Marge shows you 7♥ 7♣, a set, because she's nice like that. Most people won't, and you'd never know. You lost $48. Many players in your seat would have lost $200."
 ```
 
 ```remember

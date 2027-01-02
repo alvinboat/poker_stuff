@@ -44,6 +44,8 @@ const FIGURES: Record<string, (args: string[]) => string> = {
   semi: (a) => { const [bet, pot, outs] = nums(a, 3); const hit = outs / 46; const called = hit * (pot + bet) - (1 - hit) * bet; return pct(Math.max(0, -called / (pot - called))); },
   hit: (a) => pct(hitChance(...(nums(a, 3) as [number, number, number]))),
   oneIn: (a) => String(Math.round(1 / hitChance(...(nums(a, 3) as [number, number, number])))),
+  /** One in how many: ways it can happen, ways in all. */
+  ways: (a) => { const [n, all] = nums(a, 2); return String(Math.round(all / n)); },
   /** pot before the call (including their bet), call */
   need: (a) => pct(requiredEquity(...(nums(a, 2) as [number, number]))),
   /** bet, pot before the bet */
