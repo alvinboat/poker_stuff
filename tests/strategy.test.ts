@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseCards, type Card } from "@/engine/cards";
-import { comboIndex, handClass, rangeShare } from "@/engine/ranges";
+import { ALL_CLASSES, comboIndex, handClass, rangeShare } from "@/engine/ranges";
 import { seededRng } from "@/engine/rng";
 import { act, potOf, startHand, type Action, type HandSetup, type HandState } from "@/engine/table";
 import { gradeDecision, gradeHand } from "@/grading/grade";
@@ -10,7 +10,7 @@ import { levelById, type LevelId } from "@/opponents/levels";
 import { Notice } from "@/opponents/notice";
 import { drawOuts, textureOf } from "@/strategy/board";
 import { analyse } from "@/strategy/ev";
-import { OPEN, OPENING_SEATS, VS_LIMP, VS_RAISE, VS_THREE_BET, VS_FOUR_BET, VS_COLD_THREE_BET, type Response } from "@/strategy/charts";
+import { OPEN, OPENING_SEATS, VS_LIMP, VS_RAISE, VS_THREE_BET, VS_FOUR_BET, VS_MANY_RAISES, VS_COLD_THREE_BET, type Response } from "@/strategy/charts";
 import { HAND_PERCENTILE } from "@/strategy/hands";
 import { preflopPolicy, preflopSpot } from "@/strategy/preflop";
 import { TableRead } from "@/strategy/read";
@@ -57,7 +57,7 @@ describe("charts", () => {
   });
 
   it("never list a hand as both a raise and a call", () => {
-    const all: Response[] = [...Object.values(VS_LIMP), ...Object.values(VS_THREE_BET), VS_FOUR_BET, VS_COLD_THREE_BET,
+    const all: Response[] = [...Object.values(VS_LIMP), ...Object.values(VS_THREE_BET), ...Object.values(VS_FOUR_BET), VS_MANY_RAISES, VS_COLD_THREE_BET,
       ...Object.values(VS_RAISE).flatMap((g) => Object.values(g))];
     for (const r of all) for (const h of r.raise) expect(r.call.has(h), h).toBe(false);
   });
@@ -296,6 +296,31 @@ describe("re-raises can’t be abused", () => {
   });
   it("doesn’t fold to a raise of next to nothing", () => {
     for (const opener of [3, 6, 0]) expect(keeps(opener, 14)).toBeGreaterThan(0.85);
+  });
+  it("keeps enough of its own re-raises when the first raiser raises again", () => {
+    const player = { ...regular, skill: 1 };
+    for (const [opener, again] of [[3, 7], [6, 0], [8, 0], [0, 1], [0, 2]]) {
+      const holes = Array.from({ length: 9 }, (_, i) => [i * 2, i * 2 + 1] as [Card, Card]);
+      const s = startHand({ stacks: Array<number>(9).fill(200), button: 0, smallBlind: 1, bigBlind: 2, rake: null, holes, runout: [40, 41, 42, 43, 44] as Card[] });
+      const goTo = (seat: number) => { while (s.toAct !== seat) act(s, fold); };
+      goTo(opener);
+      act(s, to(8));
+      goTo(again);
+      const first = preflopSpot(s, again);
+      act(s, to(28));
+      goTo(opener);
+      act(s, to(65));
+      goTo(again);
+      const now = preflopSpot(s, again);
+      expect(now.raisedBack).toBe(true);
+      let all = 0, kept = 0;
+      for (const h of ALL_CLASSES) {
+        const n = combos(h) * preflopPolicy(h, first, player).raise;
+        all += n;
+        kept += n * (1 - preflopPolicy(h, now, player).fold);
+      }
+      expect(kept / all, `seat ${again} against seat ${opener}`).toBeGreaterThan(0.42);
+    }
   });
   it("fights back against someone known to raise far too often", () => {
     expect(keeps(0, 32, 0.3)).toBeGreaterThan(keeps(0, 32) + 0.2);

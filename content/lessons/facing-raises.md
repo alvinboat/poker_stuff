@@ -205,7 +205,31 @@ answer: Call $17
 why: From a late seat this is a baseline call, and someone who re-raises often has plenty of hands you're doing fine against.
 ```
 
-If there have been **four** bets or more, someone nearly always has aces or kings. Continue with aces, kings, and little else.
+## When they raise again
+
+Now turn it around. You re-raised to $25, and the first raiser makes it $58. Most players only do this with aces or kings. Against them, continue with aces, kings, and little else.
+
+Against strong players, or someone who raises back a lot, that folds too much. If you gave up six times in ten, their raise would make money with any two cards. So the baseline keeps half or more of the hands you re-raised with:
+
+| They first raised from | Raise again | Call |
+| --- | --- | --- |
+| Early position | Aces, kings | Queens, AK suited |
+| Middle position | Aces, kings | Queens, AK |
+| Late position | Aces, kings | Queens, jacks, AK, AQ suited |
+
+If you do raise again here, go all in. So much of your money is in already that there's no smaller raise worth making.
+
+```hand
+ask: The cutoff raised to $8 and you re-raised to $25 on the button. The cutoff, who raises back a lot, makes it $58.
+hole: Ac Kd
+facts: {Your seat: Button, To call: $33}
+choices: [Fold, Call $33]
+answer: Call $33
+why: "Only aces and kings are bad news for AK. It wins nearly half the time against any other pair, it's ahead of their bluffs, and $33 is a fair price with $86 in the middle. If this were a quiet player who had raised from an early seat, you could let it go."
+verify: play 4 BTN f f f f f r8 r25 f f r58
+```
+
+In any other pot with four bets or more, someone nearly always has aces or kings.
 
 ## Bigger and smaller raises than normal
 
@@ -278,6 +302,7 @@ steps:
 - "Against late raises, add a few bluffs: suited aces from A5 down."
 - "A raise and a re-raise before it's your turn: only queens or better and AK."
 - "Re-raised? Keep about half of what you raised, and a third from the button. If it's a quiet player, keep only the best. If it's tiny, call with everything."
+- "You re-raised and they raise again? Against most players, only aces and kings. Against strong ones, keep half of what you re-raised."
 ```
 
 ```check

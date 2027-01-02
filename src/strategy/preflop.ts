@@ -1,7 +1,7 @@
 import type { HandClass } from "@/engine/ranges";
 import { positionOf, type HandState, type Position } from "@/engine/table";
 import {
-  OPEN, OPENING_SEATS, VS_COLD_THREE_BET, VS_FOUR_BET, VS_LIMP, VS_RAISE, VS_THREE_BET, groupOf, type Response,
+  OPEN, OPENING_SEATS, VS_COLD_THREE_BET, VS_FOUR_BET, VS_MANY_RAISES, VS_LIMP, VS_RAISE, VS_THREE_BET, groupOf, type Response,
 } from "./charts";
 import { HAND_PERCENTILE } from "./hands";
 
@@ -26,6 +26,8 @@ export interface PreflopSpot {
   canCheck: boolean;
   /** Whether this player acts after the raiser on later streets. */
   inPosition: boolean;
+  /** True when this player re-raised, and the first raiser has now raised again. */
+  raisedBack?: boolean;
 }
 
 /** Describes the decision facing `seat`, using only actions before it. */
@@ -37,11 +39,13 @@ export function preflopSpot(s: HandState, seat: number): PreflopSpot {
   let callers = 0;
   let raiser = -1;
   let iRaised = false;
+  const raisers: number[] = [];
   for (const e of s.events) {
     if (e.type !== "action" || e.street !== 0) continue;
     if (e.action === "raise" || e.action === "bet") {
       raises++;
       raiser = e.seat;
+      raisers.push(e.seat);
       callers = 0;
       if (e.seat === seat) iRaised = true;
     } else if (e.action === "call") {
@@ -76,13 +80,14 @@ export function preflopSpot(s: HandState, seat: number): PreflopSpot {
     behind: Math.min(p.stack - Math.max(0, toCall), theirs) / bb,
     canCheck: toCall <= 0,
     inPosition: raiser >= 0 && order(seat) > order(raiser),
+    raisedBack: raises === 3 && raisers[1] === seat && raisers[0] === raiser,
   };
 }
 
 const NONE: ReadonlySet<HandClass> = new Set();
 
 /** The chart for a spot. */
-export function chartFor(spot: Pick<PreflopSpot, "kind" | "position" | "raiser">): Response {
+export function chartFor(spot: Pick<PreflopSpot, "kind" | "position" | "raiser" | "raisedBack">): Response {
   const blind = spot.position === "SB" || spot.position === "BB" ? spot.position : null;
   switch (spot.kind) {
     case "open": return { raise: OPEN[spot.position], call: NONE };
@@ -90,7 +95,7 @@ export function chartFor(spot: Pick<PreflopSpot, "kind" | "position" | "raiser">
     case "raised": return VS_RAISE[blind ?? "seat"][groupOf(spot.raiser!)];
     case "threeBet": return VS_THREE_BET[groupOf(spot.position)];
     case "coldThreeBet": return VS_COLD_THREE_BET;
-    case "fourBet": return VS_FOUR_BET;
+    case "fourBet": return spot.raisedBack ? VS_FOUR_BET[groupOf(spot.raiser!)] : VS_MANY_RAISES;
   }
 }
 
@@ -109,7 +114,9 @@ export function chartLadder(spot: PreflopSpot): { ladder: Response[]; index: num
       return { ladder: groups.map((g) => VS_LIMP[g]), index: groups.indexOf(groupOf(spot.position)) };
     case "raised": return { ladder: groups.map((g) => VS_RAISE[blind ?? "seat"][g]), index: groups.indexOf(groupOf(spot.raiser!)) };
     case "threeBet": return { ladder: groups.map((g) => VS_THREE_BET[g]), index: groups.indexOf(groupOf(spot.position)) };
-    default: return { ladder: [chartFor(spot)], index: 0 };
+    default:
+      if (spot.raisedBack) return { ladder: groups.map((g) => VS_FOUR_BET[g]), index: groups.indexOf(groupOf(spot.raiser!)) };
+      return { ladder: [chartFor(spot)], index: 0 };
   }
 }
 

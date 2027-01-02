@@ -113,6 +113,8 @@ function gradePreflop(s: HandState, action: Action, read: TableRead, samples: nu
     loss = 0.25 + 1.4 * depth ** 4;
   } else if (played === "fold") {
     loss = spot.canCheck ? 0.3 : (answer === "raise" ? 0.2 : 0.15) + 4.5 * depth ** 4;
+    // Most people only raise for the third time with aces or kings. Without knowing them, folding the rest is never a mistake.
+    if (spot.kind === "fourBet" && answer === "call") loss = 0.15;
   } else if (played === "raise" && answer === "call") {
     loss = Math.min(4, 0.3 + (spot.canCheck ? action.type === "raise" ? action.to / bb : 0 : spot.currentBet) * 0.1);
   } else {

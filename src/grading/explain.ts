@@ -52,6 +52,7 @@ export function explainPreflop(x: {
     spot.kind === "open" ? ""
     : spot.kind === "limped" ? " when others have only called"
     : spot.kind === "raised" ? ` against ${big ? "such a big raise" : "a raise"} from the ${POSITION_NAMES[spot.raiser!]}`.replace("the under", "under")
+    : spot.raisedBack ? " when they raise again"
     : spot.kind === "fourBet" ? " after this many raises"
     : " against a re-raise";
   const chapter = spot.kind === "open" ? "starting-hands" : spot.kind === "limped" ? "limps-and-blinds" : "facing-raises";
@@ -86,7 +87,7 @@ export function explainPreflop(x: {
     why = played === "fold" ? `${h} ${is} too strong to fold ${where}${facing}. Raise.`
       : `${h} ${is} strong enough to raise ${where}${facing}. Just calling lets weaker hands in cheaply and builds a smaller pot for you.`;
   } else {
-    why = played === "fold" ? `${h} ${is} good enough to call ${where}${facing}.`
+    why = played === "fold" ? `${h} ${is} good enough to call ${where}${facing}.${spot.kind === "fourBet" ? " But many players only raise again with aces or kings, and against them folding is right." : ""}`
       : `${h} ${pair ? "play" : "plays"} better as a ${free ? "check" : "call"} ${where}${facing}. Raising mostly gets called by hands that beat ${pair ? "them" : "it"}.`;
   }
   return { why, lesson };

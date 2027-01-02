@@ -79,5 +79,15 @@ export const VS_THREE_BET: Record<Group, Response> = {
 /** There has already been a raise and a re-raise, and you haven't raised. */
 export const VS_COLD_THREE_BET: Response = response("KK+, AKs", "QQ, AKo");
 
-/** Four bets or more. Nearly always a very big pair. */
-export const VS_FOUR_BET: Response = response("KK+", "QQ, AKs");
+/**
+ * You re-raised and the first raiser raised again, by where they first raised from. This works for them with
+ * any two cards if you fold six times in ten, and the later their seat, the more hands you re-raised with.
+ */
+export const VS_FOUR_BET: Record<Group, Response> = {
+  early: response("KK+", "QQ, AKs"),
+  middle: response("KK+", "QQ, AKs, AKo"),
+  late: response("KK+", "QQ-JJ, AQs+, AKo"),
+};
+
+/** Any other pot with four bets or more. Nearly always a very big pair. */
+export const VS_MANY_RAISES: Response = response("KK+", "QQ, AKs");
