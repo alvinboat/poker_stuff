@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useGame } from "@/app/play/useGame";
 import { ActionBar } from "@/components/ActionBar";
-import { CardRow, highFirst } from "@/components/Card";
+import { CardRow, DayCard, highFirst } from "@/components/Card";
 import { ChipKey } from "@/components/Chips";
 import { PokerTable } from "@/components/PokerTable";
 import { QuestionCard } from "@/components/QuestionCard";
@@ -60,7 +60,10 @@ function Intro({ info, goal, children }: { info: PracticeInfo; goal: string; chi
   const home = homeOf(info.slug);
   return (
     <div className="page practice-intro">
-      <p className="margin"><Link href={home.href}>{home.label}</Link><br />{home.drill ? "At the table" : info.kind === "game" ? "Practice game" : "Practice table"}</p>
+      <div className="margin day-margin">
+        {!home.drill && <DayCard day={dayOf(info.slug)} width={92} />}
+        <p><Link href={home.href}>{home.label}</Link><br />{home.drill ? "At the table" : info.kind === "game" ? "Practice game" : "Practice table"}</p>
+      </div>
       <h1>{home.title}</h1>
       <p className="lead">{info.brief}</p>
       <ul className="tips">{info.tips.map((x) => <li key={x}>{x}</li>)}</ul>

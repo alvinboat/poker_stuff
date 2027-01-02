@@ -34,9 +34,12 @@ export interface Opponent {
 }
 
 const NAMES = [
-  "Ada", "Ben", "Carla", "Dev", "Elena", "Frank", "Grace", "Hugo", "Iris", "Jonah", "Kofi", "Lena", "Marco",
-  "Nadia", "Omar", "Priya", "Quinn", "Rosa", "Sam", "Tess", "Umar", "Vera", "Walt", "Ximena", "Yusuf", "Zoe",
+  "Gus", "Ruth", "Bao", "Ozzie", "Nell", "Stavros", "Inez", "Doc", "Winston", "Teddy", "Soledad", "Sully", "Mags", "Hal", "Tariq", "Lucille",
+  "Fitz", "Pilar", "Bert", "Noreen", "Rafa", "Cliff", "Ingrid", "Moss", "Deb", "Kip", "Desmond", "Lou", "Yael", "Abe",
 ];
+
+/** One of each kind of player turns up again and again in the course. They never sit in a mock game, where their names would give them away. */
+export const CAST: Partial<Record<Style, string>> = { station: "Marge", nit: "Len", maniac: "Dutch", solid: "Faye" };
 
 /** From this rating up, players work out balanced play on the turn and river. */
 export const EXPERT = 1800;

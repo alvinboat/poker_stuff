@@ -23,11 +23,10 @@ export function WarmUp({ slug }: { slug: string }) {
   };
   return (
     <section className="warmup" aria-label="Warm up">
-      <p className="margin" aria-hidden="true">Warm up</p>
       {!set ? (
         <>
           <div className="row">
-            <p>A few quick questions on earlier days, starting with any you missed.</p>
+            <p><strong>Warm up.</strong> A few quick questions on earlier days, starting with any you missed.</p>
             <button type="button" onClick={() => void start()}>Start</button>
           </div>
           {error && <p className="error" role="alert">{error}</p>}

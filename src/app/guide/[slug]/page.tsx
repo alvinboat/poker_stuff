@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DayCard } from "@/components/Card";
 import { Diagram } from "@/components/Diagram";
 import { QuestionCard } from "@/components/QuestionCard";
 import { WorkedHand } from "@/components/WorkedHand";
@@ -34,7 +35,10 @@ export default async function Page({ params }: Props) {
   const practice = RECIPES[slug];
   return (
     <article className="page lesson">
-      <p className="margin"><Link href="/guide">Week {week + 1}, day {index + 1}</Link><br />About {chapter.minutes} minutes</p>
+      <div className="margin day-margin">
+        <DayCard day={index + 1} width={92} />
+        <p><Link href="/guide">Week {week + 1}, day {index + 1}</Link><br />About {chapter.minutes} minutes</p>
+      </div>
       <h1>{chapter.title}</h1>
       <p className="lead">{lesson.intro}</p>
       {index > 0 && <WarmUp slug={slug} />}

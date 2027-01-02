@@ -4,7 +4,7 @@ import { POSITION_NAMES } from "@/engine/table";
 import type { TableView } from "@/game/protocol";
 import { drawOuts } from "@/strategy/board";
 
-/** "Ada (SB) posts $1" to "Ada" */
+/** "Ruth (SB) posts $1" to "Ruth" */
 const poster = (line = "") => (line.startsWith("You") ? "you" : line.split(" (")[0]);
 const STREET = ["", "the flop", "the turn", "the river"];
 

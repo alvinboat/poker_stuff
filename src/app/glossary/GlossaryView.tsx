@@ -4,6 +4,9 @@ import { useState } from "react";
 import type { Term } from "@/content/lessons";
 import { chapterTitle } from "@/content/titles";
 
+/** The letter it's filed under. Numbers, such as 3-bet, come first. */
+const initial = (t: Term) => (/\d/.test(t.term[0]) ? "#" : t.term[0].toUpperCase());
+
 /** Another name for the term, not just another form of the same word. */
 const another = (term: string) => {
   const root = term.toLowerCase().replace(/^the /, "").slice(0, 4);
@@ -48,8 +51,9 @@ export function GlossaryView({ terms, topics }: { terms: Term[]; topics: string[
       </div>
       {found.length === 0 && <p>No term matches “{query}”{topic ? ` in ${topic}` : ""}.{guess && <> Did you mean <button type="button" className="link" onClick={() => { setTopic(null); setQuery(guess); }}>{guess}</button>?</>}</p>}
       <dl>
-        {found.map((t) => (
+        {found.map((t, i) => (
           <div key={t.id} id={t.id}>
+            {!q && initial(t) !== (i ? initial(found[i - 1]) : "") && <span className="margin letter" aria-hidden="true">{initial(t)}</span>}
             <dt>{t.term}{t.also.some(another(t.term)) && <small>also {t.also.filter(another(t.term)).slice(0, 2).join(", ")}</small>}</dt>
             <dd>
               <p>{t.def}</p>

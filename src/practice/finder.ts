@@ -13,7 +13,7 @@ import { HERO } from "@/game/session";
 import { BIG_BLIND, BUY_IN, SMALL_BLIND } from "@/game/stakes";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
-import { createStyled, createTable, styleTraits, type Opponent, type Style } from "@/opponents/profile";
+import { CAST, createStyled, createTable, styleTraits, type Opponent, type Style } from "@/opponents/profile";
 import { gradeDecision } from "@/grading/grade";
 import { analyse } from "@/strategy/ev";
 import { isBorderline, preflopSpot, soundPlay, type Traits } from "@/strategy/preflop";
@@ -132,7 +132,9 @@ export function trySpot(f: SpotFilter, rng: Rng, budgetMs: number, giveUpMs: num
     let typed = -1;
     if (f.styles) {
       typed = 1 + randomInt(rng, PLAYERS - 1);
-      opponents[typed] = createStyled(rng, pick(rng, f.styles), table.map((o) => o.name));
+      const style = pick(rng, f.styles);
+      const styled = createStyled(rng, style, table.map((o) => o.name));
+      opponents[typed] = { ...styled, name: CAST[style] ?? styled.name };
     }
     const spot: Spot = {
       hand: startHand(setup),

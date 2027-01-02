@@ -35,6 +35,18 @@ export function Chips({ amount, label }: { amount: number; label?: string }) {
   );
 }
 
+/** A chip seen from above, with a level on it. Levels use the colors of bigger and bigger chips. */
+export function LevelChip({ level }: { level: number }) {
+  return (
+    <svg className={`level-chip level-${level}`} width="42" height="42" viewBox="-20.5 -20.5 41 41" aria-hidden="true">
+      <circle r="19.8" className="level-body" />
+      {[0, 60, 120, 180, 240, 300].map((a) => <path key={a} d="M-4.5-19.3A19.8 19.8 0 0 1 4.5-19.3L3.3-14.2A14.6 14.6 0 0 0-3.3-14.2Z" transform={`rotate(${a})`} className="level-spot" />)}
+      <circle r="13" className="level-face" />
+      <text y="5.8">{level}</text>
+    </svg>
+  );
+}
+
 /** What each color is worth, for tables that don't print amounts. */
 export function ChipKey() {
   return (

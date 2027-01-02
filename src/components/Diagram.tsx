@@ -1,7 +1,9 @@
 import type { Diagram as Spec } from "@/content/lessons";
 import { parseCards } from "@/engine/cards";
 import type { Position } from "@/engine/table";
+import { CAST, STYLE_NAMES, type Style } from "@/opponents/profile";
 import { CardRow } from "./Card";
+import { PORTRAITS } from "./cardArt";
 import { RangeGrid } from "./RangeGrid";
 
 export function Diagram({ spec }: { spec: Spec }) {
@@ -71,16 +73,19 @@ function Rankings() {
   );
 }
 
+/** The four kinds of player, each as the person who stands for it in the course. */
 function Types() {
-  const cells = [
-    ["Nit", "Few hands, little betting"], ["Solid regular", "Few hands, lots of betting"],
-    ["Calling station", "Many hands, little betting"], ["Maniac", "Many hands, lots of betting"],
-  ];
+  const cell = (style: Style, does: string) => (
+    <div>
+      <svg viewBox="0 0 60 60" aria-hidden="true">{PORTRAITS[style].map(([cut, d]) => <path key={d} d={d} className={cut ? "portrait-cut" : undefined} />)}</svg>
+      <p><strong>{CAST[style]}</strong>{STYLE_NAMES[style]}<span>{does}</span></p>
+    </div>
+  );
   return (
     <div className="diagram types">
-      <span /><b>Passive</b><b>Aggressive</b>
-      <b>Tight</b>{cells.slice(0, 2).map(([n, d]) => <div key={n}><strong>{n}</strong>{d}</div>)}
-      <b>Loose</b>{cells.slice(2).map(([n, d]) => <div key={n}><strong>{n}</strong>{d}</div>)}
+      <span /><b>Passive: checks and calls</b><b>Aggressive: bets and raises</b>
+      <b>Tight</b>{cell("nit", "Few hands, little betting")}{cell("solid", "Few hands, lots of betting")}
+      <b>Loose</b>{cell("station", "Many hands, little betting")}{cell("maniac", "Many hands, lots of betting")}
     </div>
   );
 }

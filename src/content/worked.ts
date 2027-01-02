@@ -48,7 +48,7 @@ export interface Worked {
   level: LevelId;
 }
 
-const NAMES = ["You", "Ada", "Ben", "Carla", "Dev", "Elena", "Frank", "Grace", "Hugo"];
+const NAMES = ["You", "Ruth", "Gus", "Bao", "Nell", "Sully", "Inez", "Doc", "Teddy"];
 
 export function parseAction(code: string): Action {
   if (code === "f") return { type: "fold" };

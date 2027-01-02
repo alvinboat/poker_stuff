@@ -95,9 +95,9 @@ They play few hands, and play them well. They bet good hands, fold bad ones and 
 **What it means:** they're close to the baseline, so there isn't an easy mistake to use. Against them, stay close to it yourself.
 
 ```hand
-ask: Two players have shown you a hand each. Ada called three bets with a pair of fives. Ben bet three times with a pair of fives. Who's the station and who's the maniac?
-choices: ["Ada is the station, Ben is the maniac", "Ben is the station, Ada is the maniac", "Both are stations"]
-answer: "Ada is the station, Ben is the maniac"
+ask: Two players have shown you a hand each. Bao called three bets with a pair of fives. Kip bet three times with a pair of fives. Who's the station and who's the maniac?
+choices: ["Bao is the station, Kip is the maniac", "Kip is the station, Bao is the maniac", "Both are stations"]
+answer: "Bao is the station, Kip is the maniac"
 why: The same weak hand, played in opposite ways. Calling too much and betting too much are different mistakes, and you beat them differently.
 ```
 

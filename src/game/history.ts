@@ -5,7 +5,7 @@ import { positionOf, STREET_NAMES, type HandState } from "@/engine/table";
 export function historyLines(s: HandState, names: readonly string[]): string[] {
   const n = s.players.length;
   const who = (i: number) => (names[i] === "You" ? "You" : `${names[i]} (${positionOf(i, s.setup.button, n)})`);
-  // "You fold", "Ada (BB) folds"
+  // "You fold", "Ruth (BB) folds"
   const does = (i: number, verb: string) => `${who(i)} ${names[i] === "You" ? verb : `${verb}s`}`;
   return s.events.flatMap((e) => {
     switch (e.type) {

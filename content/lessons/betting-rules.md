@@ -59,10 +59,10 @@ why: They raised by $7, from $2 to $9. You must raise by at least $7 more, to $1
 ```
 
 ```hand
-ask: "On the flop, Ana bets $20 and Ben raises to $60. What's the smallest total Cal can raise to?"
+ask: "On the flop, Ruth bets $20 and Gus raises to $60. What's the smallest total Nell can raise to?"
 choices: ["To $100", "To $80", "To $120"]
 answer: To $100
-why: Ben added $40. Cal must add at least another $40, so $100.
+why: Gus added $40. Nell must add at least another $40, so $100.
 ```
 
 > **Why it matters.** You'll rarely make the smallest raise yourself. It gives everyone a great price. But you need to know it to spot when someone else has, and so you're never told to take your chips back.
@@ -89,12 +89,12 @@ What if one player is all in for less and two others keep betting? The pot is sp
 - The **main pot** holds the part that everyone matched. The all-in player can win this.
 - The **side pot** holds the rest. Only the players who paid into it can win it.
 
-Here's an example. Ana has $40, Ben and Cal have $200 each. All the money goes in before the flop.
+Here's an example. Ruth has $40, Gus and Nell have $200 each. All the money goes in before the flop.
 
 - Main pot: $40 from each of the three, or $120. Anyone can win it.
-- Side pot: another $160 each from Ben and Cal, or $320. Only Ben or Cal can win it.
+- Side pot: another $160 each from Gus and Nell, or $320. Only Gus or Nell can win it.
 
-If Ana has the best hand, she wins $120. The $320 goes to whichever of Ben and Cal has the better hand, even though both lost to Ana.
+If Ruth has the best hand, she wins $120. The $320 goes to whichever of Gus and Nell has the better hand, even though both lost to Ruth.
 
 ```hand
 ask: You're all in for $50. Two opponents call, then one bets $80 more on the turn and the other calls. What's the most you can win, including your own $50?
@@ -104,10 +104,10 @@ why: The main pot is $50 from each of three players. The later $160 goes into a 
 ```
 
 ```hand
-ask: Ana is all in for $30 and has the best hand. Ben and Cal each put in $90. Ben's hand is better than Cal's. How much does Ben get?
+ask: Ruth is all in for $30 and has the best hand. Gus and Nell each put in $90. Gus's hand is better than Nell's. How much does Gus get?
 choices: ["$120", "Nothing", "$90"]
 answer: "$120"
-why: The main pot of $90 goes to Ana. The side pot is the extra $60 from each of Ben and Cal, or $120, and Ben beats Cal.
+why: The main pot of $90 goes to Ruth. The side pot is the extra $60 from each of Gus and Nell, or $120, and Gus beats Nell.
 ```
 
 In a casino the dealer builds the side pots. You only need to know what you're playing for.
@@ -229,9 +229,9 @@ steps:
   choices: ["Nothing", "$5", "10% of the blinds"]
   answer: "Nothing"
   why: Most rooms take nothing from a pot that ends before the flop.
-- ask: Ana is all in for $25. Ben and Cal each put in $100. Ana has the worst hand. Who gets the main pot?
-  choices: ["The better hand of Ben and Cal", "Ana gets her $25 back", "All three of them split it equally"]
-  answer: The better hand of Ben and Cal
+- ask: Ruth is all in for $25. Gus and Nell each put in $100. Ruth has the worst hand. Who gets the main pot?
+  choices: ["The better hand of Gus and Nell", "Ruth gets her $25 back", "All three of them split it equally"]
+  answer: The better hand of Gus and Nell
   why: The main pot goes to the best hand of everyone who paid into it. That could be any of the three.
 - ask: The pot is $30 in the middle. One player has bet $20 and you're next. If someone asks how big the pot is, what's the useful answer?
   choices: ["$50", "$30", "$70"]
