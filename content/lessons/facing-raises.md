@@ -297,7 +297,8 @@ steps:
 ```remember
 - "Someone raised? Ask who and from where before you look at your cards again."
 - "Fold hands that will be **dominated**: AJ, KJ and A10 against an early raise."
-- "Call a raise with pairs if there's 15 times the call behind, and with suited connectors at 20 times."
+- "Don't fold everything else. Pairs, AQ and high suited cards like KQ and J10 can call a normal raise from any seat but the small blind."
+- "For small pairs, check that there's 15 times the call behind. For suited connectors, 20 times."
 - "Re-raise queens or better and AK. Three times their raise in position, four times out of it."
 - "Against late raises, add a few bluffs: suited aces from A5 down."
 - "A raise and a re-raise before it's your turn: only queens or better and AK."

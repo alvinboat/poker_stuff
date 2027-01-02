@@ -208,7 +208,7 @@ steps:
 ```remember
 - "Limpers are weak. Good hand: raise to 4 big blinds plus one for each of them."
 - "Small pairs and suited connectors can call behind other limpers. Junk can't, even for $2."
-- "Big blind: never fold when it's free. Defend more against late raises than early ones, or they'll raise you with anything."
+- "Big blind: never fold when it's free. Against a raise, play more hands than from any other seat: pairs, AJ, KQ and good suited hands, and about a third of all hands when the raise is late."
 - "Small blind: the worst seat. Re-raise or fold more than you call."
 - "Money you've already put in isn't yours any more."
 ```
