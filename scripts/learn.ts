@@ -23,7 +23,7 @@ import { warmUp } from "@/drills/mix";
 import type { Question } from "@/drills/question";
 import { cardLabel, cardsLabel } from "@/engine/cards";
 import { seededRng } from "@/engine/rng";
-import { boardOf, legalActions, positionOf, potOf, STREET_NAMES, type Action, type HandState } from "@/engine/table";
+import { boardOf, legalActions, positionOf, potOf, STREET_NAMES, type Action, type HandState, type Position } from "@/engine/table";
 import { HERO, Session } from "@/game/session";
 import type { TableView } from "@/game/protocol";
 import { actionWords } from "@/grading/explain";
@@ -35,6 +35,7 @@ import { RECIPES } from "@/practice/recipes";
 import { PracticeRun } from "@/practice/run";
 import { emptyProgress } from "@/storage/progress";
 import { OPEN_TEXT } from "@/strategy/charts";
+import { chartFor } from "@/strategy/preflop";
 import type { DrillId } from "@/content/titles";
 
 interface Pending {
@@ -277,6 +278,15 @@ function answer(given: string[]): void {
 
 // ---------------------------------------------------------------- commands
 
+/** A chart in words: what the app shows as a grid. */
+function chartText({ seat, raiser }: { seat: string; raiser?: string }): string {
+  const { raise, call } = chartFor({ kind: raiser ? "raised" : "open", position: seat as Position, raiser: (raiser as Position) ?? null });
+  const words = (hands: Iterable<string>) => [...hands].join(" ");
+  return raiser
+    ? `(Chart, from ${seat} against a raise from ${raiser}. Re-raise: ${words(raise)}. Call: ${words(call)}. Fold the rest.)`
+    : `(Chart. Raise these from ${seat}: ${OPEN_TEXT.find(([p]) => p === seat)?.[1]}. "66+" means sixes and every higher pair, "ATs+" means AT suited up to AK suited.)`;
+}
+
 const seed = 7000 + me.runs * 131 + [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 9999;
 
 switch (command) {
@@ -290,7 +300,7 @@ switch (command) {
       if (b.type === "text") say(plain(b.html));
       if (b.type === "more") say(`(Optional reading, folded away: "${b.title}". Not needed for the practice or the quick check.)`);
       if (b.type === "hand") say("", questionText(b.question, ++n));
-      if (b.type === "diagram") say(b.diagram.kind === "range" ? `(Chart. Raise these from ${b.diagram.seat}: ${OPEN_TEXT.find(([p]) => p === (b.diagram as { seat: string }).seat)?.[1]}. "66+" means sixes and every higher pair, "ATs+" means AT suited up to AK suited.)` : "(A picture of the same thing.)");
+      if (b.type === "diagram") say(b.diagram.kind === "range" ? chartText(b.diagram) : "(A picture of the same thing.)");
       if (b.type === "worked") {
         say("", `WORKED HAND: ${b.worked.title}`);
         for (const st of b.worked.steps) say(`  ${st.street}: ${st.text}${st.ask ? ` ${st.ask.question} Best: ${st.ask.choices[st.ask.answer]}. ${st.ask.why}` : ""}`);
