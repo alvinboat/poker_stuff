@@ -93,6 +93,33 @@ verify: play 3 BTN f f f f f f r8 f c k r6 c k
 
 The same kind of plan for every other hand you'll be dealt is on [one page](/guide/hands).
 
+## When it's only the two blinds
+
+Everyone folds, the small blind raises, and you call from the big blind. It's rare at a full table and a regular event at a small one, and for a change you're the one acting last. Neither of you needed much to get here, so a pair is worth more than usual:
+
+| You're in the big blind with | A small bet | A big bet |
+| --- | --- | --- |
+| Second pair or better | Call. Raise two pair | Call |
+| A smaller pair | Call | Call about half the time |
+| Ace high | Usually call | Usually fold |
+| Less than that | Call with a draw or high cards | Mostly fold |
+
+If they check, bet about half the time: your good pairs, your draws and some of the misses.
+
+In the small blind it's the other way round. You're first to act, against somebody who could have nearly anything and paid to be there. Bet a king-high flop often. On a middling one, like J♣ 8♠ 3♦, balanced play checks more than eight hands in ten, and some of those are two pair or a set.
+
+> **Adjust.** Many small blinds bet when they have something and check when they don't. Against one of them, bet nearly every time they check.
+
+```hand
+ask: Everyone folded to the small blind, who raised to $8. You called, and now they bet $11 into $16.
+hole: 8h 7h
+board: Jc 8s 3d
+choices: [Fold, Call $11, Raise to $35]
+answer: Call $11
+why: Second pair against someone who could have almost anything. The price asks for {{need 27 11}}, and you win more than that. A raise would fold the hands you beat.
+verify: play 4 BB f f f f f f f r8 c r11
+```
+
 ## When the plan breaks
 
 A plan isn't a promise. Change it when you learn something new:
@@ -197,6 +224,7 @@ steps:
 
 ```remember
 - "Before you bet the flop: how many streets, which cards change my mind, what if they raise?"
+- "Only the two blinds left? Every pair is worth more. In the big blind, call any small bet with one."
 - "New information changes a plan. Feelings don't."
 - "Top, middle or bottom of my range? Bet the top, check the middle, bluff some of the bottom."
 - "River: the nuts, my kind of hand, what calls, what this player does."
@@ -204,6 +232,10 @@ steps:
 ```
 
 ```check
+- ask: "Only the two blinds are left. You're in the big blind with the smallest pair on the board, and they bet a third of the pot. What now?"
+  choices: [Call, Fold, Raise]
+  answer: Call
+  why: They raised with a wide range and you're last to act. Any pair is enough against a small bet here.
 - ask: When should you decide how many streets your hand is worth?
   choices: [Before you bet the flop, On the river, After they call]
   answer: Before you bet the flop
