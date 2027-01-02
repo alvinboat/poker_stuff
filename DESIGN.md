@@ -30,7 +30,7 @@ A typical day is 30–60 minutes: one day of the guide, including its practice t
 
 ## Guide
 
-The guide is a 30-day course at 30 to 60 minutes a day. One day covers one idea in depth. The app always suggests the next day, but nothing is locked and you can go faster or slower.
+The guide is a 30-day course at 40 to 60 minutes a day. One day covers one idea in depth. The app always suggests the next day, but nothing is locked and you can go faster or slower.
 
 ### A day
 

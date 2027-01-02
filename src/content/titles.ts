@@ -37,7 +37,7 @@ export const PARTS: { title: string; goal: string; chapters: Chapter[] }[] = [
       { slug: "reading-the-board", title: "Reading the board", about: "The best possible hand, wet and dry boards, and how strong you really are", minutes: 45, drills: ["who-wins"] },
       { slug: "why-you-bet", title: "Why you bet", about: "Value, bluffs and the bets that have no reason", minutes: 45, drills: [] },
       { slug: "flop-with-the-lead", title: "The flop when you raised", about: "Continuation bets: when, how big and against how many", minutes: 50, drills: [] },
-      { slug: "flop-facing-a-bet", title: "The flop when you called", about: "Folding, calling and raising against someone else’s bet", minutes: 50, drills: [] },
+      { slug: "flop-facing-a-bet", title: "The flop when you called", about: "Folding, calling and raising against someone else’s bet", minutes: 55, drills: [] },
       { slug: "week-2-game", title: "Week 2 game", about: "A review of the week and 30 hands at the home game", minutes: 60, drills: ["count-your-outs", "pot-odds"] },
     ],
   },
