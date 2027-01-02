@@ -26,7 +26,12 @@ A smaller raise doesn't work. If two people have limped and you make it $6, both
 
 **What if the limper raises you back?** From someone who never raises, a limp and then a re-raise is nearly always aces or kings. They were hoping you'd do exactly this. Keep your very best hands and let the rest go.
 
-Which hands should you raise with? A little wider than you'd call a raise with. From late position: pairs of sixes and up, A10 and KJ or better, and good suited hands.
+Which hands should you raise with?
+
+- **From any seat:** pairs of nines and up, AJ, KQ, and high suited cards like A10 and KJ.
+- **From late position, add:** sixes and up, A10, KJ, and more suited hands.
+
+The habit to break is calling $2 with tens or AQ because everyone else did. Those hands win most when you raise them.
 
 ```hand
 ask: Two players limp for $2. You're on the button.
@@ -206,7 +211,7 @@ steps:
 ```
 
 ```remember
-- "Limpers are weak. Good hand: raise to 4 big blinds plus one for each of them."
+- "Limpers are weak. Nines and up, AJ and KQ raise from any seat: 4 big blinds plus one for each limper."
 - "Small pairs and suited connectors can call behind other limpers. Junk can't, even for $2."
 - "Big blind: never fold when it's free. Against a raise, play more hands than from any other seat: pairs, AJ, KQ and good suited hands, and about a third of all hands when the raise is late."
 - "Small blind: the worst seat. Re-raise or fold more than you call."

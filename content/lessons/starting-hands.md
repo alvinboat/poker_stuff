@@ -82,6 +82,8 @@ Three reasons:
 - **A raise narrows the field.** You want one or two opponents, not five. Even aces lose to somebody about half the time against five callers.
 - **A raise takes the lead.** On the flop, people expect the raiser to have something. You'll use that a lot in week two.
 
+Most beginners raise only aces, kings and queens, and just call with hands like tens, eights or AQ. Those are raises too. **If a hand is good enough to play first in, it's good enough to raise.** If you don't want to raise it, fold it.
+
 A normal raise is **3 to 4 times the big blind**, so $6 to $8. Many live games run bigger, and $10 or $12 is common. Watch what others do and raise about that much.
 
 Use the same size every time, whatever your hand. If you raise $15 with aces and $6 with sixes, people will notice. With one size for everything, your raise gives nothing away. That's balance at its simplest.
@@ -277,7 +279,7 @@ steps:
 
 ```remember
 - "Balanced play is the baseline: how to play when you know nothing about the others. Leave it only for a reason."
-- "First in: raise or fold. Don't limp."
+- "First in: raise or fold, never just call. From any seat, sixes and up, AJ and KQ are raises."
 - "Raise 3 to 4 big blinds, or what's normal at your table. Same size with every hand."
 - "Early seats: about one hand in nine. Button: nearly one in two."
 - "High cards, pairs, suited, connected. The more of these, the better."

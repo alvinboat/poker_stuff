@@ -141,6 +141,7 @@ steps:
 
 ```remember
 - "Seat, then action, then cards. In that order, every hand."
+- "Nobody has raised yet? Raise your good hands, even if others have limped. Don't just call with them."
 - "Expect to play about one hand in five."
 - "Until you've studied the flop: top pair or better, bet half the pot. Smaller pair, call one small bet. Four to a flush or straight, call half the pot once. Nothing, give up."
 ```
