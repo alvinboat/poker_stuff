@@ -135,17 +135,17 @@ Five minutes, one clear sentence at the end. That's worth more than reading abou
 
 After a few sessions you'll have a complaint. Most complaints have a cause, and a day to read again:
 
-| What keeps happening | What's usually behind it | Read |
+| What keeps happening | What's usually behind it | Read day |
 | --- | --- | --- |
-| You lose a little every night, slowly | Too many hands, and limping | Days 5 and 7 |
-| You win small pots and lose big ones | Paying off big bets with one pair | Day 21 |
-| You have good hands and they win nothing | Checking the turn and river with them | Days 19 and 20 |
-| You keep paying for draws that don't come | Calling without counting | Days 9 and 10 |
-| Your bluffs never work | Bluffing people who don't fold, or several at once | Days 22 and 26 |
-| Everyone pushes you around | Folding whenever the flop misses | Day 15 |
-| You get stuck out of position with a so-so hand | Calling raises from the blinds and the early seats | Days 4, 6 and 7 |
-| You're up after two hours and broke after five | Tired, bored or angry | Day 29 |
-| None of these, and you still lose | It may just be luck. Look at your decisions | Days 11 and 29 |
+| You lose a little every night, slowly | Too many hands, and limping | 5 and 7 |
+| You win small pots and lose big ones | Paying off big bets with one pair | 21 |
+| You have good hands and they win nothing | Checking the turn and river with them | 19 and 20 |
+| You keep paying for draws that don't come | Calling without counting | 9 and 10 |
+| Your bluffs never work | Bluffing people who don't fold, or several at once | 22 and 26 |
+| Everyone pushes you around | Folding whenever the flop misses | 15 |
+| You get stuck out of position with a so-so hand | Calling raises from the blinds and the early seats | 4, 6 and 7 |
+| You're up after two hours and broke after five | Tired, bored or angry | 29 |
+| None of these, and you still lose | It may just be luck. Look at your decisions | 11 and 29 |
 
 Whatever it turns out to be, come back here between sessions. The daily practice picks up whatever you got wrong before. Ten minutes a day keeps the numbers fresh, and an hour of mock games a week keeps the habits.
 

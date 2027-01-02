@@ -24,7 +24,7 @@ const RAKE: Rake = { percent: 0.1, cap: 5 };
 
 export const LEVELS: Level[] = [
   {
-    id: 1, name: "First-timers", blurb: "Everyone calls, nobody raises, and somebody asks whether a flush beats a straight.",
+    id: 1, name: "First-timers", blurb: "Everyone calls, hardly anyone raises, and somebody asks whether a flush beats a straight.",
     rating: [400, 600], help: { pot: true, bets: true, hand: true },
     hints: true, rake: null,
     styles: { rookie: 5, station: 4, maniac: 0.5 },

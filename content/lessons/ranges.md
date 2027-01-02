@@ -30,6 +30,19 @@ The first action tells you the most, because it removes the most hands. Here's a
 
 These are starting points. Once you've watched a player for an hour, use what you've seen.
 
+```more
+title: how players write this down
+text: |
+  Books, charts and forums all use the same shorthand, and it looks worse than it is:
+  - **88+** is eights and every higher pair. **22-66** is only the pairs from twos to sixes.
+  - **A10s+** is A10, AJ, AQ and AK suited. The ace stays put and the other card climbs.
+  - **KJo** is king-jack offsuit, and just **KJ** is both kinds.
+  - **x** is any card: **Kx** is a king with anything.
+  - For the betting, **3b** is a re-raise, **x/c** is check and then call, and **x/r** is check and then raise.
+
+  So "UTG opens 66+, A10s+, KQo, hero 3b QQ+, AK" is one short sentence about two ranges. Hero is always the person telling the story, however it turned out.
+```
+
 ```hand
 ask: A tight player raises under the gun. Which hand is least likely?
 choices: ["8♠ 5♠", "A♥ K♣", "J♦ J♣"]

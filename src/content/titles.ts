@@ -18,7 +18,7 @@ export const PARTS: { title: string; goal: string; chapters: Chapter[] }[] = [
   {
     title: "Rules and starting hands", goal: "Follow any hand without help, and play the right hands before the flop.",
     chapters: [
-      { slug: "how-a-hand-works", title: "How a hand works", about: "The blinds, the four betting rounds and what you can do on your turn", minutes: 40, drills: [] },
+      { slug: "how-a-hand-works", title: "How a hand works", about: "The blinds, the four betting rounds and your options on each", minutes: 40, drills: [] },
       { slug: "hand-rankings", title: "Hand rankings", about: "What beats what, kickers and split pots", minutes: 40, drills: ["who-wins"] },
       { slug: "betting-rules", title: "Betting rules and side pots", about: "Raise sizes, all-ins, and keeping track of the money", minutes: 45, drills: ["track-the-pot"] },
       { slug: "position", title: "Position", about: "Why your seat matters as much as your cards", minutes: 40, drills: [] },
