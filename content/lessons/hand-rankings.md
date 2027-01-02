@@ -1,5 +1,5 @@
 ---
-intro: Nine kinds of hand, always in the same order, and one rule for breaking ties. By tonight you should be able to say who wins without moving your lips.
+intro: There are nine kinds of hand and one rule for breaking ties. By the end of this lesson you should be able to say who wins without stopping to think.
 ---
 ## From best to worst
 

@@ -1,5 +1,5 @@
 ---
-intro: Nine hearts are still out there, and one of them would win you the pot. You can turn that into a percentage in about two seconds, without a calculator.
+intro: When you're behind, some of the cards still to come would put you ahead. This lesson shows how to count them and turn the count into a percentage without a calculator.
 ---
 ## Behind now, ahead later
 

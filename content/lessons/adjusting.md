@@ -1,5 +1,5 @@
 ---
-intro: Against Faye you play it straight. Play it straight against Marge, Len and Dutch and you'll still win, but you'll leave money on the table. Today you go back for it.
+intro: The baseline is hard to beat, but it doesn't win the most. This lesson shows how to move away from it on purpose against each kind of player.
 ---
 ## Why leave the baseline at all?
 
@@ -48,11 +48,6 @@ why: They fold too much, so bet more. It works even with nothing.
 
 ## Against calling stations
 
-```diagram
-kind: portrait
-who: station
-```
-
 **Before the flop:** raise bigger with your good hands. If they call $15 as easily as $8, make it $15. Isolate their limps whenever you can. Don't try to steal their blind with junk, because they won't fold it.
 
 **After the flop:**
@@ -85,11 +80,6 @@ The hard part is keeping your temper. Marge will call you with nothing, hit a mi
 
 ## Against tight, careful players
 
-```diagram
-kind: portrait
-who: nit
-```
-
 **Before the flop:** raise their blinds with a wider range. They fold, and you win $3. It sounds small, but it adds up. When they raise, fold everything but your best hands.
 
 **After the flop:**
@@ -118,11 +108,6 @@ why: Unless they have a king or a pair in their hand, they fold. A small bet onl
 ```
 
 ## Against maniacs
-
-```diagram
-kind: portrait
-who: maniac
-```
 
 **Before the flop:** wait for a decent hand, but not a perfect one. A10, KQ and pairs like eights are strong against someone who raises half their hands. Then re-raise, or call if they'll keep betting for you.
 
@@ -156,11 +141,6 @@ why: AQ is far ahead of a range this wide, and you'd like to play this pot alone
 ```
 
 ## Against solid regulars
-
-```diagram
-kind: portrait
-who: solid
-```
 
 They make few mistakes, so there's no single habit to attack. This is what the baseline is for:
 

@@ -1,5 +1,5 @@
 ---
-intro: You raised, someone called, and the flop has nothing to do with your hand. You'll be here more often than anywhere else after the flop, so it gets a day to itself.
+intro: You raised before the flop, someone called, and three cards are on the table. You'll be in this spot more than any other after the flop.
 ---
 ## Having the lead
 

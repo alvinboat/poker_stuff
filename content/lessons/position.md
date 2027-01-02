@@ -1,5 +1,5 @@
 ---
-intro: When you act last, everyone else has already had to show you something. That's worth so much that the same two cards can be a raise in one seat and a fold three seats away.
+intro: Where you sit matters almost as much as what you hold, because acting last means you've seen what everyone else did first.
 ---
 ## Two players, same cards, different results
 

@@ -243,27 +243,27 @@ const shared = { kind: "quiz", count: 10, goal: 8 } as const;
 export const TABLE_RECIPES: Record<TableDrillId, QuizRecipe> = {
   "table-preflop": {
     ...shared, make: (rng) => ask(rng, from("starting-hands", "facing-raises", "limps-and-blinds"), () => null),
-    brief: "You’re dropped into a hand before the flop, in any seat. See who has done what, then fold, call or raise.",
+    brief: "You join a hand before the flop, in any seat, and decide whether to fold, call or raise.",
     tips: ["What seat are you in?", "Who has raised, and from where?", "How much is behind?"],
   },
   "table-flop": {
     ...shared, make: (rng) => ask(rng, from("flop-with-the-lead", "flop-facing-a-bet", "flop-with-the-lead", "flop-facing-a-bet", "multiway"), (s) => (s.hand.players.filter((p) => !p.folded).length > 3 ? null : ORDINARY)),
-    brief: "The flop is out. You raised, or you called, and now it’s your turn.",
+    brief: "You join a hand on the flop, after raising or calling before it.",
     tips: ["Whose flop is it?", "How many opponents are left?", "Which group is your hand in?"],
   },
   "table-late": {
     ...shared, make: (rng) => ask(rng, from("turn-play", "turn-and-river", "facing-big-bets", "bluffing").filter((f) => f(rng).street >= 2), () => ORDINARY),
-    brief: "The turn or the river, where the big bets are. Get paid, bluff, call or get out.",
+    brief: "You join a hand on the turn or the river, where the bets are biggest.",
     tips: ["What has the betting said so far?", "What did the last card change?", "Which worse hands would call?"],
   },
   "table-opponent": {
     ...shared, make: (rng) => ask(rng, from("adjusting"), (s) => habit(rng, s)),
-    brief: "One opponent is left, and you’ve been watching them. Use what you know.",
+    brief: "You have one opponent left, and you know something about how they play.",
     tips: ["Do they fold?", "Do they bluff?", "So which way do you leave the baseline?"],
   },
   "table-balanced": {
     ...shared, goal: 7, make: balanced,
-    brief: "The river, against one opponent with no weakness to aim at. The answers come from the solver.",
+    brief: "You’re on the river against one opponent who plays a balanced game. The answers come from the solver.",
     tips: ["Where does your hand sit among all the hands you could have?", "How big is the bet? That sets how many hands you keep.", "Bet the best, bluff with some of the worst, and check the middle."],
   },
 };

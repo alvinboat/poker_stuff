@@ -1,5 +1,5 @@
 ---
-intro: Five people have seen the flop, and somebody has hit it. Assume so, and be glad of the crowd when the somebody is you.
+intro: When four or five people see the flop, somebody usually has a good hand. This lesson covers what changes when you have more than one opponent.
 ---
 ## Somebody has something
 

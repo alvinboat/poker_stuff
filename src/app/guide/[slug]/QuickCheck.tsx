@@ -38,7 +38,7 @@ export function QuickCheck({ chapter, questions, next }: { chapter: Chapter; que
       <h2>Quick check</h2>
       {!set ? (
         <>
-          <p>Ten questions, different each time. Whatever you score, the next day stays open.</p>
+          <p>Ten questions, which change each time you take it.</p>
           <div className="row">
             <button type="button" className="primary" onClick={start}>Start the check</button>
             <Link href={onward.href} onClick={() => finish(null)}>Skip it and go to {onward.name}</Link>

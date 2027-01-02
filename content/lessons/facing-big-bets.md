@@ -1,12 +1,7 @@
 ---
-intro: Len hasn't raised all night. Len has just raised. You have top pair, and you would very much like it to be good. Most people call here. It's how Len pays his rent.
+intro: You have a decent hand and someone makes a big bet. This lesson covers how often to call so that nobody can push you around, and when to call far less.
 ---
 ## The size of the problem
-
-```diagram
-kind: portrait
-who: nit
-```
 
 Most of the money people lose at poker goes in two or three hands a night. They have a good hand, someone has a better one, and they pay all the way to the end.
 
@@ -194,7 +189,7 @@ What you must not do is call "to see". You can't afford to be that curious. If y
 
 ## When not to fold
 
-Don't take today too far, or you'll turn into Len. Keep calling when:
+Don't take this too far. Keep calling when:
 
 - the bet is **small** compared with the pot
 - the player is **aggressive** and you've seen them bluff

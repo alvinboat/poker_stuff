@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { CardRow, DayCard, WeekSuit } from "@/components/Card";
+import { CardRow } from "@/components/Card";
 import { RatingChart } from "@/components/RatingChart";
 import { CHAPTERS, dayOf, PARTS } from "@/content/titles";
 import { dueDrills, MIX_SIZE, openDrills } from "@/drills/mix";
@@ -24,10 +24,7 @@ export function HomeView() {
     return (
       <div className="page welcome">
         <h1>Learn Texas Hold’em from the first deal to balanced play</h1>
-        <p className="lead">
-          A course for complete beginners, laid out like a deck of thirty cards. Each day you turn one over: a lesson, a practice table
-          that deals you hands about it, and a short check. Allow 40 to 60 minutes a day.
-        </p>
+        <p className="lead">A 30-day course for complete beginners, at 40 to 60 minutes a day.</p>
         <Streets />
         <div className="row">
           <Link className="button primary" href="/guide/how-a-hand-works" onClick={welcome}>Start day 1</Link>
@@ -35,11 +32,7 @@ export function HomeView() {
         </div>
         <ol className="list contents">
           {PARTS.map((week, i) => (
-            <li key={week.title}>
-              <p className="margin">Week {i + 1} <WeekSuit week={i} /></p>
-              <div><strong>{week.title}</strong><span>{week.goal}</span></div>
-              <DayCard day={dayOf(week.chapters[week.chapters.length - 1].slug)} width={54} />
-            </li>
+            <li key={week.title}><p className="margin">Week {i + 1}</p><strong>{week.title}</strong><span>{week.goal}</span></li>
           ))}
         </ol>
         <ProgressFile message={message} setMessage={setMessage} />
@@ -48,6 +41,7 @@ export function HomeView() {
   }
 
   const next = CHAPTERS.find((c) => !p.lessons[c.slug]?.done);
+  const finished = CHAPTERS.filter((c) => p.lessons[c.slug]?.done).length;
   const mix = openDrills(p).length > 0;
   const due = dueDrills(p, now).length;
   const rating = ratingOf(p.rated);
@@ -56,10 +50,7 @@ export function HomeView() {
     <div className="page home">
       {next ? (
         <>
-          <div className="margin day-margin">
-            <DayCard day={dayOf(next.slug)} width={92} />
-            <p>Day {dayOf(next.slug)} of {CHAPTERS.length}<br />About {next.minutes} minutes</p>
-          </div>
+          <p className="margin">Day {dayOf(next.slug)} of {CHAPTERS.length}<br />About {next.minutes} minutes</p>
           <h1>{next.title}</h1>
           <p className="lead">{next.about}.</p>
           <ol className="steps">
@@ -70,22 +61,21 @@ export function HomeView() {
           </ol>
           <div className="row">
             <Link className="button primary" href={`/guide/${next.slug}`}>Open day {dayOf(next.slug)}</Link>
+            {finished > 0 && <span className="muted">{finished} of {CHAPTERS.length} days done</span>}
           </div>
         </>
       ) : (
         <>
           <p className="margin">Course finished</p>
           <h1>All thirty days done</h1>
-          <p className="lead">Every card is face up. What’s left is playing hands, and looking at them again the next day.</p>
           <Link className="button primary" href="/play">Play a mock game</Link>
         </>
       )}
-      <Deck done={(slug) => Boolean(p.lessons[slug]?.done)} next={next?.slug} />
       <ul className="list rows">
         <li>
           <Link href={mix ? "/drills/daily" : "/drills"}>
             <strong>{mix ? "Daily mix" : "Drills"}</strong>
-            <span>{!mix ? "Ten questions on one skill, or at a real table. After day 2, a daily mix starts here." : due > 0 ? `${MIX_SIZE} questions. ${due === 1 ? "One skill is" : `${due} skills are`} due for practice.` : `${MIX_SIZE} questions. Nothing is due, but a short set still helps.`}</span>
+            <span>{!mix ? "Ten questions at a time." : due > 0 ? `${MIX_SIZE} questions. ${due === 1 ? "One skill is" : `${due} skills are`} due for practice.` : `${MIX_SIZE} questions. Nothing is due today.`}</span>
           </Link>
         </li>
         <li>
@@ -105,29 +95,6 @@ export function HomeView() {
       </section>
       <ProgressFile message={message} setMessage={setMessage} />
     </div>
-  );
-}
-
-/** The course as a deck of thirty. Each day you finish is turned face up. */
-function Deck({ done, next }: { done: (slug: string) => boolean; next?: string }) {
-  return (
-    <nav className="deck" aria-label="All thirty days">
-      {PARTS.map((week, i) => (
-        <div key={week.title}>
-          <p className="margin">Week {i + 1} <WeekSuit week={i} /></p>
-          <div className="deck-week"><strong>{week.title}</strong><span>{week.goal}</span></div>
-          <ol>
-            {week.chapters.map((c) => (
-              <li key={c.slug} className={c.slug === next ? "next" : undefined}>
-                <Link href={`/guide/${c.slug}`} title={c.title} aria-label={`Day ${dayOf(c.slug)}: ${c.title}${done(c.slug) ? ", done" : ""}`}>
-                  <DayCard day={dayOf(c.slug)} width={54} faceDown={!done(c.slug) && c.slug !== next} />
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
-    </nav>
   );
 }
 

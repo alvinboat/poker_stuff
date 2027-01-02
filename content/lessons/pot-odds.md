@@ -1,5 +1,5 @@
 ---
-intro: Yesterday was about how often you'll get there. Today is about what they're charging you to try.
+intro: Yesterday you learned how often you'll win. This lesson covers what it costs to find out, and how to compare the two.
 ---
 ## Would you take this bet?
 

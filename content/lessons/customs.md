@@ -1,5 +1,5 @@
 ---
-intro: None of this will win you a pot. It will stop you from losing one because you threw in the wrong chip, and it leaves your mind free for the cards.
+intro: Live poker has its own customs, in card rooms and around kitchen tables. Knowing them prevents a few expensive mistakes and leaves your mind free for the cards.
 ---
 ## Going to a card room
 

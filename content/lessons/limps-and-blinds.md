@@ -1,14 +1,9 @@
 ---
-intro: Marge has called the big blind again. Marge calls it with nearly anything. There's a good way to deal with Marge, and there are ways to lose less from the two seats that cost you money every round.
+intro: Plenty of players just call the big blind with almost anything. This lesson shows how to make them pay for it, and how to lose less from the two seats that cost you money every round.
 ---
 ## What a limp tells you
 
-```diagram
-kind: portrait
-who: station
-```
-
-What Marge does has a name. Just calling the big blind is **limping**, and at a relaxed table you'll see two or three limpers in many hands.
+Just calling the big blind is called **limping**, and at a relaxed table you'll see two or three limpers in many hands.
 
 What do they have? Usually something like K♦ 7♦, Q♣ 9♠, A♣ 4♥ or a small pair. Good enough that they didn't want to fold, not good enough to raise. When they have a great hand, most of them raise.
 

@@ -1,5 +1,5 @@
 ---
-intro: Sit at enough tables and you'll notice that you keep playing against the same four people. You've met most of them already. They turn up under other names, and by tonight you should know them on sight.
+intro: Nobody plays the baseline perfectly, and most people miss it in one of a few ways. This lesson shows how to recognize each kind of player.
 ---
 ## Two questions
 
@@ -43,11 +43,6 @@ why: Few hands, and when they play, they raise. This is what a good player usual
 
 ## Marge, the calling station
 
-```diagram
-kind: portrait
-who: station
-```
-
 Loose and passive. This is the most common type, and your best customer. Marge came to play, so she sees lots of flops, and she calls with any pair because folding is boring. She has a lovely time, and she's good company.
 
 **How to spot them:**
@@ -58,11 +53,6 @@ Loose and passive. This is the most common type, and your best customer. Marge c
 **What it means:** her calls tell you very little. Her raises tell you everything.
 
 ## Len, the nit
-
-```diagram
-kind: portrait
-who: nit
-```
 
 Tight and passive. A **nit** waits for great hands and then plays them as if they might break. Len hates losing a pot more than he likes winning one, and he can tell you about every pair of aces that ever lost.
 
@@ -75,11 +65,6 @@ Tight and passive. A **nit** waits for great hands and then plays them as if the
 **What it means:** when Len's chips go in, be careful. When he checks, help yourself.
 
 ## Dutch, the maniac
-
-```diagram
-kind: portrait
-who: maniac
-```
 
 Loose and aggressive. Dutch raises constantly, often with nothing, and orders for the table. It's stressful to sit with him, and profitable if you stay calm.
 
@@ -99,11 +84,6 @@ why: They raise with anything. A nit or a station who raises the river has a ver
 ```
 
 ## Faye, the solid regular
-
-```diagram
-kind: portrait
-who: solid
-```
 
 Tight and aggressive. Faye plays few hands and plays them well. She bets the good ones, folds the bad ones, and knows what you had last time. You want to be Faye.
 

@@ -15,8 +15,6 @@ export type Diagram =
   | { kind: "seats" }
   | { kind: "rankings" }
   | { kind: "types" }
-  /** One of the four people, in the margin. */
-  | { kind: "portrait"; who: string }
   | { kind: "range"; seat: string; raiser?: string }
   | { kind: "boards"; items: { label: string; board: string }[] };
 
@@ -76,11 +74,10 @@ function toQuestion(raw: RawQuestion, where: string): Question {
   };
 }
 
-/** Text as a page shows it. A quote that opens with a label becomes an aside, with the label in the margin: bold for advice, italic for a story. */
+/** Text as a page shows it. A quote that opens with a label becomes an aside, with the label in the margin. Bold for advice, italic for a story. */
 const toHtml = (text: string): string =>
   marked.parse(curly(fillFigures(text)), { async: false })
-    .replace(/<blockquote>\s*<p><em>([^<]+)\.<\/em>\s*([\s\S]*?)<\/blockquote>/g, '<aside class="story"><p class="margin">$1</p><p>$2</aside>')
-    .replace(/<blockquote>\s*<p><strong>([^<]+)\.<\/strong>\s*([\s\S]*?)<\/blockquote>/g, '<aside><p class="margin">$1</p><p>$2</aside>');
+    .replace(/<blockquote>\s*<p><(?:strong|em)>([^<]+)\.<\/(?:strong|em)>\s*([\s\S]*?)<\/blockquote>/g, '<aside><p class="margin">$1</p><p>$2</aside>');
 
 /** A single page of text outside the lessons. */
 export const readPage = (name: string): string => toHtml(readFileSync(path.join(DIR, `${name}.md`), "utf8"));

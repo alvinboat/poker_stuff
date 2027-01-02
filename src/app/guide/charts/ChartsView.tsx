@@ -28,7 +28,7 @@ export function ChartsView() {
       <Pick label="Your seat" options={(kind === "raised" ? SEATS.slice(SEATS.indexOf(raiser) + 1) : situation.seats).map((p) => [p, p])} value={seat} onPick={setPosition} />
       <RangeGrid spot={{ kind, position: seat, raiser: kind === "raised" ? raiser : null }} />
       <p>{situation.note} <Link href={`/guide/${situation.day[0]}`}>{situation.day[1]}</Link> explains why.</p>
-      <p className="muted">Hands at the edge of a chart are close, so either play is fine.</p>
+      <p className="muted">The charts are for stacks of about 100 big blinds. Hands at the edge of a chart are close, so either play is fine.</p>
     </div>
   );
 }

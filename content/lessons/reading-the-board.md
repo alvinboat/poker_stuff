@@ -1,5 +1,5 @@
 ---
-intro: Two pair can be nearly unbeatable or nearly worthless, and your own two cards won't tell you which. For that you have to read the ones in the middle.
+intro: The same hand can be nearly unbeatable on one board and nearly worthless on another. This lesson shows how to tell which, by looking at what the board could give everyone else.
 ---
 ## Your hand has no fixed value
 

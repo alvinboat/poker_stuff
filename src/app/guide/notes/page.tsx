@@ -3,14 +3,13 @@ import Link from "next/link";
 import { readLesson } from "@/content/lessons";
 import { dayOf, PARTS } from "@/content/titles";
 
-export const metadata: Metadata = { title: "What to remember" };
+export const metadata: Metadata = { title: "Key points" };
 
 export default function Page() {
   return (
     <div className="page notes">
       <p className="margin"><Link href="/guide">Guide</Link></p>
-      <h1>What to remember</h1>
-      <p className="lead">The key points of every day, for a quick review or to print.</p>
+      <h1>Key points</h1>
       {PARTS.map((week, i) => (
         <section key={week.title}>
           <h2><span className="muted">Week {i + 1}.</span> {week.title}</h2>

@@ -1,5 +1,5 @@
 ---
-intro: A month ago you didn't know what beats what. Today you make a plan for a long session, and then play 100 hands to finish the course.
+intro: In this last lesson you make a plan for a long session, and then play 100 hands to finish the course.
 ---
 ## You already have an edge
 

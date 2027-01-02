@@ -1,5 +1,5 @@
 ---
-intro: A short review, and then 30 hands at the home game, where somebody's cousin is in every single pot. Everything from this week gets used.
+intro: After a short review, you play 30 hands at the home game and use everything from this week.
 ---
 ## The flop in four questions
 

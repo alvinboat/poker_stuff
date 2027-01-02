@@ -1,5 +1,5 @@
 ---
-intro: Before you bet the flop, know what you'll do on the turn. That one habit is today's lesson, and then there are 30 hands at the mixed table to try it on.
+intro: "This lesson is about planning ahead: knowing what you'll do on the turn before you bet the flop. After it you play 30 hands at the mixed table."
 ---
 ## A plan, not three separate bets
 

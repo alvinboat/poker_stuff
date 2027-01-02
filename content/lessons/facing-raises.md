@@ -1,5 +1,5 @@
 ---
-intro: Somebody got there first. Now you need a better hand than you'd have raised with yourself, and there are three things you can do with it. Later today, somebody does the same to you.
+intro: When someone has already raised, you need a better hand than you'd raise with yourself. This lesson covers folding, calling and re-raising, and what to do when someone re-raises you.
 ---
 ## Why you need a better hand to call than to raise
 

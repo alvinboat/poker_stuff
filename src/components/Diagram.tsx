@@ -1,9 +1,7 @@
 import type { Diagram as Spec } from "@/content/lessons";
 import { parseCards } from "@/engine/cards";
 import type { Position } from "@/engine/table";
-import { CAST, STYLE_NAMES, type Style } from "@/opponents/profile";
 import { CardRow } from "./Card";
-import { PORTRAITS } from "./cardArt";
 import { RangeGrid } from "./RangeGrid";
 
 export function Diagram({ spec }: { spec: Spec }) {
@@ -11,7 +9,6 @@ export function Diagram({ spec }: { spec: Spec }) {
     case "seats": return <Seats />;
     case "rankings": return <Rankings />;
     case "types": return <Types />;
-    case "portrait": return <figure className="margin portrait"><Portrait style={spec.who as Style} /><figcaption>{CAST[spec.who as Style]}</figcaption></figure>;
     case "range": return <RangeGrid spot={{ kind: spec.raiser ? "raised" : "open", position: spec.seat as Position, raiser: (spec.raiser as Position) ?? null }} />;
     case "boards":
       return (
@@ -74,23 +71,16 @@ function Rankings() {
   );
 }
 
-const Portrait = ({ style }: { style: Style }) => (
-  <svg viewBox="0 0 60 60" aria-hidden="true">{PORTRAITS[style].map(([cut, d]) => <path key={d} d={d} className={cut ? "portrait-cut" : undefined} />)}</svg>
-);
-
-/** The four kinds of player, each as the person who stands for it in the course. */
 function Types() {
-  const cell = (style: Style, does: string) => (
-    <div>
-      <Portrait style={style} />
-      <p><strong>{CAST[style]}</strong>{STYLE_NAMES[style]}<span>{does}</span></p>
-    </div>
-  );
+  const cells = [
+    ["Nit", "Few hands, little betting"], ["Solid regular", "Few hands, lots of betting"],
+    ["Calling station", "Many hands, little betting"], ["Maniac", "Many hands, lots of betting"],
+  ];
   return (
     <div className="diagram types">
-      <span /><b>Passive: checks and calls</b><b>Aggressive: bets and raises</b>
-      <b>Tight</b>{cell("nit", "Few hands, little betting")}{cell("solid", "Few hands, lots of betting")}
-      <b>Loose</b>{cell("station", "Many hands, little betting")}{cell("maniac", "Many hands, lots of betting")}
+      <span /><b>Passive</b><b>Aggressive</b>
+      <b>Tight</b>{cells.slice(0, 2).map(([n, d]) => <div key={n}><strong>{n}</strong>{d}</div>)}
+      <b>Loose</b>{cells.slice(2).map(([n, d]) => <div key={n}><strong>{n}</strong>{d}</div>)}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 ---
-intro: A pair of queens is worth everything you own against one player and a fold against the next. Before you look at the queens again, look at their chips.
+intro: The same hand can be worth your whole stack against one player and a fold against another. The difference is how much money is left to bet.
 ---
 ## Only the smaller stack counts
 

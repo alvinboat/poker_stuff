@@ -1,5 +1,5 @@
 ---
-intro: Everyone has folded and they're all looking at you. Today you get a chart for every seat, and the idea behind the charts, which carries the rest of the course.
+intro: This lesson gives you a chart of hands to raise from every seat, and the idea behind the charts, which the rest of the course builds on.
 ---
 ## Most hands are folds
 

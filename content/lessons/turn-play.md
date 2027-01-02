@@ -1,5 +1,5 @@
 ---
-intro: The bets have doubled and there's one card to come. Everyone who called the flop "just to see" now has to decide what it was they wanted to see.
+intro: On the turn the bets are about twice as big and only one card is left. This lesson covers when to bet again and when to slow down.
 ---
 ## Why the turn is different
 

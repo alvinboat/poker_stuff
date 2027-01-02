@@ -1,5 +1,5 @@
 ---
-intro: Yesterday you did the betting. Today it comes at you, and you find out how few of your hands want to see it.
+intro: Yesterday you were the one betting. This lesson covers what to do when someone bets at you, and which of your hands are good enough to continue.
 ---
 ## Sort your hand first
 

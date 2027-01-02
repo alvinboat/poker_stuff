@@ -87,8 +87,8 @@ export const TABLE_DRILLS = [
   { id: "table-preflop", title: "Before the flop", asks: "Any seat, with or without a raise in front of you.", days: ["starting-hands", "facing-raises", "limps-and-blinds"] },
   { id: "table-flop", title: "On the flop", asks: "With the lead, or facing a bet.", days: ["reading-the-board", "flop-with-the-lead", "flop-facing-a-bet"] },
   { id: "table-late", title: "Turn and river", asks: "The bigger bets: value, bluffs and hard calls.", days: ["turn-play", "turn-and-river", "facing-big-bets", "bluffing"] },
-  { id: "table-opponent", title: "Know your opponent", asks: "One player left, and you’ve seen how they play.", days: ["player-types", "adjusting"] },
-  { id: "table-balanced", title: "Balanced play", asks: "The river, against someone who gives nothing away.", days: ["bet-sizing", "turn-and-river", "facing-big-bets", "bluffing"] },
+  { id: "table-opponent", title: "Know your opponent", asks: "One player left, whose habits you know.", days: ["player-types", "adjusting"] },
+  { id: "table-balanced", title: "Balanced play", asks: "The river, against a balanced opponent.", days: ["bet-sizing", "turn-and-river", "facing-big-bets", "bluffing"] },
 ] as const;
 export type TableDrillId = (typeof TABLE_DRILLS)[number]["id"];
 

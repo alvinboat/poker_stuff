@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ActionBar } from "@/components/ActionBar";
-import { ChipKey, LevelChip } from "@/components/Chips";
-import { WeekSuit } from "@/components/Card";
+import { ChipKey } from "@/components/Chips";
 import { Coach, useCoach } from "@/components/Coach";
 import { PlayerNotes } from "@/components/PlayerNotes";
 import { PokerTable } from "@/components/PokerTable";
@@ -43,13 +42,13 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
   return (
     <div className="page lobby">
       <h1>Mock game</h1>
-      <p className="lead">A $1/$2 table with eight computer players. Play as long as you like and leave when you want.</p>
+      <p className="lead">You play $1/$2 against eight computer players.</p>
       {error && <p className="error" role="alert">{error}</p>}
       <ul className="list chapters levels">
         {LEVELS.map((l) => (
           <li key={l.id}>
             <button type="button" onClick={() => onPick(l.id)}>
-              <LevelChip level={l.id} />
+              <span className="list-number">{l.id}</span>
               <span className="list-title"><strong>{l.name}</strong><small>{l.blurb}</small></span>
               <span className="list-end">
                 Rated {l.rating[0].toLocaleString("en-US")} to {l.rating[1].toLocaleString("en-US")}
@@ -59,15 +58,14 @@ function Lobby({ onPick, error }: { onPick: (l: LevelId) => void; error: string 
           </li>
         ))}
       </ul>
-      <p className="after-list">Help on screen fades as you go up. Level 1 names your hand and shows the pot. From level 3 you count the pot yourself, and from level 4 the bets too.</p>
+      <p className="after-list">Level 1 names your hand and shows the pot. From level 3 you count the pot yourself, and from level 4 the bets too.</p>
       <ChipKey />
       <section>
-        <h2>Practice one idea</h2>
-        <p>Every day of the guide has its own table. It deals hands about that day&rsquo;s idea and tells you how you did.</p>
+        <h2>Practice tables from the guide</h2>
         <div className="practice-list">
           {PARTS.map((week, i) => (
             <div key={week.title}>
-              <h3>Week {i + 1} <WeekSuit week={i} /></h3>
+              <h3>Week {i + 1}</h3>
               <ul>
                 {week.chapters.map((c) => {
                   const best = p?.practice[c.slug]?.best;

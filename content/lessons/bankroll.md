@@ -1,5 +1,5 @@
 ---
-intro: You can play well and lose for weeks. You'll need enough money for that, and enough sense not to chase it.
+intro: You can play well and lose for weeks. This lesson covers how much money you need for that, and how to keep a bad run from changing how you play.
 ---
 ## How big luck is
 

@@ -1,5 +1,5 @@
 ---
-intro: The cards are all out, so there's nothing left to hope for. What you have now is what you've got, and it's one of three kinds.
+intro: On the river there are no more cards to come, so every hand is one of three kinds. This lesson shows what to do with each.
 ---
 ## Three kinds of hand
 

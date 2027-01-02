@@ -1,5 +1,5 @@
 ---
-intro: No new rules today. You put the week's pieces in the order you'll need them, try them on paper, and then sit down for 25 hands.
+intro: This lesson puts the week's ideas in the order you'll need them at the table. You try them on paper first, and then in a game of 25 hands.
 ---
 ## What you can do now
 

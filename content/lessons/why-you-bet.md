@@ -1,5 +1,5 @@
 ---
-intro: There are two good reasons to bet and about a dozen bad ones. Most of the bad ones feel perfectly sensible while you're reaching for your chips.
+intro: There are really only two good reasons to bet. Knowing which one you have tells you how to play the rest of the hand.
 ---
 ## The question before every bet
 
@@ -23,11 +23,6 @@ why: No worse hand calls and no better hand folds, so a bet only loses more when
 ```
 
 ## Betting for value
-
-```diagram
-kind: portrait
-who: station
-```
 
 You want to be called. You're hoping they have a decent hand, and you're asking them to pay for it.
 

@@ -1,5 +1,5 @@
 ---
-intro: Two cards that only you can see, five that everyone can, and four chances to bet on them. Today you follow one hand from the first chip to the last, then play eight of your own.
+intro: Poker is a betting game played with hidden cards. This lesson follows one hand from the first bet to the last, and then you play eight of your own.
 ---
 ## What you're trying to do
 

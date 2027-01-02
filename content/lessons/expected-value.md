@@ -1,5 +1,5 @@
 ---
-intro: You made a good call and lost $200. Last week you made a terrible one and won. Today is about telling those two apart, even when the chips are saying the opposite.
+intro: Good decisions sometimes lose and bad ones sometimes win. This lesson shows how to tell whether a decision was right, whatever happened in the hand.
 ---
 ## One number for a decision
 

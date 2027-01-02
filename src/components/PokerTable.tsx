@@ -82,9 +82,7 @@ export function PokerTable({ view, help, center, handKey = 0, onSeat }: { view: 
       <svg className="table-shape" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
         <rect x="100" y="70" width="800" height="380" rx="190" className="table-rim" />
         <rect x="114" y="84" width="772" height="352" rx="176" className="table-top" />
-        <rect x="182" y="136" width="636" height="248" rx="124" className="table-line" />
       </svg>
-      <div className="felt-name" aria-hidden="true">Fifth Street</div>
       <div className="table-center">
         <CardRow cards={view.board} slots={5} />
         <div className="pot">

@@ -1,5 +1,5 @@
 ---
-intro: In films, the hero bluffs with nothing at all and stares. At a real table the good bluffs are mostly flush draws, aimed at somebody who knows how to fold.
+intro: Most people choose the wrong hands to bluff with. This lesson covers how many bluffs to have, which hands to use, and when not to bluff at all.
 ---
 ## What a bluff has to do
 

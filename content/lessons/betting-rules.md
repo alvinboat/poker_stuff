@@ -1,5 +1,5 @@
 ---
-intro: Someone bets $20. Someone else has $31 left and wants to put it all in. A third player wants to raise. Who owes what, and who can win it? By tonight you could settle it for the whole table.
+intro: This lesson covers how much you can bet, what it costs to stay in, and who can win what when a player runs out of chips.
 ---
 ## Keeping count of the pot
 

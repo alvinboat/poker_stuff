@@ -1,5 +1,5 @@
 ---
-intro: Nobody can look at you and see a pair of kings, whatever they tell you. What good players do is keep a list of what you might have and cross things off it. Yours starts today.
+intro: You can't know someone's exact cards, but you can list the hands they'd play this way and shorten the list each time they act. This lesson shows how to do that for them, and then for yourself.
 ---
 ## Think in lists, not guesses
 

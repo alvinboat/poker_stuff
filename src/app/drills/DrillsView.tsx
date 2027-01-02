@@ -13,13 +13,12 @@ export function DrillsView() {
   return (
     <div className="page">
       <h1>Drills</h1>
-      <p className="lead">Sets of ten, at a real table or on one skill at a time.</p>
       {open.length > 0 && (
         <ul className="list rows">
           <li className="next">
             <Link href="/drills/daily">
               <strong>Daily mix</strong>
-              <span>A bit of everything from the days you’ve finished, leaning toward what you miss.</span>
+              <span>Questions from the days you’ve finished, mostly on what you miss.</span>
               <span className="list-end">{due.length > 0 ? "Due now" : "Up to date"}</span>
             </Link>
           </li>
@@ -27,7 +26,6 @@ export function DrillsView() {
       )}
       <section>
         <h2>At the table</h2>
-        <p>You’re dropped into a real hand. Read the seats, the stacks and the betting, then pick the right play.</p>
         <ul className="list rows">
           {TABLE_DRILLS.map((d) => {
             const s = p?.skills[d.id];
@@ -64,7 +62,7 @@ export function DrillsView() {
           })}
         </ul>
       </section>
-      {p && open.length === 0 && <p className="after-list">Once you’ve finished a day or two of the guide, a daily mix appears here too.</p>}
+      {p && open.length === 0 && <p className="after-list">A daily mix appears here once you’ve finished the first days of the guide.</p>}
     </div>
   );
 }

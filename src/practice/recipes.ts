@@ -107,27 +107,27 @@ export const RECIPES: Record<string, Recipe> = {
   // ---- week 1
   "how-a-hand-works": {
     kind: "game", level: 1, guided: true, count: 8, goal: 8,
-    brief: "Play eight hands against beginners. The app explains each step as it happens. Don’t worry about playing well yet.",
+    brief: "Play eight hands against beginners. The app explains each step as it happens.",
     tips: ["Fold, call or raise when there’s a bet.", "Check or bet when there isn’t.", "Nothing here is graded."],
   },
   "hand-rankings": {
     kind: "quiz", make: whoWonQuiz, count: 15, goal: 13,
-    brief: "Hands are played to the end and the cards are turned up. Say who wins before the dealer does.",
+    brief: "You see the cards at the end of each hand and say who wins.",
     tips: ["Find each player’s best five cards out of seven.", "Same kind of hand? Compare the cards that make it, then the kickers.", "If the best five are equal, the pot is split."],
   },
   "betting-rules": {
     kind: "quiz", make: moneyQuiz, count: 15, goal: 12,
-    brief: "Keep track of the money: the pot, the price of a call, the smallest raise, and side pots.",
+    brief: "You work out the pot, the price of a call, the smallest raise and the side pots.",
     tips: ["The pot includes the bets still in front of players.", "To call, pay the difference.", "A raise must be at least as big as the last bet or raise.", "An all-in player can win only what they matched."],
   },
   position: {
     kind: "quiz", make: seatQuiz, count: 15, goal: 13,
-    brief: "Find your place from the dealer button, and work out who acts when.",
+    brief: "You find your seat from the dealer button and work out who acts when.",
     tips: ["Clockwise from the button: small blind, big blind, under the gun.", "Before the flop, under the gun starts and the big blind is last.", "After the flop, the first player left of the button starts and the button is last."],
   },
   "starting-hands": {
     kind: "spots", playOn: false, count: 20, goal: 17,
-    brief: "Everyone before you has folded. Raise or fold, from every seat.",
+    brief: "Everyone before you has folded, and you decide whether to raise or fold. You’ll play from every seat.",
     tips: ["Tight early, loose late.", "First in, raise or fold. Don’t just call.", "Three to four times the big blind is a normal raise."],
     finds: [EARLY, MIDDLE, LATE, LATE].map((positions) => () => ({
       level: 3, street: 0, positions, want: ["raise", "fold"],
@@ -138,7 +138,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "facing-raises": {
     kind: "spots", playOn: false, count: 20, goal: 16,
-    brief: "Someone has raised, or re-raised you. Fold, call or raise again.",
+    brief: "Someone has raised, or re-raised you, and you decide whether to fold, call or raise again.",
     tips: ["Who raised, and from where?", "Pairs and suited connectors need deep stacks.", "Most hands are folds against an early raise.", "Re-raise your best hands, and a few suited aces as bluffs."],
     finds: [
       () => ({ level: 3, street: 0, positions: [...MIDDLE, ...LATE], want: ["fold", "fold", "call", "raise"], cards: (h) => percentile(h) < 0.35, at: (s) => raisesSoFar(s, 0) === 1 }),
@@ -148,7 +148,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "limps-and-blinds": {
     kind: "spots", playOn: false, ownSize: true, count: 20, goal: 16,
-    brief: "Players have limped in, or you’re in the blinds. Decide what your hand is worth.",
+    brief: "You play hands where others have limped in, and hands from the blinds.",
     tips: ["Good hand and limpers in front: raise to about 4 big blinds plus one for each.", "Small pairs and suited connectors like a cheap flop.", "In the big blind, never fold when checking is free.", "The small blind plays the whole hand out of position."],
     finds: [
       () => ({ level: 2, street: 0, positions: [...MIDDLE, ...LATE], want: ["raise", "call", "fold"], cards: (h) => percentile(h) < 0.5, at: (s) => raisesSoFar(s, 0) === 0 && s.events.some((e) => e.type === "action" && e.action === "call") }),
@@ -159,19 +159,19 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "week-1-game": {
     kind: "game", level: 1, count: 25, goal: 18,
-    brief: "Play 25 hands against beginners. Concentrate on your choices before the flop, and do your best after it.",
+    brief: "Play 25 hands against beginners, with most of your attention on the choices before the flop.",
     tips: ["Fold most hands.", "Raise when you’re first in.", "Notice your seat every time."],
   },
 
   // ---- week 2
   "outs-and-equity": {
     kind: "quiz", make: outsQuiz, count: 15, goal: 12,
-    brief: "You’re on a draw. Count your outs and estimate how often they come.",
+    brief: "You count the outs for each draw and estimate how often they come.",
     tips: ["Flush draw: 9. Open-ended straight draw: 8. One missing rank: 4.", "Don’t count the same card twice.", "Times 2 for the next card, times 4 for both."],
   },
   "pot-odds": {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "You’re drawing and someone has bet. Compare the price with your chance of getting there.",
+    brief: "You have a draw and someone has bet. Compare the price with your chance of getting there.",
     tips: ["Outs times 2 for the next card.", "Needed: the call divided by the final pot.", "Half-pot bet: 25%. Full pot: 33%."],
     finds: [1, 2, 2].map((street) => () => ({
       level: 3, street: street as 1 | 2, want: ["call", "fold"], clear: 0.05, rule: TAUGHT.potOdds,
@@ -180,7 +180,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "expected-value": {
     kind: "spots", playOn: true, count: 15, goal: 11,
-    brief: "The price isn’t quite right, or the stacks are short. Decide whether you can win enough later.",
+    brief: "The price alone is too high for your draw. Decide whether you can win enough on later streets to make up for it.",
     tips: ["How much is behind? No money left means no implied odds.", "Hidden draws get paid. Obvious ones don’t.", "Small pairs need about 15 times the call behind."],
     finds: [
       () => ({ level: 3, street: 1, want: ["call", "fold"], clear: 0.05, rule: TAUGHT.impliedOdds, cards: (h, b) => draws(h, b.slice(0, 3)), at: (s) => facing(s) > 0 && facingShare(s) >= 0.4 }),
@@ -193,12 +193,12 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "reading-the-board": {
     kind: "quiz", make: boardQuiz, count: 15, goal: 12,
-    brief: "Look at the board and say what’s possible: the best hand, how wet it is, and how strong yours really is.",
+    brief: "You look at each board and say what the best hand is, how wet the board is, and how strong your own hand is.",
     tips: ["Three of a suit: a flush is possible.", "Three ranks that fit in five in a row: a straight is possible.", "A pair on the board: a full house or four of a kind is possible."],
   },
   "why-you-bet": {
     kind: "quiz", make: reasonQuiz, count: 15, goal: 12,
-    brief: "It’s checked to you, or you’re first. Choose a plan and the reason for it.",
+    brief: "Nobody has bet yet. Choose what to do and the reason for it.",
     tips: ["Would worse hands call? Bet for value.", "Would better hands fold? A bluff can work.", "Neither? Check."],
   },
   "flop-with-the-lead": {
@@ -212,7 +212,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "flop-facing-a-bet": {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "You called before the flop and now someone bets. Fold, call or raise.",
+    brief: "You called before the flop, and now someone bets at you.",
     tips: ["Top pair or a good draw: continue.", "The smaller the bet, the more hands you keep.", "Two pair or better: usually raise.", "Nothing and no draw: fold without regret."],
     finds: [() => ({ level: 3, street: 1, want: ["fold", "call", "raise"], at: (s) => facing(s) > 0 && !heroActed(s, 1), clear: 0.05, rule: TAUGHT.flopCalled, cards: (h, b) => percentile(h) < 0.4 && (connects(h, b.slice(0, 3)) || draws(h, b.slice(0, 3)) || percentile(h) < 0.25) })],
   },
@@ -230,7 +230,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "bet-sizing": {
     kind: "spots", playOn: true, ownSize: true, count: 15, goal: 12, judge: sizeJudge,
-    brief: "You have a hand worth betting. Pick a size that suits the board.",
+    brief: "You have a hand worth betting, and you pick a size that suits the board.",
     tips: ["Dry board: a third to a half.", "Wet board: two thirds or more.", "River, with a good hand: half the pot or more.", "Work out the pot first."],
     finds: [1, 1, 2, 3].map((street) => () => ({
       level: 3, street: street as 1 | 2 | 3, want: ["raise"], clear: 0.05, rule: TAUGHT.sizing,
@@ -239,7 +239,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "turn-play": {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "The turn is out and it’s up to you. Either you bet the flop and got called, or they bet it and have now stopped. Bet or check?",
+    brief: "You’re on the turn. Either you bet the flop and were called, or they bet the flop and have now checked. Decide whether to bet.",
     tips: ["Still ahead of the hands that call? Bet again.", "Decent hand that hates a raise? Check.", "Picked up a draw? Betting gives you two ways to win.", "They bet the flop and stopped? Bet your top pairs, draws and overcards."],
     finds: [
       () => ({ level: 3, street: 2, want: ["raise", "check"], at: (s) => hasLead(s) && canCheck(s), clear: 0.05, rule: TAUGHT.turn }),
@@ -247,8 +247,8 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "turn-and-river": {
     kind: "spots", playOn: false, count: 15, goal: 12,
-    brief: "It’s the river. Usually nobody has bet yet, and sometimes they bet first. Get paid, or take the showdown?",
-    tips: ["Which worse hands would call?", "If they’ve been calling, don’t be shy.", "Medium hands check.", "They bet and you’re very strong? Raise. With one pair, never."],
+    brief: "You’re on the river. Decide whether to bet or check, and whether to raise when they bet first.",
+    tips: ["Which worse hands would call?", "If they’ve been calling, bet your good hands.", "Medium hands check.", "They bet and you’re very strong? Raise. With one pair, never."],
     finds: [
       ...Array<() => SpotFilter>(4).fill(() => ({ level: 2, street: 3, want: ["raise", "check"], at: (s) => canCheck(s) && rivals(s) <= 2, clear: 0.05, rule: TAUGHT.river, cards: (h, b) => connects(h, b) })),
       // Regulars bet the river often enough to find these quickly.
@@ -258,7 +258,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "facing-big-bets": {
     kind: "spots", playOn: false, count: 15, goal: 11,
-    brief: "You have a decent hand and someone puts in a big bet or a raise. These are ordinary players, who don’t bluff enough. Is your hand good enough?",
+    brief: "You have a decent hand and someone makes a big bet or a raise. Your opponents are ordinary players, who don’t bluff enough.",
     tips: ["What does the price need?", "What would this player do this with?", "Quiet players who wake up on the turn or river have it.", "For opponents who do bluff enough, try the balanced play drill."],
     finds: [
       () => ({ level: 3, street: 2, want: ["fold"], clear: 0.05, rule: TAUGHT.bigBets, cards: (h, b) => connects(h, b.slice(0, 4)), at: (s) => facing(s) >= 12 && facingShare(s) >= 0.5 }),
@@ -270,7 +270,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   bluffing: {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "You don’t have much. Is this a spot to bluff, or one to leave alone?",
+    brief: "You have a weak hand, and you decide whether to bluff with it.",
     tips: ["How many opponents have to fold?", "Can you still improve?", "Would you play a good hand this way?", "A bluff of half the pot needs to work one time in three."],
     finds: [
       () => ({ level: 3, street: 1, want: ["raise", "raise", "check"], clear: 0.05, rule: TAUGHT.bluffs, cards: (h, b) => !connects(h, b.slice(0, 3)), at: canCheck }),
@@ -280,14 +280,14 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "week-3-game": {
     kind: "game", level: 3, count: 30, goal: 22,
-    brief: "Play 30 hands at the mixed table. You count the pot yourself now.",
+    brief: "Play 30 hands at the mixed table. From here on you count the pot yourself.",
     tips: ["Where does this hand sit among all the hands you could have?", "Bet good hands on the river.", "Believe big raises from quiet players."],
   },
 
   // ---- week 4
   "stack-depth": {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "The stacks are short, so one or two bets decide everything. Commit or get out.",
+    brief: "The stacks are short, so one or two bets decide the whole hand.",
     tips: ["Compare the smaller stack with the pot.", "Stack no bigger than the pot: top pair is usually good enough to go all in.", "Against an all-in, only the price matters."],
     finds: [
       (rng) => ({ level: 3, street: 1, want: ["raise", "check", "call", "fold"], clear: 0.05, rule: TAUGHT.shortStacks, stacks: (_, n) => even(n, 40 + Math.floor(rng() * 5) * 10), at: (s) => s.players[0].stack <= potOf(s) * 2.5 }),
@@ -296,12 +296,12 @@ export const RECIPES: Record<string, Recipe> = {
   },
   "player-types": {
     kind: "quiz", make: typeQuiz, count: 12, goal: 10,
-    brief: "Read one player’s record over 40 hands and say what kind of player they are.",
+    brief: "You read one player’s record over 40 hands and say what kind of player they are.",
     tips: ["Many hands or few?", "Raising or calling?", "What did they show down, and how did they bet it?"],
   },
   adjusting: {
     kind: "spots", playOn: true, count: 16, goal: 12,
-    brief: "The label under a name tells you who you’re up against. Leave the baseline, and play to beat that kind of player.",
+    brief: "The label under each name says what kind of player they are. Play to beat that kind of player.",
     tips: ["Calling station: value bets, no bluffs.", "Tight player: steal small pots, believe big bets.", "Maniac: call them down with decent hands."],
     finds: [
       () => ({ level: 2, street: 3, styles: ["station"], want: ["raise", "check"], clear: 0.05, rule: TAUGHT.byType("station"), at: canCheck }),
@@ -313,7 +313,7 @@ export const RECIPES: Record<string, Recipe> = {
   },
   multiway: {
     kind: "spots", playOn: true, count: 15, goal: 12,
-    brief: "At least three opponents saw the flop. Somebody usually has something.",
+    brief: "At least three opponents have seen the flop with you.",
     tips: ["Bluff less. Everyone has to fold.", "Bet strong hands bigger: there are more people to pay you.", "One pair is worth less than it looks."],
     finds: [
       () => ({ level: 2, street: 1, want: ["raise", "check"], clear: 0.05, rule: TAUGHT.crowd, at: (s) => canCheck(s) && rivals(s) >= 3 }),
@@ -322,18 +322,18 @@ export const RECIPES: Record<string, Recipe> = {
   },
   customs: {
     kind: "quiz", make: moneyQuiz, count: 12, goal: 10,
-    brief: "Count the money the way you would at a live table, with no numbers on the screen to help.",
+    brief: "You count the money as you would at a live table, with no numbers on the screen.",
     tips: ["White $1, red $5, green $25, black $100.", "Add the bets in front of players to the middle.", "Say the amount before you raise."],
   },
   bankroll: {
     kind: "spots", playOn: false, count: 30, goal: 27,
-    brief: "The patience test: 30 hands exactly as they’re dealt. Most are folds. Stay on the chart however dull it gets.",
-    tips: ["Nobody is watching. Fold.", "You aren’t due for a good hand.", "Bored isn’t a reason to call."],
+    brief: "You play 30 hands exactly as they’re dealt. Most of them are folds.",
+    tips: ["Follow the chart on every hand.", "You aren’t due for a good hand.", "Being bored isn’t a reason to call."],
     finds: [() => ({ level: 3, street: 0, clear: -1, at: () => true })],
   },
   "your-first-session": {
     kind: "game", level: 4, count: 100, goal: 75,
-    brief: "One hundred hands against the regulars, about what you’d play in three hours at a live table. Take breaks. You can leave and come back.",
+    brief: "Play 100 hands against the regulars, about what you’d see in three hours at a live table. You can leave and come back.",
     tips: ["Start from the baseline. Leave it only when you’ve seen a reason.", "Count the pot.", "Leave the table for five minutes if you get annoyed."],
   },
 };

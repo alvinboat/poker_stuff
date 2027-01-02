@@ -1,5 +1,5 @@
 ---
-intro: You know why you're betting. Now, how much? Four sizes cover almost every bet you'll ever make, and the board usually tells you which.
+intro: You know why to bet, and the next question is how much. A few standard sizes cover almost everything, and the board usually tells you which one to use.
 ---
 ## Think in fractions of the pot
 
