@@ -211,7 +211,7 @@ The chart for every seat is on one page: [Starting-hand charts](/guide/charts). 
 
 Learn it in this order, and the grid fills itself in:
 
-1. Under the gun: 66+ (sixes and every higher pair), suited A10 and up, suited broadway cards, AJ offsuit and KQ offsuit. ("Broadway" means ten and up.)
+1. Under the gun: 66+ (sixes and every higher pair), AJ and KQ offsuit, and any two suited cards ten or higher. These are raises **from every seat**, so learn them first.
 2. Button: any pair, any ace, any suited king, and hands that look connected.
 3. Everything between is a slide from the first to the second. A hand that's on one list and not on the next is close, so either choice is fine.
 
@@ -279,7 +279,8 @@ steps:
 
 ```remember
 - "Balanced play is the baseline: how to play when you know nothing about the others. Leave it only for a reason."
-- "First in: raise or fold, never just call. From any seat, sixes and up, AJ and KQ are raises."
+- "First in: raise or fold, never just call."
+- "From any seat, raise sixes and up, AJ, KQ, and any two suited cards ten or higher."
 - "Raise 3 to 4 big blinds, or what's normal at your table. Same size with every hand."
 - "Early seats: about one hand in nine. Button: nearly one in two."
 - "High cards, pairs, suited, connected. The more of these, the better."
@@ -318,6 +319,10 @@ steps:
   choices: [Fold, Limp, Raise]
   answer: Raise
   why: Any ace is a raise from the button when it's folded to you.
+- ask: You're under the gun with Q♦ J♦. What do you do?
+  choices: [Fold, Limp, Raise]
+  answer: Raise
+  why: Two suited cards, both ten or higher, are a raise from every seat.
 - ask: You're in the lojack with 7♥ 6♥. Everyone has folded. What do you do?
   choices: [Fold, Limp, Raise]
   answer: Raise

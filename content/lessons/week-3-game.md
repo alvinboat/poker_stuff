@@ -65,7 +65,7 @@ why: There you beat all your ace-king and ace-queen hands. On the other flop, th
 
 Put two players together and sooner or later one of them says "I never know what to do with jacks." These three come up all the time, and each has a plan.
 
-**Jacks and tens.** At least one higher card comes on {{hit 12 50 3}} of flops when you have jacks, and {{hit 16 50 3}} when you have tens. That doesn't make your pair bad. Against one opponent, bet the flop once or call one bet as if nothing had happened, because they've usually missed too. If a second big bet comes from someone who doesn't bluff much, let it go. With two or three opponents and an ace or king out there, check and give up sooner.
+**Jacks and tens.** Before the flop, raise them, even if others have limped. At least one higher card then comes on {{hit 12 50 3}} of flops when you have jacks, and {{hit 16 50 3}} when you have tens. That doesn't make your pair bad. Against one opponent, bet the flop once or call one bet as if nothing had happened, because they've usually missed too. If a second big bet comes from someone who doesn't bluff much, let it go. With two or three opponents and an ace or king out there, check and give up sooner.
 
 **Ace-king that misses.** It misses about two flops in three, like any two cards. On a flop that suits you, bet once, a third of the pot. You have six outs if they call. After that, stop unless the turn helps. What costs people money is calling bets with it, street after street, because it was so pretty before the flop.
 

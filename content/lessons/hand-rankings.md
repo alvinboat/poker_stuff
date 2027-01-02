@@ -57,7 +57,7 @@ why: The ace plays as a one, giving you 5 4 3 2 A.
 
 ## Full houses, sets and trips
 
-A **full house** is three of one rank and two of another. To compare two of them, look at the three first. Sevens full of twos (7 7 7 2 2) beats sixes full of aces (6 6 6 A A).
+A **full house** is three of one rank and two of another. To compare two of them, look at the three first. Sevens full of twos (7 7 7 2 2) beats sixes full of aces (6 6 6 A A). The pair only matters when the threes are the same.
 
 Three of a kind comes in two forms, and players use different words for them:
 

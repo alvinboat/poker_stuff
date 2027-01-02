@@ -211,7 +211,7 @@ steps:
 ```
 
 ```remember
-- "Limpers are weak. Nines and up, AJ and KQ raise from any seat: 4 big blinds plus one for each limper."
+- "Limpers are weak. Nines and up, AJ, KQ and suited cards like A10 and KJ raise from any seat: 4 big blinds plus one for each limper."
 - "Small pairs and suited connectors can call behind other limpers. Junk can't, even for $2."
 - "Big blind: never fold when it's free. Against a raise, play more hands than from any other seat: pairs, AJ, KQ and good suited hands, and about a third of all hands when the raise is late."
 - "Small blind: the worst seat. Re-raise or fold more than you call."

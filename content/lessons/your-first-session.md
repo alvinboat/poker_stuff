@@ -36,7 +36,7 @@ why: "Suited, connected, in position and cheap. If these two folded to raises, y
 **Before the flop**
 
 1. Seat, action, cards. In that order.
-2. First in: raise or fold. Four big blinds.
+2. First in: raise or fold, four big blinds. From any seat, raise sixes and up, AJ, KQ, and any two suited cards ten or higher. Add more hands the later you sit.
 3. After limpers: raise good hands to $8, plus $2 for each limper. Call with small pairs and suited cards that are close together.
 4. Facing a raise: only your better hands. The earlier the raise, the tighter you are.
 5. Facing a re-raise: tens or better and AK. Fold the tens and jacks if a very tight player did it.

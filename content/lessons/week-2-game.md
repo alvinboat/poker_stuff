@@ -49,15 +49,27 @@ verify: play 3 BTN f f f f f r9 c f f r10
 
 Most of the people you'll play against couldn't give you one of these. The rest of the numbers in this course are on [one page](/guide/odds).
 
-## Three habits that cost the most
+## Four habits that cost the most
 
 After two weeks, these are the mistakes that usually remain:
+
+**Just calling before the flop.** You have tens or AQ, nobody has raised, and you put in $2 to have a look. Raise them. First in, from any seat, you raise sixes and up, AJ, KQ, and any two suited cards ten or higher.
 
 **Calling because it's cheap.** "Only $10" isn't a price. $10 into $80 is cheap. $10 into $12 isn't. Always compare with the pot.
 
 **Checking a good hand.** You flop top pair, someone calls, and you get nervous and check. Ask what worse hands would call. If you can name some, bet.
 
 **Drawing without counting.** "It feels like a heart's coming" isn't a number between 0 and 52. Count the outs, every time, even when you're sure.
+
+```hand
+ask: You're UTG+1 and everyone before you has folded.
+hole: Ks Js
+facts: {Your seat: UTG+1}
+choices: [Fold, Call $2, Raise to $8]
+answer: Raise to $8
+why: Two suited cards, both ten or higher, are a raise from every seat. A $2 call lets everyone in, and folding gives up a good hand.
+verify: chart open UTG+1
+```
 
 ```hand
 ask: The turn. They bet $20 into $25 and you have an inside straight draw. A voice says "it's only $20". What's the real price?
@@ -133,6 +145,7 @@ steps:
 ```
 
 ```remember
+- "First in, from any seat: raise sixes and up, AJ, KQ, and any two suited cards ten or higher."
 - "Flop routine: the nuts and texture, my hand, the lead and the number of players, the price."
 - "Cheap or expensive depends on the pot, never on the dollars."
 - "Nervous with top pair? Name the worse hands that call, then bet."
