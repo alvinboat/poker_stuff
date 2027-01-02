@@ -116,7 +116,7 @@ export type HandGroup = "nothing" | "small pair" | "middle pair" | "top pair" | 
 
 export function groupOf(hole: readonly Card[], board: readonly Card[]): HandGroup {
   const mine = categoryOf(evaluate([...hole, ...board]));
-  const shared = board.length === 5 ? categoryOf(evaluate(board)) : new Set(board.map(rankOf)).size < board.length ? Category.Pair : Category.HighCard;
+  const shared = board.length === 5 ? categoryOf(evaluate(board)) : [Category.HighCard, Category.Pair, Category.Trips, Category.Quads][most(board) - 1];
   const ranks = board.map(rankOf).sort((a, b) => b - a);
   const [a, b] = hole.map(rankOf);
   if (mine >= Category.Trips && mine > shared) return "very strong";
@@ -129,3 +129,5 @@ export function groupOf(hole: readonly Card[], board: readonly Card[]): HandGrou
   return best >= ranks[1] ? "middle pair" : "small pair";
 }
 const JACK = 9;
+/** The most cards of one rank on the board. */
+const most = (board: readonly Card[]) => Math.max(1, ...board.map((c) => board.filter((d) => rankOf(d) === rankOf(c)).length));

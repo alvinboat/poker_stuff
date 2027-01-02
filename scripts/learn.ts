@@ -55,6 +55,11 @@ interface Learner {
   loss: { level: LevelId; loss: number }[];
 }
 
+// Hands are dealt again when they're marked, and the search for one stops after a while. Counting tries
+// instead of time makes sure it's the same hand, however busy the computer is.
+let tries = 0;
+performance.now = () => 5 * tries++;
+
 const DIR = process.env.LEARN_DIR ?? path.join(tmpdir(), "fifth-street-learners");
 const [name, command = "report", ...args] = process.argv.slice(2);
 if (!name) throw new Error("Give the learner a name");

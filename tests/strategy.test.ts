@@ -8,7 +8,7 @@ import { ratingForLoss, ratingOf } from "@/grading/rating";
 import { decide } from "@/opponents/decide";
 import { levelById, type LevelId } from "@/opponents/levels";
 import { Notice } from "@/opponents/notice";
-import { drawOuts, textureOf } from "@/strategy/board";
+import { drawOuts, textureOf, groupOf } from "@/strategy/board";
 import { analyse } from "@/strategy/ev";
 import { OPEN, OPENING_SEATS, VS_LIMP, VS_RAISE, VS_THREE_BET, VS_FOUR_BET, VS_MANY_RAISES, VS_COLD_THREE_BET, type Response } from "@/strategy/charts";
 import { HAND_PERCENTILE } from "@/strategy/hands";
@@ -84,6 +84,15 @@ describe("board reading", () => {
   it("judges texture", () => {
     expect(textureOf(parseCards("Kh7c2d")).wetness).toBeLessThan(0.21);
     expect(textureOf(parseCards("9h8h7c")).wetness).toBeGreaterThan(0.6);
+  });
+
+  it("three of a kind on the board isn't the learner's own strong hand", () => {
+    const group = (hole: string, board: string) => groupOf(parseCards(hole), parseCards(board));
+    expect(group("7c 2d", "Qs Qh Qd")).toBe("nothing");
+    expect(group("7c 2d", "Qs Qh Qd 5c")).toBe("nothing");
+    expect(group("Qc 2d", "Qs Qh 7d")).toBe("very strong");
+    expect(group("Qc 2d", "Qs Qh Qd")).toBe("very strong");
+    expect(group("5s 5d", "Qs Qh Qd")).toBe("very strong");
   });
 });
 
