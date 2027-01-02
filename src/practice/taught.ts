@@ -126,6 +126,9 @@ const flopCalled: Rule = (s) => {
   const g = group(s);
   const bet = facingShare(s);
   const draw = outs(s);
+  // Three of one suit: the lesson treats pairs without that suit differently, and no single rule covers them.
+  const suits = boardOf(s).map(suitOf);
+  if (suits.every((x) => x === suits[0]) && g !== "nothing" && !hole(s).some((c) => suitOf(c) === suits[0])) return unsettled;
   if (g === "very strong") return say("Two pair or better: raise, while they still like their hand.", "raise");
   if (g === "strong" || g === "top pair") return say("Top pair or an overpair: call and keep their weaker hands in.", "call");
   if (draw >= 12) return say("Two draws at once: you’re nearly even with top pair. Call or raise.", "call", "raise");

@@ -136,6 +136,7 @@ kbd { font-size: 0.78rem; opacity: 0.6; margin-left: 0.4rem; }
 .deck { margin: 3.4rem 0 2.6rem; display: grid; gap: 1.1rem; }
 .deck > div { display: grid; grid-template-columns: 1fr 19.5rem; }
 .deck .margin { grid-column: 1 / -1; }
+@media (max-width: 1119px) { .deck .margin { margin-bottom: 0.9rem; } }
 .deck ol { grid-area: 2 / 1; list-style: none; display: flex; margin: 0; padding: 0; }
 .deck-week { grid-area: 2 / 2; align-self: center; font-size: 0.95rem; line-height: 1.45; color: var(--soft); }
 .deck-week strong { display: block; color: var(--ink); font-weight: 600; }

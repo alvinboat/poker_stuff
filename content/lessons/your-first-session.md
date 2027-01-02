@@ -67,7 +67,7 @@ why: "Suited, connected, in position and cheap. If these two folded to raises, y
 3. Bets too much: call with decent hands.
 4. Quiet players who raise have it.
 
-You can open these notes from the guide at any time.
+Two more pages are kept for looking things up: [Hand by hand](/guide/hands) for a holding you're never sure about, and [Odds and prices](/guide/odds) for the numbers.
 
 ```hand
 ask: A quick test of the page. A player who never raises makes it $90 on the turn after your $30 bet. You have an overpair. Which line applies?

@@ -13,6 +13,7 @@ Cards and hands:
 - {term: Board, def: "The shared cards in the middle of the table.", say: "Look at that board. Four hearts.", in: how-a-hand-works}
 - {term: Bottom pair, def: "A pair made with the lowest card on the board.", say: "You called with bottom pair?", in: why-you-bet}
 - {term: Broadway, def: "The highest straight, ace to ten. Broadway cards are tens and higher.", say: "I turned Broadway.", in: hand-rankings}
+- {term: Cold deck, also: [cold decked], def: "Good hand after good hand, each beaten by a better one. It used to mean a deck stacked by a cheat.", say: "Kings into aces twice. I got cold decked.", in: bankroll}
 - {term: Community cards, also: [shared cards], quiet: true, def: "The five face-up cards that everyone uses.", say: "Your best five out of your two and the community cards.", in: how-a-hand-works}
 - {term: Connectors, also: [suited connectors], def: "Two cards next to each other in rank, such as 9 and 8.", say: "I like suited connectors on the button.", in: starting-hands}
 - {term: Cooler, also: [coolers], def: "A hand where two very strong hands meet and the loser couldn't have done much.", say: "Set over set. Just a cooler.", in: facing-big-bets}
@@ -150,6 +151,7 @@ Draws and odds:
 - {term: Equity denial, also: [deny equity], def: "Making someone fold a hand that could still have beaten you.", say: "Betting there is good for equity denial.", in: why-you-bet}
 - {term: Backdoor, also: [backdoor flush, backdoor draw], def: "A draw that needs both the turn and the river to complete.", say: "I hit a backdoor flush.", in: outs-and-equity}
 - {term: Break even, def: "Neither win nor lose on average.", say: "I need to win a quarter of the time to break even.", in: pot-odds}
+- {term: Case card, also: [case ace, case king], def: "The last card of its rank left in the deck.", say: "He hit the case ace on me.", in: outs-and-equity}
 - {term: Clean outs, also: [clean out], def: "Outs that win for sure when they come.", say: "Only six of them were clean outs.", in: outs-and-equity}
 - {term: Coin flip, also: [flip, coin flips], def: "A matchup close to fifty-fifty, usually a pair against two higher cards.", say: "We were flipping, queens against ace-king.", in: outs-and-equity}
 - {term: Combo, also: [combos, combinations], def: "One specific pair of cards. There are 6 combos of any pair and 16 of any unpaired hand.", say: "There are only three combos of kings left.", in: ranges}
@@ -157,6 +159,7 @@ Draws and odds:
 - {term: Dirty outs, def: "Cards that complete your draw but may give someone else a better hand.", say: "The ten of hearts was a dirty out.", in: outs-and-equity}
 - {term: Dominated, also: [domination], def: "Sharing a card with a better hand, such as AJ against AK.", say: "I was dominated the whole way.", in: facing-raises}
 - {term: Double gutshot, also: [double belly buster], def: "Two inside straight draws at once. It has eight outs, like an open-ended draw, but is harder to see.", say: "I had a double gutshot, not nothing!", in: outs-and-equity}
+- {term: Downswing, also: [downswings], def: "A long run of losing that luck alone can explain.", say: "I've been on a downswing since October.", in: bankroll}
 - {term: Draw, also: [draws, drawing], def: "A hand that isn't good yet but could be with the right card.", say: "I was on a draw.", in: outs-and-equity}
 - {term: Drawing dead, def: "Having no card left that can win.", say: "You were drawing dead on the turn.", in: outs-and-equity}
 - {term: Drawing thin, def: "Having only a few cards left that can win.", say: "He was drawing thin and got there.", in: outs-and-equity}
@@ -165,6 +168,7 @@ Draws and odds:
 - {term: Favorite, quiet: true, def: "The hand more likely to win right now.", say: "I was a two-to-one favorite.", in: outs-and-equity}
 - {term: Flush draw, also: [flush draws], def: "Four cards of one suit, needing one more.", say: "I put you on a flush draw.", in: outs-and-equity}
 - {term: Fold equity, def: "The value a bet gains from the chance that they fold.", say: "With no fold equity, I just called.", in: bluffing}
+- {term: Freeroll, also: [freerolling], def: "When you can't lose the pot but might still win all of it: you both have the same hand, and only you have a draw to something better. Also a tournament that's free to enter.", say: "Same straight, but I had the flush draw. I was freerolling.", in: outs-and-equity}
 - {term: Got there, also: [get there], quiet: true, def: "Completed a draw.", say: "Yeah, I got there.", in: outs-and-equity}
 - {term: Gutshot, also: [inside straight draw, inside straight, gutshots, inside straight draws], def: "A straight draw that needs one exact rank.", say: "He called with a gutshot and got there.", in: outs-and-equity}
 - {term: Implied odds, def: "The extra money you can expect to win later if you hit your draw.", say: "I had great implied odds with a small pair.", in: expected-value}
@@ -178,6 +182,7 @@ Draws and odds:
 - {term: Rule of 2 and 4, also: [times 2, times 4], quiet: true, def: "Multiply your outs by 2 for one card to come, or by 4 for two cards.", say: "Nine outs, rule of two, so about eighteen percent.", in: outs-and-equity}
 - {term: Run out, also: [runout], quiet: true, def: "The turn and river cards, or dealing them after everyone is all in.", say: "It was a terrible runout for me.", in: turn-play}
 - {term: Realize equity, also: [realized equity, realize], quiet: true, def: "To win as much of the pot as your equity says you should. Players out of position usually get less.", say: "I had 40%, but I couldn't realize it from the blinds.", in: expected-value}
+- {term: Redraw, also: [redraws], def: "A draw to something even better, on top of a hand you already have.", say: "You had the straight, but I had a redraw to the flush.", in: outs-and-equity}
 - {term: Runner-runner, def: "Hitting the turn and the river when you needed both.", say: "He went runner-runner for the flush.", in: outs-and-equity}
 - {term: Set mining, also: [set mine], def: "Calling before the flop with a small pair, hoping to flop a set.", say: "I was set mining with fours.", in: expected-value}
 - {term: Straight draw, also: [straight draws], def: "Four cards towards a straight, needing one more.", say: "I had a straight draw on the flop.", in: outs-and-equity}
@@ -185,6 +190,7 @@ Draws and odds:
 - {term: Sweat, quiet: true, def: "Wait for the last cards when you're all in. Also to watch a friend play.", say: "Come sweat me for a while.", in: customs}
 - {term: Underdog, def: "The hand less likely to win right now.", say: "I got it in as a slight underdog.", in: outs-and-equity}
 - {term: Variance, def: "The ups and downs that come from luck.", say: "It's just variance.", in: bankroll}
+- {term: Win rate, also: [win rates], def: "How much someone wins on average, per hour or per 100 hands. It takes hundreds of hours to measure.", say: "My win rate is about eight dollars an hour.", in: bankroll}
 
 Strategy:
 - {term: Balance, also: [balanced], quiet: true, def: "Having the right mix of strong hands and bluffs in every bet, so nobody can take advantage of you.", say: "You need a few bluffs there for balance.", in: starting-hands}
@@ -283,6 +289,7 @@ The poker room:
 - {term: Bankroll, def: "Money set aside only for poker.", say: "My bankroll can't handle that game.", in: bankroll}
 - {term: Betting line, def: "A line on the table. In some rooms, chips that cross it count as a bet.", say: "Does the betting line count here?", in: customs}
 - {term: Bomb pot, also: [bomb pots], def: "A hand where everyone puts in a set amount and play starts on the flop. You can sit it out.", say: "Ten-dollar bomb pot, everyone in?", in: customs}
+- {term: Bubble, quiet: true, def: "The point in a tournament when the next player out is the last to win nothing.", say: "I went out on the bubble.", in: your-first-session}
 - {term: Burn card, also: [burn, burns a card], def: "The top card, thrown away face down before the flop, turn and river to prevent cheating.", say: "Burn and turn.", in: customs}
 - {term: Button straddle, def: "A straddle put out by the player on the button.", say: "Button straddle is on, five dollars.", in: customs}
 - {term: Buy-in, also: [buy-ins], def: "The chips you start with, or the amount allowed at a table.", say: "What's the max buy-in here?", in: customs}
@@ -291,6 +298,7 @@ The poker room:
 - {term: Cards speak, def: "The rule that the cards decide the winner, whatever the player says they have.", say: "Cards speak. You've got a flush, sir.", in: customs}
 - {term: Cash game, also: [cash games, ring game], def: "A game where chips are worth real money and you can leave any time.", say: "I only play cash games.", in: customs}
 - {term: Cash out, also: [cashing out], quiet: true, def: "Change your chips back into money when you leave.", say: "I'm cashing out. Good night.", in: customs}
+- {term: Chip runner, also: [chip runners], def: "Someone who brings chips to the table, so you don't have to go to the cage.", say: "Chip runner! Two hundred, please.", in: customs}
 - {term: Chips, def: "Tokens used as money. In most rooms white is $1, red is $5, green is $25 and black is $100.", say: "Can I get some red chips?", in: customs}
 - {term: Chop, also: [chopping], def: "Split the pot. Also when both blinds agree to take their bets back.", say: "Want to chop?", in: customs}
 - {term: Color up, quiet: true, def: "Swap small chips for bigger ones.", say: "Let me color you up.", in: customs}
@@ -359,6 +367,7 @@ Table talk:
 - {term: Get it in, also: [got it in], quiet: true, def: "Put all the money in the pot.", say: "We got it in on the flop.", in: stack-depth}
 - {term: Good game, quiet: true, def: "A table with many weak players. Also a polite goodbye.", say: "It's a really good game tonight.", in: your-first-session}
 - {term: Heater, def: "A long run of winning.", say: "She's been on a heater all week.", in: bankroll}
+- {term: Hit and run, quiet: true, def: "Win a big pot and leave soon after. People grumble, but it's allowed.", say: "One double-up and you're off? That's a hit and run.", in: customs}
 - {term: Hooks, def: "A pair of jacks.", say: "Hooks. I never know how to play them.", in: starting-hands}
 - {term: Ladies, def: "A pair of queens.", say: "Ladies for me. Raise.", in: starting-hands}
 - {term: Nice hand, quiet: true, def: "What people say to the player who won the pot. If it's you, say thank you.", say: "Nice hand.", in: customs}

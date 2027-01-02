@@ -76,7 +76,7 @@ export function HomeView() {
         <>
           <p className="margin">Course finished</p>
           <h1>All thirty days done</h1>
-          <p className="lead">Keep your game sharp with full tables and the daily mix.</p>
+          <p className="lead">Every card is face up. What’s left is playing hands, and looking at them again the next day.</p>
           <Link className="button primary" href="/play">Play a mock game</Link>
         </>
       )}

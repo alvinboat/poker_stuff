@@ -215,6 +215,46 @@ answer: "Check, then raise when they bet"
 why: "They'll bet with everything they have. Let them, and then make it about three times as much."
 ```
 
+## Yesterday's two special flops, from this side
+
+**Three of one suit.** Players call it a monotone flop. Before you look at your pair, look for that suit in your hand. On K♥ 9♥ 4♥, a single heart is often worth more than a pair without one:
+
+| You have | A small bet | A big bet |
+| --- | --- | --- |
+| A flush | Call or raise | Call or raise |
+| The ace or queen of hearts, no pair | Call or raise | Call or raise |
+| A pair and any heart | Call | Call, unless the pair is tiny |
+| A pair of kings, no heart | Call | Call |
+| A pair of nines, no heart | Call | Fold about half the time |
+| A smaller pair, no heart | Usually fold | Fold |
+| No pair, no heart | Fold | Fold |
+
+If you've flopped a small flush, don't be scared of it. Another heart comes {{outs 8 47 2}} of the time by the river, and until then you're nearly always ahead. Get some money in now.
+
+**A pair on the flop.** On 8♣ 8♦ 3♠ hardly anyone has anything, and that includes the person betting. Against a small bet, keep your pocket pairs, and keep ace high as well. It's often the best hand. Against a big bet, let about half the ace highs go, and the smallest pairs with them.
+
+If you do have the third eight, balanced play raises about two times in three. A raise on this flop is hard to believe, which is just what you want when you have it.
+
+> **Adjust.** Somebody who bets only when they've hit isn't bluffing on these flops either. Fold the ace highs, and the pairs without a heart.
+
+```hand
+ask: You called from the big blind. The button bets $6 into $17. Which of these should you never fold?
+board: Kh 9h 4h
+choices: ["A♥ 10♣", "6♠ 6♣", "A♠ J♦"]
+answer: "A♥ 10♣"
+why: No pair yet, but any heart makes the best flush there is, and an ace may be good too. The sixes are beaten by any nine, and a bigger pair or a heart can always turn up.
+```
+
+```hand
+ask: You called from the big blind with this. The button bets $6 into $17.
+hole: Ad 7h
+board: 8c 8d 3s
+choices: [Fold, Call $6, Raise to $40]
+answer: Call $6
+why: Ace high beats everything that missed, and on this flop that's most of what they have. You need to win {{need 23 6}} of the time. If they bet big on the turn, you can still let it go.
+verify: play 4 BB f f f f f f r8 f c k r6
+```
+
 ## When nobody raised before the flop
 
 Sometimes four people limp, you check your big blind, and here comes a flop. Or you limped along with a small pair. Nobody has the lead, and that changes how you read everyone:
@@ -301,6 +341,7 @@ steps:
 - "Nothing folds. Good hands call. Very strong hands raise, to about three times the bet."
 - "Draws and middle pairs depend on the price."
 - "The smaller the bet, the more hands you keep: about 3 in 4 against a third of the pot, 1 in 2 against the full pot."
+- "Three of one suit on the flop: look for that suit in your hand before you look at your pair."
 - "A bet into several players is a real hand far more often than a bet into one."
 - "Don't call the flop if you already know you'll fold the turn."
 ```
@@ -326,6 +367,10 @@ steps:
   choices: ["$45", "$20", "$150"]
   answer: "$45"
   why: About three times the bet.
+- ask: The flop is Q♠ 8♠ 5♠ and they make a big bet. Which hand would you rather have?
+  choices: ["A pair of eights with one spade", "A pair of eights with no spade", "Ace and king, both of them red"]
+  answer: A pair of eights with one spade
+  why: With a spade you beat the bluffs now and can still make a flush. Without one, second pair is a fold about half the time.
 - ask: Top pair with a good kicker, dry board, one bet from the raiser. What's usually best?
   choices: [Call, Fold, Go all in]
   answer: Call
